@@ -38,13 +38,18 @@
   document.addEventListener('DOMContentLoaded',()=>{
     const control=document.querySelector('.qabas-theme-control');
     if (!control) return;
-    const timss=control.closest('.official')?.querySelector('.global-timss');
-    const headerCard=Boolean(timss);
+    const header=control.closest('.official');
+    const timss=header?.querySelector('.global-timss');
+    const english=header?.querySelector('.official-block[lang=en]');
+    const headerCard=Boolean(timss && english);
     if (headerCard) {
+      const left=document.createElement('div');
+      left.className='qabas-header-left';
       const group=document.createElement('div');
       group.className='qabas-header-actions';
       control.classList.add('qabas-theme-card');
-      timss.replaceWith(group);
+      english.replaceWith(left);
+      left.append(group,english);
       group.append(control,timss);
     }
     const svg=content=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '+
