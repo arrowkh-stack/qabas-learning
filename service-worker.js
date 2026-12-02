@@ -1,4 +1,4 @@
-const version='2026-12-02-platform-introduction';
+const version='2026-12-02-introduction-punctuation';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=pdf-name','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
