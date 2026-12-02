@@ -64,9 +64,10 @@
   .qabas-header-actions {
     position:relative; z-index:3;
     grid-area:timss; justify-self:left;
-    display:flex; align-items:flex-start; gap:8px;
+    display:flex; align-items:center; gap:8px;
     direction:ltr; width:100%; min-width:0;
   }
+  .official .official-inner:has(> .qabas-header-actions) > .official-crest { align-self:center }
   .qabas-header-actions .global-timss { flex:0 1 auto; min-width:0 }
   .qabas-theme-control.qabas-theme-card {
     position:static; flex:none;
@@ -99,10 +100,37 @@
   .qabas-theme-card .qabas-theme-tip {
     inset:calc(100% + 6px) auto auto 50%; transform:translateX(-50%);
   }
+  .qabas-theme-card .qabas-theme-slot:last-child .qabas-theme-tip {
+    left:0; transform:none;
+  }
   @media (max-width:767px) {
-    .official .official-inner:has(.qabas-header-actions) {
-      grid-template-columns:minmax(0,28fr) minmax(0,17fr) minmax(0,42fr) !important;
-      grid-template-areas:"timss timss timss" "arabic crest english";
+    .official .official-inner:has(> .qabas-header-actions) {
+      grid-template-columns:minmax(0,28fr) minmax(0,14fr) minmax(0,36fr) clamp(92px,23vw,150px) !important;
+      grid-template-areas:"arabic crest english timss";
+      gap:clamp(4px,1vw,8px) !important;
+    }
+    .official .official-inner:has(> .qabas-header-actions) .official-block {
+      margin-block-start:0;
+    }
+    .official .official-inner:has(> .qabas-header-actions) .official-block > :is(small,strong,span) {
+      white-space:normal; overflow-wrap:break-word; line-height:1.2;
+    }
+    .official .official-inner:has(> .qabas-header-actions) .official-block strong {
+      font-size:clamp(8px,2.15vw,15px);
+    }
+    .official .official-inner:has(> .qabas-header-actions) .official-block :is(small,span) {
+      font-size:clamp(7px,1.75vw,12px);
+    }
+    .official .official-inner:has(> .qabas-header-actions) > .official-crest {
+      width:min(92%,clamp(30px,9vw,64px)) !important;
+    }
+    .qabas-header-actions {
+      --qabas-float-size:44px;
+      gap:4px;
+    }
+    .official .official-inner .qabas-header-actions .global-timss {
+      width:clamp(44px,10vw,68px);
+      margin-block-start:0;
     }
   }
   body:not(:has(#challengeBody[data-floating-activity], #dive:not(.hidden,.overlayBG), #play:not(.hidden)))
