@@ -61,27 +61,49 @@
       visibility:visible; opacity:1;
     }
   }
-  .qabas-theme-control.qabas-theme-floating {
-    position:relative; inset:auto;
-    direction:rtl; width:auto; height:var(--qabas-float-size);
+  .qabas-header-actions {
+    position:relative; z-index:3;
+    grid-area:timss; justify-self:left;
+    display:flex; align-items:flex-start; gap:8px;
+    direction:ltr; width:100%; min-width:0;
+  }
+  .qabas-header-actions .global-timss { flex:0 1 auto; min-width:0 }
+  .qabas-theme-control.qabas-theme-card {
+    position:static; flex:none;
+    direction:rtl; width:var(--qabas-float-size); height:var(--qabas-float-size);
     background:transparent; box-shadow:none;
   }
-  .qabas-theme-floating[data-open] .qabas-float-action {
+  .qabas-theme-card .qabas-theme-trigger { position:relative }
+  .qabas-theme-card .qabas-float-action { overflow:visible }
+  .qabas-theme-card .qabas-float-action:is([data-mouse-over],:focus-visible) {
     width:var(--qabas-float-size);
-    transition-property:border-color,box-shadow;
   }
-  .qabas-theme-floating .qabas-theme-options {
-    inset:50% calc(var(--qabas-float-size) + 8px) auto auto;
-    transform:translateY(-50%); gap:2px; padding:3px;
+  .qabas-theme-card .qabas-float-label {
+    position:absolute; top:calc(100% + 6px); left:0;
+    visibility:hidden; pointer-events:none;
+    padding:.15rem .45rem; border-radius:.4rem;
+    background:var(--qabas-theme-tip-bg,#153d50); color:var(--qabas-theme-tip-ink,#fff);
+    font-size:.78rem; line-height:1.6;
+  }
+  .qabas-theme-card:not([data-open],[data-tip-dismissed])
+    .qabas-float-action:is([data-mouse-over],:focus-visible) .qabas-float-label { visibility:visible }
+  .qabas-theme-card .qabas-theme-options {
+    inset:calc(100% + 6px) auto auto 0;
+    gap:2px; padding:3px;
     border:1px solid var(--qabas-theme-control-line,#c99c48);
     border-radius:999px;
     background:var(--qabas-theme-control-shell,var(--interior-ivory,#fff8e7));
     box-shadow:0 4px 14px #153d5030;
-    pointer-events:auto;
   }
-  .qabas-theme-floating .qabas-theme-options .qabas-theme-slot { position:relative }
-  .qabas-theme-floating .qabas-theme-tip {
-    inset:auto auto calc(100% + 6px) 50%; transform:translateX(-50%);
+  .qabas-theme-card .qabas-theme-options .qabas-theme-slot { position:relative }
+  .qabas-theme-card .qabas-theme-tip {
+    inset:calc(100% + 6px) auto auto 50%; transform:translateX(-50%);
+  }
+  @media (max-width:767px) {
+    .official .official-inner:has(.qabas-header-actions) {
+      grid-template-columns:minmax(0,28fr) minmax(0,17fr) minmax(0,42fr) !important;
+      grid-template-areas:"timss timss timss" "arabic crest english";
+    }
   }
   body:not(:has(#challengeBody[data-floating-activity], #dive:not(.hidden,.overlayBG), #play:not(.hidden)))
     [data-qabas-theme-header]:has(> .qabas-theme-control) { padding-top:48px }
