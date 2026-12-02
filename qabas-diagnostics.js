@@ -35,7 +35,7 @@
     const known=registry(path);
     let keys=[];
     try {const input=JSON.parse(params.get('skills') || '[]');if(Array.isArray(input))keys=input;} catch { /* Malformed links open the planner. */ }
-    const count=Number(params.get('per')),role=params.get('role'),mode=params.get('mode');
+    const count=Number(params.get('per')),role=globalThis.QabasRoles?.role || params.get('role'),mode=params.get('mode');
     return {path,semester:0,skills:[...new Set(keys.filter(key=>known.has(key)))].sort(),
       per:params.get('per')==='auto'?'auto':Number.isInteger(count) && count>=1 && count<=20?count:5,
       role:['parent','teacher'].includes(role)?role:'student',level:role==='teacher'&&levelNames.includes(params.get('level'))?params.get('level'):'',
@@ -94,7 +94,7 @@
       ${typeof resume==='string' && resume.startsWith('qb-skills-run-'+path+'~')?actionButton(resume,'استئناف التشخيص المحفوظ'):''}
       ${typeof game==='string' && game.startsWith('qb-skills-games-'+path+'~')?actionButton(game,'استئناف جولة اللعب المحفوظة'):''}
       <div class="qmd-controls">
-        <label>الواجهة<select data-field="role"><option value="student">الطالب</option><option value="parent">ولي الأمر</option><option value="teacher">المعلم</option></select></label>
+        <label hidden>الواجهة<select data-field="role"><option value="student">الطالب</option><option value="parent">ولي الأمر</option><option value="teacher">المعلم</option></select></label>
         <label>نوع الجلسة<select data-field="mode"><option value="simulation">تشخيص إلكتروني</option><option value="worksheet">اختبار ورقي</option><option value="practice">تدريب</option><option value="games">لعبة تعليمية</option></select></label>
         <label>أسئلة لكل مهارة<select data-field="per"><option value="3">٣ · فحص سريع</option><option value="5">٥ · تشخيص مختصر</option><option value="10">١٠ · تشخيص موسّع</option><option value="auto">توزيع تلقائي</option><option value="custom">عدد مخصّص</option></select></label>
         <label data-custom hidden>العدد المخصّص<input data-field="custom" type="number" min="1" max="20" inputmode="numeric" value="5"></label>
@@ -105,7 +105,7 @@
         <label>الفصل أو الوحدة<select data-field="chapter"></select></label><label>الدرس<select data-field="lesson"></select></label>
         <label>ابحث عن مهارة<input data-field="search" type="search" maxlength="65"></label></div>
         <div class="qmd-actions"><button type="button" class="btn secondary" data-qmd="visible">تحديد كل نتائج البحث</button>
-        <button type="button" class="btn secondary" data-qmd="all">تحديد جميع مهارات المادة</button>
+        <button type="button" class="btn secondary" data-qmd="all" ${QabasRoles.advanced?'':'hidden'}>تحديد جميع مهارات المادة</button>
         <button type="button" class="btn secondary" data-qmd="reset">إعادة ضبط البحث</button></div>
         <div class="qmd-skills" data-list></div><div class="qmd-actions" data-pages></div></section>
       <section class="qmd-box"><h3>المهارات المختارة <span data-count></span></h3><div data-selected class="qmd-actions"></div>

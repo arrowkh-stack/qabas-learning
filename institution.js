@@ -1,5 +1,8 @@
 // Bahrain mathematics textbook notation. Machine numbers and identifiers remain unchanged.
 
+if (QabasRoles.role !== 'teacher') {
+  document.querySelector('main').innerHTML='<section><h2>أدوات الإنجاز المؤسسي</h2><p>تتوفر هذه الأداة ضمن مسار المعلم.</p><a href="./index.html#qabas-roles">اختيار مسار آخر</a></section>';
+} else {
 const aggregateKey='qabas-next-v1-institution';
 const readable=qabasNumberText;
 const phases=['خط الأساس','تقويم تكويني','بعد التدخل','متابعة','جاهزية وتدريب'];
@@ -65,3 +68,5 @@ document.getElementById('institutionDocumentActions').innerHTML=
   QabasDocument.pair('طباعة التقرير','تنزيل PDF',"openInstitutionDocument('MODE')");
 draw();
 qabasObserveNumbers();
+
+}

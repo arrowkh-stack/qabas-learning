@@ -1,4 +1,5 @@
 (() => {
+  const dataStorage=globalThis.QabasRoles?.storage || localStorage;
   const format='qabas-learning-progress', schema=2, release='2026-12-02-progress-transfer';
   const maxBytes=2*1024*1024, prefix='qabas-next-v1-';
   const journalKey='qabas-transfer-journal-v1', undoKey='qabas-transfer-undo-v1';
@@ -28,7 +29,7 @@
     if (raw===null) return fallback;
     try { return JSON.parse(raw) ?? fallback; } catch { throw failure('local'); }
   }
-  const read=(key,fallback)=>parse(localStorage.getItem(key),fallback);
+  const read=(key,fallback)=>parse(dataStorage.getItem(key),fallback);
   const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':record(value)
     ?'{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}'
     :JSON.stringify(value ?? null);
@@ -201,7 +202,7 @@
     const stored=gamePayload(id,read(gameKey(id),null));
     const candidates=union(storageKeys.flatMap(k=>k.startsWith(base)&&k.endsWith(version)?
       [k.slice(0,-version.length)]:k.startsWith(base)?[k]:[])).filter(k=>profileKey(k,id));
-    const selected=localStorage.getItem(activeKey(id));
+    const selected=dataStorage.getItem(activeKey(id));
     const profile=candidates.includes(selected)?selected:candidates.length===1?candidates[0]:null;
     if (!profile) return {data:stored,ambiguous:candidates.length>1};
     const local={stages:stages(read(profile,{})),version,run:gameRun(read(profile+version,null),true)};
@@ -209,7 +210,7 @@
     return {data:gamePayload(id,data),ambiguous:false};
   }
   function collect() {
-    const storageKeys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean);
+    const storageKeys=dataStorage.keys?.() || Array.from({length:dataStorage.length},(_,i)=>dataStorage.key(i)).filter(Boolean);
     const data={attempts:values(read(keys.attempts,[]),record).map(attempt).filter(Boolean),
       evidence:values(read(keys.evidence,[]),record).map(evidence).filter(Boolean),
       reviews:reviews(read(keys.reviews,{})),labs:labs(read(keys.labs,{})),
@@ -299,7 +300,7 @@
   function changesFor(data) {
     const changes=[], counts={added:0,existing:0,drafts:0,games:0};
     function merge(key,fallback,maker) {
-      const before=localStorage.getItem(key), current=parse(before,fallback);
+      const before=dataStorage.getItem(key), current=parse(before,fallback);
       const after=JSON.stringify(maker(current));
       if ((before===null && after===JSON.stringify(fallback)) || after===before) return;
       changes.push({key,before,after});
@@ -373,43 +374,43 @@
       (row.before===null||typeof row.before==='string')&&(row.after===null||typeof row.after==='string'))&&
       new Set(changes.map(row=>row.key)).size===changes.length;
   }
-  function writeRaw(key,value) { if (value===null) localStorage.removeItem(key); else localStorage.setItem(key,value); }
+  function writeRaw(key,value) { if (value===null) dataStorage.removeItem(key); else dataStorage.setItem(key,value); }
   function rollback(changes) {
-    const applied=changes.filter(row=>localStorage.getItem(row.key)===row.after);
-    for (const row of applied) localStorage.removeItem(row.key);
+    const applied=changes.filter(row=>dataStorage.getItem(row.key)===row.after);
+    for (const row of applied) dataStorage.removeItem(row.key);
     for (const row of applied) writeRaw(row.key,row.before);
-    for (const row of applied) if (localStorage.getItem(row.key)!==row.before) throw failure('local');
+    for (const row of applied) if (dataStorage.getItem(row.key)!==row.before) throw failure('local');
   }
   function recover() {
     const journal=read(journalKey,null);
     if (!journal) return;
     if (!validChanges(journal.changes)) throw failure('local');
-    const savedUndo=localStorage.getItem(undoKey);
+    const savedUndo=dataStorage.getItem(undoKey);
     const committed=journal.undo?savedUndo===JSON.stringify(journal.changes):
-      savedUndo===null&&journal.changes.every(row=>localStorage.getItem(row.key)===row.after);
+      savedUndo===null&&journal.changes.every(row=>dataStorage.getItem(row.key)===row.after);
     if (!committed) rollback(journal.changes);
-    localStorage.removeItem(journalKey);
+    dataStorage.removeItem(journalKey);
   }
   function transaction(changes,undo) {
     recover();
     if (!changes.length) return;
-    if (!validChanges(changes)||changes.some(row=>!QabasPrivacyData.canWrite(row.key)||localStorage.getItem(row.key)!==row.before)) throw failure('changed');
-    try { localStorage.setItem(journalKey,JSON.stringify({changes,undo})); }
+    if (!validChanges(changes)||changes.some(row=>!QabasPrivacyData.canWrite(row.key)||dataStorage.getItem(row.key)!==row.before)) throw failure('changed');
+    try { dataStorage.setItem(journalKey,JSON.stringify({changes,undo})); }
     catch { throw failure('quota'); }
     const written=[];
     try {
       for (const row of changes) {
-        if (localStorage.getItem(row.key)!==row.before) throw failure('changed');
+        if (dataStorage.getItem(row.key)!==row.before) throw failure('changed');
         writeRaw(row.key,row.after);
         written.push(row);
-        if (localStorage.getItem(row.key)!==row.after) throw failure('local');
+        if (dataStorage.getItem(row.key)!==row.after) throw failure('local');
       }
-      if (undo) localStorage.setItem(undoKey,JSON.stringify(changes));
-      else localStorage.removeItem(undoKey);
-      localStorage.removeItem(journalKey);
+      if (undo) dataStorage.setItem(undoKey,JSON.stringify(changes));
+      else dataStorage.removeItem(undoKey);
+      dataStorage.removeItem(journalKey);
     } catch(error) {
       rollback(written);
-      localStorage.removeItem(journalKey);
+      dataStorage.removeItem(journalKey);
       throw failure(error.name==='QuotaExceededError'?'quota':error.code||'local');
     }
   }
@@ -435,7 +436,7 @@
   function attachGame(id,profile,questions,onChange) {
     exclusive(recover).catch(()=>{});
     const identifier=()=>profile();
-    const select=()=>{ const key=identifier(); if (profileKey(key,id)&&QabasPrivacyData.canWrite(activeKey(id))) localStorage.setItem(activeKey(id),key); };
+    const select=()=>{ const key=identifier(); if (profileKey(key,id)&&QabasPrivacyData.canWrite(activeKey(id))) dataStorage.setItem(activeKey(id),key); };
     const menu=document.getElementById('menu'), resumeButton=document.getElementById('resume');
     if (!menu||!resumeButton) return;
     menu.addEventListener('click',event=>{
@@ -457,12 +458,12 @@
         await exclusive(()=>{
           recover();
           const version=gameTypes[id][1], runKey=key+version, sourceKey=gameKey(id);
-          const raw=localStorage.getItem(sourceKey), portable=gamePayload(id,parse(raw,null));
+          const raw=dataStorage.getItem(sourceKey), portable=gamePayload(id,parse(raw,null));
           if (!portable) { button.hidden=true;return; }
-          const previous=localStorage.getItem(key), localRun=localStorage.getItem(runKey);
+          const previous=dataStorage.getItem(key), localRun=dataStorage.getItem(runKey);
           const result=mergeGame({stages:stages(parse(previous,{})),version,run:gameRun(parse(localRun,null),true)},portable);
           const changes=[{key,before:previous,after:JSON.stringify(result.stages)},{key:sourceKey,before:raw,after:null}];
-          const claimed=localStorage.getItem(claimedKey(id));
+          const claimed=dataStorage.getItem(claimedKey(id));
           changes.push({key:claimedKey(id),before:claimed,
             after:JSON.stringify(mergeGame(gamePayload(id,parse(claimed,null)),portable))});
           let skipped=false;
@@ -481,7 +482,7 @@
             }
           }
           transaction(changes,true);
-          try { localStorage.setItem(activeKey(id),key); } catch { /* The progress has already been saved. */ }
+          try { dataStorage.setItem(activeKey(id),key); } catch { /* The progress has already been saved. */ }
           onChange();button.hidden=true;
           status.textContent=skipped?'دُمجت أفضل النتائج. تحتاج الجولة القديمة إلى البدء من جديد.':'دُمج تقدّم اللعبة في الملف الحالي.';
         });
@@ -490,5 +491,5 @@
     });
   }
   globalThis.QabasProgress=Object.freeze({configure:adapter=>{catalog=adapter;exclusive(recover).catch(()=>{});},collect,summary,hasProgress,
-    createBackup,openBackup,restore,undo,canUndo:()=>!!localStorage.getItem(undoKey),attachGame});
+    createBackup,openBackup,restore,undo,canUndo:()=>!!dataStorage.getItem(undoKey),attachGame});
 })();

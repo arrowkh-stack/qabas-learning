@@ -1,0 +1,31 @@
+[data-role-hidden] { display: none !important; }
+.role-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .7rem 0; }
+.role-switch .btn { margin: 0; }
+body:has(#challengeBody[data-floating-activity]) .role-switch { display: none; }
+.role-dialog {
+  box-sizing: border-box; inline-size: min(50rem, calc(100% - 1rem)); max-block-size: min(92dvh, 60rem);
+  overflow: auto; padding: clamp(.9rem, 4vw, 1.6rem); margin: auto; border: 1px solid var(--q-gold,#c99c48);
+  border-radius: 1.3rem; background: var(--interior-paper,var(--panel,#fffdf5)); color: var(--q-ink,#153d50);
+  font: 400 1rem/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif; text-align: center;
+}
+.role-dialog::backdrop { background: #14343bb5; }
+.role-dialog-header,.role-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.role-dialog-header h2,.role-dialog h3 { margin: .3rem 0; font-family: "Noto Kufi Arabic",Tahoma,sans-serif; }
+.role-dialog-header h2 { font-size: clamp(1.05rem,3.6vw,1.5rem); flex: 1; }
+.role-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+.role-card,.role-explore,.role-map-group {
+  border: 1px solid var(--line,#dfcea2); border-radius: .85rem;
+  color: inherit; background: var(--interior-ivory,#fff8e7); padding: .7rem;
+}
+.role-card { display: grid; justify-items: center; gap: .25rem; min-block-size: 44px; font: inherit; cursor: pointer; }
+.role-card small { font-size: .9rem; }
+.role-icon { font-size: 1.4rem; }
+.role-map-group { margin: .45rem 0; }
+.role-map-group summary { cursor: pointer; font-weight: 700; }
+.role-map-group[open] summary { margin-block-end: .5rem; }
+.role-motto { color: var(--q-green,#23776e); font-weight: 700; }
+.role-dialog [role=status]:empty { display: none; }
+.role-dialog :focus-visible { outline: 2px solid var(--q-green,#23776e); outline-offset: 3px; }
+@media (hover:hover) { .role-card:hover { border-color: var(--q-gold,#c99c48); background: var(--panel,#fff); } }
+@media print { .role-switch,.role-dialog { display: none !important; } }
+[data-qabas-standalone="game"] body:has(#menu.hidden) .role-switch { display: none; }

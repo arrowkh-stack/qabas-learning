@@ -1,0 +1,112 @@
+(() => {
+  const preference='qabas-roles-v1';
+  const roles=Object.freeze({
+    teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميز', icon:'📘',
+      mission:'أُمكّن طلابي، وأنمّي قدراتهم، وأصنع فرص النجاح.', welcome:'مرحبًا بك يا صانع التميز',
+      intro:'بخبرتك وعطائك، تصنع فرص النجاح، وتنمّي قدرات طلابك، وتسهم في بناء جيل يرفع اسم البحرين.',
+      tools:'في قَبَس، تجد أدوات تساعدك على التخطيط والتدريب والتشخيص والتقويم وتنمية المهارات والكفايات.',
+      closing:'بعطائك اليوم... نصنع مستقبل الغد.', map:'أدواتك لصناعة التميز'},
+    parent:{label:'ولي الأمر',card:'أنا ولي أمر',motto:'أساند التميز',icon:'🏅',
+      mission:'أدعم ابني، وأشجعه، وأشاركه رحلة النجاح.',welcome:'مرحبًا بك يا شريك النجاح',
+      intro:'بدعمك وتشجيعك ومتابعتك، تمنح ابنك الثقة ليكتشف قدراته ويحقق طموحاته.',
+      tools:'في قَبَس، تجد أدوات تساعدك على متابعة رحلة تعلم ابنك، والتدريب معه، واكتشاف نقاط قوته وفرص تحسينه.',
+      closing:'بدعمك... ينمو التميز.', map:'أدواتك لمساندة رحلة نجاح ابنك'},
+    student:{label:'الطالب',card:'أنا طالب',motto:'أحقق التميز',icon:'💡',
+      mission:'أتعلّم، وأتحدى نفسي، وأرفع اسم وطني.',welcome:'مرحبًا بك يا بطل المستقبل',
+      intro:'كل سؤال تحلّه، وكل فكرة تكتشفها، وكل تحدٍّ تتغلب عليه، هو خطوة نحو نجاحك وتميز وطنك البحرين.',
+      tools:'في قَبَس، ستتعلّم وتلعب وتكتشف وتتحدى نفسك وتنمّي مهاراتك في الرياضيات والعلوم.',
+      closing:'تعلّم بثقة... وتألق بطموح.', map:'عالمك للتعلم والاكتشاف والتميز'}
+  });
+  function preferences() {
+    try { return JSON.parse(localStorage.getItem(preference)) || {}; }
+    catch { return {}; }
+  }
+  let settings=preferences();
+  const initial=Object.hasOwn(roles,settings.role)?settings.role:null;
+  const role=initial || 'student';
+  const realm=role==='teacher'?'teacher':role==='parent'&&!settings.familyAccess?'parent':'learner';
+  const namespace='qabas-role-data:';
+  const prefix=namespace+realm+':';
+  const localKeys=/^(?:qabas-learning-(?:attempts-v1$|last-form-v1-)|qabas-pdf-student-v1$|qabas-next-v1-(?:evidence$|reviews$|lab-log$|lesson-resume$|last-subject$|science8-last-forms$|draft-|math8-form-)|pearls-v1:|bahrain-drive-v1:|qabas-(?:privacy-reset-v1$|transfer-))/;
+  const physical=key=>realm!=='learner'&&localKeys.test(key)?prefix+key:key;
+  function visibleKeys() {
+    return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)
+      .filter(key=>key.startsWith(prefix) || (!key.startsWith(namespace) && (realm==='learner'||!localKeys.test(key))))
+      .map(key=>key.startsWith(prefix)?key.slice(prefix.length):key);
+  }
+  const storage=Object.freeze({getItem:key=>localStorage.getItem(physical(key)),setItem:(key,value)=>localStorage.setItem(physical(key),value),
+    removeItem:key=>localStorage.removeItem(physical(key)),keys:visibleKeys,get length(){return visibleKeys().length;},
+    key:index=>visibleKeys()[index]??null,eventKey:physical});
+  const labels={family:'دعم التعلّم',practice:'التعلّم والتدريب',assess:'الاختبارات والتشخيص',progress:'التقدّم والتقارير',
+    professional:'الإعداد والتقويم',explore:'الألعاب والاستكشاف',services:'الخدمات'};
+  // [route, label, icon, group, visible roles, level for other roles, benefit, homepage order, keywords]
+  const rows=[
+    ['', 'الصفحة الرئيسية','⌂','services','tps','full','العودة إلى واجهتك.'],
+    ['story','رؤيتنا ورسالتنا','🧭','services','tps','full','هوية المنصة وأهدافها.',10],
+    ['timss','رحلة TIMSS 2027','🌐','practice','tps','full','التعرّف إلى الدراسة والتدريب.',20],
+    ['timss-about','عن دراسة TIMSS','🌐','practice','tps','full','المجالات المعرفية والجاهزية الرقمية.'],
+    ['timss4','الصف الرابع الابتدائي','💡','practice','tps','simple','مسارا الرياضيات والعلوم.',30],
+    ['timss8','الصف الثامن','🤝','practice','tps','simple','مسارا الرياضيات والعلوم.',40],
+    ['training','التدريب','📚','practice','tps','simple','تدريبات ومصادر بحسب المادة.',55],
+    ['simulation','الاختبار الإلكتروني','🖥️','assess','tps','simple','اختبار بالتصحيح الإلكتروني.',61],
+    ['paper-assessment','الاختبار الورقي','📄','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.',62],
+    ['library','زاد المعرفة','📚','practice','tps','full','أوراق وموارد إثرائية.'],
+    ['mastery','خطواتي نحو الإتقان','🧠','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
+    ['daily','تحدي اليوم','🏆','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
+    ['games','الألعاب التعليمية','🎮','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.',70],
+    ['fourth-math-games','ألعاب رياضيات الصف الرابع','💎','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
+    ['progress',{parent:'رحلة تقدم ابني',student:'رحلة تقدمي'},'⭐','progress','ps','simple','مراجعة المحاولات المحفوظة على الجهاز.',58,'تقارير إتقان نتائج'],
+    ['progress-transfer',{student:'نقل تقدّمي التعليمي',parent:'نقل تقدم ابني',teacher:'نقل تقدم التجارب المهنية'},'⇄','services','tps','simple','تصدير واستعادة السجل المحلي في مساحة العمل الحالية.'],
+    ['guide','ركن أولياء الأمور','🏅','family','p','simple','إرشادات وتدريب للأسرة.',12,'الأسرة الأهل الوالدين'],
+    ['teachers','دليل المعلم','📖','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
+    ['qb-teacher','مركز أدوات المعلم','▤','professional','t','full','التقويم الصفي وإدارة سجلات الصف اليدوية.',12,'إدارة الصفوف'],
+    ['institution','الإنجازات المؤسسية','▤','professional','t','full','مؤشرات مجمعة دون أسماء الطلبة.'],
+    ['qb-teacher-worksheet','إعداد الاختبار الورقي','📄','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
+    ['privacy','الخصوصية والأمان','🛡️','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
+    ['qb-settings','إعدادات القراءة','⚙️','services','tps','full','تكبير النص وتقليل الحركة.'],
+    ['install','تثبيت تطبيق قَبَس','📲','services','tps','full','دليل التثبيت حسب الجهاز.'],
+    ['issue','الإبلاغ عن مشكلة','💬','services','tps','full','معاينة البلاغ ومشاركته باختيارك.']
+  ];
+  const subjects=[['timss4math','رياضيات الرابع'],['timss4science','علوم الرابع'],['timss8math','رياضيات الثامن'],['timss8science','علوم الثامن']];
+  for (const [path,subject] of subjects) {
+    rows.push([path,subject,'📘','practice','tps','simple','لوحة المسار وخيارات التعلّم والاختبار.']);
+    const bank=path.replace(/^timss([48])(math|science)$/,'grade$1-$2-bank');
+    rows.push([bank,'بنك أسئلة '+subject,'📚','assess','tps','simple','البحث في الأسئلة حسب الفصل والدرس.']);
+    for (const [family,title,group,visible,benefit] of [
+      ['qb-desk','لوحة التعلّم','progress','tps','توصيات بحسب المهارات ونتائج المساحة المحلية.'],
+      ['qb-mistakes','مراجعة الأخطاء','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
+      ['qb-sim','التقويم والاختبارات','assess','tps','اختيار نوع الاختبار والتشخيص.'],
+      ['qb-games','عالم ألعاب قَبَس','explore','tps','ألعاب بحسب الصف والمادة.'],
+      ['qb-daily','التحدي المدرسي','explore','ps','التحديات اليومية والأسبوعية.'],
+      ['qb-diagnostic','تشخيص المهارات','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
+      ['qb-lessons',{student:'معلّمي الخصوصي',parent:'المعلم الخصوصي لابني',teacher:'المعلم الخصوصي'},'practice','tps','شرح ومثال وتدريب متدرج.'],
+      ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.'],
+      ['qb-parent','ملخص المتابعة الأسرية','family','p','simple']
+    ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
+      Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
+      family==='qb-lessons'?'📖':'◈',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
+    if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'🔬','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
+  }
+  function item([route,title,icon,group,visible,level,description,order,keywords='']) {
+    return Object.freeze({route,title,icon,group,visible,level,description,order,keywords,enabled:true});
+  }
+  const catalog=rows.map(item);
+  const byRoute=new Map(catalog.map(item=>[item.route,item]));
+  const idFor=route=>route.replace(/^#/,'').split('~')[0].replace(/-s[12]$/,'');
+  function entry(route) {
+    const id=idFor(route);
+    return byRoute.get(id) || (id.startsWith('qb-parent-')?byRoute.get('qb-parent-timss4math'):undefined);
+  }
+  const level=(tool,as=role)=>!tool?.enabled||!tool.visible.includes(as[0])?'hidden':as==='teacher'?'full':tool.level;
+  const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];
+  const visible=(as=role)=>catalog.filter(tool=>level(tool,as)!=='hidden');
+  const allowed=(route,as=role)=>!entry(route)||level(entry(route),as)!=='hidden';
+  const advanced=role==='teacher';
+  function save(update) {
+    settings={...preferences(),...update};
+    try { localStorage.setItem(preference,JSON.stringify(settings));return true; }
+    catch { return false; }
+  }
+  globalThis.QabasRoles=Object.freeze({roles,initial,role,realm,storage,labels,catalog,entry,level,title,visible,allowed,advanced,
+    familyAccess:role==='parent'&&realm==='learner',save,settings:()=>({...settings})});
+})();

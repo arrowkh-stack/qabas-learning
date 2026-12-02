@@ -1,0 +1,73 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const {test}=require('node:test');
+
+const source=fs.readFileSync(path.join(__dirname,'../qabas-roles.js'),'utf8');
+const preference='qabas-roles-v1';
+function load(data){
+  const context=vm.createContext({localStorage:{
+    get length(){return data.size;}, key:index=>[...data.keys()][index]??null,
+    getItem:key=>data.get(key)??null, setItem:(key,value)=>data.set(key,value), removeItem:key=>data.delete(key)
+  }});
+  vm.runInContext(source,context);
+  return context.QabasRoles;
+}
+
+test('separates the role preference from the effective default and keeps saved legacy data',()=>{
+  const key='qabas-learning-attempts-v1';
+  const data=new Map([[key,'existing attempt']]);
+  const initial=load(data);
+  assert.equal(initial.initial,null);
+  assert.equal(initial.role,'student');
+  assert(initial.save({role:'student',welcomePending:true}));
+  assert.equal(load(data).storage.getItem(key),'existing attempt');
+});
+
+test('isolates role data and allows a parent to opt into the existing learner record',()=>{
+  const profile='qabas-pdf-student-v1';
+  const attempts='qabas-learning-attempts-v1';
+  const draft='qabas-next-v1-draft-timss4math';
+  const revision='qabas-privacy-reset-v1';
+  const game='pearls-v1:["app profile","class"]';
+  const school='qabas-next-v1-classes';
+  const data=new Map([[profile,'learner'],[attempts,'learner-attempt'],[draft,'learner-draft'],[game,'learner-game'],[school,'manual school records']]);
+  const student=load(data);
+  student.save({role:'teacher'});
+  const teacher=load(data);
+  for(const key of [profile,attempts,draft,game,revision]){
+    assert.equal(teacher.storage.getItem(key),null);
+    teacher.storage.setItem(key,'professional');
+    assert.equal(teacher.storage.getItem(key),'professional');
+  }
+  assert.equal(teacher.storage.getItem(school),'manual school records');
+  assert.equal(teacher.storage.eventKey(profile),'qabas-role-data:teacher:'+profile);
+  teacher.save({role:'parent',familyAccess:false});
+  const parent=load(data);
+  assert.equal(parent.storage.getItem(profile),null);
+  assert(!parent.storage.keys().some(key=>key.startsWith('qabas-role-data:')));
+  parent.storage.setItem(attempts,'family attempt');
+  parent.save({familyAccess:true});
+  assert.equal(load(data).storage.getItem(attempts),'learner-attempt');
+  assert.equal(parent.storage.getItem(attempts),'family attempt');
+  assert.equal(data.get('qabas-role-data:parent:'+attempts),'family attempt');
+  assert.equal(data.get( profile),'learner');
+  assert.equal(data.get('qabas-role-data:teacher:'+profile),'professional');
+});
+
+test('classifies shared and role-specific routes including a link with query data',()=>{
+  const roles=load(new Map([[preference,JSON.stringify({role:'student'})]]));
+  for(const route of ['#qb-teacher','institution','qb-teacher-worksheet','teachers']) {
+    assert(!roles.allowed(route,'student'));
+    assert(!roles.allowed(route,'parent'));
+    assert(roles.allowed(route,'teacher'));
+  }
+  assert(!roles.allowed('qb-parent-timss8science~example','student'));
+  assert(roles.allowed('qb-parent-timss8science~example','parent'));
+  for(const role of ['teacher','parent','student'])
+    assert(roles.allowed('grade4-science-bank-s2~scope',role));
+  assert(!roles.allowed('progress~diagnostic-timss4math','teacher'));
+  assert.equal(roles.level(roles.entry('simulation'),'student'),'simple');
+  assert.equal(roles.level(roles.entry('simulation'),'teacher'),'full');
+});

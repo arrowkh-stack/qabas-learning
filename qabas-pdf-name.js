@@ -1,4 +1,5 @@
 (() => {
+  const dataStorage=()=>globalThis.QabasRoles?.storage || globalThis.localStorage;
   const profileKey='qabas-pdf-student-v1';
   const titles=new WeakMap();
   let inPageProfile;
@@ -22,7 +23,7 @@
     name:[...spaces(name)].slice(0,60).join(''),section:[...section(group)].slice(0,32).join('')
   });
   function profile() {
-    try { return normalize(JSON.parse(localStorage.getItem(profileKey)) || {}); }
+    try { return normalize(JSON.parse(dataStorage().getItem(profileKey)) || {}); }
     catch { return inPageProfile || normalize(); }
   }
   function syncFields() {
@@ -43,8 +44,8 @@
     try {
       if (globalThis.QabasPrivacyData && !QabasPrivacyData.canWrite(profileKey)) return;
       inPageProfile=current;
-      if (current.name || current.section) localStorage.setItem(profileKey,JSON.stringify(current));
-      else localStorage.removeItem(profileKey);
+      if (current.name || current.section) dataStorage().setItem(profileKey,JSON.stringify(current));
+      else dataStorage().removeItem(profileKey);
     } catch { /* Editable fields remain available if browser storage is disabled. */ }
   }
   const clean=value=>digits(spaces(value)).replace(/[\x00-\x1f\x7f-\x9f<>:"/\\|?*]/gu,' ')
@@ -129,11 +130,11 @@
   function gameKey(prefix,identity,version) {
     const exact=prefix+JSON.stringify(identity);
     try {
-      if (localStorage.getItem(exact)!==null || localStorage.getItem(exact+version)!==null) return exact;
+      if (dataStorage().getItem(exact)!==null || dataStorage().getItem(exact+version)!==null) return exact;
       const expected=normalize({name:identity[0],section:identity[1]});
       const matching=new Set();
-      for(let i=0;i<localStorage.length;i++){
-        const stored=localStorage.key(i);
+      for(let i=0;i<dataStorage().length;i++){
+        const stored=dataStorage().key(i);
         if (!stored?.startsWith(prefix)) continue;
         const key=stored.endsWith(version)?stored.slice(0,-version.length):stored;
         try {
@@ -156,7 +157,7 @@
       }
     });
     addEventListener('storage',event=>{
-      if (event.key===profileKey || event.key===null) syncFields();
+      if (event.key===(dataStorage().eventKey?.(profileKey) ?? profileKey) || event.key===null) syncFields();
     });
   }
   globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});

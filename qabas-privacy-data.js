@@ -1,4 +1,5 @@
 (() => {
+  const dataStorage=globalThis.QabasRoles?.storage || localStorage;
   const attempts='qabas-learning-attempts-v1';
   const rollback=new Set(['qabas-transfer-journal-v1','qabas-transfer-undo-v1']);
   const personal=new Set([attempts,'qabas-pdf-student-v1','qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log',
@@ -8,7 +9,7 @@
   const matches=(key,scope)=>rollback.has(key)||key===attempts||
     (scope==='all'&&(personal.has(key)||personalKeys.test(key)));
   function revision() {
-    const raw=localStorage.getItem(resetKey);
+    const raw=dataStorage.getItem(resetKey);
     let stored;
     try { stored=JSON.parse(raw)||{}; } catch { stored={}; }
     return {all:Number(stored.all)||0,attempts:Number(stored.attempts)||0};
@@ -23,7 +24,7 @@
     if(scope) for(const handler of handlers) handler(scope);
   }
   addEventListener('storage',event=>{
-    if(event.key===resetKey&&event.storageArea===localStorage)
+    if(event.key===(dataStorage.eventKey?.(resetKey) ?? resetKey)&&event.storageArea===localStorage)
       return exclusive(()=>notify(revision())).catch(()=>{});
   });
   function canWrite(key) {
@@ -35,16 +36,16 @@
   function clear(scope) {
     if(!['attempts','all'].includes(scope)) return Promise.reject(new Error('scope'));
     const erase=()=>{
-      const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index))
+      const keys=Array.from({length:dataStorage.length},(_,index)=>dataStorage.key(index))
         .filter(key=>key!==null&&matches(key,scope));
       const current=revision();
       const marker={...current,[scope]:current[scope]+1};
-      localStorage.setItem(resetKey,JSON.stringify(marker));
+      dataStorage.setItem(resetKey,JSON.stringify(marker));
       // Clear recovery copies first so that a later open cannot restore removed answers.
       try {
         for(const key of [...keys.filter(key=>rollback.has(key)),...keys.filter(key=>!rollback.has(key))])
-          localStorage.removeItem(key);
-        if(keys.some(key=>localStorage.getItem(key)!==null)) throw new Error('storage');
+          dataStorage.removeItem(key);
+        if(keys.some(key=>dataStorage.getItem(key)!==null)) throw new Error('storage');
       } finally { known=marker; }
       return keys.length;
     };
