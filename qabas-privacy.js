@@ -8,7 +8,8 @@
     controls:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>',
     transfer:'<path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/>',
     users:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m4 9v-2a6 6 0 0 0-4-5"/>',
-    link:'<path d="M13 5h6v6m0-6-8 8m-1-7H5v13h13v-5"/>'
+    link:'<path d="M13 5h6v6m0-6-8 8m-1-7H5v13h13v-5"/>',
+    chevron:'<path d="m7 10 5 5 5-5"/>'
   };
   const icon=name=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
   const link=(href,label)=>`<a class="btn secondary" href="${href}">${label}</a>`;
@@ -40,24 +41,34 @@
     attempts:'يُحذف سجل المحاولات المكتملة، بما فيه النتائج التشخيصية في ذلك السجل، وتُزال نسخة التراجع عن النقل. تبقى أدلة التعلّم والمراجعات وألعابك محفوظة.',
     all:'تُحذف المحاولات وأدلة التعلّم وسجلّ الأخطاء ونتائج التشخيص والمسودات والمختبرات وتقدّم اللعبتين وجميع ملفات اللعب على هذا المتصفح، بما فيها النسخ المؤقتة للنقل. تبقى سجلات المعلم المنفصلة وإعدادات العرض محفوظة.'
   };
+  function topicCard([symbol,title,description,href,label]) {
+    const action=href==='#privacy-manage'
+      ?`<button type="button" class="btn secondary" data-privacy-jump>${label}</button>`
+      :href?link(href,label):'';
+    return `<details class="qprivacy-card"><summary>
+      <span class="qprivacy-icon">${icon(symbol)}</span>
+      <span class="qprivacy-card-title">${title}</span>
+      <span class="qprivacy-chevron">${icon('chevron')}</span>
+    </summary><div class="qprivacy-card-body"><p>${description}</p>${action}</div></details>`;
+  }
   function markup(role) {
     return `<div class="qprivacy" dir="rtl">
-      <div class="qprivacy-intro">${icon('shield')}<div><h3>تعلّم بثقة، وتدرّب بأمان.</h3>
+      <div class="qprivacy-overview">
+      <div class="qprivacy-intro"><span class="qprivacy-icon">${icon('shield')}</span><div><h3>تعلّم بثقة، وتدرّب بأمان.</h3>
         <p>صُمّمت منصة قَبَس لتساعدك على تطوير مهاراتك والتعلّم من أخطائك في بيئة تعليمية آمنة تحترم خصوصيتك.</p></div></div>
       <section class="qprivacy-promise"><h3>بياناتك الشخصية لا تُرسل إلى معلمك</h3>
         <p>لا ترسل منصة قَبَس بياناتك الشخصية أو إجاباتك أو نتائج تدريباتك أو اختباراتك أو سجل أخطائك إلى معلمك أو إدارة المدرسة. تُحفظ بيانات تقدّمك التعليمي على جهازك، وأنت من يقرر مشاركة تقاريره مع الآخرين.</p>
-      </section>
+      </section></div>
       <div class="qprivacy-tools"><nav class="qprivacy-actions" aria-label="عرض الخصوصية بحسب الدور">${Object.entries(roles).map(([id,label])=>
         `<a class="btn secondary" href="#privacy${id==='student'?'':'~'+id}"${id===role?' aria-current="page"':''}>${label}</a>`).join('')}</nav></div>
       ${role==='parent'?parentMessage():''}
-      ${role==='teacher'?`<section class="qprivacy-section"><h3>بيانات الصف والتقويم الصفي</h3>
+      ${role==='teacher'?`<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon">${icon('users')}</span> بيانات الصف والتقويم الصفي</h3>
         <p>تُحفظ الصفوف والأسماء وأعمال التقويم التي تدخلها في أدوات المعلم في هذا المتصفح. يحتفظ التدريب الفردي بسجله الخاص، وتدير أنت قوائم الصف من أداة التقويم المعنية. استخدم جهازًا مدرسيًا موثوقًا واحمِ التقارير التي تصدّرها.</p>
         <div class="qprivacy-actions">${link('#qb-teacher','إدارة بيانات الصف')}${link('./tools/classroom-assessment.html','أداة التقويم الصفي السابقة')}</div>
         <p>اختيار الدور يغيّر العرض فقط. تحمي صلاحيات جهازك والوصول إلى متصفحك هذه السجلات.</p></section>`:''}
-      <div class="qprivacy-cards">${rules.map(([symbol,title,description,href,label])=>`<article>${icon(symbol)}<h3>${title}</h3><p>${description}</p>
-        ${href?href==='#privacy-manage'?'<button type="button" class="btn secondary" data-privacy-jump>'+label+'</button>':link(href,label):''}</article>`).join('')}</div>
+      <div class="qprivacy-cards">${rules.map(topicCard).join('')}</div>
       ${role!=='parent'?parentMessage():''}
-      <section class="qprivacy-section" aria-labelledby="qprivacy-data" id="privacy-manage"><h3 id="qprivacy-data" tabindex="-1">إدارة بياناتي</h3>
+      <section class="qprivacy-section" aria-labelledby="qprivacy-data" id="privacy-manage"><h3 class="qprivacy-section-title" id="qprivacy-data" tabindex="-1"><span class="qprivacy-icon">${icon('controls')}</span> إدارة بياناتي</h3>
         <div class="qprivacy-actions">${link('#progress','عرض سجل المحاولات')}${link('#progress-transfer','نقل التقدّم التعليمي')}</div>
         <label>اختر المادة لعرض بياناتها <select data-privacy-path><option value="timss4math">الرابع · الرياضيات</option><option value="timss4science">الرابع · العلوم</option>
           <option value="timss8math">الثامن · الرياضيات</option><option value="timss8science">الثامن · العلوم</option></select></label>
@@ -66,14 +77,14 @@
           <a class="btn secondary" data-privacy-route="diagnostic" href="#progress">إدارة نتائج التشخيص</a>
           ${link('#fourth-math-games','إدارة تقدّم الألعاب التعليمية')}</div>
         <p>تعرض صفحة النتائج التشخيصية ملخصات المسارات. لعرض تقدّم لعبة، افتحها واختر ملف اللعب المعتاد.</p>
-        <div class="qprivacy-actions">
+        <div class="qprivacy-actions qprivacy-clear-actions">
           <button type="button" class="btn secondary" data-privacy-clear="attempts">مسح سجل المحاولات</button>
           <button type="button" class="btn secondary qprivacy-delete" data-privacy-clear="all">حذف جميع بيانات التعلم الشخصية</button>
         </div>
         <p>تبقى ملفات PDF والنسخ الاحتياطية التي نزّلتها على جهازك. يمكنك حذفها من مجلد التنزيلات.</p>
         <p data-privacy-status role="status" tabindex="-1"></p>
       </section>
-      <section class="qprivacy-section"><h3>الأسئلة الشائعة</h3>
+      <section class="qprivacy-section qprivacy-faqs"><h3>الأسئلة الشائعة</h3>
         ${faqs.map(([title,answer])=>`<details><summary>${title}</summary><p>${answer}</p></details>`).join('')}</section>
       <details class="qprivacy-section"><summary>المزيد عن خصوصية بياناتك</summary>
         <p>تتم معالجة إجاباتك وتحليل نتائجك وإنشاء تقاريرك داخل المتصفح. قد يحفظ قَبَس مسودة اختبار لتستأنفها، ويستخدم تطبيق الويب مخبأً لملفات المنصة حتى تعمل دون اتصال. يحتفظ المتصفح بتقدّمك حتى تمسحه أو تمسح بيانات الموقع.</p>
@@ -84,7 +95,7 @@
     </div>`;
   }
   function parentMessage() {
-    return `<section class="qprivacy-section"><h3>رسالتنا لأولياء الأمور</h3>
+    return `<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon">${icon('users')}</span> رسالتنا لأولياء الأمور</h3>
       <p>نحرص في منصة قَبَس على توفير بيئة تعليمية تحترم خصوصية أبنائكم، وتساعدهم على تطوير مهاراتهم في الرياضيات والعلوم، وتعزيز ثقتهم بأنفسهم واستعدادهم لاختبارات ${QabasStudyName.markup()}.</p>
       <p>لا تُرسل المنصة البيانات الشخصية لأبنائكم أو نتائج تدريباتهم الفردية إلى المعلمين أو إدارة المدرسة، ويمكنكم متابعة تقدّمهم التعليمي من خلال استعراض نتائجهم وتقاريرهم على أجهزتهم.</p>
       <p>هدفنا أن يتعلّم الطالب بثقة، ويستفيد من أخطائه، ويتقدّم وفق قدراته واحتياجاته التعليمية.</p></section>`;

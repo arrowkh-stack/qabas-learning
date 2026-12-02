@@ -1,4 +1,4 @@
-const version='2026-12-02-learner-privacy';
+const version='2026-12-02-privacy-cards';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js','./institution.css', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -6,7 +6,7 @@ const paths=['./','./index.html','./assessment-official-sources.js','./instituti
   './games/bahrain-knowledge-drive.html','./tools/classroom-assessment.html','./qabas-install.js','./qabas-install.css',
   './qabas-progress-data.js?v=learner-privacy','./qabas-progress-view.js?v=learner-privacy','./qabas-progress.css',
   './qabas-report.js?v=learner-privacy','./qabas-report-pdf.js','./qabas-report.css','./qabas-print.js?v=teams-report',
-  './qabas-privacy-data.js','./qabas-privacy.js','./qabas-privacy.css',
+  './qabas-privacy-data.js','./qabas-privacy.js?v=privacy-cards','./qabas-privacy.css?v=privacy-cards',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{

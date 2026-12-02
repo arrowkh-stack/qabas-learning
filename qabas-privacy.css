@@ -3,21 +3,38 @@
 .qprivacy h3,.qprivacy-dialog h3 {font-family:"Noto Kufi Arabic",sans-serif;color:var(--privacy-ink);margin:0 0 .32rem;font-size:clamp(1.05rem,2vw,1.28rem)}
 .qprivacy p,.qprivacy-dialog p {margin:.25rem 0;color:var(--privacy-muted);line-height:1.55}
 .qprivacy {display:grid;gap:.9rem;padding-block-end:clamp(5rem,12vw,7rem)}
-.qprivacy-intro {display:flex;align-items:flex-start;gap:.8rem;padding:.1rem 0}
-.qprivacy-intro svg {width:clamp(2rem,6vw,3rem);height:auto;flex:none;color:var(--privacy-green)}
-.qprivacy-promise {background:var(--privacy-tint);padding:clamp(.75rem,2.5vw,1.2rem);border:1px solid var(--privacy-line);border-inline-start:.26rem solid var(--privacy-gold);border-radius:1rem}
+.qprivacy-overview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:stretch;border:1px solid var(--privacy-line);border-radius:1.25rem;overflow:hidden;background:var(--privacy-paper)}
+.qprivacy-intro {display:flex;align-items:center;gap:.8rem;padding:clamp(.7rem,2.5vw,1.3rem)}
+.qprivacy-icon {display:grid;place-items:center;flex:none;width:2.25rem;height:2.25rem;border-radius:.72rem;background:var(--privacy-tint);color:var(--privacy-green)}
+.qprivacy-icon svg {width:1.35rem;height:1.35rem}
+.qprivacy-intro .qprivacy-icon {width:clamp(2rem,6vw,3.5rem);height:clamp(2rem,6vw,3.5rem);border:1px solid var(--privacy-line)}
+.qprivacy-intro .qprivacy-icon svg {width:62%;height:62%}
+.qprivacy-promise {background:var(--privacy-tint);padding:clamp(.75rem,2.5vw,1.2rem);border-inline-start:.22rem solid var(--privacy-gold)}
 .qprivacy-promise h3 {color:var(--privacy-green)}
-.qprivacy-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
-.qprivacy-cards article,.qprivacy-section {background:var(--privacy-card);padding:clamp(.75rem,2vw,1.15rem);border:1px solid var(--privacy-line);border-radius:.95rem;min-width:0}
-.qprivacy-cards article > svg {color:var(--privacy-green);margin-block-end:.35rem}
-.qprivacy-cards article > :is(button,a) {margin-block-start:.4rem}
+.qprivacy-cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:.75rem}
+.qprivacy-card,.qprivacy-section {background:var(--privacy-card);border:1px solid var(--privacy-line);border-radius:1rem;min-width:0}
+.qprivacy-section {padding:clamp(.75rem,2vw,1.15rem)}
+.qprivacy .qprivacy-card > summary {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65rem;padding:.85rem;min-height:4.35rem;border-radius:inherit;list-style:none;color:var(--privacy-ink)}
+.qprivacy-card > summary::-webkit-details-marker {display:none}
+.qprivacy-card-title {font:700 clamp(.86rem,1.25vw,1rem)/1.65 "Noto Kufi Arabic",sans-serif}
+.qprivacy-chevron {display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--privacy-line);color:var(--privacy-green)}
+.qprivacy-chevron svg {width:1rem;height:1rem;transition:transform .18s ease}
+.qprivacy-card[open] {border-color:var(--privacy-green)}
+.qprivacy-card[open] > summary {background:var(--privacy-tint);border-end-start-radius:0;border-end-end-radius:0}
+.qprivacy-card[open] .qprivacy-icon {background:var(--privacy-card)}
+.qprivacy-card[open] .qprivacy-chevron svg {transform:rotate(180deg)}
+@media (hover:hover) {.qprivacy-card > summary:hover {background:var(--privacy-tint)}}
+.qprivacy-card-body {border-block-start:1px solid var(--privacy-line);padding:.55rem .85rem .8rem}
+.qprivacy-card-body > :is(button,a) {margin-block-start:.5rem}
+.qprivacy-section-title {display:flex;gap:.6rem;align-items:center}
+.qprivacy-clear-actions {border-block-start:1px solid var(--privacy-line);padding-block-start:.7rem}
 .qprivacy-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem;margin:.3rem 0}
 .qprivacy-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem .75rem}
 .qprivacy-tools > qabas-floating-navigation {position:static;flex-direction:row;align-items:center}
 .qprivacy :is(button,a.btn,select),.qprivacy-dialog button {min-height:44px;max-width:100%;white-space:normal}
 .qprivacy :is(button,a.btn).btn,.qprivacy-dialog .btn {padding:.42rem .72rem;color:var(--privacy-ink);background:var(--privacy-paper);border:1px solid var(--privacy-line);border-radius:.6rem;text-align:center}
 .qprivacy .btn:hover,.qprivacy-dialog .btn:hover {transform:none}
-.qprivacy [aria-current="page"] {box-shadow:inset 0 0 0 2px var(--privacy-green);font-weight:700}
+.qprivacy nav [aria-current="page"].btn {background:var(--privacy-tint);border-color:var(--privacy-green);font-weight:700}
 .qprivacy label {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-block:.55rem}
 .qprivacy select {font:inherit;color:var(--privacy-ink);background:var(--privacy-paper);border:1px solid var(--privacy-line);border-radius:.55rem;padding:.2rem .5rem}
 .qprivacy .qprivacy-delete,.qprivacy-dialog .qprivacy-delete {color:var(--privacy-red)!important;border-color:var(--privacy-red)!important}
@@ -30,6 +47,10 @@
 .qprivacy-dialog:not([open]) {display:none}
 .qprivacy-dialog::backdrop {background:#132831b8}
 @media(max-width:850px) {.qprivacy-cards {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px) {
+  .qprivacy-overview {grid-template-columns:minmax(0,1fr)}
+  .qprivacy-promise {border-inline-start:0;border-block-start:.16rem solid var(--privacy-gold)}
+}
 @media(max-width:530px) {
   .qprivacy-cards {grid-template-columns:minmax(0,1fr)}
   body.qprivacy-route:not(.entry-mode) .interior-compact-nav {display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-inline:contain}
@@ -42,3 +63,4 @@
   .qprivacy {gap:.65rem}
   .qprivacy-intro p,.qprivacy-promise p {font-size:.95rem;line-height:1.45}
 }
+@media(prefers-reduced-motion:reduce) {.qprivacy-chevron svg {transition:none}}
