@@ -4,6 +4,7 @@
   --qabas-float-size:50px;
   --qabas-float-edge:max(10px, env(safe-area-inset-right, 0px));
   --qabas-float-bottom:max(12px, env(safe-area-inset-bottom, 0px));
+  --qabas-float-gutter:calc(var(--qabas-float-size) + var(--qabas-float-edge) + 5px);
 }
 
 qabas-floating-navigation {
@@ -80,9 +81,25 @@ html[data-qabas-standalone="game"] body:has(:is(#dive,#play):not(.hidden)) > qab
 }
 
 @media screen and (max-width:1200px), screen and (pointer:coarse) {
-  /* Reserve the right edge for the touch targets even on long scrolling pages. */
-  body:has(> qabas-floating-navigation):not(:has(#challengeBody[data-floating-activity],:is(#dive,#play):not(.hidden))) {
-    padding-right:calc(var(--qabas-float-size) + var(--qabas-float-edge) + 5px);
+  body:has(> qabas-floating-navigation[home-href]):not(:has(#challengeBody[data-floating-activity],:is(#dive,#play):not(.hidden))) {
+    padding-right:var(--qabas-float-gutter);
+  }
+}
+@media screen and (min-width:641px) {
+  /* Leave equal space on both sides of the main container for the navigation rail. */
+  body:has(> qabas-floating-navigation:not([home-href])):not(:has(#challengeBody[data-floating-activity])) > .container {
+    width:calc(100% - 2 * (var(--qabas-float-gutter) - 24px));
+  }
+}
+@media screen and (max-width:640px) {
+  body > qabas-floating-navigation:not([home-href]) {
+    flex-direction:row;
+  }
+  body > qabas-floating-navigation:not([home-href]) > .qabas-float-action {
+    max-width:calc((100vw - 2 * var(--qabas-float-edge) - 9px) / 2);
+  }
+  body:has(> qabas-floating-navigation:not([home-href])):not(:has(#challengeBody[data-floating-activity])) > .container {
+    padding-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
 }
 @media screen and (max-width:520px) {

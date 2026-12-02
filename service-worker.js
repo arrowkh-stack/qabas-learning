@@ -1,4 +1,4 @@
-const version='2026-12-02-single-row-header';
+const version='2026-12-02-centered-platform';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js','./institution.css', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
