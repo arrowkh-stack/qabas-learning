@@ -1,0 +1,60 @@
+.qr-page-trigger {padding:1rem 1rem 5.5rem;text-align:center}
+.qr-trigger {display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .8rem;border:1px solid var(--q-gold,#c99c48);border-radius:.75rem;background:var(--panel,#fffdf7);color:var(--q-green,#23776e);font:600 1rem/1.4 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.qr-dialog {position:fixed;inset:0;margin:auto;width:min(42rem,calc(100% - 1rem));max-width:none;max-height:calc(100% - 1rem);padding:0;border:1px solid var(--qr-line);border-radius:1.15rem;background:var(--qr-paper);color:var(--qr-ink);font:400 1.05rem/1.55 "IBM Plex Sans Arabic",sans-serif;overflow:auto;overscroll-behavior:contain;z-index:100}
+.qr-dialog {--qr-paper:#fffdf7;--qr-surface:#fff;--qr-tint:#eaf4ef;--qr-line:#b2cac2;--qr-ink:#153d50;--qr-green:#23776e;--qr-button:#23776e;--qr-button-text:#fff}
+:root[data-theme="dark"] .qr-dialog {--qr-paper:#1c303c;--qr-surface:#152833;--qr-tint:#243e4b;--qr-line:#7492a0;--qr-ink:#f0f4f6;--qr-green:#9dd9c9;--qr-button:#9dd9c9;--qr-button-text:#122933}
+:root[data-theme="dark"] .qr-trigger {background:#243e4b;color:#9dd9c9}
+.qr-dialog:not([open]),.qr-dialog [hidden] {display:none !important}
+.qr-dialog::backdrop {background:#112830bb}
+.qr-dialog > header {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:.5rem;z-index:2;background:var(--qr-tint);padding:.75rem 1rem;border-bottom:1px solid var(--qr-line)}
+.qr-dialog h2 {margin:0;color:var(--qr-ink);font:600 clamp(1rem,4vw,1.35rem)/1.5 "Noto Kufi Arabic",sans-serif}
+.qr-body {padding:.65rem 1rem 1rem}
+.qr-body p {margin:.45rem 0}
+.qr-dialog fieldset {display:grid;gap:.65rem;border:0;padding:0;margin:0;min-width:0}
+.qr-dialog label {display:grid;gap:.2rem}
+.qr-dialog textarea,.qr-dialog select,.qr-dialog input[type="file"] {width:100%;min-width:0;max-width:100%;box-sizing:border-box;color:var(--qr-ink);background:var(--qr-surface);border:1px solid var(--qr-line);border-radius:.6rem;padding:.45rem .65rem;font:inherit}
+.qr-dialog textarea {resize:vertical}
+.qr-dialog summary {cursor:pointer;color:var(--qr-green)}
+.qr-dialog .qr-method {grid-template-columns:repeat(2,minmax(0,1fr))}
+.qr-method legend {padding:0}
+.qr-method label {display:flex;align-items:flex-start;gap:.4rem;padding:.55rem;border:1px solid var(--qr-line);border-radius:.75rem;cursor:pointer}
+.qr-method label:has(:checked) {border-color:var(--qr-green);background:var(--qr-tint)}
+.qr-method small {display:block}
+.qr-dialog button,.qr-dialog a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .65rem;border:1px solid var(--qr-line);border-radius:.65rem;background:var(--qr-surface);color:var(--qr-green);text-decoration:none;font:600 1rem/1.4 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.qr-dialog .qr-primary {background:var(--qr-button);border-color:var(--qr-button);color:var(--qr-button-text)}
+.qr-dialog [data-qr-ready],.qr-dialog [data-qr-download],.qr-dialog [data-qr-links],.qr-dialog [data-qr-copy] {margin-block:.7rem}
+.qr-dialog [data-qr-message] {margin-block:.2rem}
+.qr-dialog :focus-visible,.qr-trigger:focus-visible {outline:2px solid var(--qr-green,#23776e);outline-offset:2px}
+.qr-dialog [data-qr-image] {display:block;max-inline-size:100%;max-block-size:12rem;margin-block:.4rem;object-fit:contain}
+.qr-dialog [data-qr-status] {color:var(--qr-green);font-weight:600}
+.qr-document {direction:rtl;color:#153d50;background:#fff;font:400 11pt/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:start}
+.qr-dialog .qr-document {margin-block:1rem;padding:.8rem;border:1px solid #b2cac2;border-radius:.65rem}
+.qr-document h2 {font:600 12pt/1.5 "Noto Kufi Arabic",Tahoma,sans-serif;color:#153d50;margin:.2em 0 .45em;padding-block-end:.15em;border-bottom:1px solid #c99c48}
+.qr-dialog .qr-document h2 {color:#153d50}
+.qr-dialog .qr-document .qprint-header h1 {color:#153d50}
+:root[data-theme="dark"] body .qr-dialog .qr-document :is(h1,h2,h3,h4) {color:#153d50 !important}
+.qr-document .qr-meta {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.3em .5em}
+.qr-document .qr-meta p {padding:.25em .4em;background:#f3f7f5;margin:0}
+.qr-document .qr-meta .qr-meta-wide {grid-column:1/-1}
+.qr-document p {margin:.3em 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.qr-document article {margin-block:.6em 1em;break-inside:avoid}
+.qr-document figure {margin:.4em auto;text-align:center}
+.qr-document img,.qr-document svg {max-width:100%;max-height:105mm;object-fit:contain}
+.qr-document svg {width:auto;height:auto}
+.qr-document table {width:100%;border-collapse:collapse;text-align:center;break-inside:avoid}
+.qr-document td,.qr-document th {border:1px solid #b2cac2;padding:.25em;overflow-wrap:anywhere}
+.qr-document th {background:#eaf4ef}
+.qr-document li {margin-block:.25em}
+.qr-document .qb-choice-letter,.qr-document .qr-letter {background:#eaf4ef;border:1px solid #b2cac2;color:#23776e;border-radius:50%;display:inline-flex;min-width:1.65em;height:1.65em;justify-content:center;align-items:center}
+.qr-document .worksheet-options {list-style:none;padding:0;display:block}
+.qr-document .qabas-instruction,.qr-document small {color:#526671}
+.qr-document [dir="ltr"] {direction:ltr;unicode-bidi:isolate}
+.qr-document code {font:inherit;overflow-wrap:anywhere}
+.qr-document .math4-fraction {display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.1}
+.qr-document .math4-fraction > span:first-child {border-bottom:1px solid currentColor;padding-inline:.15em}
+.qr-document .worksheet-questions {margin:0;padding:0;list-style:none}
+.qr-document .qr-description {padding:.5em;border:1px solid #b2cac2;border-radius:.3em;background:#f3f7f5}
+.qr-document .qr-document-footer {font-size:8pt;border-top:1px solid #c99c48;padding-block-start:.4em}
+.qr-print-frame {position:fixed;inline-size:0;block-size:0;border:0;pointer-events:none}
+@media (max-width:410px) {.qr-dialog .qr-method {grid-template-columns:1fr}}
+@media print {.qr-page-trigger,.qr-trigger,.qr-dialog {display:none !important}}

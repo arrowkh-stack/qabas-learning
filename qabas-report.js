@@ -1,0 +1,331 @@
+(() => {
+  const root=new URL('.',document.currentScript.src);
+  const config=Object.freeze({recipient:'900307846@moe.bh',chat:'https://teams.microsoft.com/l/chat/0/0',release:'2026-12-02-teams-report'});
+  const types=new Map([
+    ['answer','خطأ في السؤال أو الإجابة الصحيحة'],['content','خطأ في المحتوى العلمي أو الرياضي'],
+    ['grading','مشكلة في التصحيح الإلكتروني'],['feedback','مشكلة في الشرح أو التغذية الراجعة'],
+    ['language','خطأ إملائي أو لغوي'],['function','خلل في إحدى وظائف المنصة'],
+    ['visual','مشكلة في عرض الصور أو الأشكال أو الرسوم البيانية'],['links','مشكلة في الروابط أو الفيديوهات'],
+    ['game','مشكلة في الألعاب التعليمية'],['lab','مشكلة في المختبرات التفاعلية'],
+    ['assessment','مشكلة في الاختبارات أو التقارير'],['idea','اقتراح لتطوير المنصة'],['other','مشكلة أخرى']
+  ]);
+  const detailed=new Set(['answer','grading','visual','lab','game','assessment']);
+  const technical=new Set(['function','links','visual','game','lab','assessment','grading']);
+  const icon='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z"/><path d="M12 7.5v3.5m0 2.8h.01"/></svg>';
+  const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+  const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
+  const button=(question='',kind='')=>`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport="${escape(question)}" data-qreport-kind="${escape(kind)}">${icon} واجهت مشكلة؟ أبلغنا</button>`;
+  const formButton=(action,label,extra='')=>`<button type="button" data-qr-action="${action}" ${extra}>${label}</button>`;
+  let dialog, form, opener, context, reference, created, selectedImage, previewReport, pdf, busy=false, adapter;
+  function referenceId() {
+    const values=crypto.getRandomValues(new Uint8Array(8));
+    return 'QB-'+Array.from(values,n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+  function safeLink() {
+    const url=new URL(location.href);
+    if (url.origin!==root.origin||!url.pathname.startsWith(root.pathname)) return '';
+    url.search='';
+    const route=url.hash.slice(1).split(/[~?&]/,1)[0];
+    url.hash=/^[a-z][a-z0-9-]{0,72}$/.test(route)?route:'';
+    return url.href;
+  }
+  function chat(text='') {
+    const url=new URL(config.chat);
+    url.searchParams.set('users',config.recipient);
+    if (text) url.searchParams.set('message',text);
+    return url.href;
+  }
+  function device() {
+    const ua=navigator.userAgent;
+    const system=/iPad|iPhone|iPod/.test(ua)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1?'iOS / iPadOS':
+      /Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'';
+    const browser=/Edg(?:A|iOS)?\//.test(ua)?'Edge':/Firefox\/|FxiOS\//.test(ua)?'Firefox':
+      /(?:Chrome|CriOS)\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'';
+    const type=/iPad/.test(ua)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1?'جهاز لوحي':
+      /Mobile|iPhone|iPod/.test(ua)?'هاتف':/Android/.test(ua)?'جهاز لوحي':'حاسوب';
+    return [type,system,browser].filter(Boolean).join(' / ');
+  }
+  function data() {
+    const fields=Object.fromEntries(new FormData(form));
+    const about=context.fields||{};
+    return {reference,created,link:context.link||safeLink(),release:config.release,type:types.get(fields.type),
+      description:fields.description.trim(),proposal:fields.proposal.trim(),method:fields.method,
+      context,device:technical.has(fields.type)?device():'',image:selectedImage,
+      details:[['الصف',about.grade],['المادة',about.subject],['الفصل الدراسي',about.term],['القسم',context.section],
+        ['المسار التعليمي',about.path],['الفصل أو الوحدة',about.unit],['الدرس',about.lesson],['المهارة',about.skill],
+        ['معرّف السؤال',about.questionId],['معرّف النشاط',about.activityId],['المرحلة',about.stage],['كتاب الطالب',about.book]]
+        .filter(([,value])=>value)};
+  }
+  function message(report,withPdf=false) {
+    const head=['بلاغ من منصة قَبَس','نوع المشكلة: '+report.type];
+    const entries=withPdf?report.details.filter(([label])=>['القسم','معرّف السؤال','معرّف النشاط'].includes(label)):report.details;
+    return [...head,...entries.map(([label,value])=>label+': '+value),'وصف المشكلة:',
+      withPdf && report.description.length>240?report.description.slice(0,240)+'…':report.description,
+      !withPdf&&report.proposal?'التصحيح أو الحل المقترح: '+report.proposal:'',
+      report.link?'رابط المحتوى: '+report.link:'','الرقم المرجعي: '+report.reference,
+      'تاريخ الإعداد (البحرين): '+report.created,'إصدار المنصة: '+report.release,
+      report.device?'الجهاز والمتصفح: '+report.device:'',
+      withPdf?'أُنشئ تقرير PDF تفصيلي لهذا البلاغ.':''].filter(Boolean).join('\n');
+  }
+  const query=selector=>dialog.querySelector(selector);
+  const state=text=>query('[data-qr-status]').textContent=text;
+  function invalidate() {
+    if (pdf) URL.revokeObjectURL(pdf.url);
+    pdf=null;previewReport=null;
+    query('[data-qr-preview]').replaceChildren();
+    query('[data-qr-ready]').hidden=true;
+    query('[data-qr-links]').hidden=true;
+    query('[data-qr-download]').hidden=true;
+    query('[data-qr-privacy]').hidden=true;
+    query('[data-qr-attach]').hidden=true;
+    query('[data-qr-copy]').hidden=true;
+    state('');
+  }
+  function changeMethod() {
+    const fields=new FormData(form);
+    const isPdf=fields.get('method')==='pdf';
+    query('[data-qr-image-controls]').hidden=!isPdf;
+    query('[data-qr-recommend]').hidden=!detailed.has(fields.get('type'))||isPdf;
+  }
+  function moveTo(selector) {
+    query(selector)?.scrollIntoView({block:'nearest'});
+    query(selector)?.focus({preventScroll:true});
+  }
+  function showLinks(report,withPdf) {
+    const text=message(report,withPdf);
+    const link=query('[data-qr-teams]');
+    const direct=chat(text);
+    link.href=direct.length<=3800?direct:chat();
+    link.textContent=withPdf?'فتح المحادثة الخاصة في Teams':'متابعة الإبلاغ عبر Teams';
+    query('[data-qr-direct]').href=chat();
+    query('[data-qr-paste]').textContent=direct.length<=3800?'إذا لم يظهر النص أو تعذّر فتح Teams، انسخه وافتح محادثة المعلم من تطبيق Teams بحسابك المدرسي.':'نص البلاغ طويل. انسخه والصقه في محادثة المعلم عبر Teams.';
+    query('[data-qr-links]').hidden=false;
+    query('[data-qr-privacy]').hidden=false;
+    query('[data-qr-attach]').hidden=!withPdf;
+    query('[data-qr-copy]').hidden=false;
+    query('[data-qr-message]').value=text;
+  }
+  async function attach(file) {
+    if (!file) return;
+    invalidate();
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8*1024*1024) {
+      state('اختر صورة PNG أو JPEG أو WebP بحجم يصل إلى ٨ ميغابايت.');
+      return;
+    }
+    setBusy(true);
+    const url=URL.createObjectURL(file);
+    try {
+      const image=new Image();
+      image.src=url;
+      await image.decode();
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,1800/Math.max(image.naturalWidth,image.naturalHeight));
+      canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+      canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+      selectedImage=canvas.toDataURL('image/png');
+      query('[data-qr-image]').src=selectedImage;
+      query('[data-qr-image-preview]').hidden=false;
+    } catch {
+      state('تعذّر فتح الصورة. جرّب صورة أخرى.');
+    } finally {
+      URL.revokeObjectURL(url);setBusy(false);
+    }
+  }
+  function setBusy(value) {
+    busy=value;
+    form.querySelector('fieldset').disabled=value;
+    dialog.setAttribute('aria-busy',String(value));
+    query('[data-qr-download]').disabled=value;
+    query('[data-qr-document]').disabled=value;
+    query('[data-qr-copy]').disabled=value;
+  }
+  async function makePdf() {
+    if (busy||!previewReport) return;
+    setBusy(true);
+    state('جارٍ إعداد التقرير…');
+    try {
+      const file=await QabasReportPdf.create(previewReport);
+      const filename=QabasReportPdf.filename(previewReport);
+      if (pdf) URL.revokeObjectURL(pdf.url);
+      pdf={file,filename,url:URL.createObjectURL(file)};
+      const link=query('[data-qr-file-link]');
+      link.href=pdf.url;
+      link.download=filename;
+      query('[data-qr-file-preview]').href=pdf.url;
+      query('[data-qr-share]').hidden=!navigator.canShare?.({files:[new File([file],filename,{type:'application/pdf'})]});
+      query('[data-qr-ready]').hidden=false;
+      showLinks(previewReport,true);
+      state('تم إنشاء تقرير المشكلة. التقرير جاهز للتنزيل.');
+      link.click();
+    } catch {
+      state('تعذّر إنشاء التقرير. يمكنك إعادة المحاولة أو الإبلاغ برسالة نصية.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function copy() {
+    if (busy) return;
+    const field=query('[data-qr-message]');
+    try {
+      await navigator.clipboard.writeText(field.value);
+      state('تم نسخ البلاغ.');
+    } catch {
+      field.focus();field.select();
+      state('حُدّد نص البلاغ. استخدم أمر النسخ في جهازك.');
+    }
+  }
+  function submit(event) {
+    event.preventDefault();
+    if(busy) return;
+    invalidate();
+    const report=data();
+    if (!report.description) {
+      form.querySelector('[name=description]').setCustomValidity('اكتب وصفًا للمشكلة.');
+      form.querySelector('[name=description]').reportValidity();
+      return;
+    }
+    previewReport=report;
+    query('[data-qr-message]').value=message(report);
+    query('[data-qr-copy]').hidden=false;
+    if (report.method==='pdf') {
+      query('[data-qr-preview]').append(QabasReportPdf.preview(report));
+      query('[data-qr-download]').hidden=false;
+    } else showLinks(report,false);
+    state('تم تجهيز نص البلاغ.');
+    moveTo('[data-qr-message]');
+  }
+  function open(trigger) {
+    if (!dialog) mount();
+    if (dialog.open) return;
+    opener=trigger;
+    context=adapter?.(trigger)||{section:document.title};
+    reference=referenceId();created=dates.format(new Date());
+    selectedImage=null;
+    invalidate();
+    form.reset();
+    form.querySelector('[name=description]').setCustomValidity('');
+    query('[data-qr-image]').removeAttribute('src');
+    query('[data-qr-image-preview]').hidden=true;
+    query('[data-qr-message]').value='';
+    const priority=context.priority||[];
+    const order=[...new Set([...priority,...types.keys()])];
+    form.querySelector('[name=type]').innerHTML='<option value="">اختر نوع المشكلة</option>'+
+      order.map(type=>`<option value="${type}">${types.get(type)}</option>`).join('');
+    changeMethod();
+    dialog.showModal();
+    context.pause?.();
+  }
+  function mount() {
+    dialog=document.createElement('dialog');
+    dialog.className='qr-dialog';dialog.dir='rtl';
+    dialog.setAttribute('aria-labelledby','qr-title');
+    dialog.innerHTML=`<header><h2 id="qr-title">الإبلاغ عن مشكلة</h2>${formButton('close','إغلاق')}</header>
+      <div class="qr-body">
+      <p>بملاحظاتك نطوّر قَبَس ونرتقي بتجربة التعلّم.</p>
+      <form><fieldset>
+        <label>نوع المشكلة<select name="type" required></select></label>
+        <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟"></textarea></label>
+        <details><summary>التصحيح أو الحل المقترح <small>(اختياري)</small></summary>
+          <textarea name="proposal" aria-label="التصحيح أو الحل المقترح" rows="2" maxlength="1200"></textarea></details>
+        <fieldset class="qr-method"><legend>طريقة الإبلاغ</legend>
+          <label><input type="radio" name="method" value="text" checked><span><b>رسالة نصية</b><small>وصف المشكلة ومعلومات الصفحة.</small></span></label>
+          <label><input type="radio" name="method" value="pdf"><span><b>رسالة نصية مع تقرير PDF</b><small>تفاصيل المحتوى والصور المرتبطة بالمشكلة.</small></span></label>
+        </fieldset>
+        <p data-qr-recommend hidden>يمكن أن يساعد التقرير المصوّر في توضيح هذا النوع من المشكلات.</p>
+        <div data-qr-image-controls hidden>
+          <label>صورة توضيحية اختيارية <input data-qr-image-file type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <small>أزل اسم الطالب وأي معلومات شخصية من الصورة قبل إضافتها.</small>
+          <div data-qr-image-preview hidden><img data-qr-image alt="معاينة الصورة المضافة">${formButton('remove','حذف الصورة')}</div>
+        </div>
+        <button type="submit" class="qr-primary">معاينة البلاغ</button>
+      </fieldset></form>
+      <div data-qr-preview></div>
+      <div data-qr-copy hidden>
+        <label>معاينة نص البلاغ<textarea data-qr-message readonly rows="5"></textarea></label>
+        ${formButton('copy','نسخ البلاغ')}
+      </div>
+      <div data-qr-download hidden><button class="qr-primary" data-qr-action="download" type="button">تنزيل تقرير PDF</button>
+        <button data-qr-action="print" data-qr-document type="button">طباعة أو حفظ PDF بنص قابل للتحديد</button></div>
+      <div data-qr-ready hidden>
+        <a data-qr-file-link>تنزيل الملف مجددًا</a>
+        <a data-qr-file-preview target="_blank" rel="noopener noreferrer">معاينة ملف PDF</a>
+        ${formButton('share','مشاركة الملف','data-qr-share hidden')}
+      </div>
+      <p data-qr-privacy hidden>ستنتقل إلى محادثة خاصة مع مسؤول المنصة عبر Teams لمراجعة البلاغ وإرساله. قد تظهر معلومات حسابك للمعلم داخل Teams.</p>
+      <p data-qr-attach hidden>في المحادثة، اختر رمز الإرفاق أو علامة الإضافة، وحدّد الملف الذي نزّلته، ثم أرسل البلاغ.</p>
+      <div data-qr-links hidden><a data-qr-teams class="qr-primary" target="_blank" rel="noopener noreferrer"></a>
+        <a data-qr-direct target="_blank" rel="noopener noreferrer">فتح المحادثة دون نص</a>
+        <p data-qr-paste></p><small>قد تقيّد مؤسستك بدء المحادثات الخاصة في Teams.</small>
+      </div>
+      <p data-qr-status role="status" aria-live="polite"></p></div>`;
+    form=query('form');
+    document.body.append(dialog);
+    form.addEventListener('submit',submit);
+    form.addEventListener('input',event=>{
+      if (event.target.name==='description') event.target.setCustomValidity('');
+      if (event.target.name) { invalidate();changeMethod(); }
+    });
+    query('[data-qr-image-file]').addEventListener('change',event=>{
+      attach(event.target.files[0]);event.target.value='';
+    });
+    dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+    dialog.addEventListener('keydown',event=>event.stopPropagation());
+    dialog.addEventListener('close',()=>{
+      context?.resume?.();
+      invalidate();selectedImage=null;context=null;
+      if (opener?.isConnected) opener.focus({preventScroll:true});
+    });
+    dialog.addEventListener('click',async event=>{
+      if(busy) return;
+      const action=event.target.closest('[data-qr-action]')?.dataset.qrAction;
+      if(action==='close') dialog.close();
+      if(action==='copy') copy();
+      if(action==='download') makePdf();
+      if(action==='print') QabasReportPdf.print(previewReport);
+      if(action==='remove') {
+        selectedImage=null;query('[data-qr-image]').removeAttribute('src');query('[data-qr-image-preview]').hidden=true;invalidate();
+      }
+      if(action==='share'&&pdf) {
+        try { await navigator.share({files:[new File([pdf.file],pdf.filename,{type:'application/pdf'})]}); }
+        catch(error) { if(error.name!=='AbortError') state('تعذّرت المشاركة. يمكنك تنزيل الملف أو فتح معاينته.'); }
+      }
+      if(event.target.closest('[data-qr-teams],[data-qr-direct]')) {
+        try { context.save?.(); } catch { /* Keep the activity open in its own tab. */ }
+      }
+    });
+  }
+  document.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-qreport]');
+    if(trigger) open(trigger);
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    const footer=document.createElement('div');
+    footer.className='qr-page-trigger';
+    footer.innerHTML=button();
+    document.body.append(footer);
+  },{once:true});
+  function configureGame({id,title,snapshot}) {
+    adapter=()=>{
+      const {question:q,stage,reveal,pause,resume,save}=snapshot();
+      const fields={activityId:id,grade:'الرابع الابتدائي',subject:'الرياضيات',stage,
+        questionId:q?id+'-'+q.j+'-'+q.k:'',skill:q?.skill};
+      let markup='';
+      if(q) {
+        const instruction=QabasQuestionInstructions.gameInstruction(q);
+        const options=(q.opts||[]).map((option,index)=>'<li><span class="qr-letter">'+
+          ('أبجدهو'[index]||'')+'</span> '+escape(option)+'</li>').join('');
+        markup='<p>'+escape(QabasQuestionInstructions.cleanPrompt(q.t))+'</p>'+
+          (instruction?'<p>'+escape(instruction)+'</p>':'')+(q.v?.kind==='qabas'?q.v.html:'')+
+          (options?'<ul class="worksheet-options">'+options+'</ul>':'')+
+          (reveal?'<p><b>الإجابة المعتمدة</b> | '+escape(q.a)+'</p><p>'+escape(q.e)+'</p>':'');
+      }
+      return {section:title,fields,markup,priority:['game','answer','visual'],pause,resume,save};
+    };
+    document.addEventListener('DOMContentLoaded',()=>{
+      for(const area of document.querySelectorAll('#play,#result')) area.insertAdjacentHTML('beforeend',button());
+      document.getElementById('pauseDive')?.insertAdjacentHTML('afterend',button());
+    },{once:true});
+  }
+  globalThis.QabasReport=Object.freeze({button,configure:fn=>{adapter=fn;},configureGame,base:root,escape});
+})();

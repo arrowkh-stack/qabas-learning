@@ -90,6 +90,36 @@
     generic=sheet;
     return sheet;
   }
+  function encodePdf(pages,width,height) {
+    const encoder=new TextEncoder(),parts=[],offsets=[0];
+    let length=0;
+    const put=value=>{
+      const bytes=typeof value==='string'?encoder.encode(value):value;
+      parts.push(bytes);length+=bytes.length;
+    };
+    const object=(id,write)=>{
+      offsets[id]=length;put(id+' 0 obj\n');write();put('\nendobj\n');
+    };
+    put('%PDF-1.4\n');
+    object(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));
+    object(2,()=>put('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));
+    pages.forEach((canvas,index)=>{
+      const id=3+index*3;
+      const bytes=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.94).split(',')[1]),character=>character.charCodeAt(0));
+      object(id,()=>put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>'));
+      object(id+1,()=>{
+        put('<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');
+        put(bytes);put('\nendstream');
+      });
+      const stream='q 595.28 0 0 841.89 0 0 cm /Im Do Q\n';
+      object(id+2,()=>put('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream'));
+    });
+    const xref=length;
+    put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+    for (let i=1;i<offsets.length;i++) put(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+    put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+    return new Blob(parts,{type:'application/pdf'});
+  }
   function clear() {
     generic?.remove();
     generic=null;
@@ -97,5 +127,5 @@
   }
   window.addEventListener('afterprint',clear);
   globalThis.QabasPrint=Object.freeze({credit,institution,fonts,palette,states,logo,timssLogo,escape,digits,
-    header,footer,setPageNumbers,status,ready,prepare,clear});
+    header,footer,setPageNumbers,status,ready,prepare,clear,encodePdf});
 })();
