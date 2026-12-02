@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#397b7c"/><stop offset="1" stop-color="#183e52"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe395"/><stop offset="1" stop-color="#c88a45"/></linearGradient>
+  </defs>
+  <ellipse cx="48" cy="86" rx="36" ry="4" fill="#153d50" opacity=".13"/>
+  <rect x="10" y="17" width="76" height="63" rx="12" fill="#193e4d"/>
+  <rect x="10" y="12" width="76" height="63" rx="12" fill="url(#navy)"/>
+  <path d="M10 24a12 12 0 0 1 12-12h52a12 12 0 0 1 12 12v5H10z" fill="#6aa296"/>
+  <circle cx="21" cy="21" r="1.8" fill="#e8f4e6"/><circle cx="27" cy="21" r="1.8" fill="#e8f4e6"/><circle cx="33" cy="21" r="1.8" fill="#f4ce77"/>
+  <rect x="19" y="37" width="23" height="25" rx="5" fill="url(#gold)"/>
+  <path d="m24 50 4 4 9-11" fill="none" stroke="#38544b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 40h24m-24 9h24m-24 9h24" stroke="#abd1c1" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="66" cy="40" r="3.6" fill="#ffda84"/><circle cx="57" cy="49" r="3.6" fill="#ffda84"/><circle cx="68" cy="58" r="3.6" fill="#ffda84"/>
+  <path d="M22 69h51" stroke="#81beac" stroke-width="2" stroke-linecap="round" opacity=".42"/>
+</svg>

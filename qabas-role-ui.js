@@ -5,14 +5,29 @@
   const iconDirectory=new URL('./icons/',platformScript);
   const roleArtwork=file=>'<img class="role-artwork" src="'+new URL(file,iconDirectory).href+
     '" width="96" height="96" alt="" aria-hidden="true">';
+  const mapArtwork={
+    'qb-teacher':{file:'map-teacher-tools.svg',summary:'أدوات التقويم وإدارة الصف.',featured:true},
+    story:{file:'map-vision.svg',summary:'رؤيتنا وأهدافنا التعليمية.'},
+    timss:{file:'map-timss.svg',summary:'استعد وتدرّب خطوة بخطوة.',featured:true},
+    timss4:{file:'map-grade-four.svg',summary:'رياضيات وعلوم الرابع.',featured:true},
+    timss8:{file:'map-grade-eight.svg',summary:'رياضيات وعلوم الثامن.'},
+    teachers:{file:'map-teacher-guide.svg',summary:'توظيف فاعل لأدوات المنصة.'}
+  };
   let dialog;
   let activity=()=>null;
   let showHome;
   let control;
   const close=()=>dialog?.close();
-  const card=(icon,title,description,attributes)=>'<button class="role-card" type="button" '+attributes+
+  const cardArrow='<span class="arrow" aria-hidden="true">←</span>';
+  const mapAction='<span class="role-map-action" aria-hidden="true">استعرض <span>←</span></span>';
+  const card=(icon,title,description,attributes,action=cardArrow)=>'<button class="role-card" type="button" '+attributes+
     '><span aria-hidden="true" class="icon">'+icon+'</span><span class="role-card-title">'+title+'</span>'+
-    '<span class="role-card-copy">'+description+'</span><span class="arrow" aria-hidden="true">←</span></button>';
+    '<span class="role-card-copy">'+description+'</span>'+action+'</button>';
+  function mapCard(tool) {
+    const artwork=mapArtwork[tool.route];
+    return card(artwork?roleArtwork(artwork.file):tool.icon,R.title(tool),artwork?.summary??tool.description,
+      'data-role-tool="'+tool.route+'"'+(artwork?.featured?' data-map-featured':''),mapAction);
+  }
   function show(title,body,closable=true) {
     close();
     const opener=document.activeElement;
@@ -79,14 +94,17 @@
   function map() {
     R.save({maps:{...R.settings().maps,[R.role]:true}});
     const tools=R.visible().filter(tool=>tool.route);
+    const highlights=Object.keys(mapArtwork).map(route=>tools.find(tool=>tool.route===route)).filter(Boolean);
     const groups=Object.entries(R.labels).map(([id,label])=>{
-      const items=tools.filter(tool=>tool.group===id);
+      const items=tools.filter(tool=>tool.group===id&&!mapArtwork[tool.route]);
       if(!items.length) return '';
       return '<details class="role-map-group"'+(['practice','professional','family'].includes(id)?' open':'')+'><summary>'+label+
-        '</summary><div class="role-grid">'+items.map(tool=>
-          card(tool.icon,R.title(tool),tool.description,'data-role-tool="'+tool.route+'"')).join('')+'</div></details>';
+        '</summary><div class="role-grid role-map-grid">'+items.map(mapCard).join('')+'</div></details>';
     }).join('');
-    show(R.roles[R.role].map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+groups+'<p role="status"></p>');
+    const primary='<div class="role-grid role-map-grid role-map-highlights" role="group" aria-label="المسارات الرئيسية">'+
+      highlights.map(mapCard).join('')+'</div>';
+    show(R.roles[R.role].map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+primary+groups+'<p role="status"></p>')
+      .classList.add('role-map-dialog');
   }
   function family() {
     if(R.role!=='parent') return;
@@ -150,6 +168,10 @@
       }
       grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon" aria-hidden="true">'+
         tool.icon+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
+    }
+    for(const [route,artwork] of Object.entries(mapArtwork)){
+      const icon=grid.querySelector('a[href="#'+route+'"] .icon');
+      if(icon&&!icon.querySelector('.role-artwork')) icon.innerHTML=roleArtwork(artwork.file);
     }
     adapt(grid);
     const cards=[...grid.children];
