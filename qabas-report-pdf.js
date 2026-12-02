@@ -2,7 +2,6 @@
   const {base,escape}=QabasReport;
   const title='تقرير الإبلاغ عن مشكلة';
   const footer='أُنشئ هذا التقرير بواسطة نظام الإبلاغ عن المشكلات في منصة قَبَس';
-  const credit='إعداد معلم مادة الرياضيات: أ. خليل إبراهيم إسماعيل';
   const literal=new Set(['معرّف السؤال','معرّف النشاط','إصدار المنصة','رابط المحتوى']);
   const wide=new Set(['القسم','رابط المحتوى']);
   const knownTags=new Set('div section article h2 h3 h4 p span b strong i em small code sub sup br ul ol li figure figcaption table thead tbody tr td th colgroup col img bdi math mrow mi mn mo mfrac msqrt svg g path line rect circle ellipse polygon polyline text tspan defs marker clipPath'.toLowerCase().split(' '));
@@ -57,7 +56,7 @@
       section.append(heading,cleanMarkup(markup));page.append(section);
     }
     const end=document.createElement('footer');end.className='qr-document-footer';
-    end.textContent=footer+' | '+credit;
+    end.innerHTML=QabasFooter.markup()+'<div>'+footer+'</div>';
     page.append(end);
     qabasLocalizeNumbers(page);
     return page;
@@ -259,7 +258,7 @@
       ctx=canvas.getContext('2d');
       rect(margin,height-111,body,2,palette.gold);
       text(footer,right,height-100,{size:18,color:palette.muted});
-      text(credit,right,height-70,{size:18,color:palette.muted});
+      QabasFooter.draw(ctx,{right,top:height-70,ink:palette.muted,gold:palette.gold});
       text('صفحة '+digits(i+1)+' من '+digits(pages.length),margin,height-100,{size:18,color:palette.muted,align:'left'});
     });
     return QabasPrint.encodePdf(pages,width,height);
@@ -273,7 +272,7 @@
     if(!report) return;
     const frame=document.createElement('iframe');
     frame.className='qr-print-frame';frame.title=title;
-    const styles=['qabas-print.css','qabas-question-view.css','qabas-question-visuals.css','qabas-report.css']
+    const styles=['qabas-print.css?v=footer','qabas-footer.css','qabas-question-view.css','qabas-question-visuals.css','qabas-report.css']
       .map(path=>`<link rel="stylesheet" href="${new URL(path,base).href}">`).join('');
     frame.srcdoc=`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${escape(filename(report).slice(0,-4))}</title>
       ${styles}<style>@page qabas-report {size:A4;margin:14mm;@bottom-left {

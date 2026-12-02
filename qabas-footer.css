@@ -1,0 +1,79 @@
+.qabas-credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-weight: 400;
+}
+.qabas-credit strong { font-weight: 700; }
+.qabas-credit-divider {
+  inline-size: 0;
+  block-size: .9em;
+  border-inline-start: 1px solid var(--qabas-footer-gold, #c99c48);
+  color: transparent;
+  overflow: hidden;
+}
+.qabas-site-footer {
+  --qabas-footer-gold: var(--q-gold, #c99c48);
+  box-sizing: border-box;
+  flex: none;
+  margin-block-start: auto;
+  padding: .4rem .75rem;
+  border-block-start: 1px solid var(--qabas-footer-gold);
+  background: #fffdf5;
+  color: #153d50;
+  text-align: center;
+  font: 400 .875rem/1.45 "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+.qabas-footer-note {
+  max-inline-size: min(64rem, 85%);
+  margin: .25rem auto 0;
+  font-size: .82em;
+}
+@media screen {
+  :root[data-theme="dark"] .qabas-site-footer {
+    --qabas-footer-gold: var(--q-night-gold);
+    background: var(--q-night-panel);
+    color: var(--q-night-ink);
+  }
+  .qprint-credit-fallback { display: none; }
+  body.qabas-footer-layout {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+  }
+  /* These blocks are centered with auto inline margins in the standalone layouts. */
+  .qabas-footer-layout > .container { inline-size: 100%; margin-block: 0; }
+  .qabas-footer-layout > .qr-page-trigger { padding-block-end: 1rem; }
+  html[data-qabas-standalone] .qabas-footer-layout > main,
+  html[data-qabas-standalone="utility"] .qabas-footer-layout > header {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block: 0;
+  }
+  html[data-qabas-standalone="utility"] .qabas-footer-layout > :is(main,header) { max-inline-size: 66.7rem; }
+  @media (max-width: 480px) {
+    .qabas-site-footer .qabas-credit { flex-direction: column; gap: .12em; }
+    .qabas-site-footer .qabas-credit-divider { display: none; }
+    .qabas-footer-note { max-inline-size: calc(100% - 2 * (var(--qabas-float-gutter, .75rem) - .75rem)); }
+  }
+}
+@media screen and (max-width: 1200px), screen and (pointer: coarse) {
+  /* Match the standalone navigation gutter so its existing content padding stays intact. */
+  body:has(> qabas-floating-navigation[home-href]):not(:has(#challengeBody[data-floating-activity],:is(#dive,#play):not(.hidden))) > .qabas-site-footer {
+    margin-right: calc(-1 * var(--qabas-float-gutter));
+  }
+}
+@media print {
+  .qabas-site-footer { background: white; color: #526671; break-inside: avoid; }
+  .qprint-credit-fallback {
+    border-block-start: .45pt solid #c99c48;
+    padding-block-start: 1.4mm;
+    margin-block-start: 3mm;
+    color: #526671;
+    font-size: 8pt;
+    break-inside: avoid;
+  }
+}

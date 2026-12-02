@@ -1,5 +1,5 @@
 body { margin:0; background:#f4f7f2; color:#153e45; font:1rem/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif; }
-header,main,footer { max-width:64rem; margin:auto; padding:1.35rem; }
+header,main { max-width:64rem; margin:auto; padding:1.35rem; }
 header { background:#dfede7; border-bottom:1px solid #7ba79b; }
 header p,header h1 { margin:.2rem 0; }
 h1,h2 { font-family:"Noto Kufi Arabic",Tahoma,sans-serif; }

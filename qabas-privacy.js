@@ -91,7 +91,7 @@
         <p>تستضيف GitHub Pages المنصة. تسجّل GitHub عنوان اتصال الزائر (IP) لأغراض الأمان. بيانات الاتصال تختلف عن إجاباتك ودرجاتك المحفوظة على الجهاز.</p>
         <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">بيانات الاتصال في GitHub Pages</a></p>
         <p>عند فتح Teams للبلاغ، يمر نص المعاينة لتجهيز المسودة. يمكنك أيضًا نسخ النص وفتح المحادثة دون نص. اختر ما ترسله بنفسك، واحذف الأسماء والنتائج من وصفك ومرفقاتك.</p>
-      </details><footer>قَبَس | نتعلّم بأمان ونرتقي بثقة</footer>
+      </details>
     </div>`;
   }
   function parentMessage() {

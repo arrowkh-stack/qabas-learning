@@ -15,7 +15,6 @@
     font: 600 8pt "Noto Kufi Arabic", Tahoma, sans-serif; color: #153D50;
   }
   @bottom-right {
-    content: "المعهد الديني الجعفري | إعداد معلم مادة الرياضيات: أ. خليل إبراهيم إسماعيل";
     border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
     font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
   }
@@ -30,7 +29,6 @@
   size: A4 landscape;
   margin: 14mm;
   @bottom-right {
-    content: "المعهد الديني الجعفري | إعداد معلم مادة الرياضيات: أ. خليل إبراهيم إسماعيل";
     border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
     font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
   }
@@ -67,6 +65,7 @@
   font: 400 8pt/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif; color: var(--qprint-muted);
   background: white;
 }
+.qprint-footer .qd-folio { white-space: nowrap; }
 .qprint-status, .qprint-state-line { color: var(--state-ink,var(--qprint-ink)); }
 :is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record).correct {
   --state-ink: var(--qprint-correct); --state-bg: var(--qprint-correct-bg);

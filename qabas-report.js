@@ -301,10 +301,12 @@
     if(trigger) open(trigger);
   });
   document.addEventListener('DOMContentLoaded',()=>{
-    const footer=document.createElement('div');
-    footer.className='qr-page-trigger';
-    footer.innerHTML=button();
-    document.body.append(footer);
+    const trigger=document.createElement('div');
+    trigger.className='qr-page-trigger';
+    trigger.innerHTML=button();
+    const footer=document.querySelector('body > .qabas-site-footer');
+    if (footer) footer.before(trigger);
+    else document.body.append(trigger);
   },{once:true});
   function configureGame({id,title,snapshot}) {
     adapter=()=>{

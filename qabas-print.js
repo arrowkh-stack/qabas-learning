@@ -1,7 +1,6 @@
 /* QABAS Print Design System. Document content remains local. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const credit = 'المعهد الديني الجعفري | إعداد معلم مادة الرياضيات: أ. خليل إبراهيم إسماعيل';
   const institution = 'وزارة التربية والتعليم | المنطقة التعليمية الرابعة | المعهد الديني الجعفري';
   const fonts = {body:'IBM Plex Sans Arabic', heading:'Noto Kufi Arabic'};
   const palette = {
@@ -34,7 +33,7 @@
       (detail?'<p>'+text(detail)+'</p>':'')+(first&&context?'<p>'+text(context)+'</p>':'')+'</div>';
   }
   function footer() {
-    return '<footer class="qprint-footer"><span>'+credit+'</span><span class="qd-folio"></span></footer>';
+    return '<footer class="qprint-footer">'+QabasFooter.markup()+'<span class="qd-folio"></span></footer>';
   }
   function setPageNumbers(pages) {
     for (const [index,page] of pages.entries())
@@ -49,7 +48,8 @@
     for (const image of images) image.loading='eager';
     const resources=Promise.allSettled([
       document.fonts?.load('600 15pt "'+fonts.heading+'"','قَبَس'),
-      document.fonts?.load('400 11pt "'+fonts.body+'"','قَبَس'),
+      document.fonts?.load('400 11pt "'+fonts.body+'"',QabasFooter.credit),
+      document.fonts?.load('700 11pt "'+fonts.body+'"',QabasFooter.credit),
       document.fonts?.ready,
       ...images.map(image => image.decode()),
     ]);
@@ -86,6 +86,7 @@
     });
     content.querySelectorAll('.qprint-legacy-title').forEach(element=>element.remove());
     sheet.append(content);
+    sheet.insertAdjacentHTML('beforeend',QabasFooter.printFallback());
     document.body.append(sheet);
     document.body.classList.add('qprint-active');
     generic=sheet;
@@ -133,6 +134,6 @@
   }
   window.addEventListener('beforeprint',suggestPreparedName);
   window.addEventListener('afterprint',clear);
-  globalThis.QabasPrint=Object.freeze({credit,institution,fonts,palette,states,logo,timssLogo,escape,digits,
+  globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,logo,timssLogo,escape,digits,
     header,footer,setPageNumbers,status,ready,prepare,clear,encodePdf,suggestPreparedName});
 })();

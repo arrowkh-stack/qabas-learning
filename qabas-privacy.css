@@ -42,7 +42,6 @@
 .qprivacy summary {cursor:pointer;min-height:44px;align-content:center;font-weight:700;color:var(--privacy-green)}
 .qprivacy details > p {padding-inline-start:.75rem}
 .qprivacy :focus-visible,.qprivacy-dialog :focus-visible {outline:2px solid var(--privacy-green);outline-offset:2px}
-.qprivacy footer {font-weight:700;color:var(--privacy-green);text-align:center;padding:.8rem}
 .qprivacy-dialog {direction:rtl;position:fixed;inset:0;margin:auto;width:min(31rem,calc(100% - 1.25rem));box-sizing:border-box;max-height:calc(100% - 1.25rem);overflow:auto;background:var(--privacy-card);border:1px solid var(--privacy-line);border-radius:1rem;padding:1rem}
 .qprivacy-dialog:not([open]) {display:none}
 .qprivacy-dialog::backdrop {background:#132831b8}
