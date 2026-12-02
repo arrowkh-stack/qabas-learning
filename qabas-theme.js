@@ -38,15 +38,24 @@
   document.addEventListener('DOMContentLoaded',()=>{
     const control=document.querySelector('.qabas-theme-control');
     if (!control) return;
+    const navigation=document.querySelector('qabas-floating-navigation:not([home-href])');
+    const floating=Boolean(navigation?.querySelector('.qabas-float-action'));
+    if (floating) {
+      control.classList.add('qabas-theme-floating');
+      navigation.prepend(control);
+    }
     const svg=content=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '+
       'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+content+'</svg>';
     const hint=label=>'<span class="qabas-theme-tip" aria-hidden="true">'+label+'</span>';
+    const triggerIcon=floating?'<span class="qabas-float-icon" aria-hidden="true">'+svg('')+'</span>':svg('');
+    const triggerLabel=floating?'<span class="qabas-float-label" aria-hidden="true"></span>':'';
     control.innerHTML='<div class="qabas-theme-slot qabas-theme-trigger"><button type="button" aria-expanded="false" aria-controls="qabasThemeOptions">'+
-      svg('')+'</button>'+hint('')+'</div><div id="qabasThemeOptions" class="qabas-theme-options" role="group" aria-label="خيارات المظهر" inert>'+
+      triggerIcon+triggerLabel+'</button>'+(floating?'':hint(''))+'</div><div id="qabasThemeOptions" class="qabas-theme-options" role="group" aria-label="خيارات المظهر" inert>'+
       modes.map(option=>'<div class="qabas-theme-slot"><button type="button" data-mode="'+option+'" aria-label="'+labels[option]+'">'+
         svg(icons[option])+'</button>'+hint(labels[option])+'</div>').join('')+'</div>';
     trigger=control.querySelector('.qabas-theme-trigger button');
-    tip=control.querySelector('.qabas-theme-trigger .qabas-theme-tip');
+    if (floating) trigger.classList.add('qabas-float-action');
+    tip=control.querySelector('.qabas-theme-trigger :is(.qabas-float-label,.qabas-theme-tip)');
     const options=control.querySelector('.qabas-theme-options');
     for (const button of options.querySelectorAll('button')) choices.set(button.dataset.mode,button);
 
@@ -56,7 +65,7 @@
       options.inert=false;
       trigger.setAttribute('aria-expanded','true');
       if (focusOption || document.activeElement===trigger) choices.get(mode).focus({preventScroll:true});
-      trigger.parentElement.hidden=true;
+      if (!floating) trigger.parentElement.hidden=true;
     }
     function close(restoreFocus=false) {
       if (!control.dataset.open) return;
@@ -70,7 +79,14 @@
       options.inert=true;
     }
 
-    trigger.addEventListener('click',event=>open(event.pointerType==='mouse'?'hover':'explicit',event.detail===0));
+    trigger.addEventListener('click',event=>{
+      if (floating && control.dataset.open) close();
+      else open(!floating && event.pointerType==='mouse'?'hover':'explicit',event.detail===0);
+    });
+    if (floating) {
+      trigger.addEventListener('pointerenter',event=>trigger.toggleAttribute('data-mouse-over',event.pointerType==='mouse'));
+      trigger.addEventListener('pointerleave',()=>trigger.removeAttribute('data-mouse-over'));
+    }
     for (const [option,button] of choices) {
       button.addEventListener('click',()=>{
         mode=option;
@@ -81,7 +97,7 @@
     }
     control.addEventListener('pointerenter',event=>{
       control.toggleAttribute('data-mouse',event.pointerType==='mouse');
-      if (event.pointerType==='mouse' && !control.dataset.open) open('hover');
+      if (!floating && event.pointerType==='mouse' && !control.dataset.open) open('hover');
     });
     control.addEventListener('pointerleave',event=>{
       if (event.pointerType==='mouse') {
@@ -106,7 +122,8 @@
         if (!control.dataset.open) open('explicit',true);
         else {
           const index=modes.indexOf(document.activeElement?.dataset.mode);
-          choices.get(modes[(index+(event.key==='ArrowRight'?1:-1)+modes.length)%modes.length]).focus();
+          const step=(event.key==='ArrowRight'?1:-1)*(floating?-1:1);
+          choices.get(modes[(index+step+modes.length)%modes.length]).focus();
         }
       }
     });

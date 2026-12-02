@@ -1,4 +1,3 @@
-/* The appearance control belongs to the header and never to the floating navigation. */
 @media screen {
   [data-qabas-theme-header] { position:relative }
   .qabas-theme-control {
@@ -18,26 +17,28 @@
     opacity:0; visibility:hidden;
   }
   .qabas-theme-control[data-open] .qabas-theme-options { opacity:1; visibility:visible }
-  .qabas-theme-control button {
+  .qabas-theme-control button:not(.qabas-float-action) {
     display:grid; place-items:center; box-sizing:border-box;
     width:44px; height:44px; min-height:44px; margin:0; padding:0;
     border:1px solid transparent; border-radius:50%;
     background:transparent; color:var(--qabas-theme-control-ink,#153d50);
     font:inherit; box-shadow:none; cursor:pointer;
   }
-  .qabas-theme-control button svg { display:block; width:20px; height:20px }
+  .qabas-theme-control button:not(.qabas-float-action) svg { display:block; width:20px; height:20px }
   .qabas-theme-control button[aria-pressed="true"] {
     background:var(--qabas-theme-control-bg,#e1efe8);
     border-color:var(--qabas-theme-control-line,#649687);
     color:var(--qabas-theme-control-hover,#17665d);
   }
-  .qabas-theme-control button:hover {
+  .qabas-theme-control button:not(.qabas-float-action):hover {
     color:var(--qabas-theme-control-hover,#17665d);
     background:var(--qabas-theme-control-bg,#edf6f2);
     border-color:var(--qabas-theme-control-line,#a4c3b9);
   }
-  .qabas-theme-control button:is(:hover,:focus-visible,:active) { transform:none; filter:none; box-shadow:none }
-  .qabas-theme-control button:focus-visible {
+  .qabas-theme-control button:not(.qabas-float-action):is(:hover,:focus-visible,:active) {
+    transform:none; filter:none; box-shadow:none;
+  }
+  .qabas-theme-control button:not(.qabas-float-action):focus-visible {
     outline:2px solid var(--qabas-theme-control-hover,#17665d); outline-offset:1px;
   }
   .qabas-theme-tip {
@@ -55,8 +56,30 @@
       visibility:visible; opacity:1;
     }
   }
+  .qabas-theme-control.qabas-theme-floating {
+    position:relative; inset:auto;
+    direction:rtl; width:auto; height:var(--qabas-float-size);
+    background:transparent; box-shadow:none;
+  }
+  .qabas-theme-floating[data-open] .qabas-float-action {
+    width:var(--qabas-float-size);
+    transition-property:border-color,box-shadow;
+  }
+  .qabas-theme-floating .qabas-theme-options {
+    inset:50% calc(var(--qabas-float-size) + 8px) auto auto;
+    transform:translateY(-50%); gap:2px; padding:3px;
+    border:1px solid var(--qabas-theme-control-line,#c99c48);
+    border-radius:999px;
+    background:var(--qabas-theme-control-shell,var(--interior-ivory,#fff8e7));
+    box-shadow:0 4px 14px #153d5030;
+    pointer-events:auto;
+  }
+  .qabas-theme-floating .qabas-theme-options .qabas-theme-slot { position:relative }
+  .qabas-theme-floating .qabas-theme-tip {
+    inset:auto auto calc(100% + 6px) 50%; transform:translateX(-50%);
+  }
   body:not(:has(#challengeBody[data-floating-activity], #dive:not(.hidden,.overlayBG), #play:not(.hidden)))
-    [data-qabas-theme-header] { padding-top:48px }
+    [data-qabas-theme-header]:has(> .qabas-theme-control) { padding-top:48px }
   @media (min-width:901px) {
     html[data-qabas-standalone] [data-qabas-theme-header] { padding-inline:max(3.4rem,4vw) }
   }
@@ -312,7 +335,7 @@
   }
   @media (prefers-reduced-motion:no-preference) {
     html[data-theme-mode] body:not(.qb-motion) .qabas-theme-control { transition:width .16s ease }
-    html[data-theme-mode] body:not(.qb-motion) :is(.qabas-theme-control button,.qabas-theme-tip) {
+    html[data-theme-mode] body:not(.qb-motion) :is(.qabas-theme-control button:not(.qabas-float-action),.qabas-theme-tip) {
       transition-property:background-color,border-color,color,opacity;
       transition-duration:.16s;
     }
