@@ -63,6 +63,8 @@
   }
   .official .official-inner:has(> .qabas-header-left) {
     --qabas-crest-width:clamp(46px,7.6vw,110px);
+    --qabas-header-title-size:clamp(16px,1.65vw,24px);
+    --qabas-header-text-size:clamp(11px,1.22vw,16px);
     grid-template-columns:minmax(0,1fr) var(--qabas-crest-width) minmax(0,1fr) !important;
     grid-template-areas:"arabic crest english";
   }
@@ -76,6 +78,13 @@
     direction:ltr; width:100%; min-width:0;
   }
   .qabas-header-left .official-block { flex:1; min-width:0 }
+  /* Latin capitals have more visual weight than Arabic at the same CSS size. */
+  .official .official-inner .qabas-header-left .official-block[lang=en] > strong {
+    font-size:max(7px, calc(var(--qabas-header-title-size) * .9));
+  }
+  .official .official-inner .qabas-header-left .official-block[lang=en] > :is(small,span) {
+    font-size:max(6.5px, calc(var(--qabas-header-text-size) * .9));
+  }
   .official .official-inner:has(> .qabas-header-left) .official-block > :is(small,strong,span) {
     white-space:normal; overflow-wrap:break-word;
   }
@@ -121,6 +130,8 @@
   @media (max-width:767px) {
     .official .official-inner:has(> .qabas-header-left) {
       --qabas-crest-width:clamp(30px,8vw,64px);
+      --qabas-header-title-size:clamp(7px,2.05vw,15px);
+      --qabas-header-text-size:clamp(6.5px,1.75vw,12px);
       gap:clamp(4px,1vw,8px) !important;
     }
     .official .official-inner:has(> .qabas-header-left) .official-block {
@@ -130,10 +141,10 @@
       line-height:1.2;
     }
     .official .official-inner:has(> .qabas-header-left) .official-block strong {
-      font-size:clamp(7px,2.05vw,15px);
+      font-size:var(--qabas-header-title-size);
     }
     .official .official-inner:has(> .qabas-header-left) .official-block :is(small,span) {
-      font-size:clamp(6.5px,1.75vw,12px);
+      font-size:var(--qabas-header-text-size);
     }
     .qabas-header-actions {
       --qabas-float-size:44px;
