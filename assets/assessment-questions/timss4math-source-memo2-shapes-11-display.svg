@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" width="480" height="180">
+  <g fill="none" stroke="#315780" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M52 149H192L122 27.76Z"/>
+    <path d="M272 149H416V41Z"/>
+  </g>
+  <g fill="#153e45" font-family="Tahoma, Arial, sans-serif" font-size="20" font-weight="600" text-anchor="middle" direction="rtl">
+    <text x="122" y="19">الشكل ب</text>
+    <text x="50" y="83">٤ سم</text>
+    <text x="197" y="83">٤ سم</text>
+    <text x="122" y="173">٤ سم</text>
+    <text x="359" y="19">الشكل أ</text>
+    <text x="323" y="84">٥ سم</text>
+    <text x="453" y="103">٣ سم</text>
+    <text x="344" y="173">٤ سم</text>
+  </g>
+</svg>

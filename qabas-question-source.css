@@ -1,0 +1,21 @@
+.question-source-field { min-width:0; flex:1 1 14rem; }
+.question-source-heading { display:flex; align-items:center; gap:.35rem; position:relative; }
+.question-source-heading > label { flex:0 1 auto; }
+.question-source-help summary { display:grid; place-items:center; background:transparent; color:#23776e;
+  cursor:pointer; list-style:none; min-width:1.7rem; min-height:1.7rem; border-radius:50%; font:inherit; }
+.question-source-help summary::-webkit-details-marker { display:none; }
+.question-source-help summary:focus-visible { outline:2px solid #23776e; outline-offset:1px; }
+.question-source-help dl { position:absolute; inset-inline-start:0; inset-block-start:calc(100% + .15rem); z-index:20;
+  box-sizing:border-box; width:min(24rem,100%); min-width:min(14rem,100%); margin:0; padding:.65rem .8rem;
+  border:1px solid #86aaa2; border-radius:.6rem; background:#fffdf7; color:#153d50; box-shadow:0 6px 14px #153d5026;
+  text-align:start; font-size:.93rem; line-height:1.55; }
+.question-source-help dt { font-weight:700; }
+.question-source-help dd { margin:0 0 .35em; }
+.question-source-help dd:last-child { margin-bottom:0; }
+.assessment-origin[data-origin] { display:inline-block; vertical-align:baseline; margin-inline-start:.3em;
+  padding:.04em .48em; border:1px solid transparent; border-radius:.45em; font-size:.8em; font-weight:600; line-height:1.4; white-space:nowrap; }
+.assessment-origin[data-origin="original"] { color:#145a4f; background:#e8f3ec; border-color:#a2c3b1; }
+.assessment-origin[data-origin="practice"] { color:#6b501c; background:#f8f1df; border-color:#d9c491; }
+.assessment-origin[data-origin="review"] { color:#465660; background:#f0f2f4; border-color:#b9c4ca; }
+.assessment-source-meta { color:#405b61; }
+@media print { .question-source-help { display:none; } .assessment-origin[data-origin] { print-color-adjust:exact; } }

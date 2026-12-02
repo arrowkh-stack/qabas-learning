@@ -1,0 +1,102 @@
+@import url("./fonts/fonts.css");
+
+:root {
+  --qabas-float-size:50px;
+  --qabas-float-edge:max(10px, env(safe-area-inset-right, 0px));
+  --qabas-float-bottom:max(12px, env(safe-area-inset-bottom, 0px));
+}
+
+qabas-floating-navigation {
+  position:fixed;
+  right:var(--qabas-float-edge);
+  bottom:var(--qabas-float-bottom);
+  z-index:12;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  direction:rtl;
+  pointer-events:none;
+}
+
+.qabas-float-action {
+  --qabas-float-ink:#153d50;
+  --qabas-float-accent:#23776e;
+  --qabas-float-gold:#c99c48;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  flex:none;
+  width:var(--qabas-float-size);
+  height:var(--qabas-float-size);
+  max-width:calc(100vw - var(--qabas-float-edge) - max(10px, env(safe-area-inset-left, 0px)));
+  min-width:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--qabas-float-gold) 75%,transparent);
+  border-radius:999px;
+  background:var(--interior-ivory,#fff8e7);
+  color:var(--qabas-float-ink);
+  box-shadow:0 3px 10px #153d501c;
+  font:600 .92rem/1.35 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  pointer-events:auto;
+  transition:width 280ms ease,border-color 280ms ease,box-shadow 280ms ease;
+}
+
+.qabas-float-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 calc(var(--qabas-float-size) - 2px);
+  color:var(--qabas-float-accent);
+}
+.qabas-float-icon svg {
+  width:22px;
+  height:22px;
+  transition:transform 280ms ease;
+}
+.qabas-float-label {
+  opacity:0;
+  padding-inline-end:.8rem;
+  transition:opacity 270ms ease;
+}
+.qabas-float-action:is([data-mouse-over],:focus-visible) {
+  width:max(12rem,178px);
+  border-color:var(--qabas-float-gold);
+  box-shadow:0 4px 14px #153d5030;
+  color:var(--qabas-float-ink);
+  text-decoration:none;
+}
+.qabas-float-action:is([data-mouse-over],:focus-visible) .qabas-float-label { opacity:1 }
+.qabas-float-action:is([data-mouse-over],:focus-visible) svg { transform:scale(1.12) }
+.qabas-float-action:focus-visible { outline:2px solid var(--qabas-float-accent); outline-offset:2px }
+
+body:has(#challengeBody[data-floating-activity]) > qabas-floating-navigation,
+html[data-qabas-standalone="game"] body:has(:is(#dive,#play):not(.hidden)) > qabas-floating-navigation {
+  display:none;
+}
+
+@media screen and (max-width:1200px), screen and (pointer:coarse) {
+  /* Reserve the right edge for the touch targets even on long scrolling pages. */
+  body:has(> qabas-floating-navigation):not(:has(#challengeBody[data-floating-activity],:is(#dive,#play):not(.hidden))) {
+    padding-right:calc(var(--qabas-float-size) + var(--qabas-float-edge) + 5px);
+  }
+}
+@media screen and (max-width:520px) {
+  body:has(> qabas-floating-navigation):not(:has(#challengeBody[data-floating-activity])) .worksheet-page {
+    padding-inline:clamp(6px,2vw,12px);
+  }
+  /* Preserve readable chart labels when the navigation rail narrows the worksheet. */
+  .worksheet-question .qvisual-scroll > .qvisual-reference-charts {
+    min-inline-size:max(300px,var(--qvisual-min,0px));
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .qabas-float-action,.qabas-float-icon svg,.qabas-float-label { transition:none }
+}
+@media print {
+  qabas-floating-navigation { display:none !important }
+}

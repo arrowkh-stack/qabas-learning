@@ -1,0 +1,101 @@
+/* QABAS Print Design System. Document content remains local. */
+(() => {
+  const base = new URL('.', document.currentScript.src);
+  const credit = 'المعهد الديني الجعفري | إعداد قسم الرياضيات';
+  const institution = 'وزارة التربية والتعليم | المنطقة التعليمية الرابعة | المعهد الديني الجعفري';
+  const fonts = {body:'IBM Plex Sans Arabic', heading:'Noto Kufi Arabic'};
+  const palette = {
+    ink:'#153D50', gold:'#C99C48', muted:'#526671', academic:'#EAF2F5',
+    correct:'#23776E', wrong:'#B52C3B', partial:'#A37A28', empty:'#89939B',
+    correctBg:'#EDF6F2', wrongBg:'#FDF0F0', partialBg:'#F8F1DF', emptyBg:'#F0F2F4'
+  };
+  const states = {
+    correct:{label:'إجابة صحيحة', symbol:'✓', color:palette.correct, background:palette.correctBg},
+    wrong:{label:'إجابة غير صحيحة', symbol:'✕', color:palette.wrong, background:palette.wrongBg},
+    partial:{label:'إجابة صحيحة جزئيًا', symbol:'◐', color:palette.partial, background:palette.partialBg},
+    empty:{label:'لم يُجب عن السؤال', symbol:'—', color:palette.empty, background:palette.emptyBg},
+    incomplete:{label:'إجابة غير مكتملة', symbol:'○', color:palette.partial, background:palette.partialBg},
+    unverified:{label:'تعذّر التحقق آليًا', symbol:'…', color:palette.empty, background:palette.emptyBg}
+  };
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[ch]);
+  const digits = value => QabasStudyName.transform(String(value),part=>part.replace(/[0-9]/g,d => '٠١٢٣٤٥٦٧٨٩'[d]));
+  const logo = new URL('icons/qabas-192.png',base).href;
+  const timssLogo = new URL('icons/timss-2027.webp',base).href;
+  function header({title, subject='', variant='', context='', first=true, timss=true}) {
+    const detail = [subject,variant].filter(Boolean).join(' | ');
+    const text = value => QabasStudyName.html(value,escape);
+    return '<div class="qprint-header'+(first?'':' qprint-header-short')+'">'+
+      '<div class="qprint-masthead"><div class="qprint-brand"><img src="'+logo+'" alt="شعار قَبَس"><div>'+
+      '<strong>قَبَس للتعلّم</strong>'+(first?'<small>'+institution+'</small>':'')+'</div></div>'+
+      (timss?'<img class="qprint-timss" src="'+timssLogo+'" alt="شعار '+QabasStudyName.name+'">':'')+'</div>'+
+      '<'+(first?'h1':'h2')+'>'+text(title)+'</'+(first?'h1':'h2')+'>'+
+      (detail?'<p>'+text(detail)+'</p>':'')+(first&&context?'<p>'+text(context)+'</p>':'')+'</div>';
+  }
+  function footer() {
+    return '<footer class="qprint-footer"><span>'+credit+'</span><span class="qd-folio"></span></footer>';
+  }
+  function setPageNumbers(pages) {
+    for (const [index,page] of pages.entries())
+      page.querySelector('.qd-folio').textContent = 'صفحة '+digits(index+1)+' من '+digits(pages.length);
+  }
+  function status(key) {
+    const state=states[key];
+    return '<span class="qprint-status '+key+'"><span aria-hidden="true">'+state.symbol+'</span> '+state.label+'</span>';
+  }
+  async function ready(root) {
+    const images=Array.from(root?.querySelectorAll('img') || []);
+    for (const image of images) image.loading='eager';
+    const resources=Promise.allSettled([
+      document.fonts?.load('600 15pt "'+fonts.heading+'"','قَبَس'),
+      document.fonts?.load('400 11pt "'+fonts.body+'"','قَبَس'),
+      document.fonts?.ready,
+      ...images.map(image => image.decode()),
+    ]);
+    let timeout;
+    try {
+      await Promise.race([resources,new Promise(resolve=>{ timeout=setTimeout(resolve,3000); })]);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  for (const [key,value] of Object.entries(palette)) {
+    const property=key.replace(/[A-Z]/g,char=>'-'+char.toLowerCase());
+    document.documentElement.style.setProperty('--qprint-'+property,value);
+  }
+  let generic;
+  function prepare(source,options) {
+    clear();
+    if (!source) return;
+    const sheet=document.createElement('article');
+    sheet.className='qprint-generic';
+    sheet.lang='ar';sheet.dir='rtl';
+    if (options.landscape) sheet.classList.add('qprint-landscape');
+    sheet.innerHTML=header(options);
+    const content=source.cloneNode(true);
+    content.querySelectorAll('details').forEach(item=>item.open=true);
+    if (content.tagName==='DETAILS') content.open=true;
+    const sourceFields=source.querySelectorAll('textarea');
+    content.querySelectorAll('textarea').forEach((field,index)=>{
+      const text=document.createElement('p');
+      text.className='qprint-preserve-space';
+      text.textContent=sourceFields[index].value;
+      field.replaceWith(text);
+    });
+    content.querySelectorAll('.qprint-legacy-title').forEach(element=>element.remove());
+    sheet.append(content);
+    document.body.append(sheet);
+    document.body.classList.add('qprint-active');
+    generic=sheet;
+    return sheet;
+  }
+  function clear() {
+    generic?.remove();
+    generic=null;
+    document.body.classList.remove('qprint-active');
+  }
+  window.addEventListener('afterprint',clear);
+  globalThis.QabasPrint=Object.freeze({credit,institution,fonts,palette,states,logo,timssLogo,escape,digits,
+    header,footer,setPageNumbers,status,ready,prepare,clear});
+})();

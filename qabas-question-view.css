@@ -1,0 +1,56 @@
+.qview-number{display:inline-flex;align-items:center;gap:.34em;direction:rtl;unicode-bidi:isolate;white-space:nowrap;text-align:start;text-align-last:auto;text-indent:0}
+.qview-number-value,.qview-total bdi{direction:ltr;unicode-bidi:isolate;font-family:inherit}
+.qview-number-value{display:inline-grid;place-items:center;flex:none;inline-size:1.72em;block-size:1.72em;border-radius:50%;border:1px solid currentColor;font-weight:700;line-height:1;text-align:center;text-align-last:center}
+.qview-total{display:inline-flex;align-items:baseline;gap:.25em;font-weight:400}
+.qview-bank-number{font-weight:600;color:#153d50;margin-inline-end:.4em}
+.qabas-question-instruction,.worksheet-question > p.qabas-question-instruction{
+  margin:.18em 0 .35em;color:#405e61;font-size:.92em;font-weight:500;line-height:1.45;word-break:normal;overflow-wrap:normal
+}
+.qd-qhead .qview-number-value{background:var(--card);color:#fff}
+.qview-source-frame{display:inline-block;position:relative;max-inline-size:100%;vertical-align:top;direction:ltr}
+.qview-source-frame img{display:block}
+.qview-image-mask{position:absolute;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.worksheet-question .qview-response-lines{display:grid;margin-block:.25rem .15rem}
+.worksheet-question .qview-response-lines span{display:block;height:1.7em;min-width:0;border-bottom:1px solid #abb9bd}
+.worksheet-question .qview-response-short{inline-size:min(100%,12rem)}
+.qview-model-workspace{min-block-size:7rem;border:1px solid #abb9bd;border-radius:.35rem}
+.qabas-comparison-scroll{display:inline-block;max-inline-size:100%;overflow-x:auto;padding:3px;vertical-align:middle;direction:ltr}
+.qabas-comparison{display:inline-grid;grid-template-columns:minmax(4.5ch,1fr) auto minmax(4.5ch,1fr);align-items:center;gap:.5rem;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:650;color:#153e45}
+.qabas-comparison-left{justify-self:end}
+.qabas-comparison-right{justify-self:start}
+.qabas-comparison-slot{
+  --comparison-size:44px;
+  box-sizing:border-box;display:inline-grid;place-items:center;inline-size:var(--comparison-size);block-size:var(--comparison-size);
+  padding:0;border:1.5px solid #17665d;border-radius:50%;background:#fff;color:#153e45;font:700 21px/1 Arial,sans-serif;
+  text-align:center;direction:ltr;unicode-bidi:isolate
+}
+.qabas-comparison-input{appearance:none;text-align-last:center;cursor:pointer}
+.qabas-comparison-input:focus-visible{outline:2px solid #a36b13;outline-offset:2px}
+.qabas-comparison-correct{border-color:var(--qprint-correct,#17665d);color:var(--qprint-correct,#17665d);background:var(--qprint-correct-bg,#e4f4e9)}
+.qabas-comparison-wrong{border-color:var(--qprint-wrong,#a9232e);color:var(--qprint-wrong,#a9232e);background:var(--qprint-wrong-bg,#fce8e8)}
+.qabas-comparison-empty,.qabas-comparison-unverified{border-color:var(--qprint-empty,#69767b);color:var(--qprint-empty,#69767b)}
+.qabas-comparison-row{display:flex;align-items:center;gap:.35rem;min-inline-size:0;margin-block:.08rem;break-inside:avoid}
+.qabas-comparison-part-label{flex:none;min-inline-size:1.8rem;text-align:center}
+body button.qabas-confirm-answer{
+  box-sizing:border-box;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;vertical-align:middle;
+  inline-size:max-content;min-inline-size:8.75rem;min-block-size:44px;padding:.5rem .95rem;
+  border:1px solid var(--interior-line,#c6ac70a0);border-radius:12px;background:var(--interior-paper,#fffdf5);
+  color:var(--q-ink,#153f45);font:600 1rem/1.4 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+  text-align:center;white-space:nowrap;cursor:pointer;
+}
+body button.qabas-confirm-answer:not(:disabled):hover{background:#fff7e4;border-color:#a98440}
+body button.qabas-confirm-answer:disabled{opacity:.4;cursor:default}
+body button.qabas-confirm-answer:focus-visible{outline:2px solid #17665d;outline-offset:2px}
+.qabas-confirm-answer-row:not(.hidden){
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
+}
+.qabas-confirm-answer-row input{flex:1 1 7rem;min-inline-size:0;min-block-size:44px}
+.qb-practice-status:empty{display:none}
+@media print{
+  .qabas-question-instruction{color:#30464b;break-after:avoid}
+  .worksheet-question .qview-response-lines span{height:5.6mm;border-bottom:.55pt solid #99a8ad}
+  .qview-number-value{border-width:.55pt}
+  .qabas-comparison-scroll{overflow:visible;padding:0}
+  .worksheet-parts .qabas-comparison-row{margin-block:0 1mm}
+  .qabas-comparison-slot{--comparison-size:10mm;border-width:.65pt;font-size:15pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

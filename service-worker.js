@@ -1,0 +1,35 @@
+const version='2026-12-02-published-banks';
+const prefix='qabas:'+self.registration.scope+':';
+const cacheName=prefix+version;
+const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js','./institution.css', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
+  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js','./qabas-diagnostics.css','./qabas-print.css','./qabas-theme.js','./qabas-theme.css','./qabas-text.js','./qabas-practice-cycle.js','./qabas-print.js','./qabas-print-game.js','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
+  './games/bahrain-knowledge-drive.html','./tools/classroom-assessment.html',
+  "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
+const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(paths.map(path=>
+    new Request(new URL(path,self.registration.scope),{cache:'reload'})))));
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(prefix) && key!==cacheName)
+    .map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('message',event=>{
+  if (event.data==='QB_ACTIVATE') event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('fetch',event=>{
+  const request=event.request, url=new URL(request.url);
+  const known=assets.has(url.href);
+  if (request.method!=='GET' || (!known && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
+  event.respondWith((async()=>{
+    const stored = entry => caches.match(entry,{cacheName});
+    if (request.mode!=='navigate') return (await stored(request)) || fetch(request);
+    try {
+      const response=await fetch(request);
+      if (!response.ok) return (await stored(request)) || response;
+      return response;
+    } catch {
+      return (await stored(request)) || (await stored(new URL('./offline.html',self.registration.scope)));
+    }
+  })());
+});

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "قَبَس للتعلّم",
+  "short_name": "قَبَس",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f3",
+  "theme_color": "#17665d",
+  "icons": [
+    {
+      "src": "./icons/qabas-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/qabas-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

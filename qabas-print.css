@@ -1,0 +1,174 @@
+/* QABAS Print Design System */
+@import url("fonts/fonts.css");
+
+@counter-style qabas-digits {
+  system: numeric;
+  symbols: "٠" "١" "٢" "٣" "٤" "٥" "٦" "٧" "٨" "٩";
+  suffix: "";
+}
+@page qabas-flow {
+  size: A4 portrait;
+  margin: 14mm;
+  @top-right {
+    content: "قَبَس للتعلّم";
+    vertical-align: bottom; padding-bottom: 1.75mm;
+    font: 600 8pt "Noto Kufi Arabic", Tahoma, sans-serif; color: #153D50;
+  }
+  @bottom-right {
+    content: "المعهد الديني الجعفري | إعداد قسم الرياضيات";
+    border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
+    font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
+  }
+  @bottom-left {
+    content: "صفحة " counter(page, qabas-digits) " من " counter(pages, qabas-digits);
+    direction: rtl; border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
+    font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
+  }
+}
+@page qabas-flow:first { @top-right { content: none; } }
+@page qabas-wide {
+  size: A4 landscape;
+  margin: 14mm;
+  @bottom-right {
+    content: "المعهد الديني الجعفري | إعداد قسم الرياضيات";
+    border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
+    font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
+  }
+  @bottom-left {
+    content: "صفحة " counter(page, qabas-digits) " من " counter(pages, qabas-digits);
+    direction: rtl; border-top: .35pt solid #C99C48; padding-top: 1.25mm; vertical-align: top;
+    font: 8pt "IBM Plex Sans Arabic", Tahoma, sans-serif; color: #526671;
+  }
+}
+
+.qprint-header {
+  direction: rtl; text-align: start; flex: none; color: var(--qprint-ink);
+  border-block-end: .6pt solid var(--qprint-gold);
+  padding-block-end: 2.1mm; margin-block-end: 3mm; break-inside: avoid; break-after: avoid;
+}
+.qprint-header .qprint-masthead, .qprint-brand { display: flex; align-items: center; gap: 2.2mm; }
+.qprint-header .qprint-masthead { justify-content: space-between; }
+.qprint-header img { display: block; inline-size: 12mm; block-size: 12mm; object-fit: contain; }
+.qprint-header img.qprint-timss { inline-size: 15mm; }
+.qprint-header .qprint-brand strong { display: block; font: 600 11pt/1.45 "Noto Kufi Arabic",Tahoma,sans-serif; }
+.qprint-header .qprint-brand small, .qprint-header p { color: var(--qprint-muted); font-size: 9pt; }
+.qprint-header h1, .qprint-header h2 {
+  color: var(--qprint-ink); font: 600 16pt/1.45 "Noto Kufi Arabic",Tahoma,sans-serif; margin: 1.2mm 0 .5mm;
+}
+.qprint-header p { margin: 0; }
+.qprint-header-short { margin-block-end: .7mm; padding-block-end: 1mm; }
+.qprint-header-short img { inline-size: 7mm; block-size: 7mm; }
+.qprint-header-short img.qprint-timss { inline-size: 8mm; }
+.qprint-header-short .qprint-brand strong, .qprint-header-short h2 { font-size: 9pt; }
+.qprint-header-short p { font-size: 8pt; }
+.qprint-footer {
+  display: flex; justify-content: space-between; gap: 5mm; position: static; flex: none;
+  padding-block-start: 1.4mm; border-block-start: .45pt solid var(--qprint-gold);
+  font: 400 8pt/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif; color: var(--qprint-muted);
+  background: white;
+}
+.qprint-status, .qprint-state-line { color: var(--state-ink,var(--qprint-ink)); }
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record).correct {
+  --state-ink: var(--qprint-correct); --state-bg: var(--qprint-correct-bg);
+}
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record).wrong {
+  --state-ink: var(--qprint-wrong); --state-bg: var(--qprint-wrong-bg);
+}
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question):is(.partial,.incomplete) {
+  --state-ink: var(--qprint-partial); --state-bg: var(--qprint-partial-bg);
+}
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question):is(.empty,.unverified) {
+  --state-ink: #4d5b63; --state-bg: var(--qprint-empty-bg);
+}
+.qprint-state-line { background: var(--state-bg); padding: .65mm 1.7mm; }
+.qprint-section {
+  color: white; background: var(--qprint-ink); padding: .7mm 2.2mm;
+  font: 600 10pt/1.55 "Noto Kufi Arabic",Tahoma,sans-serif;
+  print-color-adjust: exact; break-after: avoid;
+}
+.qprint-generic { display: none; }
+.qprint-preserve-space { white-space: pre-wrap; }
+.qd-page.qd-page { --ink: var(--qprint-ink); --muted: var(--qprint-muted); padding: 13mm 14mm 12mm; gap: 1.6mm; }
+.qd-page .qd-content > * { margin-block-end: 1.25mm; }
+.qd-page .qprint-header h1 { font-size: 16pt; }
+.qd-page .qprint-header-short h2 { font-size: 9pt; }
+.qd-page .qprint-header p { color: var(--qprint-muted); }
+.qd-page .qd-meta { padding: 1.1mm 2mm; background: var(--qprint-academic); margin-block-end: 1.1mm; }
+.qd-page .qd-kpis { background: #f4f7f7; border: .5pt solid #cbdadc; padding: 1.5mm 2.3mm; }
+.qd-page .qd-donut { color: var(--qprint-ink); width: 25mm; height: 25mm; }
+.qd-page .qd-strip { display: grid; grid-template-columns: repeat(auto-fill,minmax(10mm,1fr)); }
+.qd-page .qd-strip li { display:flex; flex-direction:column; text-align:center; color:var(--state-ink); background:var(--state-bg); line-height:1.4; }
+.qd-page .qd-strip li.empty { border-color:var(--qprint-empty); }
+.qd-page .qd-legend { display:flex; flex-wrap:wrap; column-gap:2.2mm; }
+.qd-page .qd-group, .qd-page .qd-plan { border: 0; border-radius: 0; border-block-end: .45pt solid #cbdadc; padding-block: .85mm; }
+.qd-page .qd-question { --card: var(--state-ink); border: 0; border-inline-start: 1pt solid var(--state-ink);
+  border-block-end: .4pt solid #d8e0e3; border-radius: 0; padding: 1.35mm 2mm; }
+.qd-page .qd-qnumber { background: var(--state-bg); color: var(--state-ink); border: .6pt solid var(--state-ink); }
+.qd-page .qd-qhead { line-height: 1.4; }
+.qd-page .qd-qhead small { color: var(--state-ink); }
+.qd-page .qd-tags { display: table; padding-inline: 1mm; background: var(--qprint-academic); }
+#resultPrintSheet .qd-content h2.qprint-section { color:white; font-size:10pt; margin-block-end:1mm; }
+#resultPrintSheet .qprint-header h1, #resultPrintSheet .qprint-header h2 { color:var(--qprint-ink); }
+#resultPrintSheet .qprint-header p { color:var(--qprint-muted); }
+#resultPrintSheet .qd-qbody p.qprint-state-line { color:var(--state-ink); }
+#resultPrintSheet .qd-qbody > p { margin-block:.55mm; }
+.qd-page .qd-group p { line-height:1.35; }
+.qd-page .qd-detail-continuation { margin-block-end:1mm; }
+.qd-page .qprint-table { width:100%; border-collapse:collapse; font-size:8.9pt; }
+.qd-page .qprint-table :is(td,th) { padding:.65mm 1.25mm; border-block-end:.35pt solid #cbdadc; vertical-align:top; }
+.qd-page .qprint-table thead { color:var(--qprint-ink); background:var(--qprint-academic); }
+.qd-page .qprint-table tr:nth-child(even), .qd-page .qprint-table.qprint-striped tbody { background:#f4f7f8; }
+.qd-page .qprint-table a { overflow-wrap:anywhere; }
+.qd-page .qd-plan-table .qd-qr { display:inline-block; vertical-align:middle; width:17mm; }
+
+@media print {
+  body.qprint-active > :not(.qprint-generic), body.qprint-active::before, body.qprint-active::after { display:none !important; }
+  body.qprint-active { margin:0 !important; padding:0 !important; background:white !important; }
+  body.qprint-active > .qprint-generic { display:block !important; page:qabas-flow; }
+  body.qprint-active > .qprint-generic.qprint-landscape { page:qabas-wide; }
+  .qprint-generic, body.print-worksheet .worksheet {
+    color:var(--qprint-ink); direction:rtl; text-align:start;
+    font:400 11pt/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif; print-color-adjust:exact;
+  }
+  .qprint-generic :is(main,#main,.detail,.learning-box,.qb-skill,.card,.qb-page) {
+    width:auto; max-width:none; margin-inline:0; box-shadow:none;
+  }
+  .qprint-generic :is(.learning-box,.qb-skill,.card) { border:.5pt solid #cbdadc; background:white; padding:2mm; }
+  .qprint-generic :is(button,.btn,.noprint,.no-print,.qb-no-print,.app-only,.detail-head,nav) { display:none !important; }
+  .qprint-generic :is(h2,h3,h4) { break-after:avoid; }
+  .qprint-generic table { border-collapse:collapse; max-width:100%; }
+  .qprint-generic thead { display:table-header-group; background:var(--qprint-academic); }
+  .qprint-generic tr { break-inside:avoid; }
+  .qprint-generic th { background:var(--qprint-academic) !important; color:var(--qprint-ink) !important; }
+  .qprint-game-content p { margin-block:1mm; }
+  .qprint-game-content .qprint-section { margin-block:1.6mm 1mm; }
+  .qprint-game-meta { background:var(--qprint-academic); padding:1mm 2mm; }
+  .qprint-game-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1mm; margin:1mm 0; }
+  .qprint-game-metrics > div { background:var(--qprint-academic); text-align:center; padding:1mm; }
+  .qprint-game-metrics dd { margin:0; font-size:13pt; font-weight:700; }
+  .qprint-game-record { border-inline-start:1pt solid var(--state-ink); padding:1mm 2mm; margin-block:1.75mm; break-inside:avoid; }
+  .qprint-game-record h3 { display:flex; gap:2mm; justify-content:space-between; font-size:10pt; margin:0; }
+  .qprint-game-visual :is(svg,img) { display:block; max-inline-size:100%; max-block-size:45mm; margin:1mm auto; object-fit:contain; }
+  body.print-worksheet .worksheet-page.qprint-paper,
+  body.print-worksheet.qb-key-only .worksheet-key.qprint-paper {
+    page:qabas-flow; display:block; min-height:0; margin:0; padding:0;
+    background:white; border:0; box-shadow:none;
+    font:400 11.2pt/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif; color:var(--qprint-ink);
+  }
+  body.print-worksheet .qprint-paper .worksheet-meta { background:var(--qprint-academic); border:0; }
+  .qprint-paper .qprint-paper-tags { color:var(--qprint-muted); }
+  .qprint-paper .assessment-source-links a { color:var(--qprint-correct); }
+  body.print-worksheet .qprint-paper .worksheet-questions { display:block; margin:0; padding:0; }
+  body.print-worksheet .qprint-paper .worksheet-question {
+    display:block; break-inside:avoid; border:0; border-block-end:.45pt solid #aabcc3;
+    margin:0; padding:2.2mm 0; border-radius:0; background:white;
+  }
+  body.print-worksheet .qprint-paper .worksheet-question-heading { break-after:avoid; padding:0; }
+  body.print-worksheet .qprint-paper .worksheet-options { font-size:10.5pt; }
+  .qprint-paper :is(.qb-choice-grid,.worksheet-parts > div,figure,.qprint-model) { break-inside:avoid; }
+  .qprint-paper :is(.qprint-choice-correct,.qprint-model) { color:var(--qprint-correct); background:var(--qprint-correct-bg); }
+  .qprint-paper .qprint-model { margin-block:1mm; padding:.6mm 1.6mm; }
+  .qprint-paper .qprint-academic-note { color:#5f491e; background:var(--qprint-partial-bg); padding:.5mm 1.5mm; }
+  body.print-worksheet .qprint-paper .assessment-source-image img { max-block-size:118mm; }
+  .qprint-paper .assessment-graph img { max-block-size:67mm; object-fit:contain; }
+}

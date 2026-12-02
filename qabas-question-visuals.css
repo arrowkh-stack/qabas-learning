@@ -1,0 +1,141 @@
+/* Keep information-bearing figures readable across cards, screens and print. */
+.qvisual{display:block;contain:inline-size;min-inline-size:0;inline-size:100%;margin-block:.55rem .8rem;break-inside:avoid}
+.qvisual-scroll{max-inline-size:100%;min-inline-size:0;overflow-x:auto;overscroll-behavior-inline:contain;padding-block:.12rem}
+.qvisual-scroll:focus-visible{outline:2px solid #17665d;outline-offset:2px}
+.qvisual-scroll > :is(svg,figure){display:block;margin-inline:auto}
+.qvisual-scroll > :is(svg,figure,.qvisual-mark-grid){min-inline-size:var(--qvisual-min,0)}
+.qvisual-scroll > svg{inline-size:min(100%,46rem);block-size:auto}
+.qvisual-scroll > .qvisual-reference-charts{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;
+  inline-size:min(100%,23rem);direction:ltr}
+.qvisual-scroll > .qvisual-chart-pair{inline-size:min(100%,39rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.qvisual-reference-charts svg,.qvisual-expanded-content .qvisual-reference-charts svg{display:block;inline-size:100%;block-size:auto}
+.qvisual-scroll > .qvisual-reading-chart{inline-size:min(100%,24rem)}
+.qvisual-scroll:has(> .qvisual-wide-chart){direction:ltr}
+.qvisual-scroll > .qvisual-wide-chart{inline-size:min(100%,30rem)}
+.qvisual-book-sales{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(16rem,2.6fr);gap:.55rem 1rem;
+  inline-size:min(100%,36rem);margin-inline:auto;align-items:center}
+.qvisual-book-sales figure{margin:0;min-inline-size:0}
+.qvisual-book-sales figcaption{text-align:center;font-weight:700}
+.qvisual-book-sales :is(.qvisual-sales-pie,.qvisual-sales-line) svg{display:block;inline-size:100%;block-size:auto;margin-inline:auto}
+.qvisual-sales-line svg{direction:ltr}
+.qvisual-sales-pie svg{max-inline-size:9rem}
+.qvisual-sales-tally{grid-column:1/-1}
+.qvisual .qvisual-sales-tally table{inline-size:min(100%,28rem);margin:.15rem auto}
+.qvisual .qvisual-sales-tally :is(th,td){padding:.16em .42em}
+.qvisual-sales-tally td svg{display:block;inline-size:min(100%,15rem);block-size:auto;direction:ltr}
+.qvisual-expanded-content > .qvisual-book-sales{inline-size:min(100%,48rem)}
+.qvisual-expanded-content .qvisual-sales-pie svg{max-inline-size:12rem}
+@media screen and (max-width:540px){
+  .qvisual-book-sales{grid-template-columns:minmax(0,1fr)}
+  .qvisual-sales-pie svg{max-inline-size:7rem}
+}
+.qvisual-axis .qvisual-scroll,.qvisual-dot .qvisual-scroll,.qvisual-raster-axis .qvisual-scroll,
+.qvisual-chart[data-assessment-chart] .qvisual-scroll{direction:ltr}
+.qvisual-axis-svg{color:#173e43}
+.qvisual:is(.qvisual-axis,.qvisual-dot){margin-block:.25rem .35rem}
+.qvisual-scroll > .qvisual-axis-svg{inline-size:min(100%,var(--qvisual-ideal,46rem))}
+.qvisual-zoom{display:block;margin-inline-start:auto;margin-block-end:.35rem;padding:.3rem .65rem;color:#164b43;background:#eef7f1;border:1px solid #8bb3a4;border-radius:.5rem;font:inherit;font-size:.85rem;cursor:pointer}
+.qvisual-viewer{box-sizing:border-box;inline-size:min(94vw,72rem);max-block-size:92dvh;border:1px solid #91b7a9;
+  border-radius:.8rem;padding:.6rem .85rem;background:#fff;color:#173e43;overflow:auto;direction:rtl}
+.qvisual-viewer::backdrop{background:#10342f88}
+.qvisual-viewer form{display:flex;justify-content:flex-end;margin-block-end:.35rem}
+.qvisual-viewer button{padding:.3rem .7rem;border:1px solid #8bb3a4;border-radius:.5rem;background:#eef7f1;color:#164b43;font:inherit;cursor:pointer}
+.qvisual-expanded-content :is(figure,img,svg,table){margin-inline:auto}
+.qvisual-expanded-content :is(img,svg){display:block;inline-size:auto;max-inline-size:none;block-size:auto}
+.qvisual-expanded-content .qview-source-frame{display:block;inline-size:max-content;margin-inline:auto}
+.qvisual-expanded-content .math4-visual svg{inline-size:min(38rem,78vw)}
+.qvisual-expanded-content .assessment-graph img{inline-size:min(680px,160vw)}
+.qvisual-expanded-content > .qvisual-reference-charts{inline-size:min(38rem,max(28rem,100%))}
+.qvisual-expanded-content > .qvisual-chart-pair{inline-size:min(54rem,100%);grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.qvisual-expanded-content > .qvisual-wide-chart{inline-size:min(46rem,max(35rem,100%))}
+.qvisual :is(.assessment-graph,.assessment-source-image,.qd-image){inline-size:100%;max-inline-size:var(--media-screen,100%);margin:.25rem auto}
+.qvisual-option{display:block;inline-size:100%;block-size:clamp(3.5rem,12vw,6rem);object-fit:contain;margin-inline:auto}
+.qb-choice-value:has(.qvisual-option){min-inline-size:0;inline-size:100%}
+.qvisual .qview-source-frame{display:block;inline-size:fit-content;margin-inline:auto}
+.qvisual :is(.assessment-graph,.assessment-source-image,.qd-image) img{
+  display:block;max-inline-size:100%;inline-size:auto;block-size:auto;max-block-size:var(--media-max-height,none);
+  margin-inline:auto;object-fit:contain
+}
+.qvisual-source:is([data-media-role="information"],[data-media-role="analytical"],[data-media-role="composite"],[data-media-role="choices"]) .assessment-graph{
+  max-inline-size:min(100%,max(17.5rem,var(--media-screen)))
+}
+.qvisual-source[data-media-role="analytical"]:not([data-physical-scale]) .assessment-graph{max-inline-size:min(100%,36rem)}
+.qvisual-source[data-media-role="analytical"]:not([data-physical-scale]) .assessment-graph img{max-block-size:min(var(--media-max-height,112mm),19rem)}
+.worksheet-question .qvisual :is(.assessment-graph,.assessment-source-image){max-inline-size:min(100%,var(--media-paper,178mm))}
+.worksheet-question .qvisual[data-media-role="decorative"] .assessment-graph,
+.worksheet-question .qvisual[data-media-role="reference"] .assessment-graph{margin-block:.2rem}
+.qvisual-source[data-media-role="unreviewed"] .assessment-graph{max-inline-size:min(100%,34rem)}
+.qvisual-source[data-media-role="unreviewed"] .assessment-graph img{max-block-size:clamp(15rem,48vh,23rem)}
+.worksheet-question .qvisual-source[data-media-role="unreviewed"] .assessment-graph{max-inline-size:min(100%,var(--media-paper,178mm))}
+.worksheet-question .qvisual-source[data-media-role="unreviewed"] .assessment-graph img{max-block-size:var(--media-max-height,158mm)}
+.worksheet-question .qvisual-source .assessment-graph img{max-block-size:var(--media-paper-height,var(--media-max-height,158mm))}
+.worksheet-question .qvisual-chart[data-assessment-chart] .qvisual-scroll{max-inline-size:min(100%,35rem)}
+.worksheet-question .qvisual-diagram .science4-diagram{max-inline-size:22rem}
+.worksheet-question .qvisual-diagram .science4-diagram svg{max-block-size:12rem}
+.qvisual .math4-visual,.qd-qbody .qvisual .math4-visual{inline-size:min(100%,40rem);max-inline-size:none;margin-inline:auto}
+.qvisual .math4-visual.qvisual-compact{inline-size:min(100%,19rem)}
+.worksheet-question .qvisual .math4-visual.qvisual-compact{inline-size:min(100%,12rem)}
+.worksheet-question .qvisual .math4-visual.qvisual-clock{inline-size:min(100%,9.5rem)}
+.qvisual .math4-visual svg,.qvisual .science4-diagram svg{display:block;inline-size:100%;block-size:auto;max-block-size:none}
+.qvisual .math4-visual svg{color:#173e43;fill:currentColor;font-size:14px;font-weight:600}
+.qvisual .science4-diagram,.qd-qbody .qvisual .science4-diagram{max-inline-size:29rem;margin-inline:auto}
+.qvisual-diagram .science4-diagram svg{max-block-size:18rem}
+.qvisual[data-media-role="analytical"] .science4-diagram svg{max-block-size:24rem}
+.qvisual .science4-diagram{inline-size:min(100%,max(12rem,var(--media-screen,100%)))}
+.qvisual-raster-axis .assessment-graph,.worksheet-question .qvisual-raster-axis .assessment-graph{max-inline-size:100%}
+.qvisual-raster-axis .assessment-graph img{inline-size:100%;max-block-size:none}
+.qvisual-chart[data-assessment-chart] .qvisual-scroll{max-inline-size:min(46rem,var(--media-screen,94%));margin-inline:auto}
+.qvisual-chart[data-assessment-chart] .qvisual-scroll > svg{inline-size:100%}
+.qvisual .qvisual-scroll > table,#play #visual .qvisual-scroll > table,.qprint-game-visual .qvisual-scroll > table{
+  border-collapse:collapse;inline-size:max-content;min-inline-size:min(100%,21rem);max-inline-size:100%;margin:.15rem auto;
+  font-size:max(.95rem,1em);line-height:1.4
+}
+.qvisual table :is(th,td){padding:.35em .7em;border:1px solid #819f96;text-align:center;overflow-wrap:normal}
+.qvisual table th{background:#e8f3ee;color:#173e43}
+.qvisual table th[scope=row]{font-weight:600}
+.qvisual-drawing .qvisual-scroll svg{max-inline-size:none}
+.qvisual .math4-column{font-size:clamp(1.1rem,3vw,1.5rem)}
+.qd-qbody .qvisual{margin-block:1.2mm 2mm}
+.qd-qbody .qvisual-zoom{display:none}
+.qd-qbody .qvisual-scroll{overflow:visible}
+.qd-qbody .qvisual-scroll > :is(svg,figure){min-inline-size:0}
+.qd-qbody .qvisual :is(.assessment-graph,.assessment-source-image,.qd-image){max-inline-size:min(100%,var(--media-paper,178mm))}
+.qd-qbody .qvisual-raster-axis .assessment-graph img{inline-size:100%}
+.qd-qbody .qvisual .math4-visual{max-inline-size:143mm}
+#play #visual:has(.qvisual){max-block-size:none;inline-size:100%}
+@media screen and (min-width:760px){
+  .challenge-media-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,34%);gap:1rem;align-items:center}
+  .challenge-media-side .qvisual-source .assessment-graph{max-inline-size:100%}
+}
+@media print{
+  .qvisual-scroll > .qvisual-reference-charts{inline-size:min(100%,92mm)}
+  .qvisual-scroll > .qvisual-reading-chart{inline-size:min(100%,102mm)}
+  .qvisual-scroll > .qvisual-wide-chart{inline-size:min(100%,124mm)}
+  .qvisual-book-sales{inline-size:min(100%,145mm);grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:1mm 4mm}
+  .qvisual-sales-pie svg{max-inline-size:34mm}
+  .qvisual .qvisual-sales-tally table{inline-size:min(100%,100mm)}
+  .qvisual-sales-tally td svg{inline-size:min(100%,65mm)}
+  .qvisual-scroll > .qvisual-chart-pair{inline-size:min(100%,154mm);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qvisual{margin-block:1.5mm 2.5mm}
+  .qvisual-zoom,.qvisual-viewer{display:none!important}
+  .worksheet-question > :is(p,.worksheet-question-heading):has(+ :is(p,.qvisual)){break-after:avoid}
+  body.print-worksheet .qprint-paper .worksheet-question[data-paper-flow="parts"]{break-inside:auto}
+  .worksheet-question[data-paper-flow="parts"] > .qvisual{break-after:avoid}
+  .qvisual-scroll{overflow:visible;padding:0}
+  .qvisual-scroll > :is(svg,figure,.qvisual-mark-grid){min-inline-size:0}
+  .qvisual-scroll > svg{inline-size:min(100%,175mm)}
+  .qvisual-scroll > .qvisual-axis-svg{inline-size:min(100%,var(--qvisual-ideal,175mm))}
+  body .qvisual .math4-visual{inline-size:min(100%,145mm)}
+  body .qvisual .math4-visual.qvisual-compact{inline-size:min(100%,75mm)}
+  .worksheet-question .qvisual .math4-visual.qvisual-compact{inline-size:min(100%,48mm)}
+  .worksheet-question .qvisual .math4-visual.qvisual-clock{inline-size:min(100%,38mm)}
+  body .qvisual .science4-diagram{inline-size:min(100%,140mm)}
+  body.print-worksheet .worksheet-question .qvisual :is(.assessment-graph,.assessment-source-image,.qd-image) img,
+  .qprint-game-visual .qvisual :is(.assessment-graph,.assessment-source-image,.qd-image) img{max-block-size:var(--media-paper-height,var(--media-max-height,158mm));inline-size:auto}
+  body.print-worksheet .worksheet-question .qvisual[data-physical-scale] .assessment-graph img{inline-size:var(--media-paper)}
+  body.print-worksheet .worksheet-question .qvisual-raster-axis .assessment-graph img{inline-size:100%;max-block-size:none}
+  .qvisual table:where(.science4-question-table,.qd-table){font-size:11pt}
+  .qvisual table :is(th,td){padding:.25em .6em}
+  .qvisual .math4-column{font-size:15pt}
+}

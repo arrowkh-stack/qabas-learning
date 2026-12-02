@@ -1,0 +1,13 @@
+body { margin:0; background:#f4f7f2; color:#153e45; font:1rem/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif; }
+header,main,footer { max-width:64rem; margin:auto; padding:1.35rem; }
+header { background:#dfede7; border-bottom:1px solid #7ba79b; }
+header p,header h1 { margin:.2rem 0; }
+h1,h2 { font-family:"Noto Kufi Arabic",Tahoma,sans-serif; }
+section { background:#fff; border:1px solid #9fbab3; border-radius:1rem; padding:1rem; margin-bottom:1rem; }
+form,.tools { display:flex; gap:.75rem; flex-wrap:wrap; align-items:end; }
+label { display:grid; }
+input,select,button { min-height:2.75rem; font:inherit; border:1px solid #518477; background:#fff; border-radius:.5rem; padding:.28rem .55rem; }
+button { color:white; background:#17665d; cursor:pointer; }
+a { color:#185b50; }
+:focus-visible { outline:3px solid #876123; outline-offset:2px; }
+@media print { body { background:white; } form,.tools,header a { display:none; } }

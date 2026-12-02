@@ -1,0 +1,325 @@
+/* The appearance control belongs to the header and never to the floating navigation. */
+@media screen {
+  [data-qabas-theme-header] { position:relative }
+  .qabas-theme-control {
+    position:absolute; z-index:3;
+    left:max(6px,env(safe-area-inset-left,0px)); top:4px;
+    direction:ltr; width:44px; height:44px; border-radius:23px;
+    background:var(--qabas-theme-control-shell,transparent);
+  }
+  .qabas-theme-control[data-open] {
+    width:132px;
+    background:var(--qabas-theme-control-shell,#f4f8f7);
+    box-shadow:inset 0 0 0 1px var(--qabas-theme-control-line,#a4c3b9);
+  }
+  .qabas-theme-slot[hidden] { display:none }
+  .qabas-theme-options {
+    position:absolute; inset:0 auto auto 0; display:flex;
+    opacity:0; visibility:hidden;
+  }
+  .qabas-theme-control[data-open] .qabas-theme-options { opacity:1; visibility:visible }
+  .qabas-theme-control button {
+    display:grid; place-items:center; box-sizing:border-box;
+    width:44px; height:44px; min-height:44px; margin:0; padding:0;
+    border:1px solid transparent; border-radius:50%;
+    background:transparent; color:var(--qabas-theme-control-ink,#153d50);
+    font:inherit; box-shadow:none; cursor:pointer;
+  }
+  .qabas-theme-control button svg { display:block; width:20px; height:20px }
+  .qabas-theme-control button[aria-pressed="true"] {
+    background:var(--qabas-theme-control-bg,#e1efe8);
+    border-color:var(--qabas-theme-control-line,#649687);
+    color:var(--qabas-theme-control-hover,#17665d);
+  }
+  .qabas-theme-control button:hover {
+    color:var(--qabas-theme-control-hover,#17665d);
+    background:var(--qabas-theme-control-bg,#edf6f2);
+    border-color:var(--qabas-theme-control-line,#a4c3b9);
+  }
+  .qabas-theme-control button:is(:hover,:focus-visible,:active) { transform:none; filter:none; box-shadow:none }
+  .qabas-theme-control button:focus-visible {
+    outline:2px solid var(--qabas-theme-control-hover,#17665d); outline-offset:1px;
+  }
+  .qabas-theme-tip {
+    position:absolute; top:50%; left:100%; z-index:1; transform:translateY(-50%); direction:rtl;
+    visibility:hidden; opacity:0; pointer-events:none;
+    background:var(--qabas-theme-tip-bg,#153d50); color:var(--qabas-theme-tip-ink,#fff);
+    padding:.15rem .45rem; border-radius:.4rem; white-space:nowrap;
+    font:500 .78rem/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;
+  }
+  .qabas-theme-control:not([data-tip-dismissed]) button:focus-visible + .qabas-theme-tip {
+    visibility:visible; opacity:1;
+  }
+  @media (hover:hover) {
+    .qabas-theme-control[data-mouse]:not([data-tip-dismissed]) button:hover + .qabas-theme-tip {
+      visibility:visible; opacity:1;
+    }
+  }
+  body:not(:has(#challengeBody[data-floating-activity], #dive:not(.hidden,.overlayBG), #play:not(.hidden)))
+    [data-qabas-theme-header] { padding-top:48px }
+  @media (min-width:901px) {
+    html[data-qabas-standalone] [data-qabas-theme-header] { padding-inline:max(3.4rem,4vw) }
+  }
+
+  body:has(#challengeBody[data-floating-activity]) .qabas-theme-control,
+  html[data-qabas-standalone="game"] body:has(#dive:not(.hidden,.overlayBG),#play:not(.hidden)) .qabas-theme-control {
+    display:none;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --q-night-canvas:#101f29;
+    --q-night-panel:#1c303c;
+    --q-night-field:#152833;
+    --q-night-raised:#243e4b;
+    --q-night-title:#f0f4f6;
+    --q-night-ink:#e8eff3;
+    --q-night-muted:#b8cbd3;
+    --q-night-green:#82c5b5;
+    --q-night-gold:#e1bd77;
+    --q-night-border:#344b58;
+    --q-night-input-border:#7492a0;
+    --q-night-correct:#86efac;
+    --q-night-wrong:#fca5a5;
+    --q-night-correct-bg:#183c32;
+    --q-night-wrong-bg:#482d37;
+    --q-night-warning-bg:#453824;
+    --q-night-paper:#f5f8f7;
+    --q-night-paper-ink:#153d50;
+    --qabas-theme-control-ink:var(--q-night-gold);
+    --qabas-theme-control-shell:var(--q-night-field);
+    --qabas-theme-control-hover:var(--q-night-green);
+    --qabas-theme-control-bg:var(--q-night-raised);
+    --qabas-theme-control-line:var(--q-night-input-border);
+    --qabas-theme-tip-bg:var(--q-night-ink);
+    --qabas-theme-tip-ink:var(--q-night-canvas);
+    background:var(--q-night-canvas);
+  }
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] body:not(.entry-mode) {
+    --bg:var(--q-night-canvas);
+    --panel:var(--q-night-panel);
+    --text:var(--q-night-ink);
+    --ink:var(--q-night-ink);
+    --muted:var(--q-night-muted);
+    --navy:var(--q-night-green);
+    --blue:var(--q-night-green);
+    --gold:var(--q-night-gold);
+    --mint:var(--q-night-green);
+    --soft:var(--q-night-field);
+    --soft2:var(--q-night-warning-bg);
+    --line:var(--q-night-border);
+    --line2:var(--q-night-border);
+    --q-ink:var(--q-night-ink);
+    --q-green:var(--q-night-green);
+    --q-gold:var(--q-night-gold);
+    --interior-paper:var(--q-night-panel);
+    --interior-ivory:var(--q-night-field);
+    --interior-line:var(--q-night-border);
+    --interior-gold-detail:var(--q-night-gold);
+    --interior-shadow:0 8px 24px #07151d4d;
+    --interior-icon-shadow:0 4px 0 #101f29,var(--interior-shadow);
+    --paper-cream:var(--q-night-panel);
+    --paper-gold:var(--q-night-gold);
+    --paper-green:var(--q-night-green);
+    --a:var(--q-night-green);
+    --p:var(--q-night-panel);
+    --b:var(--q-night-gold);
+    --card:var(--q-night-panel);
+    --primary:var(--q-night-green);
+    --primary2:var(--q-night-green);
+    --green:var(--q-night-green);
+    --good:var(--q-night-correct);
+    --bad:var(--q-night-wrong);
+    background:var(--q-night-canvas);
+    color:var(--q-night-ink);
+  }
+  :root[data-theme="dark"] body::before, :root[data-theme="dark"] body::after { display:none }
+  :root[data-theme="dark"] :is(.official,.entry-mode .official,.entry-credits,.footer,body > footer,
+    body > header,.interior-brand,.topnav .navbox,.entry-tab,.home-card,.learning-box,.info-panel,
+    .card,.competition-card,.result-report,.result-report-fields,.qmd-box,.qb-class,
+    .qb-skill,.qb-journey-card,.qb-intro,.qb-toolbar,.qb-report,.qb-attempt,
+    .assessment-bank,.assessment-topic-panel,.assessment-topic-tile,.worksheet-page,.worksheet-key,.worksheet-question,
+    .pathhero,.training-banner,.challenge,.vision-intro,.story-copy,.story-art,.story-shot,.vision-student-card,
+    .qabas-game-card,.panel,.dialog,.questionModal,.qabas-search-dialog,.qvisual-viewer,
+    .stat,.sharebox,.guide,.guide-card,.footer-box,.modal .dialog,.session-card,.qprint-header,
+    [data-qabas-standalone="utility"] section,.qmd-skill,.qabas-search-dialog li a) {
+    background:var(--q-night-panel);
+    color:var(--q-night-ink);
+    border-color:var(--q-night-border);
+  }
+  :root[data-theme="dark"] :is(h1,h2,h3,h4,.official-block strong,.brandcopy b) { color:var(--q-night-title) }
+  :root[data-theme="dark"] :is(.vision,.entry-brand p,.entry-credits strong,.brandcopy .eyebrow,.badge) { color:var(--q-night-gold) }
+  :root[data-theme="dark"] :is(.qabas-sub,.national-audience,.entry-credits small,.source-note,.qmd-skill small,.qabas-search-dialog small,.qabas-question-instruction,.challenge-counter,.muted) {
+    color:var(--q-night-muted);
+  }
+  :root[data-theme="dark"] :is(a,.crumbs button,.national-home-links a,.assessment-source-links a) {
+    color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] :is(.btn,.resource-link,.qabas-confirm-answer,.qabas-float-action,.qvisual-zoom,
+    .qvisual-viewer button,.qabas-search-head button,.qabas-search-dialog li a:hover,.entry-tab:hover,
+    .afaq-nav button,.assessment-action,.pathnav button,.challenge-footer button,.quiz-option,
+    .lesson-picker-trigger,.lesson-picker-options,.lesson-picker-options button,.training-choice,
+    .fold-toggle,.kicker,.ribbon,.tag,.chip,.stage-no,.island,.answers button,.answer,
+    [data-qabas-standalone] button:not(.qabas-theme-control button)) {
+    background:var(--q-night-raised);
+    color:var(--q-night-ink);
+    border-color:var(--q-night-input-border);
+  }
+  :root[data-theme="dark"] :is(.btn.primary,.afaq-nav button[aria-current="page"],.entry-tab.selected,
+    .lesson-picker-options [aria-selected="true"],.qmd-skill:has(input:checked)) {
+    background:#235248; color:var(--q-night-title); border-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] :is(.btn,.resource-link,.qabas-confirm-answer,.qabas-float-action,.qvisual-zoom,
+    .lesson-picker-options button,.training-choice,.assessment-topic-tile):not(:disabled):hover {
+    background:#2e505e; border-color:var(--q-night-green); color:var(--q-night-title);
+  }
+  :root[data-theme="dark"] :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="hidden"]),textarea,select) {
+    background:var(--q-night-field); color:var(--q-night-ink);
+    border-color:var(--q-night-input-border); accent-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] :is(input,textarea)::placeholder { color:var(--q-night-muted); opacity:1 }
+  :root[data-theme="dark"] :is([type="checkbox"],[type="radio"],[type="range"]) { accent-color:var(--q-night-green) }
+  :root[data-theme="dark"] :is(button,a,input,textarea,select,[tabindex]:not([tabindex="-1"])):focus-visible {
+    outline:2px solid var(--q-night-gold); outline-offset:2px;
+  }
+  :root[data-theme="dark"] :is(.qabas-search-dialog,.qvisual-viewer)::backdrop { background:#07151dcc }
+  :root[data-theme="dark"] :is(.qb-choice-card,.qb-choice-grid .qb-choice-card,.qb-choice-letter,.qview-number-value,.qview-option-letter) {
+    background:var(--q-night-field);
+    color:var(--q-night-ink);
+    border-color:var(--q-night-input-border);
+  }
+  :root[data-theme="dark"] .qb-choice-card:is([aria-pressed="true"],:has(input:checked)) {
+    background:#235248; border-color:var(--q-night-green); color:var(--q-night-title);
+  }
+  :root[data-theme="dark"] :is(.qb-choice-card.qb-choice-correct,.qb-choice-correct .qb-choice-letter,
+    .qb-pill.master,.qabas-comparison-correct,.feedback:not(.bad),.qprint-state-line.correct,.assessment-open-state.correct) {
+    background:var(--q-night-correct-bg); color:var(--q-night-correct); border-color:var(--q-night-correct);
+  }
+  :root[data-theme="dark"] :is(.qb-choice-card.qb-choice-wrong,.qb-choice-wrong .qb-choice-letter,
+    .qb-pill.support,.qabas-comparison-wrong,.feedback.bad,.qprint-state-line.wrong,.assessment-open-state.wrong) {
+    background:var(--q-night-wrong-bg); color:var(--q-night-wrong); border-color:var(--q-night-wrong);
+  }
+  :root[data-theme="dark"] :is(.qb-pill.reinforce,.qprint-state-line.partial,.assessment-open-state.partial) {
+    background:var(--q-night-warning-bg); color:var(--q-night-gold); border-color:var(--q-night-gold);
+  }
+  :root[data-theme="dark"] :is(.assessment-origin,.qview-origin,.qb-pill.neutral,.qb-pill.thin,.worksheet-banner,.worksheet-meta,
+    .reasoning-strip,.pathnav,.vision-moto,.result-row,.report-row) {
+    background:var(--q-night-raised); color:var(--q-night-ink); border-color:var(--q-night-border);
+  }
+  :root[data-theme="dark"] :is(th,td,.qvisual table th, .qvisual table td) {
+    color:var(--q-night-ink); border-color:var(--q-night-input-border);
+  }
+  :root[data-theme="dark"] :is(th,.qvisual table th) { background:var(--q-night-raised) }
+
+  /* Educational artwork retains its authored palette inside a neutral viewing surface. */
+  :root[data-theme="dark"] :is(.qvisual-scroll > svg,.qvisual-scroll > figure:has(svg,img),
+    .qvisual-scroll > .qvisual-book-sales,.qmd-chart,.qview-source-frame,
+    #visual:not(:has(.qvisual)),.math4-visual:not(:has(input,select,textarea)),.science4-diagram,
+    .qb-choice-value:has(img,svg),.qabas-lab-visual,.qb-lab-visual) {
+    color-scheme:light; color:var(--q-night-paper-ink); background:var(--q-night-paper);
+    border-radius:.35rem;
+  }
+  :root[data-theme="dark"] :is(.qvisual-book-sales,.qmd-chart) :is(th,td) {
+    color:var(--q-night-paper-ink); border-color:#819f96;
+  }
+  :root[data-theme="dark"] .qvisual-book-sales th { background:#e8f3ee }
+  :root[data-theme="dark"] #qbLabResult .qb-state strong { color:var(--q-night-paper-ink) }
+  :root[data-theme="dark"] :is(.qabas-float-action,.qabas-float-action:hover) {
+    color:var(--q-night-ink); border-color:var(--q-night-gold);
+  }
+  :root[data-theme="dark"] .qabas-float-icon { color:var(--q-night-green) }
+
+  :root[data-theme="dark"] :is(.official .official-block span,.assessment-advanced-filters summary,.assessment-source-links a) {
+    color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] :is(.interior-brand-copy p,.vision-intro .vision-eyebrow,.vision-grade-copy span) {
+    color:var(--q-night-gold);
+  }
+  :root[data-theme="dark"] :is(.interior-brand-copy small,.home-card p,#homeView .card p,.brandcopy small,
+    .qprint-header p,.qprint-brand small,.qprint-footer,.result-sub,.qb-journey-summary p) {
+    color:var(--q-night-muted);
+  }
+  :root[data-theme="dark"] body :is(.qb-page,.qmd,.qb-teacher,.qb-settings,.qprint-brand strong,.worksheet-title) {
+    color:var(--q-night-ink);
+  }
+  :root[data-theme="dark"] body .interior-compact-nav button[aria-current="page"] :is(.compact-nav-label,.compact-nav-icon) {
+    color:var(--q-night-title);
+  }
+  :root[data-theme="dark"] body .detail :is(.btn.primary,.resource-link) {
+    background:#235248; color:var(--q-night-title); border-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] body .detail :is(.btn.primary,.resource-link):hover { background:#2e5d52 }
+  :root[data-theme="dark"] body:not(.entry-mode) .detail .btn.assessment-action[data-assessment-mode="simulation"],
+  :root[data-theme="dark"] body .detail .qb-toolbar .btn.primary,
+  :root[data-theme="dark"] body:not(.entry-mode) .detail .qb-journey-actions > .btn:first-child {
+    background:#235248; color:var(--q-night-title); border-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] body:not(.entry-mode) .detail .btn.assessment-action[data-assessment-mode="simulation"]:hover:not(:disabled),
+  :root[data-theme="dark"] body:not(.entry-mode) .detail .qb-journey-actions > .btn:first-child:hover {
+    background:#2e5d52; border-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] .assessment-part legend { color:var(--q-night-title) }
+  :root[data-theme="dark"] .assessment-part legend b { background:var(--q-night-raised); color:var(--q-night-green) }
+  :root[data-theme="dark"][data-qabas-standalone="game"] :is(#menu,#result,.hud,.goal,.game-mode,.answer,.guide section) {
+    background:var(--q-night-panel); color:var(--q-night-ink); border-color:var(--q-night-border);
+  }
+  :root[data-theme="dark"][data-qabas-standalone] body :is(.secondary,.island,.nav button,.dialog .btn,.empty) {
+    background:var(--q-night-raised); color:var(--q-night-ink); border-color:var(--q-night-input-border);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] :is(#all,.island strong,.stat b,.qhead h2,.stage-heading h2,.guide b,.fields label) {
+    color:var(--q-night-title);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .island {
+    background:var(--q-night-raised) !important; border-color:var(--q-night-input-border) !important;
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .island.done {
+    background:var(--q-night-warning-bg) !important; border-top-color:var(--q-night-gold) !important;
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .island:hover {
+    background:#2e505e !important; border-top-color:var(--q-night-green) !important;
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] :is(.hero p,.qabas-note,.qfooter .qteacher,.island small,.stage-place) {
+    color:var(--q-night-muted);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] :is(#menu .stage-no,#menu .stage-place) {
+    color:var(--q-night-green) !important;
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .stage-heading h2 {
+    color:var(--q-night-title) !important;
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .hero {
+    background:var(--q-night-field); border-color:var(--q-night-border);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #menu .intro-credit {
+    color:var(--q-night-green);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] :is(button#sound.secondary,button#home.secondary,button#resume.secondary,#play .qteacher,#play #stage,#play .qsteps) {
+    color:var(--q-night-muted);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="game"] #play .question {
+    background:var(--q-night-field); color:var(--q-night-ink);
+  }
+  :root[data-theme="dark"][data-qabas-standalone="utility"] .nav > button {
+    color:var(--q-night-ink);
+  }
+  :root[data-theme="dark"] body.qb-contrast #detailView {
+    --q-night-border:var(--q-night-input-border); --q-night-muted:var(--q-night-ink);
+    color:var(--q-night-ink);
+  }
+  :root[data-theme="dark"] body.qb-contrast #detailView :is(.learning-box,.qabas-game-card,.qb-skill) {
+    background:var(--q-night-panel); color:var(--q-night-ink); border-color:var(--q-night-input-border);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-theme-mode] body:not(.qb-motion) .qabas-theme-control { transition:width .16s ease }
+    html[data-theme-mode] body:not(.qb-motion) :is(.qabas-theme-control button,.qabas-theme-tip) {
+      transition-property:background-color,border-color,color,opacity;
+      transition-duration:.16s;
+    }
+  }
+}
+
+@media print {
+  html { color-scheme:light }
+  .qabas-theme-control { display:none !important }
+}
