@@ -1,4 +1,4 @@
-const version='2026-12-02-adaptive-roles';
+const version='2026-12-02-role-icons-adaptive-roles';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=roles','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
