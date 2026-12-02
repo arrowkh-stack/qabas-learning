@@ -10345,7 +10345,8 @@ function math4BrowseSubmit() {
 
 function math4SetChallengeAnswer() {
   const value = math4Entered(document.getElementById('challengeBody'));
-  challengeState.answers[challengeState.i] = value;
+  if (challengeState.recovering && challengeState.mode==='daily') challengeState.recoveryAnswer = value;
+  else challengeState.answers[challengeState.i] = value;
   document.getElementById('nextChallenge').disabled = !value;
   qbSaveDraft(challengeState);
 }
@@ -10701,7 +10702,7 @@ function science8PracticeRound(mode) {
   const pool=qbCatalog('timss8science').filter(q=>q.options);
   const selected=qbBalance(pool,mode==='games'?3:10);
   return selected.map(q=>({...math4ShuffleChoices(q),
-    equivalent:math4ShuffleChoices(qbEquivalentPool('timss8science',q).find(item=>item.options) || q),
+    equivalent:qbTrainingEquivalent('timss8science',q),
     hint:q.hint || 'حدّد المفهوم الذي يقيسه السؤال، ثم قارن البدائل بالمعطيات.',
   }));
 }
@@ -10843,12 +10844,8 @@ function math8Form(written) {
 function math8PracticeRound(mode) {
   const pool=qbCatalog('timss8math').filter(q=>q.options);
   return qbBalance(pool,mode==='games'?3:10).map(q=>({...math4ShuffleChoices(q),
-    equivalent:math8EquivalentChoice(q),
+    equivalent:qbTrainingEquivalent('timss8math',q),
   }));
-}
-function math8EquivalentChoice(q) {
-  const item=qbEquivalentPool('timss8math',q).find(other=>other.options);
-  return item?math4ShuffleChoices(item):null;
 }
 function math8GameHint(button) {
   const q=challengeState.questions[challengeState.i];
@@ -10945,6 +10942,26 @@ function qbSkill(q) {
 function qbEquivalentPool(path,q) {
   return qbCatalog(path).filter(item=>qbSkill(item)===qbSkill(q) && item.id!==q.id
     && item.prompt!==q.prompt);
+}
+function qbTrainingEquivalent(path,q,allowNumber=false) {
+  const skill=math4SearchText(q.skill);
+  const prompt=item=>math4SearchText(QabasQuestionInstructions.cleanPrompt(assessmentDisplayPrompt(item)));
+  const originalPrompt=prompt(q), originalKey=practiceQuestionKey(q);
+  const candidates=qbCatalog(path).filter(item=>{
+    if (item.id===q.id) return false;
+    const sameSkill=q.primarySkillId && item.primarySkillId
+      ? item.primarySkillId===q.primarySkillId
+      : Boolean(skill) && math4SearchText(item.skill)===skill;
+    if (!sameSkill || assessmentCompound(item)) return false;
+    const supported=item.answerRule
+      ? allowNumber && !item.selection && ['number','g8-equivalent'].includes(item.answerRule[0])
+      : Number.isInteger(item.answer) && item.answer>=0 && item.answer<item.options?.length;
+    return supported && prompt(item)!==originalPrompt && practiceQuestionKey(item)!==originalKey;
+  });
+  const item=candidates.find(other=>other.lessonId===q.lessonId && !other.answerRule)
+    || candidates.find(other=>other.lessonId===q.lessonId)
+    || candidates.find(other=>!other.answerRule) || candidates[0];
+  return item?math4ShuffleChoices(item):null;
 }
 function qbBalance(pool,count) {
   const remaining=shuffled(pool), selected=[], families=new Set(), skills=new Map(), domains=new Map();
@@ -13065,8 +13082,10 @@ function dailyQuestions(id) {
     const day=qbSchoolDays(new Date(),1)[0], pool=qbCatalog(id).filter(q=>q.options);
     if (!pool.length) return [];
     const q=pool[(day-Math.floor((day+4)/7)*2)%pool.length];
-    const equivalent=id==='timss8math'?math8EquivalentChoice(q):qbEquivalentPool(id,q).find(item=>item.options) || q;
-    return [{...q,equivalent,hint:id==='timss8math'?undefined:q.hint || 'حدّد المعطيات والمطلوب، ثم ارجع إلى الرسم أو المعطيات.'}];
+    const hint='حدّد المعطيات والمطلوب، ثم ارجع إلى الرسم أو المعطيات.';
+    const equivalent=qbTrainingEquivalent(id,q,true);
+    return [{...q,equivalent:equivalent && {...equivalent,hint:equivalent.hint || hint},
+      hint:id==='timss8math'?undefined:q.hint || hint}];
   }
   const date = new Intl.DateTimeFormat('en-GB', {year:'numeric', month:'numeric', day:'numeric', timeZone:'Asia/Bahrain'})
     .formatToParts(new Date());
@@ -16512,9 +16531,22 @@ function advanceChallenge(skip = false) {
   if (st.finished || !q || (!skip && document.getElementById('nextChallenge').disabled)) return;
   if (q.equivalent && st.mode !== 'simulation' && st.mode !== 'games' && !st.recovering && st.answers[st.i] !== q.answer) {
     st.recovering = true;
+    st.recoveryAnswer = undefined;
     st.wrong = 0;
     st.solved = false;
     drawChallenge(true);
+    return;
+  }
+  if (st.mode==='daily' && st.recovering && q.equivalent.answerRule && !st.solved) {
+    const recovery=q.equivalent;
+    const correct=math4Correct(recovery,st.recoveryAnswer);
+    const body=document.getElementById('challengeBody');
+    st.solved=true;
+    body.querySelector('input').disabled=true;
+    body.querySelector('#challengeFeedback').textContent=(correct?'أحسنت! ':'راجع طريقة الحل. ')+(recovery.explanation || '');
+    const next=body.querySelector('#nextChallenge');
+    next.classList.remove('qabas-confirm-answer');
+    next.textContent='عرض النتيجة';
     return;
   }
   if (st.mode==='simulation' && st.i===st.questions.length-1 && !confirm('إنهاء الاختبار الإلكتروني وتسليم الإجابات؟')) return;
