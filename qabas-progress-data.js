@@ -393,7 +393,7 @@
   function transaction(changes,undo) {
     recover();
     if (!changes.length) return;
-    if (!validChanges(changes)||changes.some(row=>localStorage.getItem(row.key)!==row.before)) throw failure('changed');
+    if (!validChanges(changes)||changes.some(row=>!QabasPrivacyData.canWrite(row.key)||localStorage.getItem(row.key)!==row.before)) throw failure('changed');
     try { localStorage.setItem(journalKey,JSON.stringify({changes,undo})); }
     catch { throw failure('quota'); }
     const written=[];
@@ -415,7 +415,9 @@
   }
   const exclusive=fn=>navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',fn):Promise.resolve().then(fn);
   function restore(data) {
+    const privacyStamp=QabasPrivacyData.stamp();
     return exclusive(()=>{
+      if(QabasPrivacyData.stamp()!==privacyStamp) throw failure('changed');
       recover();
       const {changes,counts}=changesFor(data);
       transaction(changes,true);
@@ -433,7 +435,7 @@
   function attachGame(id,profile,questions,onChange) {
     exclusive(recover).catch(()=>{});
     const identifier=()=>profile();
-    const select=()=>{ const key=identifier(); if (profileKey(key,id)) localStorage.setItem(activeKey(id),key); };
+    const select=()=>{ const key=identifier(); if (profileKey(key,id)&&QabasPrivacyData.canWrite(activeKey(id))) localStorage.setItem(activeKey(id),key); };
     const menu=document.getElementById('menu'), resumeButton=document.getElementById('resume');
     if (!menu||!resumeButton) return;
     menu.addEventListener('click',event=>{
@@ -446,6 +448,7 @@
     button.type='button'; button.className='secondary'; button.textContent='استخدام التقدّم المنقول';
     const status=document.createElement('span');status.setAttribute('role','status');
     resumeButton.after(button,status);
+    QabasPrivacyData.onReset(scope=>{if(scope==='all'){button.hidden=true;status.textContent='';}});
     button.addEventListener('click',async()=>{
       const key=identifier();
       if (!profileKey(key,id)) { status.textContent='أدخل الاسم والشعبة للملف الذي تريد دمج تقدّم اللعبة فيه.';return; }

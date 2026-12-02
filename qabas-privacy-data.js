@@ -1,0 +1,54 @@
+(() => {
+  const attempts='qabas-learning-attempts-v1';
+  const rollback=new Set(['qabas-transfer-journal-v1','qabas-transfer-undo-v1']);
+  const personal=new Set([attempts,'qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log',
+    'qabas-next-v1-lesson-resume','qabas-next-v1-last-subject','qabas-next-v1-science8-last-forms']);
+  const personalKeys=/^(?:qabas-next-v1-(?:draft-|math8-form-)|qabas-learning-last-form-v1-|pearls-v1:|bahrain-drive-v1:|qabas-transfer-(?:game-v1-|game-used-v1-|active-profile-))/;
+  const resetKey='qabas-privacy-reset-v1';
+  const matches=(key,scope)=>rollback.has(key)||key===attempts||
+    (scope==='all'&&(personal.has(key)||personalKeys.test(key)));
+  function revision() {
+    const raw=localStorage.getItem(resetKey);
+    let stored;
+    try { stored=JSON.parse(raw)||{}; } catch { stored={}; }
+    return {all:Number(stored.all)||0,attempts:Number(stored.attempts)||0};
+  }
+  let known;
+  try { known=revision(); } catch { known={all:0,attempts:0}; }
+  const handlers=new Set();
+  const exclusive=task=>navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',task):Promise.resolve().then(task);
+  function notify(current) {
+    const scope=current.all!==known.all?'all':current.attempts!==known.attempts?'attempts':'';
+    known=current;
+    if(scope) for(const handler of handlers) handler(scope);
+  }
+  addEventListener('storage',event=>{
+    if(event.key===resetKey&&event.storageArea===localStorage)
+      return exclusive(()=>notify(revision())).catch(()=>{});
+  });
+  function canWrite(key) {
+    if(!matches(key,'all')) return true;
+    const now=revision();
+    return known.all===now.all&&(!matches(key,'attempts')||known.attempts===now.attempts);
+  }
+  const stamp=()=>JSON.stringify(revision());
+  function clear(scope) {
+    if(!['attempts','all'].includes(scope)) return Promise.reject(new Error('scope'));
+    const erase=()=>{
+      const keys=Array.from({length:localStorage.length},(_,index)=>localStorage.key(index))
+        .filter(key=>key!==null&&matches(key,scope));
+      const current=revision();
+      const marker={...current,[scope]:current[scope]+1};
+      localStorage.setItem(resetKey,JSON.stringify(marker));
+      // Clear recovery copies first so that a later open cannot restore removed answers.
+      try {
+        for(const key of [...keys.filter(key=>rollback.has(key)),...keys.filter(key=>!rollback.has(key))])
+          localStorage.removeItem(key);
+        if(keys.some(key=>localStorage.getItem(key)!==null)) throw new Error('storage');
+      } finally { known=marker; }
+      return keys.length;
+    };
+    return exclusive(erase);
+  }
+  globalThis.QabasPrivacyData=Object.freeze({canWrite,clear,stamp,onReset:handler=>handlers.add(handler)});
+})();

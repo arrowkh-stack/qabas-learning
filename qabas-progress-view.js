@@ -231,13 +231,19 @@
       case 'home': dialog.close();goHome();break;
     }
   }
-  function connect() {
+  function connect(openGuide=false) {
     section=document.querySelector('.qp-transfer');
     if (!section) return;
     section.addEventListener('click',handle);
     const file=section.querySelector('[data-qp-file]');
     file.addEventListener('change',()=>{const item=file.files[0];file.value='';preview(item);});
     refresh();
+    if(openGuide) buttonOf('guide').click();
   }
-  globalThis.QabasProgressView=Object.freeze({markup,connect});
+  function reset() {
+    pending=null;
+    if(dialog?.open) dialog.close();
+    if(section?.isConnected) refresh();
+  }
+  globalThis.QabasProgressView=Object.freeze({markup,connect,reset});
 })();

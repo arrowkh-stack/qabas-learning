@@ -1,6 +1,6 @@
 (() => {
   const root=new URL('.',document.currentScript.src);
-  const config=Object.freeze({recipient:'900307846@moe.bh',chat:'https://teams.microsoft.com/l/chat/0/0',release:'2026-12-02-teams-report'});
+  const config=Object.freeze({recipient:'900307846@moe.bh',chat:'https://teams.microsoft.com/l/chat/0/0',release:'2026-12-02-learner-privacy'});
   const types=new Map([
     ['answer','خطأ في السؤال أو الإجابة الصحيحة'],['content','خطأ في المحتوى العلمي أو الرياضي'],
     ['grading','مشكلة في التصحيح الإلكتروني'],['feedback','مشكلة في الشرح أو التغذية الراجعة'],
@@ -58,7 +58,7 @@
   }
   function message(report,withPdf=false) {
     const head=['بلاغ من منصة قَبَس','نوع المشكلة: '+report.type];
-    const entries=withPdf?report.details.filter(([label])=>['القسم','معرّف السؤال','معرّف النشاط'].includes(label)):report.details;
+    const entries=report.details.filter(([label])=>['القسم','المادة','معرّف السؤال','معرّف النشاط'].includes(label));
     const description=withPdf?QabasStudyName.clip(report.description,240):report.description;
     return QabasStudyName.isolated([...head,...entries.map(([label,value])=>label+': '+value),'وصف المشكلة:',description,
       !withPdf&&report.proposal?'التصحيح أو الحل المقترح: '+report.proposal:'',
@@ -225,7 +225,8 @@
       <p>بملاحظاتك نطوّر قَبَس ونرتقي بتجربة التعلّم.</p>
       <form><fieldset>
         <label>نوع المشكلة<select name="type" required></select></label>
-        <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟"></textarea></label>
+        <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟" aria-describedby="qr-private-note"></textarea></label>
+        <small id="qr-private-note">صف المشكلة دون أسماء أو نتائج شخصية.</small>
         <details><summary>التصحيح أو الحل المقترح <small>(اختياري)</small></summary>
           <textarea name="proposal" aria-label="التصحيح أو الحل المقترح" rows="2" maxlength="1200"></textarea></details>
         <fieldset class="qr-method"><legend>طريقة الإبلاغ</legend>
