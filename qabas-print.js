@@ -1,7 +1,7 @@
 /* QABAS Print Design System. Document content remains local. */
 (() => {
   const base = new URL('.', document.currentScript.src);
-  const credit = 'المعهد الديني الجعفري | إعداد قسم الرياضيات';
+  const credit = 'المعهد الديني الجعفري | إعداد معلم مادة الرياضيات: أ. خليل إبراهيم إسماعيل';
   const institution = 'وزارة التربية والتعليم | المنطقة التعليمية الرابعة | المعهد الديني الجعفري';
   const fonts = {body:'IBM Plex Sans Arabic', heading:'Noto Kufi Arabic'};
   const palette = {
