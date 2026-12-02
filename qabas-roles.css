@@ -68,6 +68,8 @@ body:has(#challengeBody[data-floating-activity]) .role-switch { display: none; }
   block-size: clamp(2.65rem, 8.2cqi, 4rem);
   font-size: clamp(1.55rem, 4.5cqi, 2.25rem);
 }
+.role-card .role-artwork { display: block; inline-size: 87%; block-size: 87%; object-fit: contain; }
+.role-dialog-header .role-artwork { inline-size: 2em; block-size: 2em; vertical-align: middle; margin-inline-end: .2em; }
 #homeView .home-card h2,
 .role-dialog .role-card-title {
   margin: 4px 0;

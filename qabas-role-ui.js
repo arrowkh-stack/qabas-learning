@@ -1,6 +1,9 @@
 (() => {
   const R=QabasRoles;
   const role=R.roles[R.role];
+  const iconDirectory=new URL('./icons/',document.currentScript.src);
+  const roleArtwork=file=>'<img class="role-artwork" src="'+new URL(file,iconDirectory).href+
+    '" width="96" height="96" alt="" aria-hidden="true">';
   let dialog;
   let maySwitch=()=>true;
   const close=()=>dialog?.close();
@@ -33,7 +36,7 @@
     const page=show('لكلٍّ منا دور في صناعة مستقبل البحرين',
       '<p>بعلمنا وطموحنا وتعاوننا، نرتقي بوطننا ونصنع التميز.</p><h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
       '<div class="role-grid">'+Object.entries(R.roles).map(([id,data])=>
-        card(data.icon,data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
+        card(roleArtwork(data.icon),data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
       '<p class="role-motto">ثلاثة أدوار • طموح واحد • وطن يستحق التميز</p>'+
       '<p>يخصّص الدور واجهة المنصة على هذا الجهاز.</p><p role="status"></p>',!first);
     page.addEventListener('click',event=>{
@@ -53,7 +56,7 @@
     if(next==='map') map(); else close();
   }
   function welcome() {
-    show(role.icon+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
+    show(roleArtwork(role.icon)+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
       '</p><section class="role-explore"><h3>🧭 اكتشف مسارك في قَبَس</h3>'+
       '<p>تعرّف على الأدوات والإمكانات التي أُعدّت خصيصًا لك، واكتشف كيف تستفيد منها في رحلتك نحو التميز.</p>'+
       '<div class="role-actions"><button class="btn primary" type="button" data-role-welcome="map">استكشف خارطة المنصة</button>'+

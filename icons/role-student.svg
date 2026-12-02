@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bag" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4ca694"/><stop offset=".62" stop-color="#23796e"/><stop offset="1" stop-color="#19515b"/>
+    </linearGradient>
+    <linearGradient id="pocket" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0c0"/><stop offset="1" stop-color="#d7a453"/>
+    </linearGradient>
+    <linearGradient id="book" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a85553"/><stop offset="1" stop-color="#723b46"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="49" cy="85" rx="36" ry="5" fill="#153d50" opacity=".12"/>
+  <g transform="rotate(14 66 45)">
+    <rect x="57" y="18" width="24" height="55" rx="4" fill="#6b3947"/>
+    <rect x="58" y="17" width="23" height="52" rx="3" fill="#fff4da"/>
+    <path d="M56 16h23a3 3 0 0 1 3 3v43H56z" fill="url(#book)"/>
+    <path d="M72 24h5m-5 4h5" stroke="#f0c571" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+  <path d="M34 26v-5a9 9 0 0 1 18 0v5" fill="none" stroke="#164c55" stroke-width="5"/>
+  <path d="M35 22a8 8 0 0 1 15-2" fill="none" stroke="#7ac3ad" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M23 42c-7 0-11 8-11 17v13c0 5 4 8 9 8h9V41z" fill="#315966"/>
+  <path d="M19 75V48a25 25 0 0 1 50 0v27a9 9 0 0 1-9 9H28a9 9 0 0 1-9-9" fill="url(#bag)" stroke="#174553" stroke-width="1.7"/>
+  <path d="M25 45a19 19 0 0 1 37 0" fill="none" stroke="#bde3d4" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 46a12 12 0 0 1 23 0" fill="none" stroke="#145760" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+  <path d="M28 64a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v10a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z" fill="url(#pocket)" stroke="#ad763d" stroke-width="1.25"/>
+  <path d="M32 64h24m-4 0v4" fill="none" stroke="#8b683e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M33 60h19" stroke="#fff7db" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M68 77 79 49l5-3 1 6-11 28z" fill="#efba62" stroke="#7e5a39" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m79 49 5-3 1 6z" fill="#f7e3bd"/>
+  <path d="m82 47 2-1 .3 2.4z" fill="#254853"/>
+</svg>
