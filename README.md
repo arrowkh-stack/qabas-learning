@@ -25,6 +25,22 @@ python -m http.server 8000
 
 للرجوع عن إصدار منشور، افحص أثر الاستعادة في التخزين المحلي ثم أنشئ التزامًا عكسيًا باستخدام `git revert`، واختبره قبل رفعه. عند تغيير الملفات المخزّنة مؤقتًا، حدّث إصدار ذاكرة `service-worker.js` وتحقّق من انتقال التطبيق إلى الإصدار الصحيح على عنوان النشر نفسه.
 
+## دليل تثبيت تطبيق قَبَس
+
+يُفتح الدليل من «تثبيت تطبيق قَبَس» في الصفحة الرئيسية أو إعدادات القراءة. تعرض البطاقات خطوات Safari على iPhone وiPad، وChrome على Android، وChrome أو Edge على Windows، وSafari على Mac. الرسوم التوضيحية جزء من `qabas-install.js` و`qabas-install.css` وتُحمّل محليًا، بما فيها أيقونة قَبَس. يتطلب التثبيت استخدام عنوان موثوق عبر HTTPS أو معاينة عبر localhost.
+
+يظهر «تثبيت الآن» عندما يمنح المتصفح الصفحة حدث `beforeinstallprompt`. يؤكد الدليل التثبيت عندما يصل حدث `appinstalled` من المتصفح. تعرّف الجهاز تقريبي ويُحسب داخل الصفحة، وتظل بطاقات الأجهزة الأخرى متاحة. يمكن لأي مستخدم فتح إرشادات Teams وWhatsApp ونسخ رابط المنصة إلى متصفح خارجي.
+
+مراجع مسارات النظام الرسمية. [Safari على iPhone](https://support.apple.com/en-az/guide/iphone/iphea86e5236/26/ios/26) · [Safari على iPad](https://support.apple.com/en-ie/guide/ipad/ipadc602b75b/26/ipados/26) · [Safari على Mac](https://support.apple.com/en-ca/104996) · [Chrome على Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid) · [Chrome على الحاسوب](https://support.google.com/chrome/answer/9658361) · [Microsoft Edge](https://support.microsoft.com/en-US/edge/install-manage-or-uninstall-apps-in-microsoft-edge)
+
+| بيئة الاختبار | ما جرى التحقق منه |
+| --- | --- |
+| Windows مع Google Chrome 159.0.8154.34 | مرّ اختبار قابلية التثبيت في المتصفح. أرسل Chrome إشارة التثبيت الأصلية واستدعى الزر مطالبة المتصفح. عمل الدليل المصوّر دون اتصال بعد تخزينه مؤقتًا. |
+| Windows مع Microsoft Edge 158.0.4370.45 | تحققت قابلية التثبيت، واستدعاء المطالبة الأصلية، وخطوات Windows اليدوية، وفتح الدليل دون اتصال. |
+| محاكاة iPhone وiPad وAndroid وMac وTeams وWhatsApp على Chrome | اختُبرت البطاقات، والتعرّف المقترح، والخطوات والرسوم، والتنقّل وإرشاد فتح الرابط في متصفح آخر. اختُبرت حالتا قبول مطالبة التثبيت وإلغائها بأحداث اختبارية. |
+
+توقّف اختبار Windows عند استدعاء مطالبة المتصفح؛ تأكيد التثبيت من نافذة النظام والفتح من أيقونة جهاز فعلي ظلّا خارج الاختبار. اختُبرت مسارات Apple وAndroid وMac بالمحاكاة ولم تُختبر قوائم أنظمتها على أجهزة فعلية.
+
 
 
 ## قاعدة كتابة الأعداد
