@@ -263,6 +263,7 @@ bdi,[lang=en]{font-family:var(--font-latin);unicode-bidi:isolate}
 .official .official-inner .global-timss:hover { transform: scale(1.05); }
 .entry-mode { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
 .entry-mode > .qabas-site-footer { display: none; }
+.entry-home > .qr-page-trigger { padding-block-end: 1rem; }
 .entry-layout { padding-block: 16px; }
 .entry-center { height: auto; }
 .entry-tab { min-height: 44px; }
@@ -16773,6 +16774,15 @@ function updateInteriorNavigation(id, activity) {
 }
 
 const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science))(?:-s([12]))?~([^#]{1,2500})$/;
+function placePageReportButton() {
+  const trigger=document.querySelector('.qr-page-trigger');
+  const anchor=document.body.classList.contains('entry-mode')
+    ? document.querySelector('#homeView > .entry-credits')
+    : document.querySelector('body > .qabas-site-footer');
+  if (anchor && trigger && anchor.previousElementSibling!==trigger) anchor.before(trigger);
+}
+document.addEventListener('DOMContentLoaded',placePageReportButton,{once:true});
+
 function route() {
   const quickNavigation=document.querySelector('qabas-floating-navigation');
   if(quickNavigation && quickNavigation.parentElement!==document.body) document.body.prepend(quickNavigation);
@@ -16793,6 +16803,7 @@ function route() {
   const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
+  placePageReportButton();
   document.body.classList.toggle('qprivacy-route',id==='privacy'||Boolean(privacyMode));
   const scope=scopedActivity?assessmentScopeForRoute():null;
   const emptyScope=scope && !assessmentScopedPool(scope,activity[1]).length;
