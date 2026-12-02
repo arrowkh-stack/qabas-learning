@@ -246,8 +246,8 @@
         <label>معاينة نص البلاغ<textarea data-qr-message readonly rows="5"></textarea></label>
         ${formButton('copy','نسخ البلاغ')}
       </div>
-      <div data-qr-download hidden><button class="qr-primary" data-qr-action="download" type="button">تنزيل تقرير PDF</button>
-        <button data-qr-action="print" data-qr-document type="button">طباعة أو حفظ PDF بنص قابل للتحديد</button></div>
+      <div data-qr-download hidden><div class="qdoc-grid">${QabasDocument.card('download','تنزيل PDF','data-qr-action="download"')}
+        ${QabasDocument.card('print','طباعة البلاغ','data-qr-action="print" data-qr-document')}</div></div>
       <div data-qr-ready hidden>
         <a data-qr-file-link>تنزيل الملف مجددًا</a>
         <a data-qr-file-preview target="_blank" rel="noopener noreferrer">معاينة ملف PDF</a>
@@ -282,8 +282,11 @@
       const action=event.target.closest('[data-qr-action]')?.dataset.qrAction;
       if(action==='close') dialog.close();
       if(action==='copy') copy();
-      if(action==='download') makePdf();
-      if(action==='print') QabasReportPdf.print(previewReport);
+      if(action==='download' || action==='print'){
+        const report=previewReport;
+        if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,
+          action:()=>action==='download'?makePdf():QabasReportPdf.print(report)});
+      }
       if(action==='remove') {
         selectedImage=null;query('[data-qr-image]').removeAttribute('src');query('[data-qr-image-preview]').hidden=true;invalidate();
       }

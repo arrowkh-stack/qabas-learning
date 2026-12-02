@@ -64,6 +64,7 @@
   function composedText(node) {
     if(node.nodeType===Node.TEXT_NODE) return node.textContent;
     if(node.localName==='br') return '\n';
+    if(node.classList?.contains('qabas-comparison-slot') && !node.textContent.trim()) return ' ◯ ';
     if(node.localName==='mfrac'||node.classList?.contains('math4-fraction'))
       return ltr(Array.from(node.children,composedText).join('/'));
     const text=Array.from(node.childNodes,composedText).join('');
@@ -79,7 +80,30 @@
     function read(node) {
       if (node.nodeType===Node.TEXT_NODE) {pending+=node.textContent;return;}
       const tag=node.localName;
-      if (tag==='table') {
+      if (node.classList?.contains('worksheet-meta')) {
+        flush();
+        for (const field of node.children) {
+          const label=field.firstElementChild;
+          if (label?.localName==='b') {
+            const value=composedText(field).slice(label.textContent.length).trim();
+            blocks.push({text:label.textContent+': '+value});
+          }
+        }
+      } else if (node.matches?.('.qview-response-lines[data-answer-lines]')) {
+        flush(); blocks.push({writingLines:Number(node.dataset.answerLines)});
+      } else if (node.classList?.contains('math4-paper-matching')) {
+        flush();
+        const columns=[...node.querySelectorAll('.paper-match-column')];
+        const items=columns.map(col=>[...col.querySelectorAll('li')].map(item=>composedText(item).trim()));
+        const labels=columns.map(col=>col.querySelector('.paper-match-title').textContent);
+        blocks.push({table:[labels,...Array.from({length:Math.max(...items.map(col=>col.length))},
+          (_,i)=>items.map(col=>col[i]||''))],matching:true});
+      } else if (node.classList?.contains('math4-column')) {
+        flush();
+        const rows=[...node.querySelectorAll('.math4-place-row')];
+        blocks.push(rows.length?{table:rows.map(row=>[...row.children].map(cell=>composedText(cell).trim()))}
+          :{text:[...node.children].map(composedText).join(' | ')});
+      } else if (tag==='table') {
         flush();blocks.push({table:[...node.rows].map(row=>[...row.cells].map(cell=>composedText(cell).trim()))});
       } else if (tag==='img'||tag==='svg') {
         flush();blocks.push({node});
@@ -89,13 +113,23 @@
         label.remove();
         blocks.push({letter,text:composedText(node).trim()});
         for (const image of node.querySelectorAll('img,svg')) blocks.push({node:image});
-      } else if (['h2','h3','h4','p','figure','article','section','div','ul','ol','li','figcaption'].includes(tag)) {
+      } else if (tag==='li' && node.classList.contains('worksheet-question')) {
         flush();
-        for (const child of node.childNodes) read(child);
+        const start=blocks.length;
+        readChildren(node);flush();
+        if(blocks[start]) blocks[start].questionStart=true;
+      } else if (/^h[1-6]$/.test(tag) && !node.querySelector('img,svg,table')) {
+        flush();blocks.push({text:composedText(node).trim(),bold:true});
+      } else if (['p','figure','article','section','div','ul','ol','li','figcaption','details','summary','dl','dt','dd','header','main'].includes(tag)) {
+        flush();
+        readChildren(node);
         flush();
       } else if (node.querySelector?.('img,svg,table')) {
         for (const child of node.childNodes) read(child);
       } else pending+=composedText(node);
+    }
+    function readChildren(node) {
+      for (const child of node.childNodes) read(child);
     }
     for (const node of fragment.childNodes) read(node);
     flush();
@@ -107,8 +141,21 @@
     await image.decode();
     return image;
   }
-  function blockImage(node) {
-    if(node.localName==='img') return loadImage(node.src);
+  async function blockImage(node) {
+    if(node.localName==='img') {
+      const image=await loadImage(node.src);
+      const masks=[...(node.closest('.qview-source-frame')?.querySelectorAll('.qview-image-mask') || [])];
+      if (!masks.length) return image;
+      const canvas=document.createElement('canvas');
+      canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+      const ctx=canvas.getContext('2d'), w=canvas.width/100,h=canvas.height/100;
+      ctx.drawImage(image,0,0);
+      for(const {style} of masks){
+        ctx.fillStyle=style.backgroundColor||'#fff';
+        ctx.fillRect(parseFloat(style.left)*w,parseFloat(style.top)*h,parseFloat(style.width)*w,parseFloat(style.height)*h);
+      }
+      return loadImage(canvas.toDataURL('image/png'));
+    }
     const graphic=node.cloneNode(true);
     const [, ,width,height]=(graphic.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number);
     graphic.setAttribute('width',String(Math.max(1,width||Number.parseFloat(graphic.getAttribute('width'))||320)*2));
@@ -117,13 +164,31 @@
     if (!graphic.hasAttribute('font-size')) graphic.setAttribute('font-size','14');
     return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(graphic)));
   }
+  const prepareBlocks=blocks=>Promise.all(blocks.map(async block=>block.node?{image:await blockImage(block.node)}:block));
   async function create(report) {
+    const groups=await Promise.all(sections(report).slice(1).map(async ([label,markup])=>
+      [label,await prepareBlocks(contentBlocks(cleanMarkup(markup)))]));
+    return renderPdf({heading:title,details:'الرقم المرجعي '+ltr(report.reference)+'  |  '+report.created,
+      groups,report,notes:footer});
+  }
+  async function documentPdf(source,{title:heading,subject='',student,school='',timss=true}={}) {
+    const copy=source.cloneNode(true);
+    const originals=source.querySelectorAll('textarea');
+    copy.querySelectorAll('textarea').forEach((field,index)=>{
+      if (field.closest('.qb-no-print')) return;
+      const paragraph=document.createElement('p');
+      paragraph.textContent=originals[index].value;
+      field.replaceWith(paragraph);
+    });
+    copy.querySelectorAll('button,form,input,textarea,select,dialog,nav,.qb-no-print,.qdoc-grid,.qprint-header,.qprint-footer,.qprint-credit-fallback,.detail-head,.qd-running,.qprint-legacy-title,.result-report-fallback,[hidden]').forEach(node=>node.remove());
+    const blocks=await prepareBlocks(contentBlocks(copy));
+    const details=[subject,student?.name && 'اسم الطالب: '+student.name,
+      student?.section && 'الصف والشعبة: '+student.section,school && 'اسم المدرسة: '+school].filter(Boolean).join(' | ');
+    return renderPdf({heading,details,groups:[['',blocks]],timss});
+  }
+  async function renderPdf({heading:pageTitle,details,groups,report,notes='',timss:showTimss=true}) {
     const {fonts,palette,institution,logo,timssLogo}=QabasPrint;
-    const [brand,timss]=await Promise.all([loadImage(logo),loadImage(timssLogo),QabasPrint.ready()]);
-    const groups=await Promise.all(sections(report).slice(1).map(async ([label,markup])=>{
-      const blocks=contentBlocks(cleanMarkup(markup));
-      return [label,await Promise.all(blocks.map(async block=>block.node?{image:await blockImage(block.node)}:block))];
-    }));
+    const [brand,timss]=await Promise.all([loadImage(logo),showTimss?loadImage(timssLogo):null,QabasPrint.ready()]);
     const width=1240,height=1754,margin=79,right=width-margin,body=width-margin*2,bottom=height-140;
     const pages=[];
     let ctx,y;
@@ -145,12 +210,17 @@
       pages.push(canvas);ctx=canvas.getContext('2d');
       rect(0,0,width,height,'#fff');
       imageAt(brand,right-72,margin,72,70);
-      imageAt(timss,margin,margin,110,70);
+      if (timss) imageAt(timss,margin,margin,110,70);
       text('قَبَس للتعلّم',right-92,margin,{size:27,bold:true,heading:true});
       text(institution,right-92,margin+41,{size:20,color:palette.muted});
-      text(title,right,margin+83,{size:39,bold:true,heading:true});
-      text('الرقم المرجعي '+ltr(report.reference)+'  |  '+report.created,right,margin+145,{size:22,color:palette.muted});
-      y=margin+184;
+      y=margin+83;
+      for(const part of lines(pageTitle,39,body,true)){
+        text(part,right,y,{size:39,bold:true,heading:true});y+=53;
+      }
+      for(const part of lines(details,22,body)){
+        if(part) {text(part,right,y+4,{size:22,color:palette.muted});y+=32;}
+      }
+      y+=12;
       rect(margin,y,body,2,palette.gold);y+=19;
     }
     function ensure(space) {if(y+space>bottom) page();}
@@ -173,18 +243,23 @@
       }
       return rows;
     }
-    function table(rows) {
+    function table(rows,matching=false) {
       if(!rows.length) return;
-      const columns=Math.max(...rows.map(row=>row.length)), cell=body/columns;
+      const gap=matching?140:0;
+      const columns=Math.max(...rows.map(row=>row.length)), cell=(body-gap)/columns;
       const measured=rows.map((row,index)=>row.map(value=>lines(value,22,cell-20,index===0)));
       const heights=measured.map(row=>Math.max(1,...row.map(item=>item.length))*30+14);
       function draw(index) {
         const h=heights[index];
-        rect(margin,y,body,h,'#9fbab2');
         for (let c=0;c<columns;c++) {
-          const x=right-(c+1)*cell;
+          const x=right-(c+1)*cell-c*gap;
+          rect(x,y,cell,h,'#9fbab2');
           rect(x+1,y+1,cell-2,h-2,index===0?palette.academic:'#fff');
           measured[index][c]?.forEach((value,i)=>text(value,x+cell/2,y+7+i*30,{size:22,align:'center',bold:index===0}));
+          if(matching && index && rows[index][c]){
+            ctx.beginPath();ctx.arc(c?x+cell+6:x-6,y+h/2,4,0,2*Math.PI);
+            ctx.fillStyle=palette.ink;ctx.fill();
+          }
         }
         y+=h;
       }
@@ -228,28 +303,39 @@
       y+=6;
     }
     page();
-    heading('بيانات البلاغ');
-    metadata();
+    if (report) { heading('بيانات البلاغ'); metadata(); }
     for (const [label,blocks] of groups) {
-      heading(label);
+      if (label) heading(label);
       for (const block of blocks) {
-        if(block.table) table(block.table);
+        if (block.questionStart) {
+          ensure(240);
+          rect(margin,y,body,1,'#aabcc3');
+          y+=11;
+        }
+        if(block.table) table(block.table,block.matching);
+        else if(block.writingLines) {
+          ensure(block.writingLines*30);
+          for(let i=0;i<block.writingLines;i++){
+            y+=27;rect(margin,y,body,1,palette.muted);
+          }
+          y+=8;
+        }
         else if(block.image) {
           const image=block.image;
           const maxWidth=Math.min(body,Math.max(440,image.naturalWidth*1.5));
           const h=Math.min(550,maxWidth*image.naturalHeight/image.naturalWidth);
-          if(y+h+14>bottom) {page();heading('تابع '+label);}
+          if(y+h+14>bottom) {page();if(label) heading('تابع '+label);}
           y+=imageAt(image,(width-maxWidth)/2,y,maxWidth,h,2)+14;
         } else {
           const indent=block.letter?56:0;
-          const rows=lines(block.text,26,body-indent-12);
-          ensure(Math.min(96,rows.length*38));
+          const rows=lines(block.text,26,body-indent-12,block.bold);
+          ensure(Math.min(120,(rows.length+(block.bold?1:0))*38));
           if(block.letter) {
             ctx.beginPath();ctx.arc(right-19,y+17,17,0,Math.PI*2);
             ctx.fillStyle=palette.correctBg;ctx.fill();ctx.strokeStyle=palette.correct;ctx.stroke();
             text(block.letter,right-19,y+3,{size:24,color:palette.correct,bold:true,align:'center'});
           }
-          for (const row of rows) {ensure(38);text(row,right-indent,y,{size:26});y+=38;}
+          for (const row of rows) {ensure(38);text(row,right-indent,y,{size:26,bold:block.bold});y+=38;}
         }
       }
       y+=9;
@@ -257,8 +343,8 @@
     pages.forEach((canvas,i)=>{
       ctx=canvas.getContext('2d');
       rect(margin,height-111,body,2,palette.gold);
-      text(footer,right,height-100,{size:18,color:palette.muted});
-      QabasFooter.draw(ctx,{right,top:height-70,ink:palette.muted,gold:palette.gold});
+      if (notes) text(notes,right,height-100,{size:18,color:palette.muted});
+      QabasFooter.draw(ctx,{right,top:height-(notes?70:100),ink:palette.muted,gold:palette.gold});
       text('صفحة '+digits(i+1)+' من '+digits(pages.length),margin,height-100,{size:18,color:palette.muted,align:'left'});
     });
     return QabasPrint.encodePdf(pages,width,height);
@@ -289,5 +375,5 @@
     },{once:true});
     document.body.append(frame);
   }
-  globalThis.QabasReportPdf=Object.freeze({preview,create,filename,print});
+  globalThis.QabasReportPdf=Object.freeze({preview,create,documentPdf,filename,print});
 })();

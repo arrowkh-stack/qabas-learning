@@ -36,9 +36,12 @@
   function saveField(field) {
     const key=field.dataset.qabasPdfProfile;
     if (!['name','section'].includes(key)) return;
+    saveProfile({...profile(),[key]:field.value});
+  }
+  function saveProfile(data) {
+    const current=normalize(data);
     try {
       if (globalThis.QabasPrivacyData && !QabasPrivacyData.canWrite(profileKey)) return;
-      const current=normalize({...profile(),[key]:field.value});
       inPageProfile=current;
       if (current.name || current.section) localStorage.setItem(profileKey,JSON.stringify(current));
       else localStorage.removeItem(profileKey);
@@ -123,13 +126,6 @@
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
-  function fields() {
-    return '<details class="qb-no-print qabas-pdf-profile"><summary>بيانات الطالب لملفات PDF</summary>'+
-      '<p>استخدم اسم الطالب أو اسمًا مستعارًا. تُحفظ البيانات على هذا المتصفح.</p>'+
-      '<div class="result-report-student">'+
-      '<label>اسم الطالب الثلاثي (اختياري)<input data-qabas-pdf-profile="name" maxlength="60" autocomplete="off" placeholder="محمد أحمد علي"></label>'+
-      '<label>الصف والشعبة (اختياري)<input data-qabas-pdf-profile="section" maxlength="32" autocomplete="off" placeholder="رابع ١"></label></div></details>';
-  }
   function gameKey(prefix,identity,version) {
     const exact=prefix+JSON.stringify(identity);
     try {
@@ -163,5 +159,5 @@
       if (event.key===profileKey || event.key===null) syncFields();
     });
   }
-  globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,initFields,syncFields,fields,title,pageTitle,print,download,gameKey});
+  globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});
 })();

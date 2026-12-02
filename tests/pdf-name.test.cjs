@@ -4,9 +4,16 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const read=path=>fs.readFileSync(require.resolve(path),'utf8');
 const context={TextEncoder,setTimeout,clearTimeout};
-vm.runInNewContext(read('../qabas-text.js')+read('../qabas-pdf-name.js'),context);
+vm.runInNewContext(read('../qabas-text.js')+read('../qabas-pdf-name.js')+read('../qabas-document.js'),context);
 const {filename,normalize,title,gameKey}=context.QabasPdfName;
 const date=Date.parse('2026-12-01T21:30:00Z');
+
+test('uses the short personalized export name and the full general name',()=>{
+  const metadata={type:'تقرير تشخيصي',subject:'العلوم',grade:'الصف الرابع',scope:'دورة الماء',dated:true,date};
+  const name=student=>filename(context.QabasDocument.options(metadata,student));
+  assert.equal(name({name:'متعلّم',section:'رابع 1'}),'متعلّم - رابع ١ - تقرير تشخيصي.pdf');
+  assert.equal(name({name:'',section:''}),'تقرير تشخيصي - العلوم - الصف الرابع - دورة الماء - ٢٠٢٦-١٢-٠٢.pdf');
+});
 
 test('uses the same learner prefix across worksheets, reports and games',()=>{
   const student={name:' محمد\u00a0  أحمد  علي ',section:'الصف الرابع الابتدائي / شعبة ۱'};

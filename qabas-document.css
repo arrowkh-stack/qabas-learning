@@ -1,0 +1,67 @@
+.qdoc-grid,.worksheet-actions.qdoc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,9.5rem),1fr));
+  gap: .6rem;
+  margin-block: .55rem;
+}
+.qdoc-card,.qdoc-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-block-size: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--q-gold,#c99c48);
+  border-radius: .85rem;
+  color: var(--q-ink,#153d50);
+  background: var(--interior-ivory,#fff8e7);
+  font: 600 1rem/1.35 "IBM Plex Sans Arabic",Tahoma,sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.qdoc-card svg,.qdoc-dialog svg { flex: none; inline-size: 1.2rem; block-size: 1.2rem; }
+.qdoc-card svg,.qdoc-dialog label svg,.qdoc-private svg { color: var(--q-green,#23776e); }
+.qdoc-card:focus-visible,.qdoc-dialog :focus-visible { outline: 2px solid var(--q-green,#23776e); outline-offset: 2px; }
+.qdoc-card:active,.qdoc-dialog button:active { transform: translateY(1px); }
+@media (hover:hover) { .qdoc-card:hover,.qdoc-dialog button:hover { background: var(--panel,#fff); } }
+.qdoc-dialog {
+  box-sizing: border-box;
+  inline-size: min(29rem,calc(100% - 1.4rem));
+  max-block-size: calc(100% - 1.4rem);
+  padding: clamp(.85rem,4vw,1.45rem);
+  overflow: auto;
+  margin: auto;
+  border: 1px solid var(--q-gold,#c99c48);
+  border-radius: 1.15rem;
+  background: var(--interior-paper,var(--panel,#fffdf5));
+  color: var(--q-ink,#153d50);
+  font: 400 1rem/1.45 "IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+.qdoc-dialog::backdrop { background: #102730a8; }
+.qdoc-dialog form { display: grid; gap: .65rem; padding: 0; }
+.qdoc-dialog header {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  position: static; margin: 0; padding: 0; color: inherit; background: none; border: 0; box-shadow: none;
+}
+.qdoc-dialog h2 {
+  display: flex; align-items: center; gap: .45rem; margin: 0;
+  font: 600 clamp(1rem,4vw,1.25rem)/1.5 "Noto Kufi Arabic",Tahoma,sans-serif;
+}
+.qdoc-dialog .qdoc-close { padding: .4rem; min-inline-size: 44px; background: transparent; }
+.qdoc-dialog p { margin: 0; }
+.qdoc-dialog label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .25rem .45rem; }
+.qdoc-dialog input {
+  grid-column: 1/-1; box-sizing: border-box; inline-size: 100%; min-block-size: 44px;
+  border: 1px solid var(--line,#9fbab3); border-radius: .65rem; padding: .4rem .65rem;
+  background: var(--panel,#fff); color: inherit; font: inherit;
+}
+.qdoc-private { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.qdoc-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qdoc-dialog .qdoc-primary { color: #fff; background: #17665d; border-color: #17665d; }
+@media (hover:hover) { .qdoc-dialog .qdoc-primary:hover:not(:disabled) { background: #124f47; } }
+.qdoc-dialog button:disabled { opacity: .65; cursor: wait; }
+.qdoc-status:empty { display: none; }
+@media (prefers-reduced-motion:reduce) { .qdoc-card,.qdoc-dialog button { transition: none; } }
+@media print { .qdoc-dialog,.qdoc-grid,.qdoc-card { display: none !important; } }

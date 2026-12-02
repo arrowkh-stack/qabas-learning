@@ -1668,7 +1668,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-diagnostics.js"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=footer"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-pdf-name.js"></script>
+<script src="./qabas-pdf-name.js?v=document-ui"></script>
+<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=footer"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -1687,8 +1688,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy-data.js?v=pdf-name"></script>
 <script src="./qabas-privacy.js?v=footer"></script>
 <link rel="stylesheet" href="./qabas-report.css">
-<script src="./qabas-report.js?v=footer"></script>
-<script src="./qabas-report-pdf.js?v=footer"></script>
+<script src="./qabas-report.js?v=document-ui"></script>
+<script src="./qabas-report-pdf.js?v=document-ui"></script>
 </head>
 <body class="entry-mode">
 <qabas-floating-navigation></qabas-floating-navigation>
@@ -11331,9 +11332,8 @@ function renderQbRoute(route,path,query='') {
 function qbPage(path,title,body) {
   const printable=['لوحة التعلّم','خريطة إتقاني','مختبرات قَبَس'].includes(title);
   showLearningPage('qb',`<div class="qb-page ${path.includes('8')?'qb-older':''}" data-path="${path}">${body}
-    ${printable?QabasPdfName.fields():''}
     <div class="qb-toolbar qb-no-print">${qbRouteLink('desk',path,'لوحة التعلّم')}${actionButton(path,'مسار المادة')}
-    ${printable?'<button type="button" class="btn secondary" onclick="qbPrint()">طباعة الملخص أو حفظه PDF</button>':''}</div></div>`,
+    </div>${printable?documentReportCards():''}</div>`,
   title+' • '+subjectTitle(path));
 }
 function qbJourneyCard(description,actions) {
@@ -11671,8 +11671,8 @@ function renderQbParent(path) {
     <a class="btn secondary" href="#privacy~parent">خصوصية أبنائنا</a>
     ${QabasDiagnostics.progress(path)}
     <div id="qbCertificate"></div>
-    ${QabasPdfName.fields()}
-    <div class="qb-toolbar qb-no-print"><button class="btn primary" type="button" onclick="qbPrint()">طباعة الملخص أو حفظه PDF</button>${qbRouteLink('map',path,'خريطة إتقاني')}</div>`);
+    ${documentReportCards()}
+    <div class="qb-toolbar qb-no-print">${qbRouteLink('map',path,'خريطة إتقاني')}</div>`);
 }
 function qbCertificate() {
   const path=qbCurrentPath();
@@ -11683,14 +11683,26 @@ function qbCertificate() {
     <ul>${mastered.map(s=>`<li>${qbEscape(s.label)} | ${arNum(s.n)} أدلة مستقلة</li>`).join('')}</ul>
     <p class="qb-no-print">${QabasFooter.markup()}</p></div></section>`;
 }
-async function qbPrint(source=document.querySelector('#detailView'),options={}) {
-  const heading=document.querySelector('#detailView .detail-head h2');
-  const filename=options.filename || pagePdfOptions();
-  const context=[filename.student?.name,filename.student?.section].filter(Boolean).join(' | ');
-  const sheet=QabasPrint.prepare(source,{title:heading?.textContent || 'ملخص التعلّم',context,...options,filename});
-  if (!sheet) return;
-  await QabasPrint.ready(sheet);
-  if (sheet.isConnected) QabasPdfName.print(filename);
+function documentReportCards(action="qbExport('MODE')",print='طباعة التقرير',download='تنزيل PDF') {
+  return `<div class="qdoc-grid qb-no-print">${QabasDocument.pair(print,download,action)}</div>`;
+}
+
+function qbExport(mode,source=document.querySelector('#detailView'),options={}) {
+  const metadata=options.filename || pagePdfOptions();
+  const heading=document.querySelector('#detailView .detail-head h2')?.textContent;
+  const title=options.title || heading || metadata.type;
+  QabasDocument.open(mode,{student:metadata.student,identity:options.identity??true,remember:options.remember??true,
+    async action(student) {
+      const filename=QabasDocument.options(metadata,student);
+      if (mode==='download') {
+        return QabasPdfName.download(await QabasReportPdf.documentPdf(source,{...options,title,student}),filename);
+      }
+      const context=[student?.name,student?.section].filter(Boolean).join(' | ');
+      const sheet=QabasPrint.prepare(source,{...options,title,context,filename});
+      await QabasPrint.ready(sheet);
+      if (sheet?.isConnected) QabasPdfName.print(filename);
+    }
+  });
 }
 function renderQbSettings() {
   const settings=qbRead('access',{});
@@ -12077,22 +12089,22 @@ function qbClassReport(archive,index) {
     <p>الطلبة بأدلة ${arNum(results.length)} من ${arNum(scores.length)} | حققوا النجاح ${arNum(pass)} | بلغوا حد الإتقان في الجلسة ${arNum(master)}</p>
     <p>إجابات محتسبة ${arNum(all.n)} | غياب ${arNum(all.absent)} | لم يُقوّم ${arNum(all.unassessed)}</p>
     <ul>${scores.map((s,studentIndex)=>`<li>${qbEscape(s.name)} | ${s.n?arNum(s.correct)+' من '+arNum(s.n):'لا أدلة محتسبة'} | غياب ${arNum(s.absent)} | لم يُقوّم ${arNum(s.unassessed)}
-      <button class="btn secondary qb-no-print" type="button" onclick="qbPrintClassStudent(${index},${studentIndex})">طباعة تقرير الطالب PDF</button></li>`).join('')}</ul>
+      ${documentReportCards("qbPrintClassStudent('MODE',"+index+","+studentIndex+")",'طباعة تقرير الطالب')}</li>`).join('')}</ul>
     ${needs.length?`<h4>مسودات دعم للمعلم</h4>${needs.map(({skill,score})=>`<label>${qbEscape(skill)}
       <textarea rows="4" aria-label="مسودة دعم قابلة للتعديل">خط الأساس ${arNum(score.correct)} من ${arNum(score.n)}
 تدريب موجّه على ${qbEscape(skill)} ثم تدريب مستقل.
 أعد التقويم بسؤال مكافئ في الحصة المقبلة. حد النجاح ${arNum(archive.thresholds.pass)}٪.</textarea></label>`).join('')}`:''}
-    <button class="btn secondary qb-no-print" type="button" onclick="qbPrintClass(${index})">طباعة أو حفظ تقرير الجلسة PDF</button></details>`;
+      ${documentReportCards("qbPrintClass('MODE',"+index+")",'طباعة تقرير الجلسة')}</details>`;
 }
-function qbPrintClass(index) {
+function qbPrintClass(mode,index) {
   const report=document.querySelectorAll('.qb-class-report')[index];
   if (!report) return;
   const title='تقرير جلسة التقويم الصفي';
-  return qbPrint(report,{title,subject:report.querySelector('summary').textContent,timss:false,
+  return qbExport(mode,report,{title,subject:report.querySelector('summary').textContent,timss:false,identity:false,
     filename:{type:title,scope:qbClass()?.name,dated:true}});
 }
 
-function qbPrintClassStudent(index,studentIndex) {
+function qbPrintClassStudent(mode,index,studentIndex) {
   const group=qbClass(), archive=group?.archives[index], row=archive?.students[studentIndex];
   if (!row) return;
   const title='تقرير تقويم صفي فردي';
@@ -12102,7 +12114,7 @@ function qbPrintClassStudent(index,studentIndex) {
   source.innerHTML=`<h2>${qbEscape(archive.phase)}</h2><p>${qbDate.format(archive.date)}</p>
     <p>${score.n?arNum(score.correct)+' من '+arNum(score.n):'لا أدلة محتسبة'} | غياب ${arNum(score.absent)} | لم يُقوّم ${arNum(score.unassessed)}</p>
     <ol>${row.values.map((value,i)=>`<li>${qbEscape(archive.skills[i] || 'السؤال '+arNum(i+1))} | ${qbEscape(qbTeacherStatus[value] || qbTeacherStatus.unassessed)}</li>`).join('')}</ol>`;
-  return qbPrint(source,{title,timss:false,filename:{type:title,student,scope:archive.phase,dated:true}});
+  return qbExport(mode,source,{title,timss:false,remember:false,filename:{type:title,student,scope:archive.phase,dated:true}});
 }
 
 function renderQbTeacherWorksheet() {
@@ -12611,6 +12623,7 @@ function renderTeachers() {
 function resetLearnerViews(scope) {
   if (scope==='all') {
     QabasPdfName.syncFields();
+    diagnosticSchool='';
     challengeState=null;
     qbStudy=null;
     activeSimulationRoute=null;
@@ -12627,13 +12640,30 @@ function renderPrivacy(role='student') {
   QabasPrivacy.connect(resetLearnerViews,path=>'#progress~diagnostic-'+path);
 }
 
-async function printWorksheet() {
-  const heading = document.querySelector('.worksheet-title');
-  if (!heading) return;
-  await QabasPrint.ready(heading.closest('.worksheet-page'));
-  if (!heading.isConnected) return;
-  document.body.classList.add('print-worksheet');
-  QabasPdfName.print(paperPdfOptions());
+function openWorksheetDocument(mode,key=false) {
+  const source=document.querySelector(key?'.worksheet-key':'.worksheet-page');
+  if (!source) return;
+  const metadata=paperPdfOptions(key);
+  QabasDocument.open(mode,{documentName:key?'نموذج الإجابة':'الاختبار',identity:!key,
+    async action(student) {
+      if (!source.isConnected) return;
+      const filename=QabasDocument.options(metadata,key?undefined:student);
+      if (mode==='download') {
+        const copy=source.cloneNode(true);
+        setWorksheetStudent(copy,key?undefined:student);
+        const title=key?'نموذج إجابة الاختبار الورقي':assessmentDisplay.worksheet.title;
+        return QabasPdfName.download(await QabasReportPdf.documentPdf(copy,{
+          title,subject:[metadata.subject,metadata.grade,metadata.scope].filter(Boolean).join(' | ')
+        }),filename);
+      }
+      if (key) return qbPrintWorksheetKey();
+      setWorksheetStudent(source,student);
+      await QabasPrint.ready(source);
+      if (!source.isConnected) return;
+      document.body.classList.add('print-worksheet');
+      QabasPdfName.print(filename,window,()=>setWorksheetStudent(source));
+    }
+  });
 }
 
 function pdfPathParts(path) {
@@ -12649,14 +12679,17 @@ function pdfScope(scope,semester) {
 
 function paperPdfOptions(key=false) {
   const paper=document.querySelector('.worksheet[data-path]');
-  const student=!key && paper?.querySelector('[data-pdf-individual]')?.checked?
-    QabasPdfName.normalize({name:paper.querySelector('[data-qabas-pdf-profile="name"]').value,
-      section:paper.querySelector('[data-qabas-pdf-profile="section"]').value}):undefined;
-  if (!key && paper) {
-    const identity=paper.querySelector('[data-pdf-paper-student]');
-    if (identity) identity.textContent=[student?.name,student?.section].filter(Boolean).join(' | ') || '................................................';
+  return {type:key?'نموذج إجابة':'اختبار ورقي',...pdfPathParts(paper?.dataset.path),scope:paper?.dataset.pdfScope};
+}
+
+function setWorksheetStudent(source,student) {
+  const name=source.querySelector('[data-pdf-paper-student]');
+  const section=source.querySelector('[data-pdf-paper-section]');
+  if (name) name.textContent=student?.name || '................................................';
+  if (section) {
+    section.hidden=!student?.section;
+    section.lastElementChild.textContent=student?.section || '';
   }
-  return {type:key?'نموذج إجابة':'اختبار ورقي',...pdfPathParts(paper?.dataset.path),scope:paper?.dataset.pdfScope,student};
 }
 
 function pagePdfOptions() {
@@ -13163,20 +13196,21 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
   ].filter(Boolean).join(' - '):'';
   const contentScope=teacherScope || pdfScope(scope,semester);
   showLearningPage('library', `<article data-path="${id}" data-pdf-scope="${qbEscape(contentScope)}" class="worksheet${auditedMath?' math4-worksheet':''}"${semester===2?' data-semester="2"':''} aria-label="${paperTitle} • ${subjectTitle(id)}">
-    <div class="worksheet-actions">
-      ${assessmentAction('worksheet',{onClick:'printWorksheet()',label:'طباعة الاختبار أو حفظه PDF'})}
-      ${scope?.skills?(custom?'<button type="button" class="btn secondary" onclick="qbPrintWorksheetKey()">طباعة نموذج الإجابة فقط</button>':''):scope?'<button type="button" class="btn secondary" onclick="route()">اختبار جديد</button>'
-        :custom?'<button type="button" class="btn secondary" onclick="qbPrintWorksheetKey()">طباعة نموذج الإجابة فقط</button><button type="button" class="btn secondary" onclick="document.body.classList.remove(\'print-worksheet\');renderQbTeacherWorksheet()">تعديل خيارات الاختبار</button>'
-        :`<button type="button" class="btn secondary" onclick="renderWorksheet('${id}',${semester});document.querySelector('.worksheet-title').focus()">اختبار جديد</button>`}
-      ${scope?.skills?QabasDiagnostics.link(id,scope.skills,'setup','تعديل الاختيار',{...scope,mode:'worksheet'}):scope?`<a class="btn secondary" href="#${assessmentScopeBankRoute(scope)}">تعديل الاختيار</a>`
-        :auditedMath?actionButton(math4BankRoute(semester),'العودة إلى بنك الأسئلة')
-        :id.startsWith('timss8')?actionButton(assessmentScopeBankRoute({path:id}),'العودة إلى بنك الأسئلة')
-        :semester===2?actionButton('grade4-science-bank-s2','العودة إلى بنك الأسئلة'):actionButton('library','العودة إلى زاد المعرفة')}
+    <div class="qdoc-grid qb-no-print worksheet-actions">
+      ${QabasDocument.pair('طباعة الاختبار','تنزيل PDF',"openWorksheetDocument('MODE')")}
+      ${scope?.skills || custom?'':QabasDocument.card('renew','اختبار جديد',scope?'onclick="route()"':
+        `onclick="renderWorksheet('${id}',${semester});document.querySelector('.worksheet-title').focus()"`)}
+      ${scope?.skills?QabasDocument.card('edit','تعديل الاختيار',`href="#${QabasDiagnostics.route(id,scope.skills,'setup',{...scope,mode:'worksheet'})}"`)
+        :custom?QabasDocument.card('edit','تعديل الاختيار',`onclick="document.body.classList.remove('print-worksheet');renderQbTeacherWorksheet()"`)
+        :QabasDocument.card('edit','تعديل الاختيار',`href="#${scope?assessmentScopeBankRoute(scope):
+          auditedMath?math4BankRoute(semester):id.startsWith('timss8')?assessmentScopeBankRoute({path:id}):
+          semester===2?'grade4-science-bank-s2':'library'}"`)}
     </div>
-    ${teacherPaper?'':`<div class="qb-no-print worksheet-actions"><label><input type="checkbox" data-pdf-individual> تخصيص نسخة الطالب</label>${QabasPdfName.fields()}</div>`}
+    ${custom?documentReportCards("openWorksheetDocument('MODE',true)",'طباعة نموذج الإجابة','تنزيل نموذج الإجابة PDF'):''}
     <section class="worksheet-page qprint-paper">
       <div class="worksheet-title" tabindex="-1">${studentHeader}</div>
-      <div class="worksheet-meta"><span><b>الاسم</b> <span data-pdf-paper-student>................................................</span></span><span><b>التاريخ</b> ........................</span></div>
+      <div class="worksheet-meta"><span><b>الاسم</b> <span data-pdf-paper-student>................................................</span></span>
+        <span data-pdf-paper-section hidden><b>الصف والشعبة</b> <span></span></span><span><b>التاريخ</b> ........................</span></div>
       <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i)).join('')}</ol>
       ${QabasFooter.printFallback()}
     </section>${key}</article>`,paperTitle);
@@ -16167,21 +16201,6 @@ function diagCreateSheet(report) {
 function resultReportPanel() {
   return `<section class="learning-box result-report" aria-labelledby="resultReportTitle">
     <h4 id="resultReportTitle">تقرير الأداء</h4>
-    <p id="resultReportInstructions">يمكن استخدام اسم الطالب أو اسم مستعار. تُحفظ البيانات على هذا المتصفح.</p>
-    <div class="result-report-student">
-      <label for="resultReportName"><span><span aria-hidden="true">👤</span> اسم الطالب الثلاثي (اختياري)</span>
-        <input id="resultReportName" type="text" maxlength="60" autocomplete="off" placeholder="محمد أحمد علي"
-          data-qabas-pdf-profile="name" aria-describedby="resultReportInstructions" oninput="resetResultReportField(this)">
-      </label>
-      <label for="resultReportSection"><span><span aria-hidden="true">🏫</span> الصف والشعبة (اختياري)</span>
-        <input id="resultReportSection" type="text" maxlength="32" autocomplete="off" placeholder="رابع ١"
-          data-qabas-pdf-profile="section" aria-describedby="resultReportInstructions" oninput="resetResultReportField(this)">
-      </label>
-      <label class="result-report-school" for="resultReportSchool"><span>اسم المدرسة (اختياري)</span>
-        <input id="resultReportSchool" type="text" maxlength="80" autocomplete="off" placeholder="اكتب اسم المدرسة"
-          aria-describedby="resultReportInstructions" oninput="resetResultReportField(this)">
-      </label>
-    </div>
     <fieldset class="result-report-format"><legend>تنسيق التقرير</legend>
       <label>النوع <select id="resultReportFormat"><option value="full">تشخيصي مفصّل</option><option value="brief">مختصر</option></select></label>
       <label><input id="resultReportDomains" type="checkbox" checked> تحليل المجالات</label>
@@ -16190,16 +16209,12 @@ function resultReportPanel() {
     </fieldset>
     <div class="result-report-actions">
       <button type="button" class="btn primary" onclick="copyResultReport()">نسخ التقرير</button>
-      <button type="button" class="btn secondary" onclick="downloadResultReport(this)">حفظ التقرير PDF</button>
-      <button type="button" class="btn secondary" onclick="printResultReport()">طباعة التقرير</button>
     </div>
+    ${documentReportCards("openResultDocument('MODE')")}
     <details class="result-report-personal">
       <summary>تقرير شخصي دون اسم</summary>
       <p>نزّل نسخة شخصية أو اطبعها للاحتفاظ بنتيجتك وإجاباتك.</p>
-      <div class="result-report-actions">
-        <button type="button" class="btn secondary" onclick="downloadResultReport(this,true)">حفظ نسخة شخصية PDF</button>
-        <button type="button" class="btn secondary" onclick="printResultReport(true)">طباعة نسخة شخصية</button>
-      </div>
+      ${documentReportCards("openResultDocument('MODE',true)",'طباعة نسخة دون اسم','تنزيل نسخة دون اسم PDF')}
     </details>
     <label class="result-report-fallback" hidden>نص التقرير للنسخ اليدوي
       <textarea rows="7" readonly></textarea>
@@ -16405,31 +16420,14 @@ function resultReportText(report) {
   ].join('\n'));
 }
 
-function resetResultReportField(field) {
-  const localized = arNum(field.value);
-  if (localized !== field.value) {
-    const {selectionStart,selectionEnd,selectionDirection} = field;
-    field.value = localized;
-    field.setSelectionRange(selectionStart,selectionEnd,selectionDirection);
-  }
-  field.removeAttribute('aria-invalid');
-  const panel = field.closest('.result-report');
-  const fallback = panel.querySelector('.result-report-fallback');
-  fallback.hidden = true;
-  fallback.querySelector('textarea').value = '';
-  panel.querySelector('[role="status"]').textContent = '';
-}
-
-function getResultReport(anonymous = false) {
+let diagnosticSchool='';
+function getResultReport(anonymous = false, student=QabasPdfName.profile(), school=diagnosticSchool) {
   const panel = document.querySelector('#challengeBody .result-report');
   if (!panel || !challengeState?.finished || challengeState.mode !== 'simulation') return null;
   const status = panel.querySelector('[role="status"]');
-  const student=anonymous?{}:QabasPdfName.normalize({
-    name:panel.querySelector('#resultReportName').value,section:panel.querySelector('#resultReportSection').value
-  });
+  if (anonymous) student={};
   return {
-    report:buildResultReport(challengeState,student.name,student.section,
-      anonymous?'':panel.querySelector('#resultReportSchool').value,{
+    report:buildResultReport(challengeState,student.name,student.section,anonymous?'':school,{
         variant:panel.querySelector('#resultReportFormat')?.value,
         domains:panel.querySelector('#resultReportDomains')?.checked ?? true,
         parent:panel.querySelector('#resultReportParent')?.checked ?? true,
@@ -16484,25 +16482,39 @@ function prepareResultPrint(anonymous = false) {
   return true;
 }
 
-async function printResultReport(anonymous = false, save = false) {
-  const current = getResultReport(anonymous);
-  if (!current) return;
-  clearResultPrint();
-  try {
-    await QabasPrint.ready();
-    if (!prepareResultPrint(anonymous)) return;
-    const preview=document.getElementById('resultPrintSheet');
-    if (preview.querySelector('img')) {
-      await QabasPrint.ready(preview);
-      document.getElementById('resultPrintSheet')?.remove();
-      diagCreateSheet(current.report);
+function openResultDocument(mode,anonymous=false) {
+  const state=challengeState;
+  if (!getResultReport(anonymous)) return;
+  QabasDocument.open(mode,{identity:!anonymous,school:anonymous?undefined:diagnosticSchool,
+    async action(student,school) {
+      if (state!==challengeState) return;
+      const current=getResultReport(anonymous,student,school);
+      if (!current) return;
+      if (!anonymous) diagnosticSchool=school;
+      const filename=QabasDocument.options(current.filename,anonymous?undefined:student);
+      clearResultPrint();
+      try {
+        await QabasPrint.ready();
+        let sheet=diagCreateSheet(current.report);
+        if (sheet.querySelector('img')) {
+          await QabasPrint.ready(sheet);
+          sheet.remove();
+          sheet=diagCreateSheet(current.report);
+        }
+        if (mode==='download') {
+          const pdf=await QabasReportPdf.documentPdf(sheet,{title:current.report.title,subject:current.report.subject});
+          QabasPdfName.download(pdf,filename);
+          clearResultPrint();
+        } else {
+          document.body.classList.add('print-result-report');
+          QabasPdfName.print(filename,window,clearResultPrint);
+        }
+      } catch(error) {
+        clearResultPrint();
+        throw error;
+      }
     }
-    if (save) current.status.textContent='اختر «حفظ بصيغة PDF» من نافذة الطباعة.';
-    QabasPdfName.print(current.filename,window,clearResultPrint);
-  } catch {
-    clearResultPrint();
-    current.status.textContent='تعذّر فتح نافذة الطباعة. يمكنك نسخ نص التقرير.';
-  }
+  });
 }
 
 function resultPdfOptions(state,student) {
@@ -16510,12 +16522,6 @@ function resultPdfOptions(state,student) {
     state.mode==='simulation'?'تقرير اختبار إلكتروني':state.mode==='games'?'تقرير جولة النجوم':
     state.mode==='daily'?'تقرير تحدي اليوم':'تقرير تدريبي';
   return {type,...pdfPathParts(state.id),scope:pdfScope(state.scope,state.semester),student,dated:true};
-}
-
-async function downloadResultReport(button, anonymous = false) {
-  if (button) button.disabled=true;
-  try { await printResultReport(anonymous,true); }
-  finally { if (button) button.disabled=false; }
 }
 
 function challengeQuestionPanel(q) {
@@ -16550,7 +16556,7 @@ function drawChallenge(moveFocus = false) {
     el.innerHTML = `<h3 tabindex="-1">أتممت الجولة! ✨</h3>${result}
       ${st.saveResult === false ? '<p role="status">تعذّر حفظ النتيجة في هذا المتصفح.</p>' : ''}
       ${st.mode === 'simulation' ? QabasDiagnostics.summary(analyzeDiagnostic(st),st.id) + resultReportPanel() + qbAssessmentSummary(st) :
-        QabasPdfName.fields()+'<button class="btn secondary qb-no-print" type="button" onclick="qbPrint()">طباعة تقرير الجولة أو حفظه PDF</button>'}
+        documentReportCards("qbExport('MODE')",'طباعة تقرير الجولة')}
       <details><summary>راجع الإجابات وطرق الحل</summary>${reviewAnswers(st)}</details>
       <button type="button" class="btn secondary" onclick="startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})">إعادة الجولة</button>
       ${mode.save ? actionButton('progress','رحلة تقدمي') : ''}`;
@@ -16735,7 +16741,7 @@ function renderProgress(diagnosticPath='') {
       </ul></details>${actionButton(id,'مراجعة المسار')}`;
     return learningBox(subjectTitle(id), summary);
   }).join('');
-  showLearningPage('progress', `${QabasPdfName.fields()}<button type="button" class="btn secondary qb-no-print" onclick="qbPrint()">طباعة تقرير التقدم أو حفظه PDF</button>
+  showLearningPage('progress', `${documentReportCards("qbExport('MODE')",'طباعة تقرير التقدّم')}
     <a class="btn primary qb-no-print" href="#progress-transfer">نقل تقدّمي التعليمي</a><div class="learning-grid">
     ${learningBox('نتائجي على هذا المتصفح', `<p>${policy}</p>${attempts?.length ? '' : empty}
       <a class="btn secondary qb-no-print" href="#privacy~data">إدارة البيانات ومسح السجل</a>

@@ -50,10 +50,18 @@ window.addEventListener('beforeprint',()=>{
   if (!document.body.classList.contains('qprint-active')) institutionPrintSheet();
   QabasPrint.suggestPreparedName();
 });
-document.getElementById('print').addEventListener('click',async()=>{
-  const page=institutionPrintSheet();
-  await QabasPrint.ready(page);
-  if (page?.isConnected) QabasPdfName.print(institutionPdfOptions);
-});
+function openInstitutionDocument(mode) {
+  QabasDocument.open(mode,{identity:false,async action() {
+    if (mode==='download') {
+      const source=document.getElementById('records').closest('section');
+      return QabasPdfName.download(await QabasReportPdf.documentPdf(source,{title:institutionPdfOptions.type,timss:false}),institutionPdfOptions);
+    }
+    const page=institutionPrintSheet();
+    await QabasPrint.ready(page);
+    if (page?.isConnected) QabasPdfName.print(institutionPdfOptions);
+  }});
+}
+document.getElementById('institutionDocumentActions').innerHTML=
+  QabasDocument.pair('طباعة التقرير','تنزيل PDF',"openInstitutionDocument('MODE')");
 draw();
 qabasObserveNumbers();
