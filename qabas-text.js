@@ -1,6 +1,6 @@
 const QabasStudyName = (() => {
   const name='TIMSS 2027';
-  const pattern=/\u2066?(\bTIMSS[ \t\u00a0\u202f]+[2٢۲][0٠۰][2٢۲][7٧۷](?![0-9٠-٩۰-۹]))\u2069?/gi;
+  const pattern=/\u2066?(\bTIMSS[\s\p{Bidi_Control}]+[2٢۲][0٠۰][2٢۲][7٧۷](?![0-9٠-٩۰-۹]))\u2069?/giu;
   const nonbreaking=name.replace(' ','\u00a0');
   const nodeAttributes='data-qabas-study-name lang="en" dir="ltr" style="white-space:nowrap"';
   const markup=(className='')=>'<bdi '+nodeAttributes+(className?' class="'+className+'"':'')+'>'+name+'</bdi>';
@@ -10,7 +10,24 @@ const QabasStudyName = (() => {
   function transform(value,format=part=>part,replacement=name) {
     return parts(value).map((part,index)=>index%2?replacement:format(part)).join('');
   }
-  return Object.freeze({name,markup,parts,transform,
+  function clip(value,limit,suffix='…') {
+    const segments=parts(value);
+    const normalized=segments.map((part,index)=>index%2?name:part).join('');
+    if (normalized.length<=limit) return normalized;
+    let result='';
+    for (const [index,part] of segments.entries()) {
+      const remaining=limit-result.length;
+      if (index%2) {
+        if (name.length>remaining) break;
+        result+=name;
+      } else {
+        result+=part.slice(0,remaining);
+        if (part.length>remaining) break;
+      }
+    }
+    return result.trimEnd()+suffix;
+  }
+  return Object.freeze({name,markup,parts,transform,clip,
     plain:value=>transform(value),
     html:(value,escape)=>transform(value,escape,markup()),
     nonbreaking:value=>transform(value,undefined,nonbreaking),

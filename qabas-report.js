@@ -59,13 +59,13 @@
   function message(report,withPdf=false) {
     const head=['بلاغ من منصة قَبَس','نوع المشكلة: '+report.type];
     const entries=withPdf?report.details.filter(([label])=>['القسم','معرّف السؤال','معرّف النشاط'].includes(label)):report.details;
-    return [...head,...entries.map(([label,value])=>label+': '+value),'وصف المشكلة:',
-      withPdf && report.description.length>240?report.description.slice(0,240)+'…':report.description,
+    const description=withPdf?QabasStudyName.clip(report.description,240):report.description;
+    return QabasStudyName.isolated([...head,...entries.map(([label,value])=>label+': '+value),'وصف المشكلة:',description,
       !withPdf&&report.proposal?'التصحيح أو الحل المقترح: '+report.proposal:'',
       report.link?'رابط المحتوى: '+report.link:'','الرقم المرجعي: '+report.reference,
       'تاريخ الإعداد (البحرين): '+report.created,'إصدار المنصة: '+report.release,
       report.device?'الجهاز والمتصفح: '+report.device:'',
-      withPdf?'أُنشئ تقرير PDF تفصيلي لهذا البلاغ.':''].filter(Boolean).join('\n');
+      withPdf?'أُنشئ تقرير PDF تفصيلي لهذا البلاغ.':''].filter(Boolean).join('\n'));
   }
   const query=selector=>dialog.querySelector(selector);
   const state=text=>query('[data-qr-status]').textContent=text;

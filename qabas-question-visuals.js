@@ -1,7 +1,9 @@
 /* Shared scale and presentation for visuals that carry question information. */
 (() => {
   const ink='#173e43', highlight='#17665d';
-  const digits=value=>String(value ?? '').replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[n]).replace(/(\d|[٠-٩])\.(?=[٠-٩])/g,'$1٫');
+  const digits=value=>QabasStudyName.transform(value,
+    part=>part.replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[n]).replace(/(\d|[٠-٩])\.(?=[٠-٩])/g,'$1٫'),
+    QabasStudyName.isolated(QabasStudyName.name));
   const escape=value=>String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const names={axis:'خط الأعداد','raster-axis':'خط الأعداد',dot:'التمثيل بالنقاط',table:'جدول السؤال',chart:'الرسم البياني',drawing:'شبكة الرسم',diagram:'شكل السؤال',source:'صورة السؤال من المرجع'};
 

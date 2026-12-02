@@ -59,6 +59,7 @@
     const end=document.createElement('footer');end.className='qr-document-footer';
     end.textContent=footer+' | '+credit;
     page.append(end);
+    qabasLocalizeNumbers(page);
     return page;
   }
   function composedText(node) {
@@ -131,7 +132,7 @@
     function font(size,bold,heading=false) {ctx.font=(bold?'600 ':'400 ')+size+'px "'+(heading?fonts.heading:fonts.body)+'",Tahoma,sans-serif';}
     function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right'}={}) {
       font(size,bold,heading);ctx.direction='rtl';ctx.textBaseline='top';ctx.textAlign=align;
-      ctx.fillStyle=color;ctx.fillText(value,x,top);
+      ctx.fillStyle=color;ctx.fillText(QabasStudyName.isolated(value),x,top);
     }
     function imageAt(image,x,top,w,h,upscale=1) {
       const scale=Math.min(w/image.naturalWidth,h/image.naturalHeight,upscale);
@@ -157,7 +158,7 @@
     function lines(value,size,max,bold=false) {
       font(size,bold);
       const rows=[];
-      for (const paragraph of value.split('\n')) {
+      for (const paragraph of QabasStudyName.nonbreaking(value).split('\n')) {
         let line='';
         for (const word of paragraph.split(/[^\S\u00a0]+/)) {
           const next=line?line+' '+word:word;
@@ -265,8 +266,9 @@
   }
   function filename(report) {
     const from=label=>report.details.find(([name])=>name===label)?.[1];
-    return ['بلاغ قَبَس',from('المادة'),from('الصف'),report.type,from('معرّف السؤال'),report.reference]
-      .filter(Boolean).join(' - ').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'').slice(0,180)+'.pdf';
+    const title=['بلاغ قَبَس',from('المادة'),from('الصف'),report.type,from('معرّف السؤال'),report.reference]
+      .filter(Boolean).join(' - ').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'');
+    return QabasStudyName.clip(title,180,'')+'.pdf';
   }
   function print(report) {
     if(!report) return;
