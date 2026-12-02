@@ -2,13 +2,13 @@
   const title='نقل تقدّمي التعليمي';
   const svg=(contents)=>`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${contents}</svg>`;
   const icons={
-    send:svg('<path d="M12 16V4m-4 4 4-4 4 4M5 14v6h14v-6"/>'),
-    restore:svg('<path d="M12 4v12m-4-4 4 4 4-4M5 14v6h14v-6"/>'),
+    send:QabasIcons.html('transfer')||svg('<path d="M12 16V4m-4 4 4-4 4 4M5 14v6h14v-6"/>'),
+    restore:QabasIcons.html('transfer')||svg('<path d="M12 4v12m-4-4 4 4 4-4M5 14v6h14v-6"/>'),
     help:svg('<circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.2 2c-1.2.9-1.6 1.1-1.6 2m0 3h.01"/>'),
     device:svg('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 17h2"/>'),
     computer:svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'),
-    document:svg('<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8"/>'),
-    shield:svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4"/>'),
+    document:QabasIcons.html('paper')||svg('<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8"/>'),
+    shield:QabasIcons.html('privacy')||svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4"/>'),
     close:svg('<path d="m6 6 12 12m0-12L6 18"/>')
   };
   const devices=[

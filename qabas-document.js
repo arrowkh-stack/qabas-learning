@@ -9,7 +9,8 @@
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
   };
-  const icon=key=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
+  const design={print:'print',download:'download',edit:'settings',renew:'paper',lock:'privacy',person:'student',school:'teacher-tools'};
+  const icon=key=>globalThis.QabasIcons?.html(design[key]) || '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
   function card(key,label,attrs) {
     const anchor=attrs.startsWith('href=');
     const tag=anchor?'a':'button';

@@ -11,7 +11,8 @@
     link:'<path d="M13 5h6v6m0-6-8 8m-1-7H5v13h13v-5"/>',
     chevron:'<path d="m7 10 5 5 5-5"/>'
   };
-  const icon=name=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+  const design={shield:'privacy',open:'privacy',device:'system',bulb:'mastery',report:'paper',controls:'settings',transfer:'transfer',users:'family'};
+  const icon=name=>globalThis.QabasIcons?.html(design[name]) || `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
   const link=(href,label)=>`<a class="btn secondary" href="${href}">${label}</a>`;
   const roles={student:'طالب',parent:'ولي أمر',teacher:'معلم'};
   const rules=[

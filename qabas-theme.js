@@ -2,11 +2,6 @@
   const key='qabas-appearance';
   const modes=['light','dark','system'];
   const labels={light:'الوضع النهاري',dark:'الوضع الليلي',system:'الوضع التلقائي'};
-  const icons={
-    light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',
-    dark:'<path d="M20.5 15.3A8.8 8.8 0 0 1 8.7 3.5 8.8 8.8 0 1 0 20.5 15.3Z"/>',
-    system:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'
-  };
   const device=window.matchMedia('(prefers-color-scheme: dark)');
   const root=document.documentElement;
   const themeColor=document.querySelector('meta[name="theme-color"]');
@@ -23,7 +18,7 @@
     root.dataset.theme=mode==='system'?(device.matches?'dark':'light'):mode;
     if (themeColor) themeColor.content=root.dataset.theme==='dark'?'#101f29':lightColor;
     if (!trigger) return;
-    trigger.querySelector('svg').innerHTML=icons[mode];
+    trigger.querySelector('[data-qabas-theme-art]').innerHTML=QabasIcons.html(mode);
     trigger.setAttribute('aria-label','تغيير المظهر، '+labels[mode]);
     tip.textContent=labels[mode];
     for (const [option,button] of choices) button.setAttribute('aria-pressed',String(option===mode));
@@ -52,15 +47,13 @@
       left.append(group,english);
       group.append(control,timss);
     }
-    const svg=content=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '+
-      'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+content+'</svg>';
     const hint=label=>'<span class="qabas-theme-tip" aria-hidden="true">'+label+'</span>';
-    const triggerIcon=headerCard?'<span class="qabas-float-icon" aria-hidden="true">'+svg('')+'</span>':svg('');
+    const triggerIcon='<span data-qabas-theme-art'+(headerCard?' class="qabas-float-icon"':'')+' aria-hidden="true"></span>';
     const triggerLabel=headerCard?'<span class="qabas-float-label" aria-hidden="true"></span>':'';
     control.innerHTML='<div class="qabas-theme-slot qabas-theme-trigger"><button type="button" aria-expanded="false" aria-controls="qabasThemeOptions">'+
       triggerIcon+triggerLabel+'</button>'+(headerCard?'':hint(''))+'</div><div id="qabasThemeOptions" class="qabas-theme-options" role="group" aria-label="خيارات المظهر" inert>'+
       modes.map(option=>'<div class="qabas-theme-slot"><button type="button" data-mode="'+option+'" aria-label="'+labels[option]+'">'+
-        svg(icons[option])+'</button>'+hint(labels[option])+'</div>').join('')+'</div>';
+        QabasIcons.html(option)+'</button>'+hint(labels[option])+'</div>').join('')+'</div>';
     trigger=control.querySelector('.qabas-theme-trigger button');
     if (headerCard) trigger.classList.add('qabas-float-action');
     tip=control.querySelector('.qabas-theme-trigger :is(.qabas-float-label,.qabas-theme-tip)');

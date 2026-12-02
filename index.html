@@ -8,13 +8,13 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-icons.js"></script><script src="./qabas-theme.js?v=design-system"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/qabas-192.png">
 <link rel="apple-touch-icon" href="./icons/qabas-192.png">
-<script src="./qabas-install.js"></script>
+<script src="./qabas-install.js?v=design-system"></script>
 <script src="./qabas-progress-data.js?v=role-home"></script>
-<script src="./qabas-progress-view.js?v=role-home"></script>
+<script src="./qabas-progress-view.js?v=design-system"></script>
 <style>
 :root{--bg:#f7fcff;--panel:#ffffff;--line:#d5e9f2;--line2:#e8f3f7;--text:#183b5d;--muted:#547189;--blue:#2383c0;--navy:#1f5b89;--gold:#efc861;--mint:#26a38a;--soft:#ecf8ff;--soft2:#fff8e6;--shadow:0 10px 28px rgba(29,88,131,.08);}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:"Tahoma",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
@@ -1620,10 +1620,10 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-diagnostics.js?v=roles"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=footer"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=role-home"></script><script src="./qabas-role-ui.js?v=role-home"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=role-home">
+<script src="./qabas-roles.js?v=role-home"></script><script src="./qabas-role-ui.js?v=design-system"></script>
+<link rel="stylesheet" href="./qabas-roles.css?v=design-system">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
-<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js?v=role-home"></script>
+<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js?v=design-system"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=footer"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -1634,15 +1634,15 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-view.js"></script>
 <script src="./qabas-question-instructions.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
-<script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css">
+<script src="./qabas-floating-navigation.js?v=design-system"></script>
+<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-icons.css">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
 <script src="./qabas-privacy-data.js?v=role-home"></script>
-<script src="./qabas-privacy.js?v=role-home"></script>
+<script src="./qabas-privacy.js?v=design-system"></script>
 <link rel="stylesheet" href="./qabas-report.css">
-<script src="./qabas-report.js?v=document-ui"></script>
+<script src="./qabas-report.js?v=design-system"></script>
 <script src="./qabas-report-pdf.js?v=document-ui"></script>
 </head>
 <body class="entry-mode">
@@ -1810,7 +1810,7 @@ const sections = [
 function createCard(item, type='section', onSelect) {
   const b = document.createElement(item.href ? 'a' : 'button');
   b.className = `card ${item.cls || ''}`;
-  b.innerHTML = `<span class="icon">${item.icon}</span><h3>${item.title}</h3><p>${item.subtitle || item.desc || ''}</p><span class="arrow">←</span>`;
+  b.innerHTML = `<span class="icon" aria-hidden="true">${QabasIcons.html(QabasIcons.forRoute(item.id)) || item.icon}</span><h3>${item.title}</h3><p>${item.subtitle || item.desc || ''}</p><span class="arrow">←</span>`;
   if (item.href) {
     b.href = item.href;
     b.target = '_blank';
@@ -12377,7 +12377,7 @@ const gameCard = (href, icon, title, description) => `<a class="qabas-game-card"
   <span aria-hidden="true">←</span></a>`;
 const resource = (url, label) => `<a class="resource-link secondary" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const schoolBooksUrl='https://www.edunet.bh/Econtent/Eduecontent_P';
-const lessonRowIcons={intro:'◈',exploration:'⌕',play:'♟',review:'✓',cumulative:'✓'};
+const lessonRowIcons={intro:'training',exploration:'lab',play:'games',review:'review',cumulative:'mastery'};
 let lessonPickerOutsideBound=false;
 
 function lessonRowMetadata(record={}) {
@@ -12388,7 +12388,7 @@ function lessonRowMetadata(record={}) {
 function lessonRowContent(title,record={},arrow='←') {
   const {number,page}=lessonRowMetadata(record);
   const icon=lessonRowIcons[record.kind];
-  return `${number?`<bdi class="lesson-row-number" dir="ltr">${number}</bdi>`:icon?`<span class="lesson-row-symbol" aria-hidden="true">${icon}</span>`:''}
+  return `${number?`<bdi class="lesson-row-number" dir="ltr">${number}</bdi>`:icon?`<span class="lesson-row-symbol" aria-hidden="true">${QabasIcons.html(icon)}</span>`:''}
     <strong class="lesson-row-title">${math4Safe(title)}</strong>
     ${page?`<small class="lesson-row-page">ص <bdi dir="ltr">${arNum(page)}</bdi></small>`:''}
     <span class="lesson-row-arrow" aria-hidden="true">${arrow}</span>`;
@@ -12957,7 +12957,7 @@ const assessmentLessonIcons={
 function assessmentTiles(path,pool) {
   const tiles=assessmentBankTopics(path,pool).map(lesson=>assessmentTopicTile(lesson.title,assessmentTopicIcon(path,lesson),
       `data-lesson="${math4Safe(lesson.id)}" aria-controls="science4LessonPanel" onclick="openAssessmentBankTopic(this,'${path}')"`,
-      lesson.items.length)).join('');
+      lesson.items.length,path)).join('');
   return (tiles || '<p role="status">لا توجد أسئلة تطابق الاختيار.</p>')+assessmentEnrichmentTile(assessmentEnrichmentItems(pool));
 }
 function assessmentBankTopicBody(path,pool) {
@@ -13026,11 +13026,12 @@ function openAssessmentBankTopic(button,path) {
   setAssessmentTopicExpanded(button,panel,true);
 }
 
-function assessmentTopicTile(title,icon,attributes,count) {
+function assessmentTopicTile(title,icon,attributes,count,path) {
   const venn=icon==='◉'?' assessment-icon-venn':'';
   const symbol=/^(?:[a-z][a-z()²]*|[٠-٩][٠-٩ⁿ⁶٫½×÷−]*)$/i.test(icon)?' assessment-icon-formula':'';
+  const artwork=venn||symbol ? icon : QabasIcons.html(QabasIcons.fromText(icon) || (path?.endsWith('science')?'science':'math'));
   return `<button type="button" class="card assessment-topic-tile" ${attributes} aria-expanded="false">
-    <span class="icon${venn}${symbol}" dir="ltr" aria-hidden="true">${icon}</span><strong>${title}</strong>
+    <span class="icon${venn}${symbol}" dir="ltr" aria-hidden="true">${artwork}</span><strong>${title}</strong>
     ${count?`<small>${arNum(count)} من الأسئلة</small>`:''}<span class="arrow" aria-hidden="true">↓</span></button>`;
 }
 function assessmentEnrichmentTile(items) {
@@ -13151,7 +13152,7 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
   const subject=[subjectTitle(id),semester?math4Term(semester):'',scope?assessmentScopeLabel(scope):''].filter(Boolean).join(' | ');
   const studentHeader=QabasPrint.header({title:paperTitle,subject,variant:'نسخة الطالب'});
   const canShowKey=QabasRoles.role!=='student';
-  const key=canShowKey?`<details class="learning-box worksheet-key qprint-paper"><summary>نموذج الإجابة</summary>
+  const key=canShowKey?`<details class="learning-box worksheet-key qprint-paper"><summary>${QabasIcons.html('answers')} نموذج الإجابة</summary>
       <div class="qb-key-heading">${QabasPrint.header({title:'نموذج إجابة الاختبار الورقي',subject,variant:'نسخة المعلم'})}</div>
       <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i,true)).join('')}</ol>${QabasFooter.printFallback()}</details>`:'';
   const teacherScope=teacherPaper?[

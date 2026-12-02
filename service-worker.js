@@ -1,15 +1,16 @@
-const version='2026-12-02-map-card-artwork-adaptive-roles';
+const version='2026-12-02-icon-library-adaptive-roles';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
-const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=role-home','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
-  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js?v=roles','./qabas-diagnostics.css','./qabas-print.css?v=footer','./qabas-footer.css','./qabas-footer.js','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=role-home','./qabas-role-ui.js?v=role-home','./qabas-roles.css?v=role-home','./qabas-pdf-name.js?v=role-home','./qabas-document.js?v=role-home','./qabas-document.css','./qabas-print-game.js?v=footer','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
+const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=role-home','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js?v=design-system',
+  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js?v=roles','./qabas-diagnostics.css','./qabas-print.css?v=footer','./qabas-footer.css','./qabas-footer.js','./qabas-theme.js?v=design-system','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=role-home','./qabas-role-ui.js?v=design-system','./qabas-roles.css?v=design-system','./qabas-pdf-name.js?v=role-home','./qabas-document.js?v=design-system','./qabas-document.css','./qabas-print-game.js?v=footer','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
+  './qabas-icons.js','./qabas-icons.css','./icons/platform.svg',
   './icons/role-teacher.svg','./icons/role-parent.svg','./icons/role-student.svg',
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
-  './games/bahrain-knowledge-drive.html','./qabas-install.js','./qabas-install.css',
-  './qabas-progress-data.js?v=role-home','./qabas-progress-view.js?v=role-home','./qabas-progress.css',
-  './qabas-report.js?v=document-ui','./qabas-report-pdf.js?v=document-ui','./qabas-report.css','./qabas-print.js?v=footer',
-  './qabas-privacy-data.js?v=role-home','./qabas-privacy.js?v=role-home','./qabas-privacy.css?v=footer',
+  './games/bahrain-knowledge-drive.html','./qabas-install.js?v=design-system','./qabas-install.css',
+  './qabas-progress-data.js?v=role-home','./qabas-progress-view.js?v=design-system','./qabas-progress.css',
+  './qabas-report.js?v=design-system','./qabas-report-pdf.js?v=document-ui','./qabas-report.css','./qabas-print.js?v=footer',
+  './qabas-privacy-data.js?v=role-home','./qabas-privacy.js?v=design-system','./qabas-privacy.css?v=footer',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
@@ -25,11 +26,12 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('fetch',event=>{
   const request=event.request, url=new URL(request.url);
+  url.hash='';
   const known=assets.has(url.href);
   if (request.method!=='GET' || (!known && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
   event.respondWith((async()=>{
     const stored = entry => caches.match(entry,{cacheName});
-    if (request.mode!=='navigate') return (await stored(request)) || fetch(request);
+    if (request.mode!=='navigate') return (await stored(url.href)) || fetch(request);
     try {
       const response=await fetch(request);
       if (!response.ok) return (await stored(request)) || response;

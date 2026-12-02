@@ -1,0 +1,147 @@
+:root {
+  --q-card-navy: #153d50;
+  --q-card-teal: #23776e;
+  --q-card-gold: #c99c48;
+  --q-card-outline: #dfbe79;
+  --q-card-cream: #fff9eb;
+  --q-card-hover: #fffdf5;
+  --q-card-shadow: 0 8px 18px #153d501c, 0 2px 6px #153d500a;
+  --q-card-tile: linear-gradient(145deg,#fff,#fff0be);
+  --q-card-tile-shadow: 0 4px 0 #eddfbc, 0 7px 14px #153d5016;
+  --q-card-duration: .2s;
+  --q-card-radius: .85rem;
+  --q-card-gap: clamp(.45rem, 1.2vw, .8rem);
+}
+:root[data-theme="dark"] {
+  --q-card-hover: #27454d;
+  --q-card-outline: #b3945a;
+  --q-card-shadow: 0 8px 18px #0005, 0 2px 6px #0003;
+  --q-card-tile: linear-gradient(145deg,#36555a,#203a45);
+  --q-card-tile-shadow: 0 4px 0 #5b492d, 0 7px 14px #0004;
+}
+.qabas-art {
+  display: inline-block;
+  inline-size: 1.65em;
+  block-size: 1.65em;
+  object-fit: contain;
+  vertical-align: middle;
+  flex: none;
+}
+:is(.icon,.compact-nav-icon,.training-choice-icon,.qabas-game-card-icon,.qabas-float-icon,.qb-journey-icon) > .qabas-art {
+  display: block;
+  inline-size: 87%;
+  block-size: 87%;
+}
+:is(.qdoc-card,.assessment-action,.qr-trigger) > .qabas-art { inline-size: 1.75rem; block-size: 1.75rem; }
+.qabas-float-icon > .qabas-art {
+  inline-size: clamp(1.55rem, 3vw, 1.9rem);
+  block-size: clamp(1.55rem, 3vw, 1.9rem);
+}
+[data-qabas-theme-art]:not(.qabas-float-icon) { display: inline-grid; place-items: center; }
+[data-qabas-standalone="game"] .shell > .qabas-art { inline-size: 1em; block-size: 1em; }
+:is(.qabas-interactive-card,.role-switch button) .qabas-art { transform-origin: center; }
+.role-switch button > .qabas-art { margin-inline-end: .28em; }
+[data-qabas-install] > span > .qabas-art { display:block; inline-size: 100%; block-size: 100%; }
+:is(.qabas-interactive-card,.role-card) .qabas-art {
+  transition: transform var(--q-card-duration) ease;
+}
+:is(.qabas-interactive-card,.role-switch button):focus-visible {
+  outline: 2px solid var(--q-green,var(--q-card-teal));
+  outline-offset: 2px;
+}
+:is(.qabas-interactive-card,.role-switch button):not(:disabled) { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.qb-dashboard-grid .card,.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island).qabas-interactive-card:not(:disabled):hover {
+    border-color: var(--q-card-outline);
+    box-shadow: var(--q-card-shadow);
+  }
+  :is(.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island).qabas-interactive-card:not(:disabled):hover { transform: translateY(-3px); }
+  :is(.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island).qabas-interactive-card:hover .qabas-art { transform: scale(1.06); }
+}
+
+body:not(.entry-mode) .interior-compact-nav {
+  --quick-cols: 7;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  inline-size: min(100%, 69rem);
+  margin-inline: auto;
+  gap: var(--q-card-gap);
+  box-sizing: border-box;
+}
+body:not(.entry-mode) .interior-compact-nav > button {
+  flex: 0 0 calc((100% - (var(--quick-cols) - 1) * var(--q-card-gap)) / var(--quick-cols));
+  min-inline-size: 0;
+  min-block-size: 4.45rem;
+  background: var(--interior-ivory,var(--q-card-cream));
+  padding: .35rem .2rem .55rem;
+  gap: .27rem;
+  border: 1px solid transparent;
+  border-radius: var(--q-card-radius);
+  transition: transform var(--q-card-duration) ease, background-color var(--q-card-duration) ease,
+    border-color var(--q-card-duration) ease, box-shadow var(--q-card-duration) ease;
+}
+body:not(.entry-mode) .interior-compact-nav > button .compact-nav-icon {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(1.65rem, 3.7vw, 2.2rem);
+  block-size: clamp(1.65rem, 3.7vw, 2.2rem);
+  border: 1px solid #fff9;
+  border-radius: .45rem;
+  background: var(--q-card-tile);
+  box-shadow: var(--q-card-tile-shadow);
+  transition: transform var(--q-card-duration) ease;
+}
+body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"],
+:root[data-theme="dark"] body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"],
+.assessment-topic-tile.qabas-interactive-card[aria-expanded="true"] {
+  background: var(--q-card-navy);
+  border-color: var(--q-card-gold);
+  color: #fff9e9;
+}
+body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"] .compact-nav-label,
+:root[data-theme="dark"] body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"] .compact-nav-label { color: inherit; }
+.qabas-interactive-card:active:not(:disabled) { border-color: var(--q-card-gold); }
+body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) {
+  background: var(--q-card-hover);
+  border-color: var(--q-card-gold);
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not(.entry-mode) .interior-compact-nav > button:hover {
+    transform: translateY(-3px);
+    border-color: var(--q-card-outline);
+    box-shadow: var(--q-card-shadow);
+  }
+  body:not(.entry-mode) .interior-compact-nav > button:hover:not([aria-current]) { background: var(--q-card-hover); }
+  body:not(.entry-mode) .interior-compact-nav > button:hover .compact-nav-icon { transform: scale(1.08); }
+}
+
+#homeView .home-card-grid {
+  --home-cols: 3;
+  --home-gap: clamp(.7rem, 1.8vw, 1.35rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--home-gap);
+}
+#homeView .home-card-grid > .home-card {
+  flex: 0 0 calc((100% - (var(--home-cols) - 1) * var(--home-gap)) / var(--home-cols));
+  box-sizing: border-box;
+}
+#homeView .home-card .icon > .qabas-art { inline-size: 87%; block-size: 87%; }
+
+@media (max-width: 920px) { body:not(.entry-mode) .interior-compact-nav { --quick-cols:4; } }
+@media (max-width: 680px) { body:not(.entry-mode) .interior-compact-nav { --quick-cols:3; } }
+@media (max-width: 430px) { body:not(.entry-mode) .interior-compact-nav { --quick-cols:2; } }
+@media (max-width: 1000px) { #homeView .home-card-grid { --home-cols:2; } }
+@media (max-width: 360px) { #homeView .home-card-grid { --home-cols:1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.qabas-interactive-card,.qabas-interactive-card .qabas-art),
+  body:not(.entry-mode) .interior-compact-nav > button,
+  body:not(.entry-mode) .interior-compact-nav > button .compact-nav-icon { transition: none; }
+  :is(.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island).qabas-interactive-card:hover,
+  :is(.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island).qabas-interactive-card:hover .qabas-art,
+  body:not(.entry-mode) .interior-compact-nav > button:hover,
+  body:not(.entry-mode) .interior-compact-nav > button:hover .compact-nav-icon { transform: none; }
+}

@@ -26,4 +26,6 @@
   <path d="M38 48c-1-7 4-11 10-11s10 4 10 10c-4 0-8-2-10-4-3 3-6 4-10 5" fill="#544347"/>
   <path d="M36 73c1-4 3-7 7-9" fill="none" stroke="#fff7db" stroke-width="2" stroke-linecap="round"/>
   <path d="M48 24c-4-3-9-6-9-11 0-5 6-6 9-2 3-4 9-3 9 2 0 5-5 8-9 11" fill="url(#gold)" stroke="#a76e39" stroke-width=".8"/>
+  <path d="M38 72q6-2 10 2 4-4 10-2v9q-6-1-10 2-4-3-10-2z" fill="#fff1ca" stroke="#9c7647" stroke-width="1.15"/>
+  <path d="M48 75v7" stroke="#c99c48" stroke-width="1"/>
 </svg>

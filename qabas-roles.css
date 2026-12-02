@@ -55,7 +55,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   margin: 0 auto 10px;
   border: 2px solid #fff;
   border-radius: .35em;
-  background: linear-gradient(145deg,#fff,#fff0be);
+  background: var(--q-card-tile,linear-gradient(145deg,#fff,#fff0be));
   box-shadow: 0 7px 0 #eddfbc, 0 12px 20px #153f4512;
   color: #2687c2;
   font-size: 36px;
@@ -155,7 +155,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   --map-hover-surface: #fff;
   --map-hover-ink: #17665d;
   --map-action: #826021;
-  --map-shadow: 0 10px 24px #153d501e;
+  --map-shadow: var(--q-card-shadow,0 10px 24px #153d501e);
   gap: clamp(.5rem, 1.6vw, .9rem);
 }
 .role-map-highlights {

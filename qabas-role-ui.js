@@ -2,16 +2,15 @@
   const R=QabasRoles;
   const platformScript=document.currentScript.src;
   const platformHome=new URL('./index.html',platformScript);
-  const iconDirectory=new URL('./icons/',platformScript);
-  const roleArtwork=file=>'<img class="role-artwork" src="'+new URL(file,iconDirectory).href+
-    '" width="96" height="96" alt="" aria-hidden="true">';
+  const artwork=QabasIcons.html;
+  const toolArtwork=tool=>artwork(QabasIcons.forRoute(tool.route)) || artwork(QabasIcons.fromText(tool.icon));
   const mapArtwork={
-    'qb-teacher':{file:'map-teacher-tools.svg',summary:'أدوات التقويم وإدارة الصف.',featured:true},
-    story:{file:'map-vision.svg',summary:'رؤيتنا وأهدافنا التعليمية.'},
-    timss:{file:'map-timss.svg',summary:'استعد وتدرّب خطوة بخطوة.',featured:true},
-    timss4:{file:'map-grade-four.svg',summary:'رياضيات وعلوم الرابع.',featured:true},
-    timss8:{file:'map-grade-eight.svg',summary:'رياضيات وعلوم الثامن.'},
-    teachers:{file:'map-teacher-guide.svg',summary:'توظيف فاعل لأدوات المنصة.'}
+    'qb-teacher':{summary:'أدوات التقويم وإدارة الصف.',featured:true},
+    story:{summary:'رؤيتنا وأهدافنا التعليمية.'},
+    timss:{summary:'استعد وتدرّب خطوة بخطوة.',featured:true},
+    timss4:{summary:'رياضيات وعلوم الرابع.',featured:true},
+    timss8:{summary:'رياضيات وعلوم الثامن.'},
+    teachers:{summary:'توظيف فاعل لأدوات المنصة.'}
   };
   let dialog;
   let activity=()=>null;
@@ -25,7 +24,7 @@
     '<span class="role-card-copy">'+description+'</span>'+action+'</button>';
   function mapCard(tool) {
     const artwork=mapArtwork[tool.route];
-    return card(artwork?roleArtwork(artwork.file):tool.icon,R.title(tool),artwork?.summary??tool.description,
+    return card(toolArtwork(tool),R.title(tool),artwork?.summary??tool.description,
       'data-role-tool="'+tool.route+'"'+(artwork?.featured?' data-map-featured':''),mapAction);
   }
   function show(title,body,closable=true) {
@@ -54,7 +53,7 @@
     const page=show('لكلٍّ منا دور في صناعة مستقبل البحرين',
       '<p>بعلمنا وطموحنا وتعاوننا، نرتقي بوطننا ونصنع التميز.</p><h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
       '<div class="role-grid">'+Object.entries(R.roles).map(([id,data])=>
-        card(roleArtwork(data.icon),data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
+        card(artwork(id),data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
       '<p class="role-motto">ثلاثة أدوار • طموح واحد • وطن يستحق التميز</p>'+
       '<p>يخصّص الدور واجهة المنصة على هذا الجهاز.</p><p role="status"></p>',!first);
     page.addEventListener('click',event=>{
@@ -76,7 +75,7 @@
     document.dispatchEvent(new Event('qabas-role-changed'));
     if(!showHome){location.replace(platformHome.href);return;}
     showHome();
-    control.querySelector('[data-role-choose]').textContent='مسار '+R.roles[R.role].label;
+    control.querySelector('[data-role-label]').textContent='مسار '+R.roles[R.role].label;
     if(R.settings().welcomePending) welcome();
   }
   function welcomed(next) {
@@ -85,8 +84,8 @@
   }
   function welcome() {
     const role=R.roles[R.role];
-    show(roleArtwork(role.icon)+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
-      '</p><section class="role-explore"><h3>🧭 اكتشف مسارك في قَبَس</h3>'+
+    show(artwork(R.role)+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
+      '</p><section class="role-explore"><h3>'+artwork('map')+' اكتشف مسارك في قَبَس</h3>'+
       '<p>تعرّف على الأدوات والإمكانات التي أُعدّت خصيصًا لك، واكتشف كيف تستفيد منها في رحلتك نحو التميز.</p>'+
       '<div class="role-actions"><button class="btn primary" type="button" data-role-welcome="map">استكشف خارطة المنصة</button>'+
       '<button class="btn secondary" type="button" data-role-welcome="skip">تخطَّ وانتقل إلى المنصة</button></div></section>',false);
@@ -121,8 +120,9 @@
   function init(options={}) {
     ({activity=()=>null,showHome}=options);
     control=document.createElement('div');control.className='role-switch qb-no-print';
-    control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">مسار '+R.roles[R.role].label+'</button>'+
-      '<button class="btn secondary" data-role-map type="button" aria-haspopup="dialog">خارطة المنصة</button>';
+    control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">'+artwork('change-role')+
+      '<span data-role-label>مسار '+R.roles[R.role].label+'</span></button>'+
+      '<button class="btn secondary" data-role-map type="button" aria-haspopup="dialog">'+artwork('map')+'خارطة المنصة</button>';
     const main=document.querySelector('body > .container, body > main');
     main?.prepend(control);
     document.addEventListener('click',event=>{
@@ -167,11 +167,7 @@
         continue;
       }
       grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon" aria-hidden="true">'+
-        tool.icon+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
-    }
-    for(const [route,artwork] of Object.entries(mapArtwork)){
-      const icon=grid.querySelector('a[href="#'+route+'"] .icon');
-      if(icon&&!icon.querySelector('.role-artwork')) icon.innerHTML=roleArtwork(artwork.file);
+        toolArtwork(tool)+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
     }
     adapt(grid);
     const cards=[...grid.children];
