@@ -1,4 +1,9 @@
 @media screen {
+  .official .official-inner :is(.official-crest,.global-timss,.global-timss img) {
+    background:transparent;
+    box-shadow:none;
+    filter:none;
+  }
   [data-qabas-theme-header] { position:relative }
   .qabas-theme-control {
     position:absolute; z-index:3;
