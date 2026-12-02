@@ -266,9 +266,8 @@
   }
   function filename(report) {
     const from=label=>report.details.find(([name])=>name===label)?.[1];
-    const title=['بلاغ قَبَس',from('المادة'),from('الصف'),report.type,from('معرّف السؤال'),report.reference]
-      .filter(Boolean).join(' - ').replace(/[<>:"/\\|?*\u0000-\u001f]/g,'');
-    return QabasStudyName.clip(title,180,'')+'.pdf';
+    return QabasPdfName.filename({type:'بلاغ قَبَس',subject:from('المادة'),grade:from('الصف'),
+      scope:[...new Set([report.type,from('معرّف السؤال'),report.reference].filter(Boolean))].join(' - ')});
   }
   function print(report) {
     if(!report) return;

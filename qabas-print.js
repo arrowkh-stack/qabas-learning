@@ -65,6 +65,7 @@
     document.documentElement.style.setProperty('--qprint-'+property,value);
   }
   let generic;
+  const printDetails=new WeakMap();
   function prepare(source,options) {
     clear();
     if (!source) return;
@@ -88,7 +89,12 @@
     document.body.append(sheet);
     document.body.classList.add('qprint-active');
     generic=sheet;
+    if (options.filename) printDetails.set(sheet,options.filename);
     return sheet;
+  }
+  function suggestPreparedName() {
+    const options=printDetails.get(generic);
+    if (options) QabasPdfName.title(window,QabasPdfName.filename(options));
   }
   function encodePdf(pages,width,height) {
     const encoder=new TextEncoder(),parts=[],offsets=[0];
@@ -125,7 +131,8 @@
     generic=null;
     document.body.classList.remove('qprint-active');
   }
+  window.addEventListener('beforeprint',suggestPreparedName);
   window.addEventListener('afterprint',clear);
   globalThis.QabasPrint=Object.freeze({credit,institution,fonts,palette,states,logo,timssLogo,escape,digits,
-    header,footer,setPageNumbers,status,ready,prepare,clear,encodePdf});
+    header,footer,setPageNumbers,status,ready,prepare,clear,encodePdf,suggestPreparedName});
 })();

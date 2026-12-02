@@ -41,15 +41,19 @@ document.getElementById('clear').addEventListener('click',()=>{
   draw();
 });
 function institutionPrintSheet() {
-  return QabasPrint.prepare(document.getElementById('records').closest('section'),{title:'تقرير مؤشرات المبادرة'});
+  return QabasPrint.prepare(document.getElementById('records').closest('section'),{
+    title:'تقرير مؤشرات المبادرة',filename:institutionPdfOptions
+  });
 }
+const institutionPdfOptions={type:'تقرير مؤشرات المبادرة',dated:true};
 window.addEventListener('beforeprint',()=>{
   if (!document.body.classList.contains('qprint-active')) institutionPrintSheet();
+  QabasPrint.suggestPreparedName();
 });
 document.getElementById('print').addEventListener('click',async()=>{
   const page=institutionPrintSheet();
   await QabasPrint.ready(page);
-  if (page?.isConnected) window.print();
+  if (page?.isConnected) QabasPdfName.print(institutionPdfOptions);
 });
 draw();
 qabasObserveNumbers();

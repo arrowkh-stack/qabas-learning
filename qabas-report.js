@@ -199,7 +199,7 @@
     if (!dialog) mount();
     if (dialog.open) return;
     opener=trigger;
-    context=adapter?.(trigger)||{section:document.title};
+    context=adapter?.(trigger)||{section:QabasPdfName.pageTitle()};
     reference=referenceId();created=dates.format(new Date());
     selectedImage=null;
     invalidate();

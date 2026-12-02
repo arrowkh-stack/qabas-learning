@@ -7,6 +7,7 @@ const reset='qabas-privacy-reset-v1';
 const attempts='qabas-learning-attempts-v1';
 const recovery=['qabas-transfer-undo-v1','qabas-transfer-journal-v1'];
 const privateKeys=[
+  'qabas-pdf-student-v1',
   'qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log','qabas-next-v1-lesson-resume',
   'qabas-next-v1-last-subject','qabas-next-v1-science8-last-forms','qabas-next-v1-math8-form-test',
   'qabas-next-v1-draft-timss4math-simulation-0-short','qabas-learning-last-form-v1-timss4math',

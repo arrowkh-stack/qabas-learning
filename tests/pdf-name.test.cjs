@@ -1,0 +1,59 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const read=path=>fs.readFileSync(require.resolve(path),'utf8');
+const context={TextEncoder,setTimeout,clearTimeout};
+vm.runInNewContext(read('../qabas-text.js')+read('../qabas-pdf-name.js'),context);
+const {filename,normalize,title,gameKey}=context.QabasPdfName;
+const date=Date.parse('2026-12-01T21:30:00Z');
+
+test('uses the same learner prefix across worksheets, reports and games',()=>{
+  const student={name:' محمد\u00a0  أحمد  علي ',section:'الصف الرابع الابتدائي / شعبة ۱'};
+  assert.equal(filename({student,type:'اختبار ورقي',subject:'رياضيات',grade:'الصف الرابع',scope:'الكسور العشرية'}),
+    'محمد أحمد علي - رابع ١ - اختبار ورقي - رياضيات - الكسور العشرية.pdf');
+  for(const type of ['تقرير تشخيصي','تقرير اختبار إلكتروني','تقرير تدريبي','تقرير سباق المعرفة',
+    'تقرير مغامرة كنوز الأعداد','رحلة التقدم التعليمي','تقرير إتقان المهارات','تقارير رحلة التقدم الكاملة']) {
+    assert.equal(filename({student,type,dated:true,date}),`محمد أحمد علي - رابع ١ - ${type} - ٢٠٢٦-١٢-٠٢.pdf`);
+  }
+  assert.equal(normalize({section:'الثاني الإعدادي - 2'}).section,'ثامن ٢');
+});
+
+test('handles incomplete, anonymous and general documents without repeating components',()=>{
+  const details={type:'اختبار ورقي',subject:'الرياضيات',grade:'الصف الرابع',scope:'رياضيات'};
+  assert.equal(filename({...details,student:{name:'رحّال'}}),'رحّال - الصف الرابع - اختبار ورقي - الرياضيات.pdf');
+  assert.equal(filename({...details,student:{section:'رابع/2'}}),'رابع ٢ - اختبار ورقي - الرياضيات.pdf');
+  assert.equal(filename(details),'اختبار ورقي - الرياضيات - الصف الرابع.pdf');
+  assert.equal(filename({...details,scope:'رابع'}),'اختبار ورقي - الرياضيات - الصف الرابع.pdf');
+  assert.equal(filename({type:'نموذج إجابة',subject:'علوم',grade:'الصف الثامن'}),
+    'نموذج إجابة - علوم - الصف الثامن.pdf');
+});
+
+test('cleans path separators, control characters and repeated extensions, keeping TIMSS 2027 intact',()=>{
+  assert.equal(filename({type:'  تقرير:  TIMSS ۲۰۲۷.pdf.PDF  ',scope:'  فرضية / تجربة | 9?\u2069  '}),
+    'تقرير TIMSS 2027 - فرضية تجربة ٩.pdf');
+  assert.equal(filename({type:'بلاغ قَبَس',scope:'QB-2AF5B6C1DEAD07B3'}),'بلاغ قَبَس - QB-2AF5B6C1DEAD07B3.pdf');
+  const bounded=filename({type:'تقرير',student:{name:'ع'.repeat(60),section:'رابع ١'},scope:'ب'.repeat(300),dated:true,date});
+  assert.ok(Buffer.byteLength(bounded)<=240);
+  assert.ok(bounded.endsWith(' - ٢٠٢٦-١٢-٠٢.pdf'));
+});
+
+test('restores the original title after print or cancellation',()=>{
+  const browser=new EventTarget();
+  browser.document={title:'قَبَس للتعلّم'};
+  browser.matchMedia=()=>new EventTarget();
+  title(browser,'تقرير تدريبي.pdf');
+  title(browser,'اسم آخر.pdf');
+  assert.equal(browser.document.title,'تقرير تدريبي');
+  browser.dispatchEvent(new Event('afterprint'));
+  assert.equal(browser.document.title,'قَبَس للتعلّم');
+});
+
+test('finds an established game record saved before section normalization',()=>{
+  const base='pearls-v1:',version=':run-v14-audit1';
+  const previous=base+'["رحّال","الرابع / 1"]';
+  const saved=new Map([[previous+version,'{}']]);
+  context.localStorage={length:saved.size,key:i=>[...saved.keys()][i],getItem:key=>saved.get(key)??null};
+  assert.equal(gameKey(base,['رحّال','رابع ١'],version),previous);
+  assert.equal(gameKey(base,['مسافر','رابع ١'],version),base+'["مسافر","رابع ١"]');
+});
