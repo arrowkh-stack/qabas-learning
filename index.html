@@ -1692,7 +1692,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=privacy-cards">
 <script src="./qabas-privacy-data.js"></script>
-<script src="./qabas-privacy.js?v=privacy-cards"></script>
+<script src="./qabas-privacy.js?v=retire-classroom-tool"></script>
 <link rel="stylesheet" href="./qabas-report.css">
 <script src="./qabas-report.js?v=learner-privacy"></script>
 <script src="./qabas-report-pdf.js"></script>
@@ -11833,7 +11833,7 @@ function renderQbTeacher() {
     <div class="qb-toolbar qb-no-print">
       ${assessmentLink('worksheet','qb-teacher-worksheet','إعداد الاختبار الورقي')}${actionButton('teachers','دليل المعلم')}
       ${QabasDiagnostics.subjects.map(path=>QabasDiagnostics.link(path,[],'setup','تشخيص '+subjectTitle(path),{role:'teacher'})).join('')}
-      <a class="btn secondary" href="./tools/classroom-assessment.html">أداة التقويم الصفي السابقة</a></div>
+    </div>
     <a class="btn secondary" href="#privacy~teacher">خصوصية بيانات الصف</a>
     <div id="qbTeachContent"></div><p id="qbTeachNotice" role="status"></p></div>`,'مركز أدوات المعلم');
   qbTeacherDraw();

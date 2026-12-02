@@ -64,7 +64,7 @@
       ${role==='parent'?parentMessage():''}
       ${role==='teacher'?`<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon">${icon('users')}</span> بيانات الصف والتقويم الصفي</h3>
         <p>تُحفظ الصفوف والأسماء وأعمال التقويم التي تدخلها في أدوات المعلم في هذا المتصفح. يحتفظ التدريب الفردي بسجله الخاص، وتدير أنت قوائم الصف من أداة التقويم المعنية. استخدم جهازًا مدرسيًا موثوقًا واحمِ التقارير التي تصدّرها.</p>
-        <div class="qprivacy-actions">${link('#qb-teacher','إدارة بيانات الصف')}${link('./tools/classroom-assessment.html','أداة التقويم الصفي السابقة')}</div>
+        <div class="qprivacy-actions">${link('#qb-teacher','إدارة بيانات الصف')}</div>
         <p>اختيار الدور يغيّر العرض فقط. تحمي صلاحيات جهازك والوصول إلى متصفحك هذه السجلات.</p></section>`:''}
       <div class="qprivacy-cards">${rules.map(topicCard).join('')}</div>
       ${role!=='parent'?parentMessage():''}
