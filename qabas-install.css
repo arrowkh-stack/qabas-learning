@@ -1,8 +1,43 @@
-.qabas-install-entry {
-  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
-  min-height:44px; padding:.5rem 1rem; margin:.7rem auto 0;
-  border:1px solid #b8d3c8; border-radius:999px;
-  background:#eff7f1; color:#165950; font:600 .92rem/1.4 var(--font-body, sans-serif);
+.qabas-install-entry,
+#detailView .qb-settings button[data-qabas-install] {
+  --qi-entry-surface:#fff8e7;
+  --qi-entry-hover:#fff;
+  --qi-entry-border:#d8ba7b;
+  --qi-entry-ink:var(--q-ink,#153d45);
+  --qi-entry-accent:var(--q-green,#17665d);
+  --qi-entry-tile:linear-gradient(145deg,#fff,#fff0be);
+  --qi-entry-depth:#eddfbc;
+  display:inline-flex; align-items:center; justify-content:flex-start;
+  gap:clamp(.55rem,2.2vw,.8rem); min-block-size:58px; max-inline-size:100%;
+  padding:.55rem .85rem; border:1px solid var(--qi-entry-border); border-radius:1.1rem;
+  background:var(--qi-entry-surface); color:var(--qi-entry-ink);
+  font:700 clamp(.88rem,2.5vw,1rem)/1.5 var(--font-heading,var(--font-body,sans-serif));
+  text-align:start; cursor:pointer; box-shadow:0 4px 14px #153f4512;
+}
+.qabas-install-entry { margin:.8rem auto 0 }
+#detailView .qb-settings button[data-qabas-install] { justify-self:start; margin:0 }
+:is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]) > span[aria-hidden="true"] {
+  display:grid; place-items:center; flex:none; inline-size:2.45rem; block-size:2.45rem;
+  border-radius:.65rem; background:var(--qi-entry-tile);
+  box-shadow:0 3px 0 var(--qi-entry-depth);
+  font:400 1.35rem/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+}
+:is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install])::after {
+  content:""; display:block; flex:none; inline-size:.5rem; block-size:.5rem;
+  margin-inline-start:.1rem; border-left:2px solid; border-bottom:2px solid;
+  color:var(--qi-entry-accent); transform:rotate(45deg);
+}
+@media (hover:hover) {
+  :is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]):hover {
+    background:var(--qi-entry-hover); border-color:var(--qi-entry-accent); color:var(--qi-entry-ink);
+    box-shadow:0 7px 19px #153f4526;
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  body:not(.qb-motion) :is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]) {
+    transition:transform .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  body:not(.qb-motion) :is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]):hover { transform:translateY(-2px) }
 }
 
 .qabas-install-guide {
@@ -25,11 +60,17 @@
   --qi-accent:#96dac7; --qi-on-accent:#14392f; --qi-gold:#f0c66e;
   --qi-highlight:#453828;
 }
-:root[data-theme="dark"] .qabas-install-entry {
-  background:#203943; border-color:#567582; color:#a9e1d1;
+:root[data-theme="dark"] :is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]) {
+  --qi-entry-surface:var(--q-night-panel,#1c303c);
+  --qi-entry-hover:var(--q-night-raised,#243e4b);
+  --qi-entry-border:var(--q-night-gold,#e1bd77);
+  --qi-entry-ink:var(--q-night-title,#f0f4f6);
+  --qi-entry-accent:var(--q-night-green,#82c5b5);
+  --qi-entry-tile:linear-gradient(145deg,#2d4c54,#18363b);
+  --qi-entry-depth:#10252e;
 }
-.qabas-install-entry:focus-visible, .qabas-install-guide :focus-visible {
-  outline:2px solid var(--qi-accent,#17665d); outline-offset:2px;
+:is(.qabas-install-entry,#detailView .qb-settings button[data-qabas-install]):focus-visible, .qabas-install-guide :focus-visible {
+  outline:2px solid var(--qi-entry-accent,var(--qi-accent,#17665d)); outline-offset:2px;
 }
 .qabas-install-guide .qi-shell {
   max-height:calc(100vh - 1.5rem); max-height:calc(100dvh - 1.5rem);
