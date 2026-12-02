@@ -1,4 +1,4 @@
-const version='2026-12-02-illustrated-install-guide';
+const version='2026-12-02-install-button-icon';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js','./institution.css', './qabas-floating-navigation.css','./qabas-floating-navigation.js',

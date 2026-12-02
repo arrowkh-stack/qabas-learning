@@ -1,5 +1,5 @@
 .qabas-install-entry {
-  display:inline-flex; align-items:center; justify-content:center;
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
   min-height:44px; padding:.5rem 1rem; margin:.7rem auto 0;
   border:1px solid #b8d3c8; border-radius:999px;
   background:#eff7f1; color:#165950; font:600 .92rem/1.4 var(--font-body, sans-serif);
