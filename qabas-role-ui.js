@@ -5,7 +5,8 @@
   let maySwitch=()=>true;
   const close=()=>dialog?.close();
   const card=(icon,title,description,attributes)=>'<button class="role-card" type="button" '+attributes+
-    '><span aria-hidden="true" class="role-icon">'+icon+'</span><strong>'+title+'</strong><small>'+description+'</small></button>';
+    '><span aria-hidden="true" class="icon">'+icon+'</span><span class="role-card-title">'+title+'</span>'+
+    '<span class="role-card-copy">'+description+'</span><span class="arrow" aria-hidden="true">←</span></button>';
   function show(title,body,closable=true) {
     close();
     const opener=document.activeElement;
@@ -85,8 +86,8 @@
   function init(canNavigate) {
     maySwitch=canNavigate;
     const control=document.createElement('div');control.className='role-switch qb-no-print';
-    control.innerHTML='<button class="btn secondary" data-role-choose type="button">مسار '+role.label+'</button>'+
-      '<button class="btn secondary" data-role-map type="button">خارطة المنصة</button>';
+    control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">مسار '+role.label+'</button>'+
+      '<button class="btn secondary" data-role-map type="button" aria-haspopup="dialog">خارطة المنصة</button>';
     const main=document.querySelector('body > .container, body > main');
     main?.prepend(control);
     document.addEventListener('click',event=>{

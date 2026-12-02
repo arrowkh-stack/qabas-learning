@@ -449,46 +449,6 @@ bdi,[lang=en]{font-family:var(--font-latin);unicode-bidi:isolate}
   gap: clamp(12px, 1.8vw, 22px);
   min-width: 0;
 }
-#homeView .home-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  padding: 17px 12px 29px;
-  border: 1px solid transparent;
-  border-radius: 22px;
-  background: #fff8e7;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease, border-color .22s ease;
-}
-#homeView .home-card:nth-child(n) .icon {
-  width: 68px; height: 68px; font-size: 36px;
-  background: linear-gradient(145deg,#fff,#fff0be);
-  box-shadow: 0 7px 0 #eddfbc, 0 12px 20px #153f4512;
-}
-#homeView .home-card h2 {
-  margin: 4px 0;
-  color: var(--q-ink);
-  font-size: clamp(15px, 1.65vw, 20px);
-  overflow-wrap: anywhere;
-}
-#homeView .home-card p { color: #50766c; }
-#homeView .home-card .arrow { color: var(--q-gold); bottom: 6px; transition: transform .22s ease; }
-#homeView .home-card .icon > svg { width: 1em; height: 1em; }
-#homeView .home-card:focus-visible { outline: 2px solid var(--q-green); outline-offset: 3px; }
-#homeView .home-card:active { border-color: #c9ab6a; }
-@media (hover: hover) {
-  #homeView .home-card:hover {
-    background: #fff;
-    border-color: #eddfbc;
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
-  }
-  #homeView .home-card:hover .icon { transform: translateY(-2px) rotate(0) scale(1.06); }
-  #homeView .home-card:hover .arrow { transform: translateX(calc(-50% - 4px)); }
-}
 @media (width > 1000px) {
   .home-card-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .home-card-grid > .home-card { grid-column: span 2; }
@@ -499,12 +459,6 @@ bdi,[lang=en]{font-family:var(--font-latin);unicode-bidi:isolate}
 }
 @media (max-width: 360px) {
   .home-card-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #homeView .home-card, #homeView .home-card .icon, #homeView .home-card .arrow { transition: none; }
-  #homeView .home-card:hover { transform: none; }
-  #homeView .home-card:hover .icon { transform: rotate(-5deg); }
-  #homeView .home-card:hover .arrow { transform: translateX(-50%); }
 }
 </style>
 <style>
@@ -702,10 +656,8 @@ body:not(.entry-mode) :is(.detail, .afaq-nav) :is(a, button):focus-visible {
 }
 </style>
 <style id="qabas-card-backdrop">
-#homeView .home-card,
 body:not(.entry-mode) .detail .grid > .card { background: transparent; }
 @media (hover: hover) {
-  #homeView .home-card:hover,
   body:not(.entry-mode) .detail .grid > .card:hover { background: #ffffff80; }
 }
 </style>
