@@ -17,7 +17,17 @@
   let known;
   try { known=revision(); } catch { known={all:0,attempts:0}; }
   const handlers=new Set();
-  const exclusive=task=>navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',task):Promise.resolve().then(task);
+  const exclusive=task=>{
+    const version=globalThis.QabasRoles?.version;
+    const run=()=>{
+      if(version!==globalThis.QabasRoles?.version) throw new Error('role changed');
+      return task();
+    };
+    return navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',run):Promise.resolve().then(run);
+  };
+  globalThis.QabasRoles?.onChange(()=>{
+    try { known=revision(); } catch { known={all:0,attempts:0}; }
+  });
   function notify(current) {
     const scope=current.all!==known.all?'all':current.attempts!==known.attempts?'attempts':'';
     known=current;

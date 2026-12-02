@@ -8,13 +8,13 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-theme.js"></script>
+<script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/qabas-192.png">
 <link rel="apple-touch-icon" href="./icons/qabas-192.png">
 <script src="./qabas-install.js"></script>
-<script src="./qabas-progress-data.js?v=roles"></script>
-<script src="./qabas-progress-view.js?v=learner-privacy"></script>
+<script src="./qabas-progress-data.js?v=role-home"></script>
+<script src="./qabas-progress-view.js?v=role-home"></script>
 <style>
 :root{--bg:#f7fcff;--panel:#ffffff;--line:#d5e9f2;--line2:#e8f3f7;--text:#183b5d;--muted:#547189;--blue:#2383c0;--navy:#1f5b89;--gold:#efc861;--mint:#26a38a;--soft:#ecf8ff;--soft2:#fff8e6;--shadow:0 10px 28px rgba(29,88,131,.08);}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:"Tahoma",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
@@ -1620,10 +1620,10 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-diagnostics.js?v=roles"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=footer"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js"></script><script src="./qabas-role-ui.js"></script>
-<link rel="stylesheet" href="./qabas-roles.css">
-<script src="./qabas-pdf-name.js?v=roles"></script>
-<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js"></script>
+<script src="./qabas-roles.js?v=role-home"></script><script src="./qabas-role-ui.js?v=role-home"></script>
+<link rel="stylesheet" href="./qabas-roles.css?v=role-home">
+<script src="./qabas-pdf-name.js?v=role-home"></script>
+<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js?v=role-home"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=footer"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -1639,8 +1639,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
-<script src="./qabas-privacy-data.js?v=roles"></script>
-<script src="./qabas-privacy.js?v=footer"></script>
+<script src="./qabas-privacy-data.js?v=role-home"></script>
+<script src="./qabas-privacy.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-report.css">
 <script src="./qabas-report.js?v=document-ui"></script>
 <script src="./qabas-report-pdf.js?v=document-ui"></script>
@@ -11728,7 +11728,11 @@ function qbChooseLab(button,id,index) {
     qabasClearChoice(card);
     card.setAttribute('aria-pressed',card===button);
   }
-  if (id==='qbConclusion') document.getElementById('qbLabFeedback').textContent='';
+  if (id==='qbConclusion') {
+    const feedback=document.getElementById('qbLabFeedback');
+    feedback.textContent='';
+    feedback.removeAttribute('data-complete');
+  }
 }
 function qbRenderLabLog(path,rows) {
   const entries=Array.isArray(rows)?[...new Set(rows)].filter(i=>qbLabTrial(path,i)):[];
@@ -11765,7 +11769,9 @@ function qbCheckLab() {
     const container=document.getElementById('qbConclusion').parentElement;
     qabasRevealChoices(container,{options:lab.options,answer:lab.correct},Number(selected));
   }
-  document.getElementById('qbLabFeedback').textContent=!Array.isArray(rows) || rows.length<2
+  const feedback=document.getElementById('qbLabFeedback');
+  feedback.toggleAttribute('data-complete',Array.isArray(rows) && rows.length>=2 && selected!=='' && Number(selected)===lab.correct);
+  feedback.textContent=!Array.isArray(rows) || rows.length<2
     ? 'جرّب قيمتين مختلفتين لتقارن الملاحظات.' : selected===''
     ? 'اختر استنتاجًا يصف ملاحظاتك.' : Number(selected)!==lab.correct
     ? 'اقرأ جدول الملاحظات. أي خاصية تغيّرت عندما بدّلنا قيمة المتغيّر؟'
@@ -16991,6 +16997,12 @@ function connectPlatformSearch() {
   const status=document.getElementById('qabasSearchStatus');
   const results=document.getElementById('qabasSearchResults');
   let index;
+  document.addEventListener('qabas-role-changed',()=>{
+    index=undefined;
+    input.value='';
+    status.textContent='';
+    results.replaceChildren();
+  });
   function showResults() {
     index ??= buildPlatformSearchIndex();
     const matches=findPlatformSearchResults(index.filter(entry=>QabasRoles.allowed(entry.href)),input.value);
@@ -17024,8 +17036,51 @@ function connectPlatformSearch() {
   });
   if (location.hash==='#search') open();
   window.addEventListener('hashchange',()=>{
-    if (location.hash==='#search' && !unfinishedSimulation()) open();
+    const entry=history.state?.[roleHistoryKey];
+    if (location.hash==='#search' && !unfinishedSimulation() && (!entry || sameRoleRoute(entry))) open();
   });
+}
+
+function unfinishedRoleActivity() {
+  if (document.querySelector('#challengeBody') && challengeState && !challengeState.finished) {
+    const attempt=challengeState;
+    return ()=>qbSaveDraft(attempt);
+  }
+  const unfinishedStudy=document.querySelector('#qbStudy') && qbStudy && !qbStudy.done;
+  const unfinishedLab=document.getElementById('qbPrediction')?.value && !document.querySelector('#qbLabFeedback[data-complete]');
+  if (unfinishedStudy || unfinishedLab || qbClassEnd>0) return ()=>{};
+  return null;
+}
+
+const roleHistoryKey='qabasRoleRoute';
+const roleHistoryId=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2);
+const existingRoleRoute=history.state?.[roleHistoryKey];
+let activeRoleHistory=existingRoleRoute?.role===QabasRoles.initial?existingRoleRoute.id:roleHistoryId();
+function sameRoleRoute(entry) {
+  return entry?.role===QabasRoles.initial && entry.id===activeRoleHistory;
+}
+function markRoleRoute(url=location.href) {
+  if (!sameRoleRoute(history.state?.[roleHistoryKey]) || url!==location.href) {
+    history.replaceState({...history.state,[roleHistoryKey]:{role:QabasRoles.initial,id:activeRoleHistory}},'',url);
+  }
+}
+function showHomeForRole() {
+  activeRoleHistory=roleHistoryId();
+  markRoleRoute(location.pathname+location.search);
+  route();
+  resetLearnerViews('all');
+  QabasProgressView.disconnect();
+  visibleProgressAttempts=[];
+  reportPaperQuestions=[];
+  math4BrowseQuestion=math4BrowseChoice=null;
+  qbClassId=qbDraggedStudent='';
+  qbNamePreview=[];
+  qbTeacherWorksheetForm=null;
+  qbClassEnd=0;
+  QabasRoleUI.home(document.querySelector('.home-card-grid'));
+  QabasRoleUI.adapt();
+  updateInteriorNavigation('',null);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 
 function unfinishedSimulation() {
@@ -17046,6 +17101,9 @@ window.addEventListener('hashchange', event => {
       return;
     }
   }
+  const entry=history.state?.[roleHistoryKey];
+  if(entry&&!sameRoleRoute(entry)) markRoleRoute(location.pathname+location.search);
+  else markRoleRoute();
   window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   route();
   handleRoleServiceRoute();
@@ -17129,13 +17187,15 @@ QabasProgress.configure({
     return {skills:mastered.length,lessons:lessonIds.size};
   }
 });
+if(existingRoleRoute && existingRoleRoute.role!==QabasRoles.initial) markRoleRoute(location.pathname+location.search);
+else markRoleRoute();
 route();
 document.addEventListener('DOMContentLoaded',()=>{
   QabasRoleUI.home(document.querySelector('.home-card-grid'));
   QabasRoleUI.adapt();
   const detail=document.getElementById('detailView');
   new MutationObserver(()=>QabasRoleUI.adapt(detail)).observe(detail,{childList:true,subtree:true});
-  QabasRoleUI.init(()=>!(document.querySelector('#challengeBody') && challengeState && !challengeState.finished));
+  QabasRoleUI.init({activity:unfinishedRoleActivity,showHome:showHomeForRole});
   if(!document.querySelector('.role-dialog[open]')) handleRoleServiceRoute();
 },{once:true});
 </script>

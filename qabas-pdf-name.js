@@ -3,6 +3,7 @@
   const profileKey='qabas-pdf-student-v1';
   const titles=new WeakMap();
   let inPageProfile;
+  globalThis.QabasRoles?.onChange(()=>{inPageProfile=undefined;});
   const profileFields='input[data-qabas-pdf-profile]';
   const issueDate=new Intl.DateTimeFormat('en-CA',{
     timeZone:'Asia/Bahrain',year:'numeric',month:'2-digit',day:'2-digit'

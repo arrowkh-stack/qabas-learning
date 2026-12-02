@@ -22,17 +22,22 @@
     catch { return {}; }
   }
   let settings=preferences();
-  const initial=Object.hasOwn(roles,settings.role)?settings.role:null;
-  const role=initial || 'student';
-  const realm=role==='teacher'?'teacher':role==='parent'&&!settings.familyAccess?'parent':'learner';
+  const selectedRole=value=>Object.hasOwn(roles,value)?value:null;
+  let initial=selectedRole(settings.role);
+  let role=initial || 'student';
+  let familyAccess=role==='parent'&&settings.familyAccess===true;
+  let version=0;
+  const changeHandlers=new Set();
   const namespace='qabas-role-data:';
-  const prefix=namespace+realm+':';
+  const realm=()=>role==='teacher'?'teacher':role==='parent'&&!familyAccess?'parent':'learner';
+  const prefix=()=>namespace+realm()+':';
   const localKeys=/^(?:qabas-learning-(?:attempts-v1$|last-form-v1-)|qabas-pdf-student-v1$|qabas-next-v1-(?:evidence$|reviews$|lab-log$|lesson-resume$|last-subject$|science8-last-forms$|draft-|math8-form-)|pearls-v1:|bahrain-drive-v1:|qabas-(?:privacy-reset-v1$|transfer-))/;
-  const physical=key=>realm!=='learner'&&localKeys.test(key)?prefix+key:key;
+  const physical=key=>realm()!=='learner'&&localKeys.test(key)?prefix()+key:key;
   function visibleKeys() {
+    const current=realm(), currentPrefix=prefix();
     return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)
-      .filter(key=>key.startsWith(prefix) || (!key.startsWith(namespace) && (realm==='learner'||!localKeys.test(key))))
-      .map(key=>key.startsWith(prefix)?key.slice(prefix.length):key);
+      .filter(key=>key.startsWith(currentPrefix) || (!key.startsWith(namespace) && (current==='learner'||!localKeys.test(key))))
+      .map(key=>key.startsWith(currentPrefix)?key.slice(currentPrefix.length):key);
   }
   const storage=Object.freeze({getItem:key=>localStorage.getItem(physical(key)),setItem:(key,value)=>localStorage.setItem(physical(key),value),
     removeItem:key=>localStorage.removeItem(physical(key)),keys:visibleKeys,get length(){return visibleKeys().length;},
@@ -101,12 +106,34 @@
   const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];
   const visible=(as=role)=>catalog.filter(tool=>level(tool,as)!=='hidden');
   const allowed=(route,as=role)=>!entry(route)||level(entry(route),as)!=='hidden';
-  const advanced=role==='teacher';
   function save(update) {
-    settings={...preferences(),...update};
-    try { localStorage.setItem(preference,JSON.stringify(settings));return true; }
+    const next={...preferences(),...update};
+    try { localStorage.setItem(preference,JSON.stringify(next)); }
     catch { return false; }
+    settings=next;
+    return true;
   }
-  globalThis.QabasRoles=Object.freeze({roles,initial,role,realm,storage,labels,catalog,entry,level,title,visible,allowed,advanced,
-    familyAccess:role==='parent'&&realm==='learner',save,settings:()=>({...settings})});
+  function applyActiveRole(nextRole,current) {
+    initial=role=nextRole;
+    settings=current;
+    familyAccess=role==='parent'&&settings.familyAccess===true;
+    version++;
+    for (const handler of changeHandlers) handler();
+    return true;
+  }
+  function select(nextRole) {
+    return Boolean(selectedRole(nextRole)) && save({role:nextRole,welcomePending:true,familyAccess:nextRole==='parent'&&familyAccess});
+  }
+  function activate(nextRole) {
+    return select(nextRole) && applyActiveRole(nextRole,settings);
+  }
+  function sync() {
+    const current=preferences(), nextRole=selectedRole(current.role);
+    if (!nextRole || nextRole===initial && (nextRole==='parent'&&current.familyAccess===true)===familyAccess) return false;
+    return applyActiveRole(nextRole,current);
+  }
+  globalThis.QabasRoles=Object.freeze({roles,storage,labels,catalog,entry,level,title,visible,allowed,save,select,activate,sync,
+    get initial(){return initial;},get role(){return role;},get realm(){return realm();},
+    get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},
+    onChange:handler=>changeHandlers.add(handler),settings:()=>({...settings})});
 })();

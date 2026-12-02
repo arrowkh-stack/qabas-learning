@@ -37,6 +37,7 @@
   const metrics=(data,names=Object.keys(labels))=>`<ul class="qp-metrics">${names.filter(k=>data[k]>0).map(k=>
     `<li><b>${number.format(data[k])}</b> ${labels[k]}</li>`).join('')}</ul>`;
   let section, dialog, pending, origin, busy=false, guideStep=0, source='', target='';
+  let visit=0;
   const progress=()=>globalThis.QabasProgress;
   const currentDevice=()=>{
     const agent=navigator.userAgent, platform=navigator.userAgentData?.platform||navigator.platform||'';
@@ -135,10 +136,12 @@
   }
   async function saveFile(sharing) {
     if (busy) return;
+    const current=visit;
     setBusy(true);
     status('');
     try {
       const {text,name}=await progress().createBackup();
+      if(current!==visit) return;
       const file=new File([text],name,{type:'application/json'});
       if (sharing && navigator.canShare?.({files:[file]})) {
         await navigator.share({files:[file]});
@@ -149,16 +152,19 @@
         link.click();link.remove();
         setTimeout(()=>URL.revokeObjectURL(url),30000);
       }
-      status('تم إنشاء نسختك الاحتياطية بنجاح.');
+      if(current===visit) status('تم إنشاء نسختك الاحتياطية بنجاح.');
     } catch(error) {
-      if (error.name!=='AbortError') status(messages[error.code]||messages.local);
-    } finally { setBusy(false); }
+      if (current===visit && error.name!=='AbortError') status(messages[error.code]||messages.local);
+    } finally { if(current===visit) setBusy(false); }
   }
   async function preview(file) {
     if (!file||busy) return;
+    const current=visit;
     setBusy(true);status('جارٍ التحقق من النسخة الاحتياطية…');
     try {
-      pending=await progress().openBackup(file);
+      const parsed=await progress().openBackup(file);
+      if(current!==visit) return;
+      pending=parsed;
       status('');
       setBusy(false);
       modal('معاينة التقدّم التعليمي',
@@ -167,17 +173,19 @@
          ${pending.skipped?`<p>بيانات غير متوافقة ${number.format(pending.skipped)}.</p>`:''}`,
         btn('confirm','تأكيد الاستعادة',true)+btn('close','إلغاء'),buttonOf('choose'));
     } catch(error) {
+      if(current!==visit) return;
       pending=null;status(messages[error.code]||messages.local);setBusy(false);
     }
   }
   async function confirmRestore() {
     if (!pending||busy) return;
-    const entry=pending;
+    const entry=pending, current=visit;
     setBusy(true);
     const notice=dialog.querySelector('[data-qp-dialog-status]');
     notice.textContent='جارٍ دمج التقدّم…';
     try {
       const result=await progress().restore(entry.data);
+      if(current!==visit) return;
       pending=null;setBusy(false);refresh();
       modal(result.added?'تمت استعادة تقدّمك بنجاح!':'إنجازات هذه النسخة محفوظة بالفعل',
         `<p>إنجازاتك ترافقك أينما كنت. واصل تعلّمك نحو التميّز.</p>
@@ -187,17 +195,22 @@
         ${result.games?`<li>افتح اللعبة واختر «استخدام التقدّم المنقول» في ملف اللعب الذي تختاره.</li>`:''}</ul>`,
         btn('continue','واصل تعلّمك',true)+btn('home','العودة إلى المنصة'));
     } catch(error) {
+      if(current!==visit) return;
       setBusy(false);
       notice.textContent=messages[error.code]||messages.local;
     }
   }
   async function confirmUndo() {
     if (busy) return;
+    const current=visit;
     setBusy(true);
     try {
-      await progress().undo();setBusy(false);dialog.close();refresh();
+      await progress().undo();
+      if(current!==visit) return;
+      setBusy(false);dialog.close();refresh();
       status('تم التراجع عن آخر استعادة.');
     } catch(error) {
+      if(current!==visit) return;
       setBusy(false);
       dialog.querySelector('[data-qp-dialog-status]').textContent=messages[error.code]||messages.local;
     }
@@ -245,5 +258,12 @@
     if(dialog?.open) dialog.close();
     if(section?.isConnected) refresh();
   }
-  globalThis.QabasProgressView=Object.freeze({markup,connect,reset});
+  function disconnect() {
+    visit++;
+    section=pending=origin=null;
+    busy=false;
+    if(dialog?.open) dialog.close();
+    dialog?.replaceChildren();
+  }
+  globalThis.QabasProgressView=Object.freeze({markup,connect,reset,disconnect});
 })();

@@ -1,11 +1,11 @@
-<!doctype html><html data-qabas-standalone="game" lang="ar" dir="rtl"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../qabas-theme.js"></script>
+<!doctype html><html data-qabas-standalone="game" lang="ar" dir="rtl"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../qabas-theme.js?v=role-home"></script>
 <title>سباق المعرفة – طرق البحرين</title><link rel="stylesheet" href="../qabas-question-source.css"><script src="../qabas-question-source.js"></script><link rel="stylesheet" href="../qabas-print.css?v=footer"><link rel="stylesheet" href="../qabas-footer.css"><script src="../qabas-footer.js"></script><script src="../qabas-text.js?v=numeric-grading"></script>
-<script src="../qabas-roles.js"></script><link rel="stylesheet" href="../qabas-roles.css"><script src="../qabas-role-ui.js"></script>
-<script src="../qabas-pdf-name.js?v=roles"></script>
-<link rel="stylesheet" href="../qabas-document.css"><script src="../qabas-document.js"></script>
+<script src="../qabas-roles.js?v=role-home"></script><link rel="stylesheet" href="../qabas-roles.css?v=role-home"><script src="../qabas-role-ui.js?v=role-home"></script>
+<script src="../qabas-pdf-name.js?v=role-home"></script>
+<link rel="stylesheet" href="../qabas-document.css"><script src="../qabas-document.js?v=role-home"></script>
 <script src="../qabas-print.js?v=footer"></script>
-<script src="../qabas-privacy-data.js?v=roles"></script>
-<script src="../qabas-progress-data.js?v=roles"></script>
+<script src="../qabas-privacy-data.js?v=role-home"></script>
+<script src="../qabas-progress-data.js?v=role-home"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>QabasPrivacyData.onReset(scope=>{
   if(scope!=='all')return;
@@ -508,5 +508,13 @@ window.addEventListener("beforeprint",()=>qabasLocalizeNumbers(document.body));
     .detail :is(.qb-cards, .learning-grid) > * { min-inline-size: 0; }
   }
 }
-</style><qabas-floating-navigation home-href="../index.html"></qabas-floating-navigation><script>document.addEventListener("DOMContentLoaded",()=>QabasRoleUI.init(()=>document.getElementById("play").classList.contains("hidden") && document.getElementById("menu").classList.contains("hidden") === false),{once:true});</script>
+</style><qabas-floating-navigation home-href="../index.html"></qabas-floating-navigation><script>
+document.addEventListener('DOMContentLoaded',()=>{
+  QabasRoleUI.init({activity:()=>active || !$('play').classList.contains('hidden') ? persistRun : null});
+  document.addEventListener('qabas-role-changed',()=>{active=false;keys.clear();});
+  for (const panel of document.querySelectorAll('#dive .divehud, #play .qhead')) {
+    panel.insertAdjacentHTML('beforeend','<button type="button" class="btn secondary qb-no-print" data-role-choose aria-haspopup="dialog">تغيير الدور</button>');
+  }
+},{once:true});
+</script>
 </html>

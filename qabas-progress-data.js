@@ -414,7 +414,15 @@
       throw failure(error.name==='QuotaExceededError'?'quota':error.code||'local');
     }
   }
-  const exclusive=fn=>navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',fn):Promise.resolve().then(fn);
+  const exclusive=fn=>{
+    const version=globalThis.QabasRoles?.version;
+    const task=()=>{
+      if(version!==globalThis.QabasRoles?.version) throw failure('changed');
+      return fn();
+    };
+    return navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',task):Promise.resolve().then(task);
+  };
+  globalThis.QabasRoles?.onChange(()=>exclusive(recover).catch(()=>{}));
   function restore(data) {
     const privacyStamp=QabasPrivacyData.stamp();
     return exclusive(()=>{

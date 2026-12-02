@@ -1,11 +1,14 @@
 (() => {
   const R=QabasRoles;
-  const role=R.roles[R.role];
-  const iconDirectory=new URL('./icons/',document.currentScript.src);
+  const platformScript=document.currentScript.src;
+  const platformHome=new URL('./index.html',platformScript);
+  const iconDirectory=new URL('./icons/',platformScript);
   const roleArtwork=file=>'<img class="role-artwork" src="'+new URL(file,iconDirectory).href+
     '" width="96" height="96" alt="" aria-hidden="true">';
   let dialog;
-  let maySwitch=()=>true;
+  let activity=()=>null;
+  let showHome;
+  let control;
   const close=()=>dialog?.close();
   const card=(icon,title,description,attributes)=>'<button class="role-card" type="button" '+attributes+
     '><span aria-hidden="true" class="icon">'+icon+'</span><span class="role-card-title">'+title+'</span>'+
@@ -25,13 +28,13 @@
     element.addEventListener('cancel',event=>{if(!closable) event.preventDefault();});
     document.body.append(element);dialog=element;
     element.showModal();
-    element.querySelector('h2').focus();
+    element.querySelector('h2').focus({preventScroll:true});
     return element;
   }
   function notice(element,text) {
     element.querySelector('[role="status"]').textContent=text;
   }
-  function choose(force=false) {
+  function choose() {
     const first=!R.initial;
     const page=show('لكلٍّ منا دور في صناعة مستقبل البحرين',
       '<p>بعلمنا وطموحنا وتعاوننا، نرتقي بوطننا ونصنع التميز.</p><h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
@@ -42,20 +45,31 @@
     page.addEventListener('click',event=>{
       const selected=event.target.closest('[data-role-pick]')?.dataset.rolePick;
       if(!selected) return;
-      if(!maySwitch()){notice(page,'أكمل النشاط أو احفظه أولًا، ثم غيّر الدور.');return;}
-      if(selected===R.role && !first && !force){close();return;}
-      if(!R.save({role:selected,welcomePending:true,familyAccess:selected==='parent'&&R.familyAccess})){
+      const pending=activity();
+      if(pending && !window.confirm('لديك اختبار أو نشاط غير مكتمل. سيبقى التقدّم المحفوظ في مسارك الحالي. هل تريد تغيير الدور؟')) return;
+      pending?.();
+      const saved=showHome?R.activate(selected):R.select(selected);
+      if(!saved){
         notice(page,'تعذّر حفظ الدور على هذا المتصفح. فعّل التخزين المحلي وحاول مجددًا.');return;
       }
-      const href=location.hash==='#qabas-roles'?location.href.split('#')[0]:location.href;
-      if(href===location.href) location.reload(); else location.assign(href);
+      returnToRoleHome();
     });
+  }
+  function returnToRoleHome() {
+    document.querySelectorAll('dialog[open]').forEach(element=>element.close());
+    document.querySelectorAll('details[open]').forEach(element=>element.open=false);
+    document.dispatchEvent(new Event('qabas-role-changed'));
+    if(!showHome){location.replace(platformHome.href);return;}
+    showHome();
+    control.querySelector('[data-role-choose]').textContent='مسار '+R.roles[R.role].label;
+    if(R.settings().welcomePending) welcome();
   }
   function welcomed(next) {
     R.save({welcomePending:false});
     if(next==='map') map(); else close();
   }
   function welcome() {
+    const role=R.roles[R.role];
     show(roleArtwork(role.icon)+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
       '</p><section class="role-explore"><h3>🧭 اكتشف مسارك في قَبَس</h3>'+
       '<p>تعرّف على الأدوات والإمكانات التي أُعدّت خصيصًا لك، واكتشف كيف تستفيد منها في رحلتك نحو التميز.</p>'+
@@ -72,7 +86,7 @@
         '</summary><div class="role-grid">'+items.map(tool=>
           card(tool.icon,R.title(tool),tool.description,'data-role-tool="'+tool.route+'"')).join('')+'</div></details>';
     }).join('');
-    show(role.map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+groups+'<p role="status"></p>');
+    show(R.roles[R.role].map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+groups+'<p role="status"></p>');
   }
   function family() {
     if(R.role!=='parent') return;
@@ -81,15 +95,15 @@
       '<button class="btn primary" data-role-family-confirm type="button">'+prompt+'</button>'+
       '<p role="status"></p>');
     page.querySelector('[data-role-family-confirm]').onclick=()=>{
-      if(!maySwitch()){notice(page,'أكمل النشاط أو احفظه أولًا.');return;}
+      if(activity()){notice(page,'أكمل النشاط أو احفظه أولًا.');return;}
       if(!R.save({familyAccess:!R.familyAccess})){notice(page,'تعذّر حفظ الخيار.');return;}
       location.reload();
     };
   }
-  function init(canNavigate) {
-    maySwitch=canNavigate;
-    const control=document.createElement('div');control.className='role-switch qb-no-print';
-    control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">مسار '+role.label+'</button>'+
+  function init(options={}) {
+    ({activity=()=>null,showHome}=options);
+    control=document.createElement('div');control.className='role-switch qb-no-print';
+    control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">مسار '+R.roles[R.role].label+'</button>'+
       '<button class="btn secondary" data-role-map type="button" aria-haspopup="dialog">خارطة المنصة</button>';
     const main=document.querySelector('body > .container, body > main');
     main?.prepend(control);
@@ -102,12 +116,11 @@
       if(next) welcomed(next);
       const tool=event.target.closest('[data-role-tool]')?.dataset.roleTool;
       if(tool){
-        if(!maySwitch()){notice(dialog,'أكمل النشاط أو احفظه قبل فتح أداة أخرى.');return;}
+        if(activity()){notice(dialog,'أكمل النشاط أو احفظه قبل فتح أداة أخرى.');return;}
         close();
-        const standalone=document.documentElement.dataset.qabasStandalone==='game';
         const route=tool==='privacy'&&R.role!=='student'?'privacy~'+R.role:tool;
-        if(tool==='institution') location.assign((standalone?'../':'./')+'institution.html');
-        else if(standalone) location.assign('../index.html#'+route);
+        if(tool==='institution') location.assign(new URL('./institution.html',platformScript));
+        else if(!showHome) location.assign(new URL('#'+route,platformHome));
         else if(tool==='install') document.querySelector('[data-qabas-install]')?.click();
         else if(tool==='issue') document.querySelector('.qr-page-trigger [data-qreport]')?.click();
         else location.hash=route;
@@ -116,6 +129,7 @@
     if(!R.initial || location.hash==='#qabas-roles') choose();
     else if(R.settings().welcomePending) welcome();
     window.addEventListener('hashchange',()=>{if(location.hash==='#qabas-roles'&&!dialog?.open) choose();});
+    window.addEventListener('pageshow',event=>{if(event.persisted&&R.sync()) returnToRoleHome();});
   }
   function adapt(root=document) {
     root.querySelectorAll('a[href^="#"], [data-role-route], .interior-compact-nav [data-route]').forEach(node=>{
@@ -126,10 +140,15 @@
     });
   }
   function home(grid) {
+    grid.querySelectorAll('[data-role-generated]').forEach(card=>card.remove());
     for(const tool of R.visible().filter(item=>item.order).sort((a,b)=>a.order-b.order)){
-      if(grid.querySelector('a[href="#'+tool.route+'"]')) continue;
+      const existing=grid.querySelector('a[href="#'+tool.route+'"]');
       const title=R.title(tool);
-      grid.insertAdjacentHTML('beforeend','<a class="card home-card" href="#'+tool.route+'"><span class="icon" aria-hidden="true">'+
+      if(existing){
+        if(typeof tool.title!=='string') existing.querySelector('h2').textContent=title;
+        continue;
+      }
+      grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon" aria-hidden="true">'+
         tool.icon+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
     }
     adapt(grid);

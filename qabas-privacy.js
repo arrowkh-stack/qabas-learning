@@ -121,6 +121,7 @@
       cancel.disabled=accept.disabled=true;
       try {
         await QabasPrivacyData.clear(scope);
+        if (!dialog.open) return;
         onClear(scope);
         status.textContent=scope==='all'?'حُذفت بيانات التعلّم الشخصية من هذا المتصفح.':'مُسح سجل المحاولات من هذا المتصفح.';
         completed=true;

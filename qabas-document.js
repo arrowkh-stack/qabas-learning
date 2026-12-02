@@ -71,10 +71,12 @@
         QabasPdfName.syncFields();
       }
       if(isPrint) {
+        const roleVersion=globalThis.QabasRoles?.version;
         el.close();
         try { await action(selected,values.get('school')||''); }
         catch(error) {
           console.error(error);
+          if (roleVersion!==globalThis.QabasRoles?.version) return;
           open(mode,{documentName,identity,student:selected,remember,school:values.get('school')??school,action});
           dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح الطباعة. حاول مجددًا.');
         }

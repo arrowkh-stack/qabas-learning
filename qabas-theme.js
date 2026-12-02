@@ -87,6 +87,7 @@
       options.inert=true;
     }
 
+    document.addEventListener('qabas-role-changed',()=>close());
     trigger.addEventListener('click',event=>{
       if (headerCard && control.dataset.open) close();
       else open(!headerCard && event.pointerType==='mouse'?'hover':'explicit',event.detail===0);

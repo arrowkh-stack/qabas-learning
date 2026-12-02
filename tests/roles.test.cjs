@@ -71,3 +71,26 @@ test('classifies shared and role-specific routes including a link with query dat
   assert.equal(roles.level(roles.entry('simulation'),'student'),'simple');
   assert.equal(roles.level(roles.entry('simulation'),'teacher'),'full');
 });
+
+
+test('activates a new role in the same document and retains each data namespace',()=>{
+  const profile='qabas-pdf-student-v1';
+  const data=new Map([[profile,'learner'],[preference,JSON.stringify({role:'student'})]]);
+  const roles=load(data);
+  const storage=roles.storage;
+  const observed=[];
+  roles.onChange(()=>observed.push([roles.role,roles.version,roles.realm]));
+  assert(roles.activate('teacher'));
+  assert.equal(storage.getItem(profile),null);
+  storage.setItem(profile,'professional');
+  assert(roles.activate('parent'));
+  assert.equal(storage.getItem(profile),null);
+  storage.setItem(profile,'family');
+  assert(roles.activate('student'));
+  assert.equal(storage.getItem(profile),'learner');
+  assert.equal(data.get('qabas-role-data:teacher:'+profile),'professional');
+  assert.equal(data.get('qabas-role-data:parent:'+profile),'family');
+  assert.deepEqual(observed,[['teacher',1,'teacher'],['parent',2,'parent'],['student',3,'learner']]);
+  assert.equal(roles.activate('unknown'),false);
+  assert.equal(load(data).role,'student');
+});
