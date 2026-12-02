@@ -1671,7 +1671,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-diagnostics.css">
 <script src="./qabas-diagnostics.js"></script>
 <link rel="stylesheet" href="./qabas-print.css">
-<script src="./qabas-text.js"></script>
+<script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=teams-report"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -9594,18 +9594,18 @@ function math4ReadMarkup(question,text) {
     return whole?`<span class="math4-mixed" dir="ltr">${whole} ${fraction}</span>`:fraction;
   });
 }
-const math4Normalize = value => String(value ?? '').trim()
-  .replace(/[٠-٩۰-۹]/g, d => String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10))
-  .replace(/٫/g,'.').replace(/−/g,'-').replace(/×/g,'*').replace(/[÷⁄]/g,'/')
-  .replace(/[\u061c⁦-⁩‎‏]/g,'');
+const math4Normalize = value => QabasNumericAnswer.normalize(value)
+  .replace(/×/g,'*').replace(/[÷⁄]/g,'/');
 
 function math4Ungroup(value) {
   return qabasUngroupText(value);
 }
 
 function math4Rational(value, format = 'any') {
-  const input = math4Ungroup(math4Normalize(value)).replace(/\s*\/\s*/g,'/');
-  if (input.length > 70) return null;
+  const normalized=math4Normalize(value);
+  const input=format==='decimal'?QabasNumericAnswer.decimal(normalized):
+    math4Ungroup(normalized).replace(/\s*\/\s*/g,'/');
+  if (input===null || input.length>70) return null;
   const mixed = /^([+-]?)(\d+)\s+(\d+)\/(\d+)$/.exec(input);
   const fraction = /^([+-]?\d+)\/(\d+)$/.exec(input);
   const decimal = /^([+-]?)(\d*)(?:\.(\d+))?$/.exec(input);

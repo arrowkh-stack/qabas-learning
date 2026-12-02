@@ -18,6 +18,33 @@ const QabasStudyName = (() => {
 })();
 
 const qabasArabicDigits = '٠١٢٣٤٥٦٧٨٩';
+const QabasNumericAnswer = (() => {
+  // Normalize grading input without changing the text rendered to the student.
+  function normalize(value) {
+    return String(value ?? '').replace(/\p{Bidi_Control}/gu,'').trim()
+      .replace(/[٠-٩۰-۹]/g,digit=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)%10))
+      .replace(/٫/g,'.').replace(/−/g,'-');
+  }
+  function decimal(value) {
+    if ((typeof value!=='string'&&typeof value!=='number')||String(value).length>150) return null;
+    const input=normalize(value);
+    const match=/^([+-]?)(\d*|\d{1,3}([,،٬ \u00a0\u202f\u2009])\d{3}(?:\3\d{3})*)(?:\.(\d+))?$/.exec(input);
+    if (!match || (!match[2]&&!match[4])) return null;
+    const [,sign,integer,separator,fraction='']=match;
+    const whole=(separator?integer.split(separator).join(''):integer).replace(/^0+/,'')||'0';
+    const places=fraction.replace(/0+$/,'');
+    const negative=sign==='-'&&(whole!=='0'||places)?'-':'';
+    return negative+whole+(places?'.'+places:'');
+  }
+  function gradeGame(question,value) {
+    // The selected option carries the original bank value, regardless of its position or direction.
+    if (question.opts) return value===question.a;
+    const actual=decimal(value), expected=decimal(question.a);
+    return actual===null||expected===null?null:actual===expected;
+  }
+  return Object.freeze({normalize,decimal,gradeGame});
+})();
+
 const qabasIntegerFormat = new Intl.NumberFormat('ar-BH', {
   numberingSystem:'arab', useGrouping:false, maximumFractionDigits:0,
 });

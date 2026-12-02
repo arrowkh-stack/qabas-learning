@@ -1,8 +1,8 @@
-const version='2026-12-02-teams-report';
+const version='2026-12-02-numeric-grading';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./index.html','./assessment-official-sources.js','./institution.html','./institution.js','./institution.css', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
-  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js','./qabas-diagnostics.css','./qabas-print.css','./qabas-theme.js','./qabas-theme.css','./qabas-text.js','./qabas-practice-cycle.js','./qabas-print.js','./qabas-print-game.js','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
+  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js','./qabas-diagnostics.css','./qabas-print.css','./qabas-theme.js','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-print.js','./qabas-print-game.js','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
   './games/bahrain-knowledge-drive.html','./tools/classroom-assessment.html','./qabas-install.js','./qabas-install.css',
   './qabas-progress-data.js','./qabas-progress-view.js','./qabas-progress.css',
   './qabas-report.js','./qabas-report-pdf.js','./qabas-report.css','./qabas-print.js?v=teams-report',
