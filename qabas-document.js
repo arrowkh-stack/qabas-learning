@@ -5,7 +5,7 @@
     renew:'<path d="M20 8a8 8 0 1 0 1 6M20 3v5h-5"/>',
     edit:'<path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/>',
     person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    school:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M12 8v3m-1-1h2"/>',
+    section:'<path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M12 8v3m-1-1h2"/>',
     lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
   };
@@ -25,7 +25,7 @@
     return {...metadata,student,subject:'',scope:'',dated:false};
   }
   let dialog;
-  function open(mode,{documentName='التقرير',identity=true,student,remember=true,school,action,preview}) {
+  function open(mode,{documentName='التقرير',identity=true,student,remember=true,action,preview}) {
     if(dialog?.open) return;
     if (identity && student===undefined) student=QabasPdfName.profile();
     const opener=document.activeElement;
@@ -39,8 +39,7 @@
       '<button type="button" class="qdoc-close" aria-label="إغلاق">'+icon('close')+'</button></header>'+
       (identity?'<p>أضف بيانات الطالب إلى نسخة '+documentName+' (اختياري)</p>'+
         '<label>'+icon('person')+'<span>اسم الطالب الثلاثي</span><input name="name" maxlength="60" autocomplete="off" placeholder="اكتب اسمك هنا"></label>'+
-        '<label>'+icon('school')+'<span>الصف والشعبة</span><input name="section" maxlength="32" autocomplete="off" placeholder="الصف / الشعبة"></label>'+
-        (school===undefined?'':'<label>'+icon('school')+'<span>اسم المدرسة (اختياري)</span><input name="school" maxlength="80" autocomplete="off" placeholder="اسم المدرسة"></label>')+
+        '<label>'+icon('section')+'<span>الصف والشعبة</span><input name="section" maxlength="32" autocomplete="off" placeholder="الصف / الشعبة"></label>'+
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
       (preview?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
@@ -49,7 +48,6 @@
     if(identity) {
       form.elements.name.value=student?.name||'';
       form.elements.section.value=student?.section||'';
-      if(school!==undefined) form.elements.school.value=school||'';
     }
     document.body.append(el);
     let busy=false, previewUrl;
@@ -75,7 +73,7 @@
         fields.forEach(field=>field.disabled=true);
         status.textContent='جارٍ إعداد المعاينة…';
         try {
-          const file=await preview(selectedFrom(values),values.get('school')||'');
+          const file=await preview(selectedFrom(values));
           if (!el.open) return;
           previewUrl=URL.createObjectURL(file);
           previewSection.querySelector('a').href=previewUrl;
@@ -124,11 +122,11 @@
       if(isPrint) {
         const roleVersion=globalThis.QabasRoles?.version;
         el.close();
-        try { await action(selected,values.get('school')||''); }
+        try { await action(selected); }
         catch(error) {
           console.error(error);
           if (roleVersion!==globalThis.QabasRoles?.version) return;
-          open(mode,{documentName,identity,student:selected,remember,school:values.get('school')??school,action,preview});
+          open(mode,{documentName,identity,student:selected,remember,action,preview});
           dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح الطباعة. حاول مجددًا.');
         }
         return;
@@ -136,7 +134,7 @@
       const controls=form.querySelectorAll('button,input');
       controls.forEach(control=>control.disabled=true);
       status.textContent='جارٍ إعداد ملف PDF…';
-      try { await action(selected,values.get('school')||''); el.close(); }
+      try { await action(selected); el.close(); }
       catch(error) { console.error(error);status.textContent='تعذّر إعداد ملف PDF. حاول مجددًا.'; }
       finally {
         busy=false;

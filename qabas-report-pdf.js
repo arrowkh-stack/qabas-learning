@@ -235,7 +235,7 @@
     return renderPdf({heading:title,details:'الرقم المرجعي '+ltr(report.reference)+'  |  '+report.created,
       groups,report,notes:footer});
   }
-  async function documentPdf(source,{title:heading,subject='',context='',student,school='',timss=true}={}) {
+  async function documentPdf(source,{title:heading,subject='',context='',student,timss=true}={}) {
     const copy=source.cloneNode(true);
     const originals=source.querySelectorAll('textarea');
     copy.querySelectorAll('textarea').forEach((field,index)=>{
@@ -247,7 +247,7 @@
     copy.querySelectorAll('button,form,input,textarea,select,dialog,nav,.qb-no-print,.qdoc-grid,.qprint-header,.qprint-footer,.qprint-credit-fallback,.detail-head,.qd-running,.qprint-legacy-title,.result-report-fallback,[hidden]').forEach(node=>node.remove());
     const blocks=await prepareBlocks(contentBlocks(copy));
     const details=[subject,context,student?.name && 'اسم الطالب: '+student.name,
-      student?.section && 'الصف والشعبة: '+student.section,school && 'اسم المدرسة: '+school].filter(Boolean).join(' | ');
+      student?.section && 'الصف والشعبة: '+student.section].filter(Boolean).join(' | ');
     return renderPdf({heading,details,groups:[['',blocks]],timss});
   }
   async function renderPdf({heading:pageTitle,details,groups,report,notes='',timss:showTimss=true}) {

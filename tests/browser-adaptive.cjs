@@ -169,6 +169,11 @@ async function main(){
      else await page.locator('#detailView').getByText('مركز أدوات المعلم',{exact:true}).first().waitFor();
      await page.goto(base+'index.html#worksheet-timss4math');
      await page.locator('.worksheet-page').waitFor();
+     await page.getByRole('button',{name:'طباعة الاختبار',exact:true}).click();
+     const printIdentity=page.locator('.qdoc-dialog[open]');
+     assert.deepEqual(await printIdentity.locator('input').evaluateAll(fields=>fields.map(field=>field.name)),['name','section']);
+     assert(await printIdentity.getByText('تُحفظ البيانات على جهازك فقط',{exact:true}).isVisible());
+     await printIdentity.getByRole('button',{name:'إلغاء',exact:true}).click();
      const keyDownload=page.getByRole('button',{name:'تنزيل نموذج الإجابة PDF'});
      assert.equal(await keyDownload.isVisible(),false);
      if(role!=='student') {

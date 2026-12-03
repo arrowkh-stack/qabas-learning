@@ -1211,7 +1211,6 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .result-report-student { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin: .8rem 0; }
   .result-report-student label, .result-report-fallback { display: grid; gap: .25rem; font-weight: 600; }
   .result-report-student label { min-width: 0; color: #0b6169; text-align: right; }
-  .result-report-student .result-report-school { grid-column: 1 / -1; }
   .result-report-personal { margin-top: .85rem; }
   .result-report-personal summary { cursor: pointer; color: var(--q-ink); }
   .result-report-student input { min-height: 2.6rem; border-color: #aac4df; border-radius: .8rem; text-align: right; }
@@ -1645,7 +1644,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-roles.js?v=20261203-navigation"></script><script src="./qabas-role-ui.js?v=ux"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=ux">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=ux"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=identity"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=vector-reports"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -1669,7 +1668,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=ux"></script>
-<script src="./qabas-report-pdf.js?v=vector-reports"></script>
+<script src="./qabas-report-pdf.js?v=identity"></script>
 <style>
 .grade-select {
   display: grid;
@@ -12738,7 +12737,6 @@ function renderTeachers() {
 function resetLearnerViews(scope) {
   if (scope==='all') {
     QabasPdfName.syncFields();
-    diagnosticSchool='';
     challengeState=null;
     qbStudy=null;
     activeSimulationRoute=null;
@@ -16086,7 +16084,7 @@ function diagOverview(report) {
     'تقييم أولي · '+arNum(d.mastery.n)+' إجابات مستقلة محتسبة':
     'شواهد التقييم الحالي · '+arNum(d.mastery.n)+' إجابات مستقلة محتسبة';
   return `<section class="qd-overview"><div class="qd-meta">${diagField('اسم الطالب',report.name)}
-    ${diagField('الصف / الشعبة',report.section)}${diagField('المدرسة',report.school)}${diagField('المحاولة',report.attempt)}</div>
+    ${diagField('الصف / الشعبة',report.section)}${diagField('المحاولة',report.attempt)}</div>
     ${QabasPrint.metrics(QabasPrint.timing(report.completed,report.durationMs),'timing')}
     <div class="qreport-summary">${QabasPrint.ring(percent,overall,'نسبة الدرجة في التقييم')}
       <div><p class="qd-score">${percent===null?'لا توجد إجابات قابلة للتقييم':'<strong>النقاط المكتسبة من النقاط المتاحة</strong> '+diagEscape(report.score)}</p>
@@ -16554,7 +16552,7 @@ function assessmentPaperParts(q,key=false) {
     </div>`).join('')}</div>`;
 }
 
-function buildResultReport(state, name = '', section = '', school = '', settings = {}) {
+function buildResultReport(state, name = '', section = '', settings = {}) {
   const options={history:false,domains:true,parent:true,...settings};
   const diagnostic=analyzeDiagnostic(state,options);
   const g=diagnostic.overall;
@@ -16565,7 +16563,7 @@ function buildResultReport(state, name = '', section = '', school = '', settings
     brand:'قَبَس للتعلّم • المعهد الديني الجعفري',
     subject:arNum(subjectTitle(state.id)) + (state.semester === 1 ? ' | الفصل الدراسي الأول'
       : state.semester === 2 ? ' | الفصل الدراسي الثاني' : '')+(state.scope?' | '+assessmentScopeLabel(state.scope):''),
-    name:clean(name), section:clean(section), school:clean(school),
+    name:clean(name), section:clean(section),
     completed:validDate?state.completedAt:null, durationMs:QabasPrint.elapsed(state.startedAt,state.completedAt),
     attempt:Number.isInteger(state.attemptNumber) && state.attemptNumber>0?arNum(state.attemptNumber):'',
     exam:activityTitle('simulation',state.kind)+(state.scope || state.kind==='diagnostic'?'':' | '+QabasStudyName.name),
@@ -16582,7 +16580,6 @@ function resultReportText(report) {
   return QabasStudyName.isolated([report.title, report.brand, report.exam, report.subject,
     ...(report.name ? [`اسم الطالب: ${report.name}`] : []),
     ...(report.section ? [`الصف / الشعبة: ${report.section}`] : []),
-    ...(report.school ? [`المدرسة: ${report.school}`] : []),
     ...QabasPrint.timing(report.completed,report.durationMs).map(({label,value,ltr})=>label+': '+(ltr?QabasPrint.isolated(value):value)),
     reportHasEvaluatedAnswers(d)?`النقاط المكتسبة من النقاط المتاحة: ${report.score} | ${diagPercent(d.overall.percent)} | ${d.level[1]}`:'لا توجد إجابات قابلة للتقييم',
     ...(d.coverage?.presented?[`تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}،  المهارات المقاسة بتقييم أولي ${arNum(d.skills.filter(group=>group.mastery.percentage!==null).length)} من ${arNum(d.skills.length)}.`]:[]),
@@ -16604,14 +16601,13 @@ function resultReportText(report) {
   ].join('\n'));
 }
 
-let diagnosticSchool='';
-function getResultReport(anonymous = false, student=QabasPdfName.profile(), school=diagnosticSchool) {
+function getResultReport(anonymous = false, student=QabasPdfName.profile()) {
   const panel = document.querySelector('#challengeBody .result-report');
   if (!panel || !challengeState?.finished || challengeState.mode !== 'simulation') return null;
   const status = panel.querySelector('[role="status"]');
   if (anonymous) student={};
   return {
-    report:buildResultReport(challengeState,student.name,student.section,anonymous?'':school,{
+    report:buildResultReport(challengeState,student.name,student.section,{
         variant:panel.querySelector('#resultReportFormat')?.value,
         domains:panel.querySelector('#resultReportDomains')?.checked ?? true,
         parent:panel.querySelector('#resultReportParent')?.checked ?? true,
@@ -16680,24 +16676,23 @@ async function readyResultSheet(report) {
 function openResultDocument(mode,anonymous=false) {
   const state=challengeState;
   if (!getResultReport(anonymous)) return;
-  const preview=async (student,school)=>{
+  const preview=async student=>{
     if(state!==challengeState) throw new Error('Result no longer available');
-    const current=getResultReport(anonymous,student,school);
+    const current=getResultReport(anonymous,student);
     const source=document.createElement('article');
     source.innerHTML=diagBlocks(current.report).join('');
     return QabasReportPdf.documentPdf(source,{title:current.report.title,subject:current.report.subject});
   };
-  QabasDocument.open(mode,{identity:!anonymous,school:anonymous?undefined:diagnosticSchool,preview,
-    async action(student,school) {
+  QabasDocument.open(mode,{identity:!anonymous,preview,
+    async action(student) {
       if (state!==challengeState) return;
-      const current=getResultReport(anonymous,student,school);
+      const current=getResultReport(anonymous,student);
       if (!current) return;
-      if (!anonymous) diagnosticSchool=school;
       const filename=QabasDocument.options(current.filename,anonymous?undefined:student);
       clearResultPrint();
       try {
         if (mode==='download') {
-          QabasPdfName.download(await preview(student,school),filename);
+          QabasPdfName.download(await preview(student),filename);
         } else {
           await readyResultSheet(current.report);
           document.body.classList.add('print-result-report');

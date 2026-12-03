@@ -125,8 +125,29 @@ async function main(){
     await page.getByRole('button',{name:'عرض جميع المهارات'}).click();
     assert.equal(await page.locator('.qmaster-card:visible').count(),1);
     await page.locator('.result-report').getByRole('button',{name:'تنزيل PDF',exact:true}).click();
+    const documentDialog=page.locator('.qdoc-dialog[open]');
+    assert.deepEqual(await documentDialog.locator('input').evaluateAll(fields=>fields.map(field=>field.name)),['name','section']);
+    assert(await documentDialog.getByText('تُحفظ البيانات على جهازك فقط',{exact:true}).isVisible());
+    assert.equal(await documentDialog.getByText('اسم المدرسة',{exact:false}).count(),0);
+    await documentDialog.locator('[name=name]').fill('طالب تجريبي');
+    await documentDialog.locator('[name=section]').fill('ثامن ٢');
+    await page.evaluate(()=>{
+      const create=URL.createObjectURL;
+      URL.createObjectURL=blob=>{
+        const url=create.call(URL,blob);
+        if(blob.type==='application/pdf') window.previewDocument={url,bytes:blob.arrayBuffer()};
+        return url;
+      };
+    });
+    await documentDialog.getByRole('button',{name:'معاينة PDF',exact:true}).click();
+    await documentDialog.getByText('المعاينة جاهزة.',{exact:true}).waitFor();
+    const preview=await page.evaluate(async()=>({url:window.previewDocument.url,
+      text:new TextDecoder('iso-8859-1').decode(await window.previewDocument.bytes)}));
+    assert.equal(await documentDialog.getByRole('link',{name:'فتح معاينة PDF'}).getAttribute('href'),preview.url);
+    assert.match(preview.text,/^%PDF-/);
+    assert.match(preview.text,/\/ToUnicode\b/);
     const downloading=page.waitForEvent('download');
-    await page.locator('.qdoc-dialog [type=submit]').click();
+    await documentDialog.locator('[type=submit]').click();
     const pdf=await downloading;
     const exported=fs.readFileSync(await pdf.path()).toString('latin1');
     assert.equal(exported.slice(0,5),'%PDF-');
@@ -137,10 +158,17 @@ async function main(){
     if(process.env.QABAS_MASTERY_OUT) await pdf.saveAs(path.join(process.env.QABAS_MASTERY_OUT,'diagnostic.pdf'));
     await page.locator('.qdoc-dialog').waitFor({state:'hidden'});
     await page.locator('.result-report').getByRole('button',{name:/طباعة/}).first().click();
-    await page.locator('.qdoc-dialog [type=submit]').click();
+    assert.equal(await documentDialog.locator('input').count(),2);
+    assert.equal(await documentDialog.locator('[name=name]').inputValue(),'طالب تجريبي');
+    assert.equal(await documentDialog.locator('[name=section]').inputValue(),'ثامن ٢');
+    await documentDialog.locator('[type=submit]').click();
     await page.waitForFunction(()=>window.printCalls===1);
     const printed=await page.locator('#resultPrintSheet').textContent();
     assert(printed.includes('١٠٠٪')&&printed.includes('تقييم أولي'));
+    assert.match(printed,/طالب تجريبي/);
+    assert.match(printed,/ثامن ٢/);
+    assert.doesNotMatch(printed,/اسم المدرسة|المدرسة:/);
+    assert.match(await page.locator('#resultPrintSheet .qprint-footer').first().innerText(),/المعهد الديني الجعفري/);
     const printedTiming=await page.locator('#resultPrintSheet .qreport-timing').textContent();
     assert.match(printedTiming,/الزمن المستغرق.*[٠-٩]{2}:[٠-٩]{2}/s);
     assert.doesNotMatch(printedTiming,/البحرين/);
