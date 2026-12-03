@@ -22,6 +22,11 @@
   background-repeat: no-repeat;
   print-color-adjust: exact;
 }
+[data-qabas-art="teacher"].qabas-raster {
+  background-image: url('./icons/teacher-role.webp');
+  background-size: contain;
+  background-position: center;
+}
 
 /* These selectors match the old card-specific skin without changing card layout. */
 :is(#homeView .home-card:nth-child(n) .qabas-icon-tile,
