@@ -159,8 +159,8 @@
         (game.best!==null?' · أفضل نتيجة مرحلة '+percent(game.best):'')+'</p>').join('')+'</section>';
   }
   function mastery(model) {
-    const available=model.all.filter(skill=>skill.n||skill.assisted);
-    const table=available.length?QabasPrint.table('مستوى إتقان المهارات',['المهارة','التقييم','صحيحة / محتسبة','النسبة أو المطلوب'],
+    const available=model.all.filter(skill=>skill.answered);
+    const table=available.length?QabasPrint.table('الإتقان التراكمي للمهارات',['المهارة','التقييم','صحيحة / محتسبة','النسبة أو المطلوب'],
       available.map(skill=>[content(skill.label),status[skill.status][0]+(skill.preliminary?' · تقييم أولي':''),
         number.format(skill.correct)+' / '+number.format(skill.n),
         skill.percentage===null?'المتبقي '+number.format(skill.remaining):'<bdi class="qreport-number" dir="ltr">'+QabasPrint.percent(skill.percentage)+'</bdi>']),

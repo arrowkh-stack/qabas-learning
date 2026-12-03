@@ -81,6 +81,18 @@ async function main(){
     assert.match(presentation[0],/لا توجد إجابات قابلة للتقييم/);
     assert.match(presentation[1],/النقاط المكتسبة من النقاط المتاحة/);
     assert.match(presentation[1],/عدد الأسئلة/);
+    const targeted=await page.evaluate(()=>{
+      const path='timss4math';
+      const questions=[...Map.groupBy(assessmentScopedPool({path,semester:0},'simulation'),QabasMastery.skill).values()]
+        .map(items=>items.find(item=>item.options?.length && !item.answerRule)).filter(Boolean).slice(0,2);
+      const outcome=analyzeDiagnostic({id:path,mode:'simulation',kind:'short',questions,answers:[questions[0].answer]});
+      return {scope:outcome.skills.map(row=>[row.id,row.mastery.status]),overall:outcome.overall.empty,
+        overlap:outcome.unmeasured.some(row=>outcome.skills.some(skill=>skill.id===row.id))};
+    });
+    assert.equal(targeted.scope.length,2);
+    assert.deepEqual(targeted.scope.map(row=>row[1]).sort(),['neutral','thin']);
+    assert.equal(targeted.overall,1);
+    assert.equal(targeted.overlap,false);
     assert(inspected.shortage?.ready);
     assert(inspected.shortage.shortage.includes(inspected.shortage.key));
     assert(inspected.shortage.available<3);
@@ -120,9 +132,19 @@ async function main(){
     await page.locator('.qmaster-card.master').waitFor();
     assert.match(await page.locator('.qmaster-card.master').innerText(),/١٠٠٪/);
     assert.match(await page.locator('.qmaster-card.master').innerText(),/تقييم أولي/);
+    assert.match(await page.locator('.qmaster-scope').innerText(),/نتائج هذا التقييم/);
+    assert.equal(await page.locator('.qmaster-stats button [data-qabas-art]').count(),6);
+    const guide=page.getByRole('button',{name:'معاني تصنيفات نتائج المهارات'});
+    await guide.click();
+    assert(await page.locator('.qmaster-info-body').isVisible());
+    assert.match(await page.locator('.qmaster-info-body').innerText(),/٣ أسئلة مختلفة/);
+    await page.keyboard.press('Escape');
+    assert.equal(await guide.getAttribute('aria-expanded'),'false');
+    assert.match(await page.locator('.qmaster-card.master .qmaster-evidence').innerText(),/أسئلة مجابة[\s\S]*٣/);
+    assert(await page.locator('.qmaster-card.master .qmaster-advice').isVisible());
     await page.locator('.qmaster [data-mastery-filter=thin]').click();
     assert.equal(await page.locator('.qmaster-card:visible').count(),0);
-    await page.getByRole('button',{name:'عرض جميع المهارات'}).click();
+    await page.locator('.qmaster [data-mastery-filter=all]').click();
     assert.equal(await page.locator('.qmaster-card:visible').count(),1);
     await page.locator('.result-report').getByRole('button',{name:'تنزيل PDF',exact:true}).click();
     const documentDialog=page.locator('.qdoc-dialog[open]');
@@ -210,6 +232,7 @@ async function main(){
     assert.equal(await tablet.page.evaluate(()=>QabasProgress.family().collect().data.evidence.length),3);
     const familyBoard=tablet.page.locator('[data-mastery-layout="units"]');
     assert.equal(await familyBoard.locator('.qmaster-card').count(),0);
+    assert.match(await familyBoard.locator('.qmaster-scope').innerText(),/الإتقان التراكمي/);
     await familyBoard.locator('[data-mastery-filter=master]').click();
     await familyBoard.locator('[data-family-unit]:visible').first().click();
     await tablet.page.locator('.qmaster-card.master').waitFor();

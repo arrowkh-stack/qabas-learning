@@ -6,12 +6,15 @@ const responses=(...values)=>values.map((correct,i)=>({item:String(i+1),correct,
 test('zero, thin, preliminary and the exact attainment bands',()=>{
   const cases=[
     [[],0,null,'neutral'],[[true],1,null,'thin'],[[false,false],2,null,'thin'],
-    [[true,true,true],3,100,'master'],[[false,false,false,false,false],5,0,'support'],
-    [[true,true,true,false,false],5,60,'reinforce'],[[true,true,true,true,false],5,80,'master']
+    [[true,true,true,true,true],5,100,'master'],[[false,false,false,false,false],5,0,'support'],
+    [[true,true,false,false,false],5,40,'support'],[[true,true,true,false,false],5,60,'reinforce'],
+    [[true,true,true,true,false],5,80,'master']
   ];
   for(const [values,n,percentage,status] of cases) {
     const row=mastery.assessment(responses(...values));
     assert.equal(row.n,n);
+    assert.equal(row.answered,n);
+    assert.equal(row.wrong,n-row.correct);
     assert.equal(row.percentage,percentage);
     assert.equal(row.status,status);
     assert.equal(row.remaining,Math.max(0,3-n));
@@ -41,6 +44,36 @@ test('foundational repetition cannot mask independent higher-domain difficulty',
   assert.equal(result.percentage,50);
   assert.equal(result.excludedEasy,10);
   assert.equal(result.status,'support');
+});
+
+test('distinguishes an answered skill with insufficient independent evidence from an untouched skill',()=>{
+  const hinted={item:'hinted',correct:true,hints:1};
+  const manual={item:'manual',correct:false,invalid:true};
+  const untouched={item:'skipped',correct:false,empty:true};
+  const cancelled={item:'cancelled',correct:true,cancelled:true};
+  const pending=mastery.assessment([hinted,manual,untouched,cancelled]);
+  assert.equal(pending.answered,2);
+  assert.equal(pending.n,0);
+  assert.equal(pending.wrong,0);
+  assert.equal(pending.status,'thin');
+  assert.equal(pending.percentage,null);
+  assert.equal(mastery.assessment([untouched,cancelled]).status,'neutral');
+  const old=responses(true,true);
+  const newer={item:'3',date:40,correct:true};
+  assert.equal(mastery.assessment(old).status,'thin');
+  assert.equal(mastery.assessment([...old,newer,newer,untouched]).status,'master');
+  assert.equal(mastery.assessment([...old,newer,newer]).answered,3);
+});
+
+test('counts the five categories exactly once and keeps untouched targeted game skills in scope',()=>{
+  const q=(itemId,lessonId)=>({itemId,lessonId,competency:lessonId,t:itemId});
+  const current=mastery.gameSummary([{q:q('first','1-1'),ok:true}], [q('first','1-1'),q('other','1-2')]);
+  assert.deepEqual(current.map(row=>[row.name,row.status]),[['1-1','thin'],['1-2','neutral']]);
+  const levels=[[],[true],[true,true,true,true],[true,true,true,false,false],[false,false,false]];
+  const report=mastery.summary(levels.map(values=>mastery.assessment(responses(...values))));
+  assert.equal(report.total,5);
+  assert.deepEqual(Object.values(report.counts),[1,1,1,1,1]);
+  assert.equal(report.measured,3);
 });
 
 test('combines reviewed game answers only in their verified path and term',()=>{

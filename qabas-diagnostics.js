@@ -245,15 +245,39 @@
   function measure(items,hints=[]) {
     return QabasMastery.assessment(items.map(row=>QabasMastery.response(row.question,row,0,hints[row.number-1])));
   }
-  const totalText=m=>m.n?'أُجيب عن '+arNum(m.n)+' سؤال مختلف · المتبقي '+arNum(m.remaining)+' للتقييم الأولي':
-    'لم تُسجّل إجابات مستقلة قابلة للتقييم.';
-  const measuredText=m=>m.percentage===null?totalText(m):
+  const totalText=m=>m.answered?'المتبقي للتقييم الأولي: '+arNum(m.remaining)+' من الإجابات المستقلة على أسئلة مختلفة.':
+    'لا توجد إجابات عن هذه المهارة في النطاق المعروض.';
+  const measuredText=m=>m.percentage===null?
+    (m.answered?labels[m.status][0]+' · '+arNum(m.answered)+' أسئلة مجابة · ':'')+totalText(m):
     diagPercent(m.percentage)+' · '+arNum(m.correct)+' إجابة صحيحة من '+arNum(m.n)+' · '+labels[m.status][0]+
       (m.preliminary?' · تقييم أولي':'');
   const actions={
     master:'انتقل إلى تحدٍّ إثرائي',reinforce:'تدرّب على المهارة',support:'ابدأ رحلة تحسين المهارة',
     thin:'استكمل تقييم المهارة',neutral:'ابدأ تقييم المهارة'
   };
+  const recommendations={
+    master:'جرّب سؤالًا يتطلب الاستدلال وشرح طريقة الحل.',
+    reinforce:'تدرّب على أمثلة متنوعة لتثبيت خطوات الحل.',
+    support:'ابدأ بشرح مبسّط، ثم تدرّب خطوة بخطوة.',
+    thin:'أكمل التقييم بأسئلة مختلفة لتظهر صورة أوضح عن مستواك.',
+    neutral:'ابدأ تقييم المهارة لتعرف الخطوة المناسبة.'
+  };
+  const filterCards={
+    all:['map','المهارات ضمن هذا النطاق'],
+    master:['achievement','جاهز لتحدٍّ إثرائي'],
+    reinforce:['progress','يستفيد من تدريب إضافي'],
+    support:['remedial','يحتاج إلى شرح وتدريب متدرج'],
+    thin:['diagnostic','الأدلة المتاحة غير كافية'],
+    neutral:['review','لا توجد إجابات عن المهارة']
+  };
+  function classificationNotes() {
+    return `<p>يُقاس كل مستوى من إجابات المهارة نفسها. يبدأ الحكم عند الإجابة باستقلالية عن ${arNum(minimum)} أسئلة مختلفة على الأقل.</p>
+      <ul><li><b>متقن</b> ${diagPercent(goals.master)} فأكثر.</li>
+      <li><b>يحتاج إلى تعزيز</b> من ${diagPercent(goals.pass)} إلى أقل من ${diagPercent(goals.master)}.</li>
+      <li><b>يحتاج إلى تدخل علاجي</b> أقل من ${diagPercent(goals.pass)}.</li>
+      <li><b>يحتاج إلى مزيد من التقييم</b> أُجيب عن أسئلة والأدلة المستقلة لا تكفي بعد.</li>
+      <li><b>لم تُقيّم بعد</b> لم يُجب عن أي سؤال في المهارة.</li></ul>`;
+  }
   function nextStep(path,id,status) {
     if(status==='master') {
       const lesson=/^\d+-\d+$/.test(id)?id:'';
@@ -271,7 +295,7 @@
   function skillGrid(rows,path,{history=false}={}) {
     const historyRows=history?qbMasteryRows(path):[];
     return `<div class="qmaster-grid">${rows.map(row=>{
-        const {status,percentage,n,correct,assisted,duplicates,excludedEasy,domains}=row;
+        const {status,percentage,n,correct,wrong,answered,assisted,duplicates,excludedEasy,domains}=row;
         const [label,icon]=labels[status], id=row.id;
         const combined=historyRows.filter(item=>item.key===id);
         const dates=[...new Set(combined.map(item=>item.date))].sort((a,b)=>b-a).slice(0,4);
@@ -280,9 +304,12 @@
           <h4>${QabasIcons.tile(path.endsWith('science')?'science':status==='master'?'enrichment':'mastery')} ${esc(row.label)}</h4>
           <p class="qmaster-status"><b>${icon} ${label}</b>${row.preliminary?' · تقييم أولي':''}</p>
           ${percentage===null?`<p>${totalText(row)}</p>`:`<p class="qmaster-rate">${diagPercent(percentage)}</p>
-            <progress max="100" value="${percentage}" aria-label="${esc(row.label)}"></progress>
-            <p>${arNum(correct)} إجابة صحيحة من ${arNum(n)} سؤالًا محتسبًا.</p>`}
-          <div class="qmd-actions qb-no-print">${nextStep(path,id,status)}</div>
+            <progress max="100" value="${percentage}" aria-label="${esc(row.label)}"></progress>`}
+          <dl class="qmaster-evidence"><div><dt>أسئلة مجابة</dt><dd>${arNum(answered)}</dd></div>
+            <div><dt>إجابات صحيحة</dt><dd>${arNum(correct)}</dd></div>
+            <div><dt>إجابات غير صحيحة بالكامل</dt><dd>${arNum(wrong)}</dd></div></dl>
+          ${answered!==n?`<p class="qmaster-evidence-note">المحتسب للتقييم المستقل: ${arNum(n)}.</p>`:''}
+          <p class="qmaster-advice">${recommendations[status]}</p><div class="qmd-actions qb-no-print">${nextStep(path,id,status)}</div>
           ${n||assisted?`<details><summary>تفاصيل التقييم</summary>${QabasRoles.advanced?link(path,[id],'setup','إعداد ورقة عمل أو اختبار',{per:minimum,mode:'worksheet'}):''}<p>صحيحة ${arNum(correct)} · محتسبة ${arNum(n)} · استجابات بمساعدة ${arNum(assisted)}</p>
             <p>${Object.entries(domains).filter(([,value])=>value.n).map(([key,value])=>key+' '+arNum(value.correct)+' من '+arNum(value.n)).join(' · ')}</p>
             ${QabasRoles.advanced?'<p>مواضع الصعوبة: '+(Object.entries(domains).filter(([,value])=>value.n>value.correct).map(([key,value])=>key+' · '+arNum(value.n-value.correct)+' إجابة غير صحيحة أو غير مكتملة الصحة').join('، ')||'لم تُسجّل أخطاء في الإجابات المستقلة المحتسبة.')+'</p>':''}
@@ -291,7 +318,7 @@
           </article>`;
       }).join('')}</div>`;
   }
-  function cards(rows,path,{history=false,results=null}={}) {
+  function cards(rows,path,{history=false,results=null,scope='cumulative'}={}) {
     if (!rows.length) return '<p>لا توجد مهارات في هذا الاختيار.</p>';
     const totals=QabasMastery.summary(rows);
     const grouped=Object.groupBy(rows,row=>row.status);
@@ -303,18 +330,26 @@
       ['reevaluate','إعادة تقييم المهارات بعد التدريب',[...(grouped.support||[]),...(grouped.reinforce||[])],'reevaluate']
     ].map(([kind,label,entries,purpose])=>kind==='all'||entries.length?link(path,entries.slice(0,4).map(row=>row.id),
       'setup',label,{per:minimum,purpose}):'').join('');
-    return `<section class="qmd-box qmaster" data-mastery-board${results===null?'':' data-mastery-layout="units"'}><h3>نتائج المهارات</h3>
+    return `<section class="qmd-box qmaster" data-mastery-board${results===null?'':' data-mastery-layout="units"'}><div class="qmaster-heading"><h3>نتائج المهارات</h3>
+      <button type="button" class="qmaster-info qb-no-print" data-mastery-info aria-expanded="false" aria-label="معاني تصنيفات نتائج المهارات">i</button>
+      <div class="qmaster-info-body qb-no-print">${classificationNotes()}</div></div>
+      <p class="qmaster-scope">${scope==='session'?'نتائج هذا التقييم · المهارات المستهدفة فيه':'الإتقان التراكمي · من سجل التقدّم في النطاق المعروض'}</p>
       <div class="qmaster-stats qb-no-print" role="group" aria-label="تصفية نتائج المهارات">${statistics.map(([key,label,n])=>
-        `<button type="button" data-mastery-filter="${key}" aria-pressed="${key==='all'}"><span>${label}</span><b>${arNum(n)}</b></button>`).join('')}</div>
+        `<button type="button" data-mastery-filter="${key}" aria-pressed="${key==='all'}">${QabasIcons.tile(filterCards[key][0])}
+        <strong>${label}</strong><b>${arNum(n)}</b><small>${filterCards[key][1]}</small></button>`).join('')}</div>
       <p>تغطية المهارات بالتقييم ${diagPercent(totals.coverage)} · متوسط إتقان المهارات المقاسة ${totals.average===null?'لم يُحسب بعد':diagPercent(totals.average)}</p>
-      <div class="qmd-actions qb-no-print"><button class="btn secondary" type="button" data-mastery-filter="all" aria-pressed="true">عرض جميع المهارات</button>${actions}</div>
+      <div class="qmd-actions qb-no-print">${actions}</div>
       <p role="status" class="qmaster-filter-status" hidden>لا توجد مهارات بهذه الحالة.</p>
       ${results??skillGrid(rows,path,{history})}</section>`;
   }
   function summary(data,path) {
-    return cards(data.skills.map(row=>({id:row.id,label:row.label,...row.mastery})),path);
+    return cards(data.skills.map(row=>({id:row.id,label:row.label,...row.mastery})),path,{scope:'session'});
   }
   document.addEventListener('click',event=>{
+    const info=event.target.closest('[data-mastery-info]');
+    for (const expanded of document.querySelectorAll('[data-mastery-info][aria-expanded=true]'))
+      if(expanded!==info&&!expanded.parentElement.contains(event.target)) expanded.setAttribute('aria-expanded','false');
+    if (info) info.setAttribute('aria-expanded',String(info.getAttribute('aria-expanded')!=='true'));
     const filter=event.target.closest('[data-mastery-filter]');
     const board=filter?.closest('[data-mastery-board]');
     if(!board || board.dataset.masteryLayout==='units') return;
@@ -323,6 +358,10 @@
     const cards=[...board.querySelectorAll('[data-mastery-status]')];
     cards.forEach(card=>card.hidden=state!=='all'&&state!==card.dataset.masteryStatus);
     board.querySelector('.qmaster-filter-status').hidden=cards.some(card=>!card.hidden);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape') document.querySelectorAll('[data-mastery-info][aria-expanded=true]')
+      .forEach(info=>info.setAttribute('aria-expanded','false'));
   });
   function end() {
     const state=challengeState;
@@ -354,5 +393,5 @@
       ${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
       ${attempt.selectedSkills.map(key=>esc(known.get(key)?.label || key)).join('، ')} | ${arNum(attempt.total)} سؤال</li>`).join('')}</ul>`:''}</section>`;
   }
-  globalThis.QabasDiagnostics=Object.freeze({subjects,goals,labels,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,nextStep,skillGrid,cards,summary,end,record,profile,progress});
+  globalThis.QabasDiagnostics=Object.freeze({subjects,goals,labels,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,classificationNotes,nextStep,skillGrid,cards,summary,end,record,profile,progress});
 })();
