@@ -54,6 +54,7 @@ async function main(){
    for(const [role,width,scheme] of (process.env.ISOLATION_ONLY ? [] : [['student',320,'dark'],['parent',768,'dark'],['teacher',1366,'light']])){
      const ctx=await browser.newContext({viewport:{width,height:850},colorScheme:scheme,hasTouch:width<850,acceptDownloads:true,reducedMotion:'reduce'});
      const page=await ctx.newPage();
+     await page.addInitScript(mode=>localStorage.setItem('qabas-appearance',mode),width===320?'system':scheme);
      page.on('pageerror',e=>errors.push(role+': '+e.stack));
      await page.goto(base);
      const chooser=page.locator('.role-dialog[open]');
@@ -121,6 +122,18 @@ async function main(){
      }
      for(const grade of ['4','8']){
        await page.goto(base+'index.html#timss'+grade);
+       assert.equal(await page.locator('html').getAttribute('data-theme'),scheme);
+       const subjectCards=detail.locator('.grade-select button');
+       assert.equal(await subjectCards.count(),2);
+       assert.equal(await subjectCards.locator('img').count(),0);
+       const sizes=await subjectCards.evaluateAll(cards=>cards.map(card=>{
+         const {width,height}=card.getBoundingClientRect();
+         const icon=card.querySelector('.qabas-icon-tile');
+         return {width,height,icon:icon.offsetWidth,clipped:card.scrollWidth>card.clientWidth};
+       }));
+       assert(Math.abs(sizes[0].width-sizes[1].width)<=1);
+       assert(Math.abs(sizes[0].height-sizes[1].height)<=1);
+       assert(sizes.every(size=>size.icon>=48 && !size.clipped));
        for(const [name,subject] of [['الرياضيات','math'],['العلوم','science']]){
          const subjectRoute='timss'+grade+subject;
          const bank='grade'+grade+'-'+subject+'-bank';
@@ -128,7 +141,11 @@ async function main(){
          const gradeLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي | '+name,exact:true}));
          await gradeLink.waitFor();
          assert.equal(await gradeLink.getAttribute('href'),bankEntry);
-         await page.goto(base+'index.html#'+subjectRoute);
+         const card=subjectCards.filter({has:page.locator('[data-qabas-art="'+subject+'"]')});
+         assert.match(await card.innerText(),new RegExp(name));
+         await card.click();
+         assert.equal(await page.evaluate(()=>location.hash),'#'+subjectRoute);
+         await detail.locator('.pathart img').waitFor({state:'attached'});
          const subjectLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
          await subjectLink.waitFor();
          assert.equal(await subjectLink.getAttribute('href'),bankEntry);
