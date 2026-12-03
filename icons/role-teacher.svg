@@ -27,6 +27,4 @@
     <path d="m-25 0 4-1.8v3.6z" fill="#244a52"/>
     <path d="M-13-1.5h29" stroke="#fff0bc" stroke-linecap="round"/>
   </g>
-  <path d="M13 67q6-2 13 2 7-4 13-2v12q-6-2-13 2-7-4-13-2z" fill="#fff0c8" stroke="#9c7647" stroke-width="1.3"/>
-  <path d="M26 69v11" stroke="#c99c48" stroke-width="1.2"/>
 </svg>

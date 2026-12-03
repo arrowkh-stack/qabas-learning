@@ -142,8 +142,7 @@
   const button=(action,text,options='')=>`<button type="button" data-install-action="${action}" ${options}>${text}</button>`;
   const currentBadge=id=>id===current || (id==='computer' && ['windows','mac'].includes(current))
     ?'<span class="qi-current">جهازك الحالي</span>':'';
-  const deviceArtwork={apple:'apple-device',android:'android-device',computer:'system',windows:'system',safari:'apple-device'};
-  const choices=items=>`<div class="qi-choices">${items.map(item=>button('choose',`${QabasIcons.html(deviceArtwork[item.icon]) || icon(item.icon)}<strong>${item.name}</strong>
+  const choices=items=>`<div class="qi-choices">${items.map(item=>button('choose',`${icon(item.icon)}<strong>${item.name}</strong>
     <span>${item.detail}</span>${currentBadge(item.id)}`,`class="qi-choice" data-device="${item.id}"`)).join('')}</div>`;
   const help=()=>`<details class="qi-help" ${inApp?'open':''}><summary>فتحت قَبَس من داخل تطبيق آخر؟</summary>
     <p>في Microsoft Teams أو WhatsApp، افتح قائمة الرابط أو قائمة المتصفح الداخلي وابحث عن «فتح في المتصفح» (Open in browser). إذا لم يظهر الخيار، انسخ الرابط والصقه في Safari على أجهزة Apple وMac، أو Chrome على Android، أو Chrome/Edge على Windows.</p>
@@ -170,7 +169,7 @@
       ${path==='devices'?'<p>اختر نوع جهازك، واتبع الخطوات لتثبيت تطبيق قَبَس بكل سهولة.</p>':''}</div>
       ${button('close',icon('close'),'class="qi-close" aria-label="إغلاق دليل التثبيت"')}</header>
       <div class="qi-main">
-      <div class="qi-native">${button('native',QabasIcons.html('install')+' تثبيت الآن','class="qi-primary" hidden')}<p class="qi-status" role="status"></p></div>
+      <div class="qi-native">${button('native',icon('install')+' تثبيت الآن','class="qi-primary" hidden')}<p class="qi-status" role="status"></p></div>
       ${picking?choices(path==='devices'?devices:computers):`
         <div class="qi-progress"><span>${all?'جميع الخطوات':`الخطوة ${number.format(index+1)} من ${number.format(steps.length)}`}</span>
         <progress aria-label="تقدّم دليل التثبيت" max="${steps.length}" value="${all?steps.length:index+1}"></progress></div>
