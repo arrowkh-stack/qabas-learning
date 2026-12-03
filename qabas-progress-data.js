@@ -11,7 +11,7 @@
   const gameTypes={treasures:['pearls-v1:',':run-v14-audit1'],drive:['bahrain-drive-v1:',':drive-audit1'],...globalThis.QabasScienceGames?.keys};
   const draftPattern=/^qabas-next-v1-draft-(timss[48](?:math|science))-(simulation|games)-([012])-(short|full|diagnostic|filtered|skills(?:-games)?)$/;
   const kinds=['short','full','diagnostic','filtered','skills','skills-practice','skills-games'];
-  const sources=['practice','daily','games',...kinds,'simulation','review','lesson','independent','reasoning','example','guided','prerequisite'];
+  const sources=['practice','daily','games',...kinds,'simulation','review','lesson','independent','reasoning','example','guided','prerequisite','lab','bank'];
   const gameKey=id=>'qabas-transfer-game-v1-'+id;
   const claimedKey=id=>'qabas-transfer-game-used-v1-'+id;
   const activeKey=id=>'qabas-transfer-active-profile-'+id;
@@ -20,7 +20,7 @@
   const integer=(n,min=0,max=1000000)=>Number.isInteger(n)&&n>=min&&n<=max;
   const numeric=(n,min=0,max=1000000)=>Number.isFinite(n)&&n>=min&&n<=max;
   const stamp=n=>integer(n,0,8640000000000000);
-  const idValue=s=>typeof s==='string' && s.length<=180 && /^[\p{L}\p{N}_: .–،()\-+/]+$/u.test(s);
+  const idValue=s=>typeof s==='string' && s.length<=180 && /^[\p{L}\p{M}\p{N}_: .–،()\-+/]+$/u.test(s);
   const list=(x,max=25000)=>Array.isArray(x)&&x.length<=max;
   const values=(x,f,max)=>list(x,max)?x.filter(f):[];
   const union=(a=[],b=[])=>[...new Set([...a,...b])];
@@ -63,10 +63,11 @@
     if (list(row.selectedSkills,3000)) item.selectedSkills=union(row.selectedSkills.filter(k=>knownSkill(row.id,k)));
     if (list(row.skillResults,3000)) item.skillResults=row.skillResults.flatMap(skill=>{
       const label=knownSkill(row.id,skill?.key);
-      if (!label || !['master','reinforce','support','neutral'].includes(skill.level) ||
+      if (!label || !['master','reinforce','support','thin','neutral'].includes(skill.level) ||
         !integer(skill.total,1,3000)||!numeric(skill.max)||!numeric(skill.points,0,skill.max)) return [];
       const result={key:skill.key,label,total:skill.total,points:skill.points,max:skill.max,
         evidence:integer(skill.evidence,0,3000)?skill.evidence:0,level:skill.level};
+      if (integer(skill.masteryCorrect,0,result.evidence)) result.masteryCorrect=skill.masteryCorrect;
       if (typeof skill.profile==='string'&&skill.profile.length<=12000&&
         catalog?.diagnosticProfile?.(row.id,skill.profile)) result.profile=skill.profile;
       return [result];
@@ -82,9 +83,10 @@
   function evidence(row) {
     if (!record(row)||!safePath(row.path)||!stamp(row.date)||typeof row.correct!=='boolean'
       ||!knownQuestion(row.path,row.item)||!sources.includes(row.origin)) return null;
-    const skill=knownSkill(row.path,row.skill)?row.skill:catalog.questionSkill(row.path,row.item);
+    const skill=catalog.questionSkill(row.path,row.item);
     if (!knownSkill(row.path,skill)) return null;
-    const item={path:row.path,item:row.item,skill,date:row.date,origin:row.origin,correct:row.correct,hint:row.hint===true};
+    const item={path:row.path,item:row.item,skill,date:row.date,origin:row.origin,correct:row.correct,hint:row.hint===true||integer(row.hints,1,4),
+      ...(integer(row.hints,1,4)?{hints:row.hints}:{})};
     if (numeric(row.max,1)&&numeric(row.points,0,row.max)) { item.max=row.max; item.points=row.points; }
     item.transferId=evidenceId(item);
     return item;
@@ -128,7 +130,7 @@
       answers.push(q.options&&integer(answer,0,q.options.length-1)?answer:
         typeof answer==='string'&&/^[0-9٠-٩۰-۹\s+−.٫/%()-]{1,100}$/.test(answer)?answer:null);
     }
-    const result={variants,answers,i:row.i,startedAt:row.startedAt,updated:row.updated,
+    const result={variants,answers,hints:variants.map((_,i)=>integer(row.hints?.[i],0,4)?row.hints[i]:0),i:row.i,startedAt:row.startedAt,updated:row.updated,
       limit:kind==='full'?1800000:0};
     if (kind==='filtered') {
       if (typeof row.scopeKey!=='string'||row.scopeKey.length>1000) return null;
@@ -144,7 +146,7 @@
       if (!list(skills,3000)||skills.some(k=>!knownSkill(path,k))) return null;
       const scope=catalog.skills(path,params.toString());
       result.scopeKey=scope.key;
-      if (result.scopeKey!==row.scopeKey || scope.count!==variants.length) return null;
+      if (result.scopeKey!==row.scopeKey || variants.some(variant=>!scope.skills.includes(catalog.questionSkill(path,variant.id)))) return null;
       result.skillsRoute=scope.route(kind);
       pickNumbers(row,result,['stars','streak','bestStreak'],10000);
     }
@@ -202,7 +204,8 @@
     const skills=values(row.skills,item=>integer(item?.stage,0,5)&&integer(item.total,1,row.total)&&
       integer(item.score,0,item.total),6).map(({stage,score,total})=>({stage,score,total}));
     const items=values(row.items,item=>idValue(item?.id)&&integer(item.stage,0,5)&&typeof item.ok==='boolean'&&
-      integer(item.hints,0,3),800).map(({id,stage,ok,hints})=>({id,stage,ok,hints}));
+      integer(item.hints,0,3),800).map(({id,stage,ok,hints,promptKey})=>({id,stage,ok,hints,
+      ...(typeof promptKey==='string'&&/^[0-9a-f]{8}$/.test(promptKey)?{promptKey}:{})}));
     return {started:row.started,date:row.date,score:row.score,total:row.total,skills,
       ...(items.length===row.total&&new Set(items.map(item=>item.id)).size===items.length?{items}:{})};
   };
@@ -284,7 +287,7 @@
   function summary(data) {
     const evidenceSkills=new Set([...data.evidence.map(e=>e.path+'|'+e.skill),
       ...Object.values(data.reviews).map(row=>row.path+'|'+row.skill)]);
-    const mastery=catalog?.mastery(data.evidence)||{lessons:0,skills:0};
+    const mastery=catalog?.mastery(data)||{lessons:0,skills:0};
     return {lessons:mastery.lessons, practice:data.attempts.filter(x=>x.mode==='practice'||x.mode==='daily').length,
       exams:data.attempts.filter(x=>x.mode==='simulation').length, mastery:mastery.skills,
       evidence:data.evidence.length, skills:evidenceSkills.size, reviews:Object.keys(data.reviews).length,

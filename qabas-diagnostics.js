@@ -1,14 +1,13 @@
 /* Planner for diagnostic, paper, practice and game sessions. */
 (() => {
   const subjects=['timss4math','timss4science','timss8math','timss8science'];
-  const goals=Object.freeze({pass:60,master:80});
-  const labels={master:['متقن','✓'],reinforce:['يحتاج إلى تعزيز','◐'],support:['يحتاج إلى تدخل علاجي','!'],neutral:['أدلة غير كافية','—']};
+  const {goals,labels,minimum}=QabasMastery;
   const esc=x=>math4Safe(String(x ?? ''));
   const actionModes={run:'simulation',paper:'worksheet',practice:'practice',games:'games'};
   let planner;
 
   function skill(q) {
-    const primary=q.primarySkillId || qbSkill(q);
+    const primary=QabasMastery.skill(q);
     const secondary=Array.isArray(q.secondarySkillIds)?[...new Set(q.secondarySkillIds.filter(id=>typeof id==='string' && id!==primary))]:[];
     return {primary,secondary};
   }
@@ -27,7 +26,7 @@
   function route(path,keys,action,settings={}) {
     const tail=new URLSearchParams();
     if(keys.length)tail.set('skills',JSON.stringify([...new Set(keys)].sort()));
-    for(const field of ['per','level','role','mode'])if(settings[field])tail.set(field,settings[field]);
+    for(const field of ['per','level','role','mode','purpose'])if(settings[field])tail.set(field,settings[field]);
     return (action==='setup'?'qb-diagnostic':'qb-skills-'+action)+'-'+path+(tail.size?'~'+tail:'');
   }
   function read(path,source='') {
@@ -36,18 +35,24 @@
     let keys=[];
     try {const input=JSON.parse(params.get('skills') || '[]');if(Array.isArray(input))keys=input;} catch { /* Malformed links open the planner. */ }
     const count=Number(params.get('per')),role=globalThis.QabasRoles?.role || params.get('role'),mode=params.get('mode');
-    return {path,semester:0,skills:[...new Set(keys.filter(key=>known.has(key)))].sort(),
-      per:params.get('per')==='auto'?'auto':Number.isInteger(count) && count>=1 && count<=20?count:5,
+    const purpose=['complete','reevaluate'].includes(params.get('purpose'))?params.get('purpose'):'';
+    return {path,semester:0,purpose,skills:[...new Set(keys.filter(key=>known.has(key)))].sort(),
+      per:params.get('per')==='auto'?'auto':Number.isInteger(count) && count>=1 && count<=20?count:minimum,
       role:['parent','teacher'].includes(role)?role:'student',level:role==='teacher'&&levelNames.includes(params.get('level'))?params.get('level'):'',
       mode:Object.values(actionModes).includes(mode)?mode:'simulation'};
   }
   function keyOf(scope) {
-    return new URLSearchParams({skills:JSON.stringify([...scope.skills].sort()),per:scope.per,level:scope.level||''}).toString();
+    const key=new URLSearchParams({skills:JSON.stringify([...scope.skills].sort()),per:scope.per,level:scope.level||''});
+    if(scope.purpose) key.set('purpose',scope.purpose);
+    return key.toString();
   }
 
   function prepare(scope,mode='simulation') {
     const pool=assessmentScopedPool({path:scope.path,semester:0,level:scope.level},mode==='worksheet'?undefined:'simulation');
     const candidates=Object.groupBy(pool,q=>skill(q).primary);
+    const recent=new Set(scope.purpose&&mode==='simulation'?qbMasteryRows(scope.path).flatMap(row=>row.aliases||[]):[]);
+    const eligible=question=>QabasMastery.aliases(question).every(alias=>!recent.has(alias));
+    const fresh=new Map(pool.map(question=>[question.id,eligible(question)]));
     const fingerprint=new Map(pool.map(q=>[q.id,mode==='practice'?practiceQuestionKey(q):
       q.sourceQuestionImage && assessmentRequiresReview(q)?q.sourceQuestionImage:
       math4SearchText(assessmentDisplayPrompt(q))+'|'+(q.sourceGraph?.src || q.diagram || JSON.stringify(q.mathVisual || q.table || ''))]));
@@ -60,7 +65,7 @@
           let best=null,score=Infinity;
           for(const q of candidates[key]||[]) {
             if(used.has(q.id)||families.has(q.family||q.id)||prompts.has(fingerprint.get(q.id)))continue;
-            const rank=3*(tally.get(q.cognitive)||0)+2*(tally.get(assessmentQuestionType(q))||0)+(tally.get(q.level)||0);
+            const rank=(fresh.get(q.id)?0:1000)+3*(tally.get(q.cognitive)||0)+2*(tally.get(assessmentQuestionType(q))||0)+(tally.get(q.level)||0);
             if(rank<score){best=q;score=rank;}
           }
           if(!best)continue;
@@ -74,11 +79,13 @@
       return {questions,counts};
     };
     const available=new Map(Object.keys(candidates).map(key=>[key,allocate([key],candidates[key].length).questions.length]));
-    const desired=scope.per==='auto'?Math.max(3,Math.min(10,Math.floor(36/Math.max(1,scope.skills.length)))):scope.per;
+    const requested=scope.per==='auto'?Math.max(minimum,Math.min(10,Math.floor(36/Math.max(1,scope.skills.length)))):scope.per;
+    const desired=mode==='simulation'?Math.max(minimum,requested):requested;
     const sorted=[...new Set(scope.skills)].sort((a,b)=>(available.get(a)||0)-(available.get(b)||0));
     const result=allocate(sorted,desired);
     const shortage=sorted.filter(key=>(result.counts.get(key)||0)<desired);
-    return {...result,available,desired,shortage,ready:sorted.length>0 && !shortage.length};
+    return {...result,available,desired,shortage,reused:result.questions.filter(q=>!fresh.get(q.id)).length,
+      ready:sorted.length>0&&(mode==='simulation'?result.questions.length>0:!shortage.length)};
   }
   function questions(scope,mode) {
     const result=prepare(scope,mode);
@@ -110,7 +117,7 @@
         <div class="qmd-skills" data-list></div><div class="qmd-actions" data-pages></div></section>
       <section class="qmd-box"><h3>المهارات المختارة <span data-count></span></h3><div data-selected class="qmd-actions"></div>
         <button type="button" class="btn secondary" data-qmd="clear">إلغاء التحديد</button></section>
-      <div data-estimate role="status"></div><button type="button" class="btn primary" data-qmd="start">ابدأ التشخيص</button></div>`);
+      <div data-estimate role="status"></div><div class="qmd-actions" data-session-actions></div><button type="button" class="btn primary" data-qmd="start">ابدأ التشخيص</button></div>`);
     const root=document.getElementById('qmdPlanner');
     const field=name=>root.querySelector('[data-field='+name+']');
     for(const name of ['role','level','mode'])field(name).value=planner[name];
@@ -146,10 +153,15 @@
         class="btn secondary" aria-label="إزالة ${esc(planner.known.get(id).label)}">${esc(planner.known.get(id).label)} ×</button>`).join('')||'<p>اختر المهارات لبدء الجلسة.</p>';
       const minutes=plan.questions.reduce((total,q)=>total+(assessmentRequiresReview(q)?2:1),0);
       root.querySelector('[data-estimate]').innerHTML=planner.skills.length?`<p>${arNum(planner.skills.length)} مهارة · ${arNum(plan.questions.length)} سؤالًا · نحو ${arNum(minutes)} دقيقة</p>
-        ${plan.shortage.length?`<p>المطلوب ${arNum(plan.desired)} أسئلة لكل مهارة. قلّل العدد أو أزل إحدى المهارات.</p><ul>${plan.shortage.map(id=>`<li>${esc(planner.known.get(id).label)} — ${arNum(plan.counts.get(id)||0)} متاح للجلسة</li>`).join('')}</ul>
+        ${plan.shortage.length?`<p>المطلوب ${arNum(plan.desired)} أسئلة مختلفة لكل مهارة. ستظهر المهارات ذات السؤال أو السؤالين بوصفها بحاجة إلى مزيد من التقييم.</p>
+        <ul>${plan.shortage.map(id=>`<li>${esc(planner.known.get(id).label)} — ${arNum(plan.counts.get(id)||0)} متاح للجلسة</li>`).join('')}</ul>
         <button type="button" class="btn secondary" data-qmd="remove-shortage">استبعاد المهارات غير المتاحة بهذا العدد</button>`:''}
-        ${planner.skills.length>8||minutes>45?'<p>يمكنك تقسيم الاختيار إلى جلسات أقصر.</p>':''}
-        ${planner.mode==='simulation'&&plan.desired<4?'<p>هذه الجلسة تعطي مؤشرًا أوليًا.</p>':''}`:'';
+        ${planner.purpose&&plan.reused?`<p>عدد الأسئلة التي سبق عرضها عند تعذّر إيجاد بدائل ${arNum(plan.reused)}. تُحتسب كل عائلة سؤال مرة واحدة في الإتقان.</p>`:''}
+        ${planner.mode==='simulation'?'<p>الحد الأدنى للتقييم الأولي ثلاثة أسئلة مختلفة أُجيب عنها باستقلالية.</p>':''}`:'';
+      const pending=qbRead('diagnostic-queue-'+path,[]);
+      root.querySelector('[data-session-actions]').innerHTML=
+        (planner.mode==='simulation'&&planner.skills.length>4?`<button type="button" class="btn secondary" data-qmd="split">قسّم التشخيص إلى جلسات قصيرة</button>`:'')+
+        (Array.isArray(pending)&&pending.length?`<button type="button" class="btn secondary" data-qmd="pending">اختر الجلسة القصيرة التالية</button>`:'');
       root.querySelector('[data-custom]').hidden=field('per').value!=='custom';
       root.querySelector('[data-teacher]').hidden=planner.role!=='teacher';
       const start=root.querySelector('[data-qmd=start]');
@@ -177,6 +189,17 @@
       const button=event.target.closest('[data-qmd]');
       if(!button)return;
       const cmd=button.dataset.qmd;
+      if(cmd==='split'){
+        const keys=[...planner.skills];
+        if(qbWrite('diagnostic-queue-'+path,keys.slice(4))) planner.skills=keys.slice(0,4);
+      }
+      if(cmd==='pending'){
+        const keys=qbRead('diagnostic-queue-'+path,[]);
+        if(Array.isArray(keys)&&keys.length&&qbWrite('diagnostic-queue-'+path,keys.slice(4))) {
+          planner.skills=keys.slice(0,4).filter(key=>planner.known.has(key));
+          planner.mode='simulation';field('mode').value='simulation';
+        }
+      }
       if(cmd==='start'){
         const target=route(path,planner.skills,Object.keys(actionModes).find(key=>actionModes[key]===planner.mode),planner);
         const draftKind={simulation:'skills',games:'skills-games'}[planner.mode];
@@ -204,7 +227,9 @@
   }
   function run(path,cmd,source) {
     const scope=read(path,source),mode=actionModes[cmd];
-    if(!prepare(scope,mode).ready){
+    const draftKind=mode==='simulation'?'skills':mode==='games'?'skills-games':'';
+    const hasDraft=draftKind&&qbRestoreDraft(path,mode,0,draftKind,scope);
+    if(!hasDraft&&!prepare(scope,mode).ready){
       const settings=new URLSearchParams(source);
       settings.set('mode',mode);
       show(path,settings.toString());
@@ -217,36 +242,85 @@
     } else renderActivity(mode,path,0,mode==='simulation'?'skills':'skills-'+mode,false,scope);
   }
 
-  function classify(group) {
-    const count=new Set(group.items.filter(row=>!row.empty&&row.max>0&&!row.parts?.some(part=>part.status==='unverified'))
-      .map(row=>row.question.family||row.question.id)).size;
-    const status=count<4||group.percent==null?'neutral':group.percent>=goals.master?'master':group.percent>=goals.pass?'reinforce':'support';
-    return [status,labels[status][0],count];
+  function measure(items,hints=[]) {
+    return QabasMastery.assessment(items.map(row=>QabasMastery.response(row.question,row,0,hints[row.number-1])));
+  }
+  const totalText=m=>m.n?'أُجيب عن '+arNum(m.n)+' سؤال مختلف · المتبقي '+arNum(m.remaining)+' للتقييم الأولي':
+    'لم تُسجّل إجابات مستقلة قابلة للتقييم.';
+  const measuredText=m=>m.percentage===null?totalText(m):
+    diagPercent(m.percentage)+' · '+arNum(m.correct)+' إجابة صحيحة من '+arNum(m.n)+' · '+labels[m.status][0]+
+      (m.preliminary?' · تقييم أولي':'');
+  const actions={
+    master:'انتقل إلى تحدٍّ إثرائي',reinforce:'تدرّب على المهارة',support:'ابدأ رحلة تحسين المهارة',
+    thin:'استكمل تقييم المهارة',neutral:'ابدأ تقييم المهارة'
+  };
+  function nextStep(path,id,status) {
+    if(status==='master') {
+      const lesson=/^\d+-\d+$/.test(id)?id:'';
+      const cognitive=['الاستدلال','التطبيق'].find(level=>
+        assessmentScopedPool({path,semester:0,lesson,cognitive:level},'simulation').some(q=>skill(q).primary===id));
+      if(lesson&&cognitive) return actionButton(assessmentScopeBankRoute({path,semester:0,lesson,cognitive}),actions[status]);
+    }
+    if(['master','reinforce','support'].includes(status)) {
+      if(status!=='master'&&qbLearningPath(path,id)?.items.length)
+        return actionButton('qb-lessons-'+path+'~'+encodeURIComponent(id),actions[status]);
+      return link(path,[id],'setup',actions[status],{per:minimum,mode:'practice'});
+    }
+    return link(path,[id],'setup',actions[status],{per:minimum,purpose:status==='thin'?'complete':''});
+  }
+  function cards(rows,path,{history=false}={}) {
+    if (!rows.length) return '<p>لا توجد مهارات في هذا الاختيار.</p>';
+    const totals=QabasMastery.summary(rows);
+    const grouped=Object.groupBy(rows,row=>row.status);
+    const statistics=[['all','جميع المهارات',totals.total],...Object.entries(labels).map(([key,[label]])=>[key,label,totals.counts[key]])];
+    const actions=[
+      ['all','تشخيص مهارات أختارها',[],''],
+      ['thin','استكمال تقييم المهارات',grouped.thin||[],'complete'],
+      ['neutral','تقييم المهارات التي لم تُقيّم بعد',grouped.neutral||[],''],
+      ['reevaluate','إعادة تقييم المهارات بعد التدريب',[...(grouped.support||[]),...(grouped.reinforce||[])],'reevaluate']
+    ].map(([kind,label,entries,purpose])=>kind==='all'||entries.length?link(path,entries.slice(0,4).map(row=>row.id),
+      'setup',label,{per:minimum,purpose}):'').join('');
+    const historyRows=history?qbMasteryRows(path):[];
+    return `<section class="qmd-box qmaster" data-mastery-board><h3>نتائج المهارات</h3>
+      <div class="qmaster-stats qb-no-print" role="group" aria-label="تصفية نتائج المهارات">${statistics.map(([key,label,n])=>
+        `<button type="button" data-mastery-filter="${key}" aria-pressed="${key==='all'}"><span>${label}</span><b>${arNum(n)}</b></button>`).join('')}</div>
+      <p>تغطية المهارات بالتقييم ${diagPercent(totals.coverage)} · متوسط إتقان المهارات المقاسة ${totals.average===null?'لم يُحسب بعد':diagPercent(totals.average)}</p>
+      <div class="qmd-actions qb-no-print"><button class="btn secondary" type="button" data-mastery-filter="all" aria-pressed="true">عرض جميع المهارات</button>${actions}</div>
+      <p role="status" class="qmaster-filter-status" hidden>لا توجد مهارات بهذه الحالة.</p>
+      <div class="qmaster-grid">${rows.map(row=>{
+        const {status,percentage,n,correct,assisted,duplicates,excludedEasy,domains}=row;
+        const [label,icon]=labels[status], id=row.id;
+        const combined=historyRows.filter(item=>item.key===id);
+        const dates=[...new Set(combined.map(item=>item.date))].sort((a,b)=>b-a).slice(0,4);
+        const series=dates.map(date=>[date,QabasMastery.assessment(combined.filter(item=>item.date<=date))]).reverse();
+        return `<article class="learning-box qmaster-card ${status}" data-mastery-status="${status}">
+          <h4>${QabasIcons.tile(path.endsWith('science')?'science':status==='master'?'enrichment':'mastery')} ${esc(row.label)}</h4>
+          <p class="qmaster-status"><b>${icon} ${label}</b>${row.preliminary?' · تقييم أولي':''}</p>
+          ${percentage===null?`<p>${totalText(row)}</p>`:`<p class="qmaster-rate">${diagPercent(percentage)}</p>
+            <progress max="100" value="${percentage}" aria-label="${esc(row.label)}"></progress>
+            <p>${arNum(correct)} إجابة صحيحة من ${arNum(n)} سؤالًا محتسبًا.</p>`}
+          <div class="qmd-actions qb-no-print">${nextStep(path,id,status)}</div>
+          ${n||assisted?`<details><summary>تفاصيل التقييم</summary>${QabasRoles.advanced?link(path,[id],'setup','إعداد ورقة عمل أو اختبار',{per:minimum,mode:'worksheet'}):''}<p>صحيحة ${arNum(correct)} · محتسبة ${arNum(n)} · استجابات بمساعدة ${arNum(assisted)}</p>
+            <p>${Object.entries(domains).filter(([,value])=>value.n).map(([key,value])=>key+' '+arNum(value.correct)+' من '+arNum(value.n)).join(' · ')}</p>
+            ${QabasRoles.advanced?'<p>مواضع الصعوبة: '+(Object.entries(domains).filter(([,value])=>value.n>value.correct).map(([key,value])=>key+' · '+arNum(value.n-value.correct)+' إجابة غير صحيحة أو غير مكتملة الصحة').join('، ')||'لم تُسجّل أخطاء في الإجابات المستقلة المحتسبة.')+'</p>':''}
+            ${duplicates||excludedEasy?`<p>إجابات متكررة استُبعدت ${arNum(duplicates)} · بنود تمهيدية استُبعدت للموازنة ${arNum(excludedEasy)}</p>`:''}
+            ${series.length>=2?`<ul class="qmaster-history">${series.map(([date,m])=>'<li>'+qbDate.format(date)+' · '+measuredText(m)+'</li>').join('')}</ul>`:''}</details>`:''}
+          </article>`;
+      }).join('')}</div></section>`;
   }
   function summary(data,path) {
-    const levels=Object.groupBy(data.skills,s=>s.level[0]);
-    const buttons=[['support','remedial','تدريب المهارات التي تحتاج إلى تدخل'],['reinforce','training','تعزيز المهارات'],
-      ['master','enrichment','إثراء المهارات المتقنة']].map(([key,icon,label])=>
-      levels[key]?.length?link(path,levels[key].map(s=>s.id),'setup',QabasIcons.html(icon)+' '+label,{per:'auto',mode:'practice'}):'').join('');
-    const redo=[...(levels.support||[]),...(levels.reinforce||[])].map(s=>s.id);
-    return `<section class="qmd-box"><h3>نتائج المهارات · ${arNum(data.skills.length)}</h3>
-      <div class="qmd-actions">${Object.entries(labels).map(([key,[name,icon]])=>`<span class="qb-pill ${key}">${icon} ${name} ${arNum(levels[key]?.length||0)}</span>`).join('')}</div>
-      <div class="qmd-actions">${buttons}${redo.length?link(path,redo,'setup','أعد تشخيص مهارات التحسين'):''}
-      ${link(path,data.skills.map(s=>s.id),'setup','أعد تشخيص مهارات تختارها')}</div>
-      ${data.skills.map(row=>{
-        const ids=[row.id],previous=qbLearningPath(path,row.id)?.dependencies || [], state=labels[row.level[0]] || labels.neutral;
-        const hasLab=path==='timss4math'&&/المساحة|المحيط/.test(row.label) ||
-          path==='timss4science'&&/الماء|حالات المادة|تغيّر الحالة/.test(row.label);
-        return `<details class="qb-skill"><summary>${esc(row.label)} | ${state[1]} ${state[0]} | ${diagPercent(row.percent)}</summary>
-          <p>أدلة مستقلة ${arNum(row.level[2]||0)} · أسئلة ${arNum(row.total)}</p>
-          ${link(path,ids,'setup',row.level[0]==='master'?'تدريب إثرائي':'تدرّب على هذه المهارة',{per:3,mode:'practice'})}
-          ${actionButton('qb-lessons-'+path+'~'+encodeURIComponent(row.id),'راجع المفهوم والأمثلة مع رفيق التعلّم')}
-          ${previous[0]?actionButton('qb-lessons-'+path+'~'+encodeURIComponent(previous[0]),'راجع المتطلب السابق'):''}
-          ${link(path,ids,'games','العب وتعلّم',{per:1})}
-          ${hasLab?qbRouteLink('labs',path,'المختبر التفاعلي'):''}
-          ${link(path,ids,'setup','أعد تشخيص المهارة')}</details>`;
-      }).join('')}</section>`;
+    return cards(data.skills.map(row=>({id:row.id,label:row.label,...row.mastery})),path);
   }
+  document.addEventListener('click',event=>{
+    const filter=event.target.closest('[data-mastery-filter]');
+    const board=filter?.closest('[data-mastery-board]');
+    if(!board) return;
+    const state=filter.dataset.masteryFilter;
+    board.querySelectorAll('[data-mastery-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.masteryFilter===state)));
+    const cards=[...board.querySelectorAll('[data-mastery-status]')];
+    cards.forEach(card=>card.hidden=state!=='all'&&state!==card.dataset.masteryStatus);
+    board.querySelector('.qmaster-filter-status').hidden=cards.some(card=>!card.hidden);
+  });
   function end() {
     const state=challengeState;
     if(!state||state.kind!=='skills'||state.finished)return;
@@ -256,7 +330,7 @@
   }
   function record(state,rows) {
     return analyzeDiagnostic({...state,evaluations:rows}).skills.map(s=>({key:s.id,label:s.label,total:s.total,
-      points:s.points,max:s.max,evidence:s.level[2],level:s.level[0],
+      points:s.points,max:s.max,evidence:s.mastery.n,level:s.mastery.status,masteryCorrect:s.mastery.correct,
       profile:s.items.map(row=>[assessmentQuestionType(row.question),row.question.level,row.cognitive].join('/')).sort().join('|')}));
   }
   function profile(state) {
@@ -270,19 +344,12 @@
     const training=history.filter(a=>a.kind==='skills-practice'&&Array.isArray(a.selectedSkills)).slice(0,10);
     if(!attempts.length&&!training.length)return '';
     const known=training.length?registry(path):null;
-    const bySkill=Map.groupBy(attempts.flatMap(a=>a.skillResults.filter(s=>s.max>0&&Number.isFinite(s.points)&&labels[s.level]).map(s=>({...s,date:a.date}))),s=>s.key);
-    return `<section class="qmd-box"><h3>تقدّم التشخيص بحسب المهارة</h3>${[...bySkill.values()].map(rows=>{
-      const last=rows.at(-1);
-      const comparable=rows.filter(s=>s.total===last.total&&s.profile===last.profile&&s.max===last.max&&s.evidence===last.evidence).slice(-7);
-      const chart=comparable.length<2?'':`<svg class="qmd-chart" viewBox="0 0 300 110" role="img" aria-label="نتائج محاولات متشابهة في عدد البنود ونوعها وصعوبتها">
-        <path d="M15 12V96H285 M15 30H285" fill="none" stroke="#89939b" stroke-dasharray="3 3"/>
-        <polyline points="${comparable.map((s,i)=>[15+270*i/(comparable.length-1),96-82*s.points/s.max].join(',')).join(' ')}" fill="none" stroke="#23776e" stroke-width="3"/></svg>
-        <p>المقارنة وصفية. قد تختلف صعوبة البنود الفعلية.</p>`;
-      return `<details class="qb-skill"><summary>${esc(last.label)} | ${labels[last.level][1]} ${labels[last.level][0]}</summary>${chart}
-        <ul>${rows.slice(-7).map(s=>`<li>${qbDate.format(s.date)} | ${diagPercent(s.points/s.max*100)} | ${arNum(s.total)} سؤال | ${labels[s.level][0]}</li>`).join('')}</ul>
-        ${link(path,[last.key],'setup','أعد التشخيص')}</details>`;
-    }).join('')}${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
+    const current=qbMapData(path).filter(row=>row.n>0||row.assisted>0);
+    return `<section class="qmd-box"><h3>تقدّم التشخيص بحسب المهارة</h3>${current.length?cards(current.map(row=>({...row,id:row.key})),path,{history:true}):''}
+      ${attempts.length?`<details><summary>سجل التشخيص السابق · ${arNum(attempts.length)}</summary>
+      <ul>${attempts.slice(-7).reverse().map(attempt=>'<li>'+qbDate.format(attempt.date)+' · '+arNum(attempt.score)+' صحيحة من '+arNum(attempt.total)+'</li>').join('')}</ul></details>`:''}
+      ${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
       ${attempt.selectedSkills.map(key=>esc(known.get(key)?.label || key)).join('، ')} | ${arNum(attempt.total)} سؤال</li>`).join('')}</ul>`:''}</section>`;
   }
-  globalThis.QabasDiagnostics=Object.freeze({subjects,goals,labels,skill,link,route,read,keyOf,prepare,questions,show,run,classify,summary,end,record,profile,progress});
+  globalThis.QabasDiagnostics=Object.freeze({subjects,goals,labels,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,nextStep,cards,summary,end,record,profile,progress});
 })();

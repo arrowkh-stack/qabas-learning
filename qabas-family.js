@@ -8,8 +8,8 @@
     treasures:["القيمة المنزلية","الجمع والطرح","تنظيم البيانات وتفسيرها","الأنماط والجبر","مهارات الضرب","الضرب والقسمة"],
     drive:["القيمة المنزلية والتقريب","الجمع والطرح","البيانات وتفسيرها","الأنماط والجبر","مهارات الضرب","الضرب والقسمة"]
   };
-  const status={master:'متقن',reinforce:'في طور الإتقان',support:'يحتاج إلى دعم',neutral:'لم يُقيّم بعد'};
-  const independent=new Set(['lesson','independent','reasoning','review','guided','prerequisite']);
+  const status=QabasMastery.labels;
+  const independent=new Set(['lesson','independent','reasoning','review','guided','prerequisite','bank']);
   const number=new Intl.NumberFormat('ar-BH-u-nu-arab',{maximumFractionDigits:1});
   const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeZone:'Asia/Bahrain'});
   const civil=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Bahrain'});
@@ -19,7 +19,6 @@
   const scoreText=row=>row.total>0?number.format(row.score)+' من '+number.format(row.total)+' · '+percent(pct(row.score,row.total)):'لم تُسجّل درجة';
   const dateText=date=>date===null?'التاريخ غير محفوظ':dates.format(date);
   const day=date=>{const parts=Object.fromEntries(civil.formatToParts(date).map(({type,value})=>[type,value]));return parts.year+'-'+parts.month+'-'+parts.day;};
-  const level=value=>value===null?'neutral':value>=80?'master':value>=60?'reinforce':'support';
   const dedup=(rows,key)=>[...new Map(rows.map(row=>[key(row),row])).values()];
   const content=text=>QabasStudyName.html(text,esc);
   const evidenceScore=row=>row.max?{score:row.points,total:row.max}:{score:Number(row.correct),total:1};
@@ -93,28 +92,20 @@
       }
     }
     const ordered=activities.sort((a,b)=>(b.date??-1)-(a.date??-1));
-    for(const activity of ordered) for(const item of activity.skills) {
-      if(!item.key||!item.label||item.hint||!item.total||item.stage!==undefined) continue;
-      if(!skills.has(item.key)) skills.set(item.key,{key:item.key,label:item.label,samples:[]});
-      skills.get(item.key).samples.push(item);
-    }
-    const assessed=[];
-    const unassessed=[];
-    for(const skill of skills.values()) {
-      const samples=skill.samples;
-      const value=samples.length?pct(samples.reduce((sum,item)=>sum+item.score,0),samples.reduce((sum,item)=>sum+item.total,0)):null;
-      const grouped=new Map();
-      for (const item of samples) {
-        if (!grouped.has(item.date)) grouped.set(item.date,[]);
-        grouped.get(item.date).push(item);
-      }
-      const byAttempt=[...grouped.entries()].sort((a,b)=>a[0]-b[0]).map(([,group])=>group);
-      const groupPercent=group=>pct(group.reduce((n,item)=>n+item.score,0),group.reduce((n,item)=>n+item.total,0));
-      const change=byAttempt.length>=2?groupPercent(byAttempt.at(-1))-groupPercent(byAttempt[0]):null;
-      const result={key:skill.key,label:skill.label,value,level:level(value),change,attempts:byAttempt.length};
-      (value===null?unassessed:assessed).push(result);
-    }
-    return {activities:ordered,assessed,unassessed,gameSummary,legacySkills:ordered.some(row=>row.legacy?.length)};
+    const book=adapter.masteryBook?adapter.masteryBook(path,data):QabasMastery.collect({
+      path,evidence,games:data.games,question:adapter.question,gameIdentity:adapter.gameIdentity
+    });
+    const all=[...skills.values()].map(skill=>{
+      const samples=book.get(skill.key)||[];
+      const mastery=QabasMastery.assessment(samples);
+      const dates=[...new Set(samples.filter(row=>!row.hint&&!row.solution).map(row=>row.date))].sort((a,b)=>a-b);
+      const first=QabasMastery.assessment(samples.filter(row=>row.date===dates[0]));
+      const last=QabasMastery.assessment(samples.filter(row=>row.date===dates.at(-1)));
+      const change=dates.length>=2&&first.percentage!==null&&last.percentage!==null?last.percentage-first.percentage:null;
+      return {key:skill.key,id:skill.key,label:skill.label,...mastery,value:mastery.percentage,level:mastery.status,change,attempts:dates.length};
+    });
+    const assessed=all.filter(skill=>skill.percentage!==null),unassessed=all.filter(skill=>skill.percentage===null);
+    return {activities:ordered,assessed,unassessed,all,gameSummary,legacySkills:ordered.some(row=>row.legacy?.length)};
   }
 
   function cards(path,data,adapter) {
@@ -146,7 +137,8 @@
       link('progress-transfer','استيراد التقدّم التعليمي')+'</div></section>';
   }
   function summary(model,exporting=false) {
-    const {activities,assessed,gameSummary}=model;
+    const {activities,assessed,all,gameSummary}=model;
+    const mastery=QabasMastery.summary(all);
     const graded=activities.filter(row=>row.total>0);
     const latest=activities.find(row=>row.date!==null);
     const count=type=>activities.filter(row=>row.type===type).length;
@@ -156,7 +148,8 @@
       ['التدريبات المنجزة',number.format(count('practice'))],
       ['جولات الألعاب المسجّلة',number.format(count('game'))],
       ...(graded.length?[['متوسط الأداء',percent(graded.reduce((n,row)=>n+pct(row.score,row.total),0)/graded.length)]]:[]),
-      ...(assessed.length?[['إتقان المهارات المقاسة',percent(pct(assessed.filter(skill=>skill.level==='master').length,assessed.length))]]:[])
+      ['تغطية المهارات بالتقييم',percent(mastery.coverage)],
+      ...(assessed.length?[['متوسط إتقان المهارات المقاسة',percent(mastery.average)]]:[])
     ];
     const metrics=exporting?'<table class="qprint-table"><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+
       cards.map(([key,value])=>'<tr><td>'+key+'</td><td>'+value+'</td></tr>').join('')+'</tbody></table>':
@@ -166,16 +159,14 @@
       gameSummary.map(game=>'<p>'+content(game.title)+' · '+number.format(game.stages)+' من ٦ مراحل متقنة'+
         (game.best!==null?' · أفضل نتيجة مرحلة '+percent(game.best):'')+'</p>').join('')+'</section>';
   }
-  function mastery(model,exporting=false) {
-    const {assessed,unassessed}=model;
-    const row=skill=>'<li><span>'+content(skill.label)+'</span> <span class="family-status '+skill.level+'">'+status[skill.level]+
-      (skill.value===null?'':' · '+percent(skill.value))+'</span></li>';
+  function mastery(model,path,exporting=false) {
+    if(!exporting) return QabasDiagnostics.cards(model.all,path);
+    const available=model.all.filter(skill=>skill.n||skill.assisted);
     return '<section class="learning-box"><h3>مستوى إتقان المهارات</h3>'+
-      (assessed.length?'<ul class="family-skills">'+assessed.map(row).join('')+'</ul>':'<p>لا توجد بعد نتائج مفصّلة تكفي لحساب إتقان المهارات.</p>')+
-      (model.legacySkills?'<p>يظهر نطاق المهارات الوارد في السجلات الأقدم ضمن النشاط. تُحتسب نسب الإتقان عند توفر درجات مفصّلة للمهارة.</p>':'')+
-      (unassessed.length?(exporting?'<p>مهارات لم تُقيّم بعد · '+number.format(unassessed.length)+'</p>':
-        '<details><summary>مهارات لم تُقيّم بعد · '+number.format(unassessed.length)+'</summary><ul class="family-skills">'+
-        unassessed.map(row).join('')+'</ul></details>'):'')+'</section>';
+      (available.length?'<ul class="family-skills">'+available.map(skill=>'<li><strong>'+content(skill.label)+
+        '</strong> · '+status[skill.status][0]+' · '+QabasDiagnostics.measuredText(skill)+'</li>').join('')+'</ul>':
+        '<p>لا توجد بعد نتائج مفصّلة تكفي لحساب إتقان المهارات.</p>')+
+      '<p>مهارات لم تُقيّم بعد · '+number.format(model.all.filter(skill=>skill.status==='neutral').length)+'</p></section>';
   }
   function trends(model) {
     const graded=model.activities.filter(row=>row.date!==null&&row.total>0).slice(0,8).reverse();
@@ -251,7 +242,7 @@
       (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
       introduction()+(path?'<p>'+link('progress','تغيير الصف أو المادة')+'</p>':'<h3>اختر الصف والمادة</h3>'+cards(path,data,adapter))+
       (!model?(models.length?documentActions('all'):empty(false)):model.activities.length||model.gameSummary.length?
-        '<h3>'+content(adapter.label(path))+'</h3><div class="family-panels">'+summary(model)+mastery(model)+trends(model)+recommendations(model,path,adapter)+'</div>'+adapter.certificate(path,data.evidence)+
+        '<h3>'+content(adapter.label(path))+'</h3><div class="family-panels">'+summary(model)+mastery(model,path)+trends(model)+recommendations(model,path,adapter)+'</div>'+adapter.certificate(path,data.evidence)+
         '<section class="learning-box family-log"><h3>سجل الأنشطة التعليمية</h3><form class="family-filters qb-no-print">'+
         '<label>نوع النشاط<select name="type"><option value="">جميع الأنشطة</option>'+Object.entries(types).map(([id,name])=>
           '<option value="'+id+'">'+esc(name)+'</option>').join('')+'</select></label>'+
@@ -319,7 +310,7 @@
     if(key==='all' && models.length) {
       const source=document.createElement('article');
       source.innerHTML=models.map(([subject,report])=>'<section><h3 class="qprint-section">'+content(adapter.label(subject))+
-        '</h3>'+summary(report,true)+mastery(report,true)+recommendations(report,subject,adapter,true)+report.activities.map(activity).join('')+'</section>').join('');
+        '</h3>'+summary(report,true)+mastery(report,subject,true)+recommendations(report,subject,adapter,true)+report.activities.map(activity).join('')+'</section>').join('');
       adapter.export(mode,source,'رحلة تقدّم ابني | التقرير الكامل','','تقرير رحلة تقدّم ابني','');
       return;
     }
@@ -333,11 +324,11 @@
     if(!rows.length&&(single||filtered||!model.gameSummary.length)) return;
     const reportTitle=single?'تقرير نشاط | '+(chosen.shortTitle||chosen.title):filtered?'تقرير التقدّم حسب عوامل التصفية':'رحلة تقدّم ابني | تقرير التقدّم الكامل';
     const source=document.createElement('article');
-    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':summary(model,true)+mastery(model,true)+recommendations(model,path,adapter,true)):'')+
+    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':summary(model,true)+mastery(model,path,true)+recommendations(model,path,adapter,true)):'')+
       rows.map(activity).join('');
     const scope=filters.from||filters.to?[filters.from&&dateText(Date.parse(filters.from)),filters.to&&dateText(Date.parse(filters.to))].filter(Boolean).join(' إلى '):'';
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope);
   }
 
-  globalThis.QabasFamily=Object.freeze({title,build,level,matchRows,show,export:exportReport});
+  globalThis.QabasFamily=Object.freeze({title,build,matchRows,show,export:exportReport});
 })();

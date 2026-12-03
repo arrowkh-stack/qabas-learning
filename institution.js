@@ -22,7 +22,7 @@ function draw() {
   for(const row of items) {
     const li=document.createElement('li');
     li.textContent=[row.stage,readable(row.date),readable(row.valid)+' قياسًا من '+readable(row.eligible),
-      'ناقص '+readable(row.eligible-row.valid),row.valid?'نجاح '+readable(Math.round(100*row.passed/row.valid))+'٪':'الأدلة غير كافية'].join(' | ');
+      'ناقص '+readable(row.eligible-row.valid),row.valid?'نجاح '+readable(Math.round(100*row.passed/row.valid))+'٪':'اليحتاج إلى مزيد من التقييم'].join(' | ');
     list.append(li);
   }
   if (!items.length) { const li=document.createElement('li');li.textContent='تظهر المؤشرات المحفوظة هنا.';list.append(li); }

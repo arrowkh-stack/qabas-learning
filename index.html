@@ -43,7 +43,7 @@
 <link rel="apple-touch-startup-image" href="./icons/pwa/startup-2064x2752.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="./icons/pwa/startup-2752x2064.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <script src="./qabas-install.js?v=app-icon"></script>
-<script src="./qabas-progress-view.js?v=family-progress"></script>
+<script src="./qabas-progress-view.js?v=mastery"></script>
 <style>
 :root{--bg:#f7fcff;--panel:#ffffff;--line:#d5e9f2;--line2:#e8f3f7;--text:#183b5d;--muted:#547189;--blue:#2383c0;--navy:#1f5b89;--gold:#efc861;--mint:#26a38a;--soft:#ecf8ff;--soft2:#fff8e6;--shadow:0 10px 28px rgba(29,88,131,.08);}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:"Tahoma",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
@@ -1643,11 +1643,11 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./assessment-official-sources.js"></script>
 <link rel="stylesheet" href="./qabas-question-source.css">
 <script src="./qabas-question-source.js"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css">
-<script src="./qabas-diagnostics.js?v=platform-art"></script>
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=mastery">
+<script src="./qabas-mastery.js?v=mastery"></script><script src="./qabas-diagnostics.js?v=mastery"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=print-mark"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=science-games"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
+<script src="./qabas-roles.js?v=mastery"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
@@ -1666,10 +1666,10 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
-<script src="./qabas-privacy-data.js?v=science-games"></script>
+<script src="./qabas-privacy-data.js?v=mastery"></script>
 <script src="./qabas-science-games.js?v=science-games"></script>
-<script src="./qabas-progress-data.js?v=science-games"></script>
-<script src="./qabas-family.js?v=science-games"></script>
+<script src="./qabas-progress-data.js?v=mastery"></script>
+<script src="./qabas-family.js?v=mastery"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-progress">
 <script src="./qabas-privacy.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
@@ -9334,7 +9334,7 @@ function assessmentQuestionDetails(q,prefix='',index=0) {
         :'<p><small>متاح في الاختبار الورقي.</small></p>'
       : q.type==='match'?math4PaperMatching(q)
         : q.options || q.selection ? qabasPaperChoices(q) : ''}
-    <details><summary>${q.rubric ? 'الإجابة ومعايير التصحيح الذاتي' : 'الإجابة والتفسير'}</summary>
+    <details data-bank-solution><summary>${q.rubric ? 'الإجابة ومعايير التصحيح الذاتي' : 'الإجابة والتفسير'}</summary>
       ${assessmentCompound(q)?.parts.some(part=>part.comparison)?assessmentPaperParts(q,true):''}
       ${q.type === 'written' ? (openRubrics[q.id]?.model || q.modelAnswer?`<p>${math4Safe(openRubrics[q.id]?.model || q.modelAnswer)}</p>`:'') : `<p>${q.options || q.answerRule?qabasAnswerKey(q):`<strong>${q.correctAnswer || ''}</strong>`}</p>`}
       ${q.explanation?`<p>${q.explanation}</p>`:''}
@@ -9342,17 +9342,28 @@ function assessmentQuestionDetails(q,prefix='',index=0) {
         `<li><strong>${arNum(score)} من ${arNum(q.rubric[0][0])}</strong> | ${criterion}</li>`).join('')}</ul>` : ''}
     </details></details>`;
 }
+document.addEventListener('toggle',event=>{
+  if(event.target.matches?.('[data-bank-solution][open]')) {
+    const card=event.target.closest('[data-bank-question]');
+    if(card) card.dataset.solutionSeen='true';
+  }
+},true);
 function gradeBankResponse(button) {
   const card=button.closest('[data-bank-question]');
-  const q={id:card.dataset.bankQuestion};
+  const [match,grade,subject]=/^#grade([48])-(math|science)-bank/.exec(location.hash)||[];
+  const path=match?'timss'+grade+subject:null;
+  const known=path&&qbQuestion(path,card.dataset.bankQuestion);
+  const q=known||{id:card.dataset.bankQuestion};
   const feedback=card.querySelector('[data-open-feedback]');
-  if (assessmentCompound(q)) {
-    showAssessmentPartFeedback(feedback,gradeAssessmentParts(q,math4Entered(card)));
-    return;
-  }
-  const grade=gradeOpenAnswer(q,card.querySelector('textarea,.math4-answer input').value);
-  feedback.textContent=[openAnswerStates[grade.status],grade.feedback,
-    grade.status==='correct' || grade.status==='empty'?'':grade.answer].filter(Boolean).join(' | ');
+  const compound=assessmentCompound(q);
+  const value=compound?math4Entered(card):card.querySelector('textarea,.math4-answer input').value;
+  const evaluation=compound?gradeAssessmentParts(q,value):gradeOpenAnswer(q,value);
+  if (known) qbRecord(path,known,value,'bank',Date.now(),
+    card.dataset.solutionSeen==='true'||card.querySelector('[data-bank-solution][open]')?1:0,evaluation);
+  if(compound) showAssessmentPartFeedback(feedback,evaluation);
+  else feedback.textContent=[openAnswerStates[evaluation.status],evaluation.feedback,
+    evaluation.status==='correct'||evaluation.status==='empty'?'':evaluation.answer].filter(Boolean).join(' | ');
+  if(evaluation.status!=='empty') card.dataset.solutionSeen='true';
 }
 
 function grade4ScienceChapterOptions(semester) {
@@ -10349,6 +10360,7 @@ function math4BrowseSubmit() {
   const value = q.answerRule ? math4Entered(container) : math4BrowseChoice;
   const correct = math4Correct(q,value);
   const partial = math4PartialPoints(q,value);
+  qbRecord('timss4math',q,value,'bank',Date.now(),result.textContent.trim()?1:0);
   qabasRevealChoices(container,q,math4BrowseChoice);
   result.textContent = (correct ? 'أحسنت! ' : partial ? 'إجابة صحيحة جزئيًا. ' :
     'راجع الحل. ' + (q.misconception ? q.misconception + ' ' : '')) + q.explanation;
@@ -10874,6 +10886,8 @@ function math8GameHint(button) {
   const step=Number(button.dataset.step || 0);
   document.getElementById('challengeFeedback').textContent=prompts[step];
   button.dataset.step=step+1;
+  (challengeState.hints??=[])[challengeState.i]=step+1;
+  qbSaveDraft(challengeState);
   button.disabled=step+1>=prompts.length;
 }
 function math8Calculator() {
@@ -10952,7 +10966,7 @@ function qbQuestion(id,key) {
   return qbCatalog(id).find(q=>q.id===key);
 }
 function qbSkill(q) {
-  return q.lessonId || 'skill:'+q.skill;
+  return QabasMastery.skill(q);
 }
 function qbEquivalentPool(path,q) {
   return qbCatalog(path).filter(item=>qbSkill(item)===qbSkill(q) && item.id!==q.id
@@ -11039,26 +11053,40 @@ function qbStoredEvidence(path) {
 }
 function qbEvidence(path) {
   return qbStoredEvidence(path).map(row=>{
-    if (row.origin==='skills') return row;
-    if (row.path.startsWith('timss8')) {
-      const lessonId=qbQuestion(row.path,row.item)?.lessonId;
-      return lessonId && row.skill!==lessonId ? {...row,skill:lessonId,originalSkill:row.skill} : row;
-    }
-    if (row.path!=='timss4math') return row;
-    const lessonId=qbQuestion(row.path,row.item)?.lessonId;
-    return lessonId ? {...row,skill:lessonId,originalSkill:row.skill}
-      : {...row,skill:null,originalSkill:row.skill,curriculumReview:true};
+    const key=QabasMastery.skill(qbAssessmentQuestion(row.path,row.item));
+    return {...row,skill:key,originalSkill:row.skill,curriculumReview:!key};
   });
 }
+function qbAssessmentQuestion(path,id) {
+  const item=qbQuestion(path,id);
+  if(item) return item;
+  const lab=qbLabs[path];
+  return lab&&id==='lab-conclusion-'+path?{id,lessonId:lab.lesson,skill:lab.title,
+    prompt:lab.question,options:lab.options,answer:lab.correct,cognitive:'الاستدلال',level:'متوسط'}:null;
+}
+function qbGameEvidenceIdentity(id) {
+  if(id==='drive'||id==='treasures') return {path:'timss4math',math:true};
+  return QabasScienceGames.identify(id);
+}
+function qbMasteryBook(path,data) {
+  if(!data) {
+    let games={};
+    try {({games}=QabasProgress.collect().data);} catch { /* Local answer records remain available. */ }
+    data={evidence:qbStoredEvidence(path),games};
+  }
+  return QabasMastery.collect({path,evidence:data.evidence,games:data.games,
+    question:qbAssessmentQuestion,gameIdentity:qbGameEvidenceIdentity});
+}
+function qbMasteryRows(path) {return [...qbMasteryBook(path).values()].flat();}
 function qbRecord(path,q,value,origin,date=Date.now(),hint=false,evaluation=null) {
   const open=assessmentRequiresReview(q)?gradeOpenAnswer(q,value):null;
-  if (evaluation ? !evaluation.max || evaluation.empty || evaluation.parts?.some(part=>part.status==='unverified') :
+  if (evaluation ? QabasMastery.response(q,evaluation).invalid || evaluation.empty :
       open && (!open.max || open.parts?.some(part=>part.status==='unverified'))) return;
-  const base=qbQuestion(path,q.id) || qbCatalog(path).find(item=>item.prompt===q.prompt);
-  if (!base || value===undefined || value===null || value==='') return;
+  const base=qbAssessmentQuestion(path,q.id) || qbCatalog(path).find(item=>item.prompt===q.prompt);
+  if (!base || !QabasMastery.skill(base) || value===undefined || value===null || value==='') return;
   const text=q.answerRule || open ? String(value) : String(q.options[value] ?? '');
   const grade=evaluation || open;
-  const row={path,item:base.id,skill:QabasDiagnostics.skill(base).primary,date,origin,hint,correct:grade?grade.status==='correct':math4Correct(q,value),
+  const row={path,item:base.id,skill:QabasMastery.skill(base),date,origin,hint:Boolean(hint),hints:Number(hint)||0,correct:grade?grade.status==='correct':math4Correct(q,value),
     response:text.slice(0,120),...(grade?{points:grade.points,max:grade.max}:{})};
   const prior=qbStoredEvidence();
   if (prior[0]?.path===path && prior[0]?.item===row.item && prior[0]?.date===date) return;
@@ -11099,29 +11127,16 @@ function qbSchedule(row) {
   } else return;
   qbWrite('reviews',rows);
 }
-const qbStatuses=Object.fromEntries(Object.entries({new:'neutral',thin:'neutral',support:'support',reinforce:'reinforce',master:'master'})
-  .map(([key,level])=>[key,[QabasDiagnostics.labels[level].join(' '),level==='neutral'?'new':level]]));
 function qbThresholds() {
   const config=qbRead('thresholds',{});
   return Number.isInteger(config?.pass) && Number.isInteger(config?.master) &&
     config.pass>=1 && config.master>config.pass && config.master<=100 ? config : {pass:60,master:80};
 }
-function qbAssess(evidence,now=Date.now()) {
-  if (!evidence.length) return {status:'new',n:0};
-  const rows=new Map();
-  for (const row of evidence) {
-    if (row.hint || !['skills','simulation','diagnostic','filtered','full','short'].includes(row.origin) || now-row.date>60*qbDay) continue;
-    const q=qbQuestion(row.path,row.item), key=q?.family || row.item;
-    if (!rows.has(key)) rows.set(key,row);
-  }
-  const recent=[...rows.values()], n=recent.length;
-  const max=recent.reduce((total,row)=>total+(row.max||1),0);
-  const points=recent.reduce((total,row)=>total+(row.max?row.points:Number(row.correct)),0);
-  const exact=max ? points*100/max : 0;
-  const percentage=Number(exact.toFixed(1));
-  const {pass,master}=QabasDiagnostics.goals;
-  const status=n<4 ? 'thin' : exact<pass ? 'support' : exact<master ? 'reinforce' : 'master';
-  return {status,n,percentage};
+function qbAssess(evidence) {
+  return QabasMastery.assessment(evidence.flatMap(row=>{
+    const q=qbAssessmentQuestion(row.path,row.item);
+    return q?[{...row,aliases:QabasMastery.aliases(q),cognitive:QabasMastery.cognitive(q),difficulty:q.level}]:[];
+  }));
 }
 function qbPathSkills(path) {
   const list=new Map();
@@ -11156,7 +11171,7 @@ function qbSaveDraft(st) {
   if (st.id.startsWith('timss8') && st.semester===0 && st.kind==='short')
     qbWrite(qbDraftName(st.id,st.mode,1,st.kind),null);
   qbWrite(qbDraftName(st.id,st.mode,st.semester,st.kind || 'short'),{variants,i:st.i,
-    answers:st.answers,startedAt:st.startedAt,limit:st.limit,updated:Date.now(),
+    answers:st.answers,hints:st.hints,startedAt:st.startedAt,limit:st.limit,updated:Date.now(),
     ...(st.scope?{scopeKey:assessmentScopeKey(st.scope)}:{}),
     ...(['skills','skills-games'].includes(st.kind)?{
       skillsRoute:QabasDiagnostics.route(st.id,st.scope.skills,st.kind==='skills'?'run':'games',st.scope),
@@ -11168,17 +11183,19 @@ function qbRestoreDraft(path,mode,term,kind,scope=null) {
     (path.startsWith('timss8') && term===0 && kind==='short'?qbRead(qbDraftName(path,mode,1,kind),null):null);
   if (['filtered','skills','skills-games'].includes(kind) && (!scope || draft?.scopeKey!==assessmentScopeKey(scope))) return null;
   const pool=scope?assessmentScopedPool(scope,'simulation'):null;
-  const expected=['skills','skills-games'].includes(kind)?QabasDiagnostics.prepare(scope,mode).questions.length:
+  const skillsDraft=['skills','skills-games'].includes(kind);
+  const expected=skillsDraft?draft?.variants?.length:
     pool?assessmentScopeCount(pool,scope.count):({diagnostic:6,full:20,short:10})[kind];
   if (!draft || !Array.isArray(draft.variants) || !Array.isArray(draft.answers) ||
       !Number.isInteger(draft.i) || draft.i<0 || draft.i>=draft.variants.length ||
-      draft.variants.length!==expected ||
+      !Number.isInteger(expected) || expected<1 || expected>3000 || draft.variants.length!==expected ||
       !Number.isFinite(draft.startedAt) || !Number.isFinite(draft.updated) || Date.now()-draft.updated>7*qbDay) return null;
   const questions=draft.variants.map(row=>{
     let q=qbQuestion(path,row?.id);
     if (!scope && path==='timss4math' && q && row.version===1 && Object.hasOwn(math4PriorPrompts,q.id))
       q={...q,version:1,prompt:math4Display(math4PriorPrompts[q.id])};
-    if (!q || !assessmentCanGrade(q) || row.version!==(q.version || 1) || pool && !pool.some(item=>item.id===q.id)) return null;
+    if (!q || !assessmentCanGrade(q) || row.version!==(q.version || 1) ||
+        skillsDraft&&!scope.skills.includes(QabasMastery.skill(q)) || pool && !pool.some(item=>item.id===q.id)) return null;
     if (!q.options) return q;
     if (!Array.isArray(row.order) || row.order.length!==q.options.length || new Set(row.order).size!==q.options.length ||
       row.order.some(i=>!Number.isInteger(i) || i<0 || i>=q.options.length)) return null;
@@ -11195,7 +11212,8 @@ function qbRestoreDraft(path,mode,term,kind,scope=null) {
     return q.answerRule ? typeof value==='string' ? value.slice(0,120) : undefined
       : Number.isInteger(value) && value>=0 && value<q.options.length ? value : undefined;
   });
-  return {questions,answers,i:draft.i,startedAt:draft.startedAt,limit:kind==='full'?30*60000:0,
+  return {questions,answers,hints:questions.map((_,i)=>Number.isInteger(draft.hints?.[i])&&draft.hints[i]>=1&&draft.hints[i]<=4?draft.hints[i]:0),
+    i:draft.i,startedAt:draft.startedAt,limit:kind==='full'?30*60000:0,
     ...(kind==='skills-games'?{stars:draft.stars||0,streak:draft.streak||0,bestStreak:draft.bestStreak||0}:{})};
 }
 function qbComplete(st) {
@@ -11203,7 +11221,7 @@ function qbComplete(st) {
   if(st.mode==='simulation'||st.kind==='skills-games') qbWrite(name,null);
   if (st.mode==='simulation' && st.id.startsWith('timss8') && st.semester===0 && st.kind==='short')
     qbWrite(qbDraftName(st.id,st.mode,1,st.kind),null);
-  for (const [i,q] of st.questions.entries()) qbRecord(st.id,q,st.answers[i],st.kind || st.mode,st.completedAt,false,st.evaluations[i]);
+  for (const [i,q] of st.questions.entries()) qbRecord(st.id,q,st.answers[i],st.kind || st.mode,st.completedAt,st.hints?.[i]||0,st.evaluations[i]);
 }
 function qbAssessmentSummary(st) {
   const d=analyzeDiagnostic(st);
@@ -11323,7 +11341,7 @@ function renderQbDashboard(path) {
     ? assessmentLink('simulation','simulation-'+path+(draft[1]===2?'-s2':(draft[1]===1 && path==='timss4math'?'-s1':'')),'استأنف الاختبار الإلكتروني')
     : actionButton('qb-'+draft[0]+'-'+path+(draft[0]==='diagnostic'?'~legacy=1':''),'استأنف المحاولة المحفوظة'))
     : lesson?.path===path && qbLearningPath(path,lesson.skill) ? qbRouteLink('lessons',path,'تابع درسَك مع '+QabasRoles.learningCompanion.title) : qbRouteLink('diagnostic',path,'ابدأ التشخيص');
-  const priority=qbPathSkills(path).find(s=>qbAssess(qbEvidence(path).filter(e=>e.skill===s.key)).status==='support');
+  const priority=qbMapData(path).find(skill=>skill.status==='support');
   const heading=QabasRoles.role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
   const cards=qbDescriptions.filter(([slug])=>slug!=='labs'||path.startsWith('timss4'));
   qbPage(path,heading,`${qbJourneyCard(priority ? 'مجال الدعم الحالي: '+qbEscape(priority.label)
@@ -11366,31 +11384,22 @@ function renderQbGames(path) {
     ${gameCard('#qb-daily-'+path,'daily','التحدي المدرسي','تحديات يومية وأسبوعية.')}</div>`);
 }
 function qbMapData(path) {
-  const evidence=qbEvidence(path);
-  return qbPathSkills(path).map(s=>({...s,...qbAssess(evidence.filter(e=>e.skill===s.key))}));
+  const book=qbMasteryBook(path);
+  return qbPathSkills(path).map(row=>({...row,...QabasMastery.assessment(book.get(row.key)||[])}));
 }
 function renderQbMap(path) {
-  qbPage(path,'خريطة إتقاني',`<p>يُحسب المؤشر من أحدث الأدلة التشخيصية المستقلة خلال آخر ٦٠ يومًا. يلزم أربعة أسئلة مختلفة على الأقل لإصدار حكم على المهارة.</p>
-    ${path==='timss4math' && qbEvidence(path).some(row=>row.curriculumReview)
-      ? '<p>توجد إجابات سابقة بلا ارتباط مؤكد بدرس. درجاتها محفوظة في سجل التقدم وتُستبعد من مؤشر الدرس.</p>' : ''}
-    <div class="qb-toolbar"><label>الفصل الدراسي<select id="qbMapTerm" onchange="qbRefreshMap()">
-      <option value="">جميع المهارات</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="unmapped">تصنيف الفصل غير موثّق</option></select></label>
-      <label>حالة المهارة<select id="qbMapStatus" onchange="qbRefreshMap()"><option value="">كل الحالات</option>
-      ${Object.entries(qbStatuses).map(([key,[label]])=>`<option value="${key}">${label}</option>`).join('')}</select></label></div>
+  qbPage(path,'خريطة إتقاني',`<p>يعرض التقييم أحدث إجابة مستقلة لكل سؤال أو عائلة أسئلة. يبدأ التقييم الأولي بعد ثلاثة أسئلة مختلفة.</p>
+    ${qbEvidence(path).some(row=>row.curriculumReview)?'<p>تبقى الدرجات القديمة في سجل التقدّم، ويُستخدم في تقييم المهارة ما يمكن ربطه بسؤال موثّق.</p>':''}
+    <div class="qb-toolbar qb-no-print"><label>الفصل الدراسي<select id="qbMapTerm" onchange="qbRefreshMap()">
+      <option value="">جميع المهارات</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="unmapped">تصنيف الفصل غير موثّق</option></select></label></div>
     <div id="qbMapRows"></div>`);
   qbRefreshMap();
 }
 function qbCurrentPath() { return document.querySelector('.qb-page').dataset.path; }
 function qbRefreshMap() {
-  const path=qbCurrentPath(), term=document.getElementById('qbMapTerm').value, state=document.getElementById('qbMapStatus').value;
-  const rows=qbMapData(path).filter(s=>(!state || s.status===state) && (!term || (term==='unmapped' ? !s.semester : String(s.semester)===term)));
-  document.getElementById('qbMapRows').innerHTML=rows.map(s=>`<details class="qb-skill">
-    <summary><span>${qbEscape(s.label)}</span><span class="qb-pill ${qbStatuses[s.status][1]}">${qbStatuses[s.status][0]}</span></summary>
-    <p>${qbEscape(s.chapter || '')}${s.chapter?' | ':''}أدلة مستقلة: ${arNum(s.n)}
-      ${s.n>=4?' | المؤشر '+arNum(s.percentage)+'٪':''}</p>
-    <p>${qbEscape([...new Set(s.items.map(q=>q.domain+' | '+q.cognitive))].join('، '))}</p>
-    ${qbEvidence(path).filter(row=>row.skill===s.key).slice(0,4).map(row=>`<span class="qb-pill ${row.correct?'master':'support'}">${qbDate.format(row.date)} | ${row.correct?'صحيحة':'للمراجعة'}</span>`).join(' ')}
-    ${s.items.length?`<button type="button" class="btn secondary" onclick="qbOpenLesson(this.dataset.skill)" data-skill="${qbEscape(s.key)}">شرح وتدريب</button>`:''}</details>`).join('') || '<p>لا توجد مهارات في هذا الاختيار.</p>';
+  const path=qbCurrentPath(),term=document.getElementById('qbMapTerm').value;
+  const rows=qbMapData(path).filter(row=>!term||(term==='unmapped'?!row.semester:String(row.semester)===term));
+  document.getElementById('qbMapRows').innerHTML=QabasDiagnostics.cards(rows.map(row=>({...row,id:row.key})),path,{history:true});
 }
 function qbOpenLesson(skill) {
   const path=qbCurrentPath();
@@ -11532,7 +11541,7 @@ function qbSubmitStudy() {
   const right=math4Correct(st.q,value);
   if (!written) qabasRevealChoices(document.getElementById('qbStudy'),st.q,st.choice);
   st.done=true;
-  qbRecord(st.path,st.q,value,st.origin,Date.now(),st.hint);
+  qbRecord(st.path,st.q,value,st.origin,Date.now(),st.hint?(st.step||1):0);
   for (const control of document.querySelectorAll('#qbStudy button,#qbStudy input,#qbStudy select,#qbStudy textarea')) control.disabled=true;
   const feedback=document.getElementById('qbStudyFeedback');
   const partial=math4PartialPoints(st.q,value);
@@ -11640,7 +11649,7 @@ function qbOpenDaily(weekly=false) {
 function familyCertificate(path,evidence) {
   const known=qbPathSkills(path);
   const eligible=known.map(skill=>({...skill,...qbAssess(evidence.filter(row=>row.path===path&&row.skill===skill.key)
-    .sort((a,b)=>b.date-a.date))})).filter(skill=>skill.status==='master');
+    .sort((a,b)=>b.date-a.date))})).filter(skill=>skill.status==='master'&&!skill.preliminary);
   if(!eligible.length) return '';
   return `<details class="learning-box"><summary>عرض شهادة الإنجاز</summary><section class="qb-intro">
     <h4>شهادة إنجاز في قَبَس</h4><p>وسام المتقن | ${subjectTitle(path)}</p><p>${qbDate.format(Date.now())}</p>
@@ -11776,7 +11785,13 @@ function qbCheckLab() {
   const path=qbCurrentPath(), lab=qbLabs[path];
   const rows=qbRead('lab-log',{})[path];
   const selected=document.getElementById('qbConclusion').value;
-  if (Array.isArray(rows) && rows.length>=2 && selected!=='') {
+  if (Array.isArray(rows) && rows.length>=2 && /^[01]$/.test(selected)) {
+    const feedback=document.getElementById('qbLabFeedback');
+    if (!feedback.dataset.evaluated) {
+      const question=qbAssessmentQuestion(path,'lab-conclusion-'+path);
+      qbRecord(path,question,Number(selected),'lab');
+      feedback.dataset.evaluated='true';
+    }
     const container=document.getElementById('qbConclusion').parentElement;
     qabasRevealChoices(container,{options:lab.options,answer:lab.correct},Number(selected));
   }
@@ -12814,7 +12829,7 @@ function assessmentScopeFromFields(path) {
     : path==='timss4science'?science4ScopeFromFields():grade8ScopeFromFields(path);
 }
 function assessmentScopeForRoute() {
-  const skillRoute=/^qb-skills-(?:run|games)-(timss[48](?:math|science))~(.+)$/.exec(location.hash.slice(1));
+  const skillRoute=/^qb-skills-(?:run|games|practice|paper)-(timss[48](?:math|science))~(.+)$/.exec(location.hash.slice(1));
   if (skillRoute) return QabasDiagnostics.read(skillRoute[1],skillRoute[2]);
   const matched=assessmentActivityRoute.exec(location.hash.slice(1));
   return matched?assessmentReadScope(matched[2].startsWith('timss4')?Number(matched[3] || 1):0,matched[4],matched[2]):null;
@@ -15691,7 +15706,7 @@ const diagNumber = value => arNum(Number(value.toFixed(3)).toString().replace('.
 const diagLimits = () => QabasDiagnostics.goals;
 
 function diagLevel(percent,limits) {
-  if (percent == null) return ['neutral','لم تُقَس'];
+  if (percent == null) return ['neutral',QabasMastery.labels.neutral[0]];
   if (percent >= limits.master) return ['master','متقن'];
   if (percent >= limits.pass) return ['reinforce','يحتاج إلى تعزيز'];
   return ['support','يحتاج إلى تدخل علاجي'];
@@ -15741,7 +15756,7 @@ function diagAggregate(items) {
   out.percent=out.max ? out.points/out.max*100 : null;
   return out;
 }
-function diagBreakdown(rows,key,label,limits) {
+function diagBreakdown(rows,key,label,limits,hints) {
   const groups=new Map();
   for (const row of rows) {
     if (key!=='skillId' && (!row.max || row.parts?.some(part=>part.status==='unverified'))) continue;
@@ -15752,10 +15767,11 @@ function diagBreakdown(rows,key,label,limits) {
   }
   return [...groups].map(([id,items])=>{
     const result=diagAggregate(items);
-    const level=key==='skillId'?QabasDiagnostics.classify({...result,items}):diagLevel(result.percent,limits);
+    const mastery=QabasDiagnostics.measure(items,hints);
+    const level=[mastery.status,QabasMastery.labels[mastery.status][0],mastery.n];
     const importance=Math.max(...items.map(r=>r.importance));
-    const priority=(result.max?(result.max-result.points)/result.max:0)*(2+Math.log2(result.total))+importance*.35;
-    return {...result,id,label:items[0][label],level,priority,items};
+    const priority=(mastery.percentage===null?0:(100-mastery.percentage)/100)*(2+Math.log2(Math.max(1,mastery.n)))+importance*.35;
+    return {...result,percent:mastery.percentage,mastery,id,label:items[0][label],level,priority,items};
   });
 }
 const diagCognitiveAdvice={
@@ -15774,7 +15790,7 @@ function diagActivity(path,group) {
   return typeof banks==='object' && Object.hasOwn(banks,path) ? '#qb-lessons-'+path : null;
 }
 function diagPlan(state,skills,overall,limits) {
-  const observed=skills.filter(group=>group.level[0]!=='neutral');
+  const observed=skills.filter(group=>group.mastery.percentage!==null);
   const focus=observed.filter(group=>group.level[0]!=='master').slice(0,3);
   const enrichment=!focus.length;
   const selected=enrichment?observed.filter(group=>group.level[0]==='master').slice(0,2):focus;
@@ -15811,19 +15827,19 @@ function analyzeDiagnostic(state,options={}) {
   const questions=Array.isArray(state.questions)?state.questions:[];
   const rows=(state.evaluations || questions.map((q,i)=>q && diagItem(q,state.answers?.[i],i,state.itemScores?.[i]))).filter(Boolean);
   const overall=diagAggregate(rows);
-  const skills=diagBreakdown(rows,'skillId','skill',limits);
+  const skills=diagBreakdown(rows,'skillId','skill',limits,state.hints);
   const foundational=new Set(state.id==='timss4math'?grade4MathLessons.flatMap(lesson=>lesson.prerequisiteIds || []):[]);
   for (const group of skills) if (group.level[0]==='support' && foundational.has(group.id)) group.priority+=1;
   skills.sort((a,b)=>b.priority-a.priority || b.total-a.total);
-  const cognition=diagBreakdown(rows,'cognitive','cognitive',limits);
+  const cognition=diagBreakdown(rows,'cognitive','cognitive',limits,state.hints);
   cognition.sort((a,b)=>[...diagCognition,'غير مصنّف'].indexOf(a.id)-[...diagCognition,'غير مصنّف'].indexOf(b.id));
-  const content=diagBreakdown(rows,'domain','domain',limits);
+  const content=diagBreakdown(rows,'domain','domain',limits,state.hints);
   const chapters=['timss4math','timss4science','timss8science','timss8math'].includes(state.id)
-    ? diagBreakdown(rows,'chapterId','chapter',limits).sort((a,b)=>a.id-b.id) : [];
-  const lessons=diagBreakdown(rows,'lessonId','lesson',limits);
-  const types=diagBreakdown(rows,'questionType','questionType',limits);
+    ? diagBreakdown(rows,'chapterId','chapter',limits,state.hints).sort((a,b)=>a.id-b.id) : [];
+  const lessons=diagBreakdown(rows,'lessonId','lesson',limits,state.hints);
+  const types=diagBreakdown(rows,'questionType','questionType',limits,state.hints);
   const plan=diagPlan(state,skills,overall,limits);
-  const assessed=new Set(rows.map(r=>r.question.lessonId).filter(Boolean));
+  const assessed=new Set(skills.filter(group=>group.mastery.n).map(group=>group.id));
   const curriculumLessons=state.id==='timss4science'?grade4ScienceLessons:state.id==='timss8science'?science8Lessons:
     state.id==='timss8math'?math8Lessons:null;
   const coverage=curriculumLessons ? {
@@ -15833,9 +15849,10 @@ function analyzeDiagnostic(state,options={}) {
   } : null;
   const unmeasured=assessed.size && typeof qbPathSkills==='function' ?
     qbPathSkills(state.id).filter(s=>!s.key.startsWith('skill:') && !assessed.has(s.key) && (!state.semester || s.semester===state.semester)) : [];
-  const level=overall.unverified || overall.unverifiedParts?['neutral','تقييم غير مكتمل']:
-    state.kind==='skills'?QabasDiagnostics.classify({...overall,items:rows}):diagLevel(overall.percent,limits);
-  return {limits,rows,overall,level,excluded:questions.length-rows.length,
+  const mastery=QabasDiagnostics.measure(rows,state.hints);
+  const level=state.kind==='skills'?[mastery.status,QabasMastery.labels[mastery.status][0],mastery.n]:
+    overall.unverified || overall.unverifiedParts?['neutral','تقييم غير مكتمل']:diagLevel(overall.percent,limits);
+  return {limits,rows,overall,mastery,level,excluded:questions.length-rows.length,
     skills,cognition,content,chapters,lessons,types,coverage,unmeasured,plan,history:diagHistory(state,overall,options.history),
     strengths:skills.filter(g=>g.correct>0 && g.label!=='مهارة غير مصنّفة').sort((a,b)=>b.correct-a.correct || b.percent-a.percent).slice(0,2),
     signs:[...new Set(rows.map(r=>r.misconception).filter(Boolean))].slice(0,3)};
@@ -15911,26 +15928,27 @@ function diagAnswerMap(rows) {
 }
 function diagOverview(report) {
   const d=report.diagnostic, g=d.overall;
-  const pct=g.percent==null ? 0 : Math.max(0,Math.min(100,g.percent));
-  const unresolved=g.percent==null || g.unverified>0 || g.unverifiedParts>0;
-  const pass=unresolved || d.level[0]==='neutral'?'—':g.percent>=d.limits.pass?'تحقق':'لم يتحقق بعد';
-  const master=unresolved || d.level[0]==='neutral'?'—':g.percent>=d.limits.master?'تحقق في هذا الاختبار':'لم يتحقق بعد';
+  const rated=report.kind==='skills'?d.mastery.percentage:g.percent;
+  const pct=rated==null?0:Math.max(0,Math.min(100,rated));
+  const unresolved=rated==null || g.unverified>0 || g.unverifiedParts>0;
+  const pass=unresolved || ['neutral','thin'].includes(d.level[0])?'—':rated>=d.limits.pass?'تحقق':'لم يتحقق بعد';
+  const master=unresolved || ['neutral','thin'].includes(d.level[0])?'—':rated>=d.limits.master?'تحقق في هذا الاختبار':'لم يتحقق بعد';
   const circle=`<svg class="qd-donut" viewBox="0 0 44 44" aria-hidden="true">
     <circle cx="22" cy="22" r="17" fill="none" stroke="#dbe5e1" stroke-width="4"/>
-    <circle cx="22" cy="22" r="17" fill="none" stroke="${QabasPrint.palette[d.level[0]==='neutral'?'empty':d.level[0]==='master'?'correct':d.level[0]==='reinforce'?'partial':'wrong']}" stroke-width="4" transform="rotate(-90 22 22)"
-      pathLength="100" stroke-dasharray="${pct} ${100-pct}"/><text x="22" y="24.4" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override">${diagPercent(g.percent)}</text></svg>`;
+    <circle cx="22" cy="22" r="17" fill="none" stroke="${QabasPrint.palette[['neutral','thin'].includes(d.level[0])?'empty':d.level[0]==='master'?'correct':d.level[0]==='reinforce'?'partial':'wrong']}" stroke-width="4" transform="rotate(-90 22 22)"
+      pathLength="100" stroke-dasharray="${pct} ${100-pct}"/><text x="22" y="24.4" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override">${diagPercent(rated)}</text></svg>`;
   return `<section class="qd-overview"><div class="qd-meta">${diagField('اسم الطالب',report.name)}
     ${diagField('الصف / الشعبة',report.section)}${diagField('المدرسة',report.school)}
     ${diagField('تاريخ الإكمال',report.date)}${diagField('وقت الإكمال | البحرين',report.time)}
     ${diagField('مدة الأداء',report.duration)}${diagField('المحاولة',report.attempt)}</div>
     <div class="qd-kpis">${circle}<div><strong class="qd-score">النتيجة ${diagEscape(report.score)}</strong>
       <p class="qd-level ${d.level[0]}">${d.level[1]}</p>
-      <p>المهارات ${arNum(d.skills.length)} | متقنة ${arNum(d.skills.filter(s=>s.level[0]==='master').length)} | تعزيز ${arNum(d.skills.filter(s=>s.level[0]==='reinforce').length)} | تدخل علاجي ${arNum(d.skills.filter(s=>s.level[0]==='support').length)} | أدلة غير كافية ${arNum(d.skills.filter(s=>s.level[0]==='neutral').length)}</p>
+      <p>المهارات ${arNum(d.skills.length)} | متقنة ${arNum(d.skills.filter(s=>s.level[0]==='master').length)} | تعزيز ${arNum(d.skills.filter(s=>s.level[0]==='reinforce').length)} | تدخل علاجي ${arNum(d.skills.filter(s=>s.level[0]==='support').length)} | مزيد من التقييم ${arNum(d.skills.filter(s=>s.level[0]==='thin').length)} | لم تُقيّم بعد ${arNum(d.skills.filter(s=>s.level[0]==='neutral').length)}</p>
       <p>الإجابات الصحيحة ${arNum(g.correct)} | الإجابات غير الصحيحة ${arNum(g.wrong)} | لم يُجب عنها ${arNum(g.empty)}${g.partial?' | الصحيحة جزئيًا '+arNum(g.partial):''}${g.incomplete?' | غير مكتملة '+arNum(g.incomplete):''} | إجمالي الأسئلة ${arNum(g.total)}</p>
       ${g.unverified?`<p>تعذّر التحقق آليًا من ${arNum(g.unverified)}. الدرجة تخص الجزء الذي أمكن تقييمه.</p>`:''}
       ${g.unverifiedParts?`<p>عدد المطالب التي تعذّر التحقق منها آليًا ${arNum(g.unverifiedParts)}. مجموع النقاط يخصّ المطالب التي أمكن تصحيحها.</p>`:''}
-      <p>النجاح ${diagPercent(d.limits.pass)} | ${pass} | الإتقان ${diagPercent(d.limits.master)} | ${master}</p></div></div>
-    ${d.coverage?.presented?`<p class="qd-note">تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}، منها ${arNum(d.coverage.answered)} فيها إجابة مسجّلة.</p>`:''}
+      ${report.kind==='skills'?'<p>التقييم الأولي · '+QabasDiagnostics.measuredText(d.mastery)+'</p>':`<p>النجاح ${diagPercent(d.limits.pass)} | ${pass} | الإتقان ${diagPercent(d.limits.master)} | ${master}</p>`}</div></div>
+    ${d.coverage?.presented?`<p class="qd-note">تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}،  المهارات المقاسة بتقييم أولي ${arNum(d.skills.filter(group=>group.mastery.percentage!==null).length)} من ${arNum(d.skills.length)}.</p>`:''}
     ${g.total?`${diagAnswerMap(d.rows.slice(0,45))}
     <p class="qd-legend">${['correct','wrong',...(g.partial?['partial']:[]),'empty',...(g.incomplete?['incomplete']:[]),...(g.unverified?['unverified']:[])].map(QabasPrint.status).join(' ')}</p>`:''}
     <p class="qd-note">معايير الأداء للتقويم المدرسي الداخلي. نتائج المحاكاة مستقلة عن المقاييس الدولية لدراسة <bdi dir="ltr" lang="en">TIMSS</bdi>.</p>
@@ -15944,7 +15962,7 @@ function diagGroupRow(group,cognitive=false) {
   return `<div class="qd-group"><div class="qd-group-head"><b>${diagText(group.label)}</b><bdi class="${level[0]}">${diagPercent(group.percent)}</bdi></div>
   <div class="qd-bar" aria-hidden="true"><i class="${level[0]}" style="width:${Math.max(0,Math.min(100,group.percent || 0))}%"></i></div>
   <p>${arNum(group.total)} سؤال | صحيحة ${arNum(group.correct)} | غير صحيحة ${arNum(group.wrong)} | لم يُجب عنها ${arNum(group.empty)}
-  ${group.partial?' | جزئية '+arNum(group.partial):''} | ${group.empty===group.total?'لم تُسجّل استجابات':group.total<4?'مؤشر أداء أولي':level[1]}</p>
+  ${group.partial?' | جزئية '+arNum(group.partial):''} | ${group.mastery.preliminary?level[1]+' · تقييم أولي':level[1]}</p>
   ${cognitive?`<p>${diagCognitiveAdvice[group.label] || diagCognitiveAdvice['غير مصنّف']}</p>`:
     `<p>الأسئلة ${group.numbers.map(arNum).join('، ')}${group.empty===group.total?' | أعد التقويم':level[0]==='support'?' | أولوية دعم':''}</p>`}</div>`;
 }
@@ -16023,7 +16041,7 @@ function printDiagnosticTable(title,head,rows,classes='') {
 function printDiagnosticSkills(groups) {
   return printDiagnosticTable('مؤشرات إتقان المهارات',['المهارة','عدد البنود','✓','✕','◐','—','الأداء','الأسئلة والدعم'],
     groups.map(group=>[diagText(group.label),arNum(group.total),arNum(group.correct),arNum(group.wrong),
-      arNum(group.partial),arNum(group.empty),diagPercent(group.percent)+' | '+QabasDiagnostics.labels[group.level[0]].join(' ')+' | أدلة '+arNum(group.level[2]||0),
+      arNum(group.partial),arNum(group.empty),QabasDiagnostics.measuredText(group.mastery),
       group.numbers.map(arNum).join('، ')+(group.empty===group.total?' | أعد التقويم':group.level[0]==='support'?' | أولوية دعم':'')]));
 }
 function printDiagnosticPlan(plan) {
@@ -16401,7 +16419,7 @@ function buildResultReport(state, name = '', section = '', school = '', settings
     exam:activityTitle('simulation',state.kind)+(state.scope || state.kind==='diagnostic'?'':' | '+QabasStudyName.name),
     score:g.max?`${diagNumber(g.points)} من ${diagNumber(g.max)}`:'لم تُحتسب درجة آليًا',
     correct:arNum(g.correct),incorrect:arNum(g.wrong),
-    variant:options.variant==='brief'?'مختصر':'مفصّل',
+    kind:state.kind,variant:options.variant==='brief'?'مختصر':'مفصّل',
     reassessment:typeof banks==='object' && Object.hasOwn(banks,state.id)?'#qb-diagnostic-'+state.id:null,
     options,diagnostic,
   };
@@ -16415,12 +16433,12 @@ function resultReportText(report) {
     ...(report.school ? [`المدرسة: ${report.school}`] : []),
     ...(report.date?[`تاريخ الإكمال: ${report.date} | ${report.time} (بتوقيت البحرين)`]:[]),
     `النتيجة: ${report.score} | ${diagPercent(d.overall.percent)} | ${d.level[1]}`,
-    ...(d.coverage?.presented?[`تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}، منها ${arNum(d.coverage.answered)} فيها إجابة مسجّلة.`]:[]),
+    ...(d.coverage?.presented?[`تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}،  المهارات المقاسة بتقييم أولي ${arNum(d.skills.filter(group=>group.mastery.percentage!==null).length)} من ${arNum(d.skills.length)}.`]:[]),
     `الإجابات الصحيحة: ${report.correct} • الإجابات غير الصحيحة: ${report.incorrect} • لم يُجب عنها: ${arNum(d.overall.empty)}${d.overall.partial?' • الصحيحة جزئيًا: '+arNum(d.overall.partial):''}${d.overall.incomplete?' • غير مكتملة: '+arNum(d.overall.incomplete):''}`,
     ...(d.overall.unverified?[`تعذّر التحقق آليًا من ${arNum(d.overall.unverified)}. الدرجة تخص الجزء الذي أمكن تقييمه.`]:[]),
     ...(d.overall.unverifiedParts?[`عدد المطالب التي تعذّر التحقق منها آليًا ${arNum(d.overall.unverifiedParts)}. مجموع النقاط يخصّ المطالب التي أمكن تصحيحها.`]:[]),
     '', 'مؤشرات إتقان المهارات',
-    ...d.skills.map(g=>g.label+' | '+diagNumber(g.points)+' من '+diagNumber(g.max)+' | '+diagPercent(g.percent)),
+    ...d.skills.map(g=>g.label+' | '+QabasDiagnostics.measuredText(g.mastery)),
     ...d.plan.map(p=>[p.label,p.activity,diagTextbookReview(p.curriculum),diagRoute(p.link)].filter(Boolean).join(' | ')),
     ...(report.variant==='مختصر'?[]:[
       ...(report.options.domains?[...d.cognition,...d.content].map(g=>g.label+' | '+diagPercent(g.percent)):[]),
@@ -16602,8 +16620,9 @@ function drawChallenge(moveFocus = false) {
       ${challengeQuestionPanel(q)}
       ${math4Interaction(q,'chooseChallenge','math4SetChallengeAnswer()')}
       ${st.id==='timss8math' && submit && !['diagnostic','skills'].includes(st.kind)?math8Calculator():''}
-      ${st.kind==='skills'?'<button type="button" class="btn secondary" onclick="QabasDiagnostics.end()">إنهاء التشخيص وتسليم الإجابات</button>':''}
-      ${st.mode==='games' && (st.id==='timss8math' || st.kind==='skills-games')?'<button class="btn secondary" type="button" data-game-hint onclick="math8GameHint(this)">أحتاج تلميحًا</button>':''}
+      ${st.kind==='skills'?'<button type="button" class="btn secondary" onclick="QabasDiagnostics.end()">إنهاء التشخيص وتسليم الإجابات</button> <button type="button" class="btn secondary" onclick="pauseSkillDiagnostic()">احفظ الجلسة وأكمل لاحقًا</button>':''}
+      ${st.mode==='games' && (st.id==='timss8math' || st.kind==='skills-games')?`<button class="btn secondary" type="button" data-game-hint data-step="${st.hints?.[st.i]||0}"
+        ${st.hints?.[st.i]>=3?'disabled':''} onclick="math8GameHint(this)">أحتاج تلميحًا</button>`:''}
       <p id="challengeFeedback" aria-live="polite"></p>
       <div class="challenge-footer">
         ${submit && st.i>0 ? '<button type="button" onclick="previousChallengeQuestion()">السؤال السابق</button>' : ''}
@@ -16619,6 +16638,15 @@ function drawChallenge(moveFocus = false) {
   if (moveFocus) el.querySelector('h3')?.focus();
 }
 
+function pauseSkillDiagnostic() {
+  const st=challengeState;
+  if(st.kind!=='skills'||st.finished) return;
+  qbSaveDraft(st);
+  activeSimulationRoute=null;
+  const target=QabasDiagnostics.route(st.id,st.scope.skills,'setup',st.scope);
+  history.replaceState(history.state,'','#'+target);
+  route();
+}
 function previousChallengeQuestion() {
   const st=challengeState;
   if (st.mode!=='simulation' || st.finished || st.i===0) return;
@@ -16731,11 +16759,16 @@ function advanceChallenge(skip = false) {
 let visibleProgressAttempts=[];
 function savedAttemptMarkup(row) {
   const date=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'long',timeZone:'Asia/Bahrain'}).format(row.date);
+  const groups=qbMasteryBook(row.id);
   const detail=Array.isArray(row.skillResults)?row.skillResults.filter(item=>item && typeof item.label==='string' &&
     Number.isFinite(item.points) && Number.isFinite(item.max)):[];
   const items=[...new Set(row.missed.map(i=>assessedSkills[row.id][i]).filter(Boolean))];
   return '<p>تاريخ المحاولة: '+date+'</p><p>النتيجة: '+arNum(row.score)+' من '+arNum(row.total)+'</p>'+
-    (detail.length?'<h4>نتائج المهارات</h4><ul>'+detail.map(item=>'<li>'+qbEscape(item.label)+' · '+diagNumber(item.points)+' من '+diagNumber(item.max)+'</li>').join('')+'</ul>':'')+
+    (detail.length?'<h4>نتائج المهارات</h4><ul>'+detail.map(item=>{
+      const evidence=(groups.get(item.key)||[]).filter(entry=>entry.date===row.date);
+      const mastery=QabasMastery.assessment(evidence);
+      return '<li>'+qbEscape(item.label)+' · '+QabasDiagnostics.measuredText(mastery)+'</li>';
+    }).join('')+'</ul>':'')+
     (items.length?'<h4>مهارات للمراجعة</h4><ul>'+items.map(item=>'<li>'+qbEscape(item)+'</li>').join('')+'</ul>':'');
 }
 function exportSavedAttempt(mode,index) {
@@ -16779,9 +16812,9 @@ function scienceRoundReport(config,round) {
     const q=qbQuestion(config.path,entry.id);
     if(!q||q.semester!==config.term) continue;
     const key=QabasDiagnostics.skill(q).primary;
-    const current=grouped.get(key)||{label:q.skill,independent:0,assisted:0,total:0};
-    current.total++;
-    if(entry.ok) current[entry.hints?'assisted':'independent']++;
+    const current=grouped.get(key)||{label:q.lesson||q.skill,rows:[]};
+    current.rows.push({item:q.id,aliases:QabasMastery.aliases(q),cognitive:QabasMastery.cognitive(q),
+      difficulty:q.level,hints:entry.hints,correct:entry.ok,date:round.date});
     grouped.set(key,current);
   }
   const independent=items.filter(entry=>entry.ok&&!entry.hints).length;
@@ -16791,12 +16824,9 @@ function scienceRoundReport(config,round) {
     (items.length?'<p>صحيحة مستقلة: '+arNum(independent)+' · صحيحة بمساعدة: '+arNum(assisted)+
       ' · عدد التلميحات: '+arNum(items.reduce((sum,entry)=>sum+entry.hints,0))+'</p><ul>'+
       [...grouped.entries()].map(([key,skill])=>{
-        const rate=100*skill.independent/skill.total;
-        const recommendation=skill.independent===skill.total?'تدريب إثرائي':'تدريب إضافي';
-        const target=skill.independent===skill.total?scienceEnrichment(config.path,key,config.term):
-          'qb-lessons-'+config.path+(qbLearningPath(config.path,key)?.items.length?'~'+encodeURIComponent(key):'');
-        return '<li><strong>'+qbEscape(skill.label)+'</strong> · '+diagPercent(rate)+' صحيحة مستقلة'+
-          ' <a class="qb-no-print" href="#'+target+'">'+recommendation+'</a></li>';
+        const result=QabasMastery.assessment(skill.rows);
+        return '<li><strong>'+qbEscape(skill.label)+'</strong> · '+QabasDiagnostics.measuredText(result)+
+          '<span class="qb-no-print">'+QabasDiagnostics.nextStep(config.path,key,result.status)+'</span></li>';
       }).join('')+'</ul>':'');
 }
 function exportScienceRound(mode,index) {
@@ -16812,6 +16842,7 @@ function exportScienceRound(mode,index) {
 function renderFamilyProgress(path='') {
   QabasFamily.show(path,{
     show:(body,title)=>showLearningPage('progress',body,title),
+    masteryBook:qbMasteryBook,
     subject:key=>routesData[key].subject,
     label:subjectTitle,skills:qbPathSkills,certificate:familyCertificate,
     legacySkill:(key,index)=>assessedSkills[key]?.[index],
@@ -16847,28 +16878,14 @@ function renderProgress(diagnosticPath='') {
   const summaries = Object.keys(banks).map(id => {
     const rows = (attempts || []).filter(a => a.id === id);
     if (!rows.length) return '';
-    const skills = new Map();
-    for (const row of id==='timss4math'?[]:rows) {
-      if (row.mode === 'daily') continue;
-      for (const i of row.assessed ?? banks[id].map((_, index) => index)) {
-        const skill = assessedSkills[id][i];
-        if (!skills.has(skill)) skills.set(skill, !row.missed.includes(i));
-      }
-    }
-    if (id==='timss4math') {
-      for (const row of qbEvidence(id)) {
-        const skill=grade4MathLessonById.get(row.skill)?.title;
-        if (skill && !skills.has(skill)) skills.set(skill,row.correct);
-      }
-    }
-    const secure = [...skills].filter(([,correct]) => correct).map(([skill]) => skill);
-    const latestMissed = [...new Set([...skills].filter(([,correct]) => !correct).map(([skill]) => skill)
-      .concat(id==='timss4math'?[]:rows[0].missed.map(i => assessedSkills[id][i])))];
-    const recommended = latestMissed.length ? 'راجع الشرح في مسارك ثم أعد التحدي.' : 'جرّب اختبارات هذا المسار أو تابع التدرّب بانتظام.';
+    const skills=qbMapData(id);
+    const secure=skills.filter(skill=>skill.status==='master').map(skill=>skill.label);
+    const latestMissed=skills.filter(skill=>skill.status==='support'||skill.status==='reinforce').map(skill=>skill.label);
+    const recommended=latestMissed.length?'ابدأ بالمراجعة من بطاقة المهارة في خريطة الإتقان.':'افتح خريطة الإتقان لاختيار المهارة التالية.';
     const summary = `<p>محاولات مكتملة: ${arNum(rows.length)}.</p>
-      ${secure.length ? `<p><strong>مهارات أجبت عنها من أول مرة في آخر محاولة لكل مهارة:</strong> ${secure.join('، ')}.</p>` : ''}
+      ${secure.length ? `<p><strong>مهارات ظهر فيها الإتقان:</strong> ${secure.join('، ')}.</p>` : ''}
       ${latestMissed.length ? `<p><strong>مهارات للمراجعة:</strong> ${latestMissed.join('، ')}.</p>` : ''}
-      <p>${recommended}</p>${id==='timss4math'?'<p>ترتبط مؤشرات الدروس بالسجلات التي تحمل معرّف السؤال. النتائج الأقدم معروضة أدناه بدرجاتها الأصلية.</p>':''}
+      <p>${recommended}</p>${actionButton('qb-map-'+id,'عرض خريطة إتقاني')}
       <details class="progress-attempts"><summary>تقارير المحاولات</summary><ul class="guide-list">
         ${rows.map(row => `<li>${formatDate.format(row.date)} | ${modes[row.mode].title}${row.semester === 2 ? ' للفصل الثاني' : row.semester === 1 ? ' للفصل الأول' : ''} | ${arNum(row.score)} من ${arNum(row.total)}${documentReportCards("exportSavedAttempt('MODE',"+visibleProgressAttempts.indexOf(row)+")",'طباعة المحاولة')}</li>`).join('')}
       </ul></details>${actionButton(id,'مراجعة المسار')}`;
@@ -17293,10 +17310,10 @@ QabasPrivacyData.onReset(scope=>{
 });
 let familyRefresh;
 window.addEventListener('storage',event=>{
-  if (QabasRoles.role!=='parent'||!document.querySelector('.family-progress')||
+  if (!document.querySelector('.family-progress,#qbMapRows')||
       !/attempts-v1|evidence|lab-log|lab-history|pearls-v1:|bahrain-drive-v1:|qabas-transfer-game-|qabas-privacy-reset/.test(event.key||'')) return;
   clearTimeout(familyRefresh);
-  familyRefresh=setTimeout(()=>{if(document.querySelector('.family-progress')) route();},80);
+  familyRefresh=setTimeout(()=>{if(document.querySelector('#qbMapRows')) qbRefreshMap();else if(document.querySelector('.family-progress')) route();},80);
 });
 const transferSkills=new Map();
 const transferDiagnosticProfiles=new Map();
@@ -17313,8 +17330,8 @@ QabasProgress.configure({
     return transferSkills.get(path).get(key);
   },
   skillCount:path=>assessedSkills[path].length,
-  question:qbQuestion,
-  questionSkill:(path,key)=>QabasDiagnostics.skill(qbQuestion(path,key)).primary,
+  question:qbAssessmentQuestion,
+  questionSkill:(path,key)=>QabasMastery.skill(qbAssessmentQuestion(path,key)),
   lab:(path,index)=>Object.hasOwn(qbLabs,path)&&Boolean(qbLabTrial(path,index)),
   diagnosticProfile(path,profile) {
     if (!transferDiagnosticProfiles.has(path)) {
@@ -17325,22 +17342,17 @@ QabasProgress.configure({
   },
   skills(path,query) {
     const scope=QabasDiagnostics.read(path,query);
-    return {key:QabasDiagnostics.keyOf(scope),count:QabasDiagnostics.prepare(scope,scope.mode).questions.length,
+    return {key:QabasDiagnostics.keyOf(scope),skills:scope.skills,
       route:kind=>QabasDiagnostics.route(path,scope.skills,kind==='skills'?'run':'games',scope)};
   },
-  mastery(rows) {
-    const skills=new Map();
-    for (const row of rows) {
-      const key=row.path+'|'+row.skill;
-      if (!skills.has(key)) skills.set(key,[]);
-      skills.get(key).push(row);
+  mastery(data) {
+    let skills=0,lessons=0;
+    for(const path of QabasDiagnostics.subjects) for(const [key,rows] of qbMasteryBook(path,data)) {
+      if(QabasMastery.assessment(rows).status!=='master') continue;
+      skills++;
+      if(rows.some(row=>qbAssessmentQuestion(path,row.item)?.lessonId===key)) lessons++;
     }
-    const mastered=[...skills.values()].filter(items=>qbAssess(items.sort((a,b)=>b.date-a.date)).status==='master');
-    const lessonIds=new Set(mastered.flatMap(items=>items.flatMap(row=>{
-      const lesson=qbQuestion(row.path,row.item)?.lessonId;
-      return lesson===row.skill?[row.path+'|'+lesson]:[];
-    })));
-    return {skills:mastered.length,lessons:lessonIds.size};
+    return {lessons,skills};
   }
 });
 if(existingRoleRoute && existingRoleRoute.role!==QabasRoles.initial) markRoleRoute(location.pathname+location.search);

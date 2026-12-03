@@ -16,3 +16,34 @@
 .qmd-box .qb-pill.reinforce{background:#fff1de;color:#854700}
 .qmd-box .qb-pill.support{background:#fce8e8;color:#9c2432}
 .qmd-box .qb-pill.master{background:#e8f4ee;color:#185f50}
+.qmaster { --mastery-accent:var(--interior-line,#d2b970); }
+.qmaster-grid,.qmaster-stats { display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.qmaster-stats { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); margin-block:.85rem; }
+.qmaster-stats button { display:grid; gap:.3rem; align-content:center; min-block-size:5.3rem; padding:.55rem; color:inherit;
+  background:var(--interior-ivory,#fff8e7); border:1px solid var(--interior-line,#e3c98a); border-radius:.85rem; }
+.qmaster-stats button[aria-pressed=true] { border-color:#ae792b; box-shadow:inset 0 0 0 1px #ae792b; }
+.qmaster-stats b,.qmaster-rate { font-family:var(--font-heading); font-size:1.25rem; }
+.qmaster-card { border-block-start:.22rem solid var(--mastery-accent); min-inline-size:0; }
+.qmaster-card.master { --mastery-accent:#23776e; }
+.qmaster-card.reinforce { --mastery-accent:#af7f2b; }
+.qmaster-card.support { --mastery-accent:#b53248; }
+.qmaster-card.thin { --mastery-accent:#55778d; }
+.qmaster-card.neutral { --mastery-accent:#83909a; }
+.qmaster-card h4 { display:flex; align-items:center; gap:.5rem; margin-block:0 .6rem; font-family:var(--font-heading); }
+.qmaster-card p { margin-block:.65rem; }
+.qmaster-status b { border-inline-start:.2rem solid var(--mastery-accent); padding-inline-start:.5rem; }
+.qmaster-rate { margin-block-end:.25rem; }
+.qmaster-card progress { inline-size:100%; block-size:.6rem; accent-color:var(--mastery-accent); }
+.qmaster-card summary { cursor:pointer; font-weight:600; }
+.qmaster-card .qmd-actions { margin-block:.6rem; }
+.qmaster [hidden] { display:none!important; }
+.qmaster-history { padding-inline-start:1.1rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not(.qb-motion) .qmaster-card { transition:transform .16s ease,box-shadow .16s ease; }
+  html:not(.qb-motion) .qmaster-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px #153d5019; }
+}
+@media print {
+  .qmaster-grid { display:block; }
+  .qmaster-card { break-inside:avoid; margin-block:.25rem; }
+  .qmaster-card[hidden] { display:block!important; }
+}

@@ -4,7 +4,7 @@
   const rollback=new Set(['qabas-transfer-journal-v1','qabas-transfer-undo-v1']);
   const personal=new Set([attempts,'qabas-pdf-student-v1','qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log','qabas-next-v1-lab-history',
     'qabas-next-v1-lesson-resume','qabas-next-v1-last-subject','qabas-next-v1-science8-last-forms']);
-  const personalKeys=/^(?:qabas-next-v1-(?:draft-|math8-form-)|qabas-learning-last-form-v1-|qabas-science-timss[48]science-[12]-(?:drive|treasures):|pearls-v1:|bahrain-drive-v1:|qabas-transfer-(?:game-v1-|game-used-v1-|active-profile-))/;
+  const personalKeys=/^(?:qabas-next-v1-(?:draft-|diagnostic-queue-|math8-form-)|qabas-learning-last-form-v1-|qabas-science-timss[48]science-[12]-(?:drive|treasures):|pearls-v1:|bahrain-drive-v1:|qabas-transfer-(?:game-v1-|game-used-v1-|active-profile-))/;
   const resetKey='qabas-privacy-reset-v1';
   const matches=(key,scope)=>rollback.has(key)||key===attempts||
     (scope==='all'&&(personal.has(key)||personalKeys.test(key)));

@@ -1,5 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+require('../qabas-mastery.js');
 require('../qabas-family.js');
 
 const family=globalThis.QabasFamily;
@@ -7,6 +8,7 @@ const path='timss4math';
 const adapter={
   skills:()=>[{key:'place',label:'القيمة المنزلية'},{key:'fraction',label:'الكسور'}],
   legacySkill:()=>null,
+  question:(_,id)=>({id,lessonId:'place',prompt:id}),
   attemptTitle:()=> 'الاختبار الإلكتروني',
   lab:()=> 'مختبر قَبَس'
 };
@@ -14,8 +16,6 @@ const empty=()=>({attempts:[],evidence:[],labs:{},games:{}});
 const evidence=(item,date,origin,correct=true,extra={})=>({path,item,date,origin,correct,skill:'place',...extra});
 
 test('family mastery separates unmeasured skills and respects the exact thresholds',()=>{
-  assert.deepEqual([null,59.99,60,79.99,80,100].map(family.level),
-    ['neutral','support','reinforce','reinforce','master','master']);
   const report=family.build(empty(),path,adapter);
   assert.equal(report.assessed.length,0);
   assert.deepEqual(report.unassessed.map(s=>s.level),['neutral','neutral']);
@@ -30,7 +30,7 @@ test('family report aggregates completed results with no duplicated or provision
     evidence('b',second,'independent'),evidence('c',second,'practice'),evidence('d',second,'review',true,{hint:true})];
   const report=family.build(data,path,adapter);
   assert.equal(report.activities.length,3);
-  assert.deepEqual(report.assessed.map(({level,value,change,attempts})=>[level,value,change,attempts]),[['support',50,100,2]]);
+  assert.deepEqual(report.all.map(({level,value,n})=>[level,value,n]),[['reinforce',200/3,3],['neutral',null,0]]);
   assert.deepEqual(family.matchRows(report,{type:'exam',skill:'place',from:'2026-11-30',to:'2026-11-30'}).map(item=>item.date),[first]);
   assert.equal(family.matchRows(report,{type:'exam',skill:'place',from:'2026-12-01'}).length,0);
 });
