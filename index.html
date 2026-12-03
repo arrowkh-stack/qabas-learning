@@ -263,7 +263,6 @@ bdi,[lang=en]{font-family:var(--font-latin);unicode-bidi:isolate}
 .official .official-inner .global-timss:hover { transform: scale(1.05); }
 .entry-mode { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
 .entry-mode > .qabas-site-footer { display: none; }
-.entry-home > .qr-page-trigger { padding-block-end: 1rem; }
 .entry-layout { padding-block: 16px; }
 .entry-center { height: auto; }
 .entry-tab { min-height: 44px; }
@@ -1644,8 +1643,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
 <script src="./qabas-privacy-data.js?v=role-home"></script>
 <script src="./qabas-privacy.js?v=icon-family"></script>
-<link rel="stylesheet" href="./qabas-report.css">
-<script src="./qabas-report.js?v=platform-art"></script>
+<link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
+<script src="./qabas-report.js?v=page-trigger"></script>
 <script src="./qabas-report-pdf.js?v=document-ui"></script>
 </head>
 <body class="entry-mode">
@@ -9312,7 +9311,7 @@ function assessmentQuestionDetails(q,prefix='',index=0) {
       ${q.explanation?`<p>${q.explanation}</p>`:''}
       ${q.rubric ? `<ul class="guide-list">${q.rubric.map(([score, criterion]) =>
         `<li><strong>${arNum(score)} من ${arNum(q.rubric[0][0])}</strong> | ${criterion}</li>`).join('')}</ul>` : ''}
-    </details>${QabasReport.button(q.id,'bank')}</details>`;
+    </details></details>`;
 }
 function gradeBankResponse(button) {
   const card=button.closest('[data-bank-question]');
@@ -10292,7 +10291,7 @@ function renderMath4BrowseQuestion(pool,scope,topic='') {
     <h3 id="math4QuestionTitle" tabindex="-1">${assessmentInteractivePrompt(q)} ${assessmentOriginBadge(q)}</h3>${assessmentInstructionMarkup(q)}${questionDataTable(q,true)}
     ${math4Interaction(q,'math4BrowseSelect','math4BrowseEnable()')}
     ${QabasQuestionView.confirmAnswerButton({id:'math4Check',onClick:'math4BrowseSubmit()',disabled:true})}
-    <p role="status" id="math4Feedback"></p>${QabasReport.button(q.id,'browse')}`;
+    <p role="status" id="math4Feedback"></p>`;
   return true;
 }
 
@@ -11461,7 +11460,7 @@ function qbRenderStudy(path,item,origin) {
     <p>${assessmentInteractivePrompt(q)} ${assessmentOriginBadge(q)}</p>${assessmentInstructionMarkup(q)}${questionDataTable(q,true)}${math4Interaction(q,'qbChooseStudy','qbEnableStudy()')}
     ${QabasQuestionView.confirmAnswerButton({id:'qbSubmitStudy',onClick:'qbSubmitStudy()',disabled:true})}
     ${origin==='guided' && path!=='timss8math' && !assessmentCompound(q)?'<button type="button" class="btn secondary" onclick="qbHintStudy()">أحتاج تلميحًا</button>':''}
-    <div id="qbStudyFeedback" role="status"></div>${QabasReport.button(q.id,'lesson')}</article>`;
+    <div id="qbStudyFeedback" role="status"></div></article>`;
   el.querySelector('h3').focus({preventScroll:true});
 }
 function qbChooseStudy(button,choice) {
@@ -11492,7 +11491,7 @@ function qbSubmitStudy() {
   if (!written) qabasRevealChoices(document.getElementById('qbStudy'),st.q,st.choice);
   st.done=true;
   qbRecord(st.path,st.q,value,st.origin,Date.now(),st.hint);
-  for (const control of document.querySelectorAll('#qbStudy button:not(.qr-trigger),#qbStudy input,#qbStudy select,#qbStudy textarea')) control.disabled=true;
+  for (const control of document.querySelectorAll('#qbStudy button,#qbStudy input,#qbStudy select,#qbStudy textarea')) control.disabled=true;
   const feedback=document.getElementById('qbStudyFeedback');
   const partial=math4PartialPoints(st.q,value);
   if (written) {
@@ -13123,7 +13122,6 @@ function printWorksheetQuestion(q,index,key=false,{report=false}={}) {
       ${assessmentSourceLinks(q)}
       ${q.rubric?`<ul>${q.rubric.map(([score,criterion])=>`<li>${diagNumber(score)} من ${diagNumber(q.rubric[0][0])} | ${criterion}</li>`).join('')}</ul>`:''}
       <p class="qprint-paper-tags">${[q.lesson || q.skill,q.cognitive,q.domain].filter(Boolean).map(math4Safe).join(' | ')}</p>`:''}
-    ${report?'':QabasReport.button(q.id,key?'paper-key':'paper')}
   </li>`;
 }
 
@@ -13313,7 +13311,7 @@ function reviewAnswers(st) {
       ${resultAnswerLines(row).map(([label,value,status,detail]) => `<p><strong>${label}:</strong>
         ${comparisonDiagnosticValue(detail,status) || qabasReportedChoice(row.question,row.selected,label) || math4Safe(value)}</p>`).join('')}
       ${row.question.sourceQuestionImage?assessmentSourceLinks(row.question):''}
-      ${QabasReport.button(row.question.id,'review')}
+
     </li>`).join('')}</ol>`;
   }
   return `<ol class="guide-list">${st.questions.map((q, i) => `<li>${QabasQuestionView.number(i+1)} <strong>${q.skill}.</strong> ${assessmentOriginBadge(q)}
@@ -13321,7 +13319,6 @@ function reviewAnswers(st) {
     ${assessmentCompound(q)?.parts.some(part=>part.comparison)?diagnosticLines(gradeAssessmentParts(q,st.answers[i])).map(([label,value,status,detail])=>
       `<p><strong>${label}:</strong> ${comparisonDiagnosticValue(detail,status) || math4Safe(value)}</p>`).join(''):
       `<p>اختيارك الأول: ${qabasChoiceReference(q,st.answers[i]) || 'لم تُسجّل إجابة'}. الإجابة الصحيحة: ${qabasChoiceReference(q,q.answer)}.</p><p>${q.explanation}</p>`}
-    ${QabasReport.button(q.id,'review')}
   </li>`).join('')}</ol>`;
 }
 
@@ -16509,7 +16506,7 @@ function drawChallenge(moveFocus = false) {
       ${st.saveResult === false ? '<p role="status">تعذّر حفظ النتيجة في هذا المتصفح.</p>' : ''}
       ${st.mode === 'simulation' ? QabasDiagnostics.summary(analyzeDiagnostic(st),st.id) + resultReportPanel() + qbAssessmentSummary(st) :
         documentReportCards("qbExport('MODE')",'طباعة تقرير الجولة')}
-      <details><summary>راجع الإجابات وطرق الحل</summary>${reviewAnswers(st)}</details>
+      <details data-qr-review><summary>راجع الإجابات وطرق الحل</summary>${reviewAnswers(st)}</details>
       <button type="button" class="btn secondary" onclick="startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})">إعادة الجولة</button>
       ${mode.save ? actionButton('progress','رحلة تقدمي') : ''}`;
     QabasPdfName.initFields(el);
@@ -16528,7 +16525,6 @@ function drawChallenge(moveFocus = false) {
       <p><small>${[q.domain,q.cognitive,q.level,q.lesson].filter(Boolean).join(' | ')}</small></p>
       ${challengeQuestionPanel(q)}
       ${math4Interaction(q,'chooseChallenge','math4SetChallengeAnswer()')}
-      ${QabasReport.button(q.id,'challenge')}
       ${st.id==='timss8math' && submit && !['diagnostic','skills'].includes(st.kind)?math8Calculator():''}
       ${st.kind==='skills'?'<button type="button" class="btn secondary" onclick="QabasDiagnostics.end()">إنهاء التشخيص وتسليم الإجابات</button>':''}
       ${st.mode==='games' && (st.id==='timss8math' || st.kind==='skills-games')?'<button class="btn secondary" type="button" data-game-hint onclick="math8GameHint(this)">أحتاج تلميحًا</button>':''}
@@ -16774,15 +16770,6 @@ function updateInteriorNavigation(id, activity) {
 }
 
 const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science))(?:-s([12]))?~([^#]{1,2500})$/;
-function placePageReportButton() {
-  const trigger=document.querySelector('.qr-page-trigger');
-  const anchor=document.body.classList.contains('entry-mode')
-    ? document.querySelector('#homeView > .entry-credits')
-    : document.querySelector('body > .qabas-site-footer');
-  if (anchor && trigger && anchor.previousElementSibling!==trigger) anchor.before(trigger);
-}
-document.addEventListener('DOMContentLoaded',placePageReportButton,{once:true});
-
 function route() {
   const quickNavigation=document.querySelector('qabas-floating-navigation');
   if(quickNavigation && quickNavigation.parentElement!==document.body) document.body.prepend(quickNavigation);
@@ -16803,7 +16790,6 @@ function route() {
   const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
-  placePageReportButton();
   document.body.classList.toggle('qprivacy-route',id==='privacy'||Boolean(privacyMode));
   const scope=scopedActivity?assessmentScopeForRoute():null;
   const emptyScope=scope && !assessmentScopedPool(scope,activity[1]).length;
@@ -16868,46 +16854,62 @@ const localizePlatformText = qabasPublishedText;
 const observeDisplayNumbers = qabasObserveNumbers;
 
 let reportPaperQuestions=[];
-function qabasReportContext(trigger) {
-  const {qreport:id,qreportKind:kind}=trigger.dataset;
+function qabasReportPage() {
   const detail=document.querySelector('#detailView.active');
   const route=location.hash.slice(1).split('~')[0];
-  const activity=detail?.querySelector('#challengeBody')?challengeState:null;
-  const study=detail?.querySelector('#qbStudy [data-qreport]')?qbStudy:null;
+  const challenge=detail?.querySelector('#challengeBody');
+  const activity=challenge?.querySelector('.challenge-counter,[data-qr-review]')?challengeState:null;
+  const study=detail?.querySelector('#qbStudy[data-question]')?qbStudy:null;
   const paper=detail?.querySelector('.worksheet');
   const activeLab=detail?.querySelector('#qbTrial');
   const gradeBank=/^grade([48])-(math|science)-bank/.exec(route);
   const path=activity?.id || paper?.dataset.path || study?.path || detail?.querySelector('.qb-page')?.dataset.path ||
     route.match(/timss[48](?:math|science)/)?.[0] || (gradeBank?'timss'+gradeBank[1]+gradeBank[2]:'');
+  const targets=[];
+  let current;
+  function add(q,kind,number,reveal=false,active=false) {
+    if (!q) return;
+    const prefix={browse:'التدريب التفاعلي | ','paper-key':'نموذج الإجابة | '}[kind]||'';
+    const label=prefix+'السؤال '+arNum(number)+' | '+
+      QabasStudyName.clip(QabasQuestionInstructions.cleanPrompt(assessmentDisplayPrompt(q)) || q.skill || q.id,85);
+    if(active) current=targets.length;
+    targets.push({q,kind,reveal,label});
+  }
+  if (activity?.finished) {
+    const reveal=Boolean(detail.querySelector('[data-qr-review][open]'));
+    activity.questions.forEach((q,i)=>add(q,'review',i+1,reveal));
+  } else if (activity && challenge.querySelector('.challenge-counter')) {
+    const primary=activity.questions[activity.i];
+    const reveal=activity.mode!=='simulation'&&activity.solved&&Boolean(challenge.querySelector('#challengeFeedback')?.textContent.trim());
+    add(activity.recovering?primary?.equivalent:primary,'challenge',activity.i+1,reveal,true);
+  } else if (study) {
+    add(study.q,'lesson',1,study.done,true);
+  } else if (paper) {
+    reportPaperQuestions.forEach((q,i)=>add(q,'paper',i+1));
+    if(paper.querySelector('.worksheet-key[open]')) reportPaperQuestions.forEach((q,i)=>add(q,'paper-key',i+1,true));
+  } else if (gradeBank && detail) {
+    const browse=detail.querySelector('#math4Question[data-question]');
+    if(browse?.getClientRects().length) {
+      add(math4BrowseQuestion,'browse',1,Boolean(detail.querySelector('#math4Feedback')?.textContent.trim()),true);
+    }
+    for(const [i,card] of [...detail.querySelectorAll('[data-bank-question]')].filter(el=>el.getClientRects().length).entries()) {
+      add(qbQuestion(path,card.dataset.bankQuestion),'bank',i+1,Boolean(card.querySelector(':scope > details[open]')));
+    }
+  } else if (route.startsWith('report-question-')) {
+    add(qbQuestion(path,location.hash.split('~')[1]),'reference',1,false,true);
+  }
+  return {targets,current,resolve:index=>qabasReportContext({detail,route,path,activity,paper,activeLab},targets[index])};
+}
+function qabasReportContext({detail,route,path,activity,paper,activeLab},{q,kind,reveal=false}={}) {
   const area=routesData[path];
   const fields={path:area?`رحلة ${QabasStudyName.name}`:'',grade:area?.grade?(path.includes('4')?'الرابع الابتدائي':'الثامن'):'',
     subject:area?.subject};
   let section=detail?.querySelector('h2')?.textContent.trim()||'الصفحة الرئيسية';
-  let markup='', priority=[], q, reveal=false;
-  if (activity && kind==='review'&&activity.finished) {
-    q=activity.questions.find(row=>row.id===id);
-    reveal=Boolean(trigger.closest('details[open]'));
-  } else if (activity && !activity.finished && (kind==='challenge'||!kind)) {
-    const current=activity.questions[activity.i];
-    q=activity.recovering?current?.equivalent:current;
-    reveal=activity.mode!=='simulation'&&activity.solved&&Boolean(detail.querySelector('#challengeFeedback')?.textContent.trim());
-  } else if (study && (kind==='lesson'||!kind)) {
-    q=study.q;reveal=study.done;
-  } else if (kind==='browse'&&detail?.querySelector('#math4Question')) {
-    q=math4BrowseQuestion;
-    reveal=Boolean(detail.querySelector('#math4Feedback')?.textContent.trim());
-  } else if (paper && (kind==='paper'||kind==='paper-key')) {
-    q=reportPaperQuestions.find(row=>row.id===id);
-    section=kind==='paper-key'?'نموذج الإجابة':'الاختبار الورقي';
-    reveal=kind==='paper-key'&&Boolean(trigger.closest('.worksheet-key[open]'));
-  } else if (kind==='bank') {
-    q=qbQuestion(path,id);
-    reveal=Boolean(trigger.closest('[data-bank-question]')?.querySelector(':scope > details[open]'));
-    section='بنك الأسئلة';
-  } else if (route.startsWith('report-question-')) {
-    q=qbQuestion(path,location.hash.split('~')[1]);
-    section='مرجع سؤال من بنك الأسئلة';
-  }
+  let markup='', priority=[];
+  if (activity) fields.activityId=route;
+  if (kind==='paper'||kind==='paper-key') section=kind==='paper-key'?'نموذج الإجابة':'الاختبار الورقي';
+  else if (kind==='bank') section='بنك الأسئلة';
+  else if (kind==='reference') section='مرجع سؤال من بنك الأسئلة';
   if (q) {
     fields.questionId=q.id;
     fields.term=q.semester?math4Term(q.semester):activity?.semester?math4Term(activity.semester):'';
@@ -17120,7 +17122,7 @@ document.getElementById('homeLink').addEventListener('click',goHome);
 connectPlatformSearch();
 window.setInterval(() => { qbTick(); qbClassTick(); },1000);
 qbConnectPwa();
-QabasReport.configure(qabasReportContext);
+QabasReport.configure(qabasReportPage);
 QabasPrivacyData.onReset(scope=>{
   resetLearnerViews(scope);
   const id=location.hash.slice(1);

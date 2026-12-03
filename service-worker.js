@@ -1,4 +1,4 @@
-const version='2026-12-03-teacher-role-adaptive-roles';
+const version='2026-12-03-report-page-trigger-adaptive-roles';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./qabas-icons.js?v=icon-family','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=role-home','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -8,7 +8,7 @@ const paths=['./','./qabas-icons.js?v=icon-family','./qabas-icons.css?v=teacher-
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
   './games/bahrain-knowledge-drive.html','./qabas-install.js?v=icon-family','./qabas-install.css',
   './qabas-progress-data.js?v=role-home','./qabas-progress-view.js?v=icon-family','./qabas-progress.css',
-  './qabas-report.js?v=platform-art','./qabas-report-pdf.js?v=document-ui','./qabas-report.css','./qabas-print.js?v=footer',
+  './qabas-report.js?v=page-trigger','./qabas-report-pdf.js?v=document-ui','./qabas-report.css?v=page-trigger','./qabas-print.js?v=footer',
   './qabas-privacy-data.js?v=role-home','./qabas-privacy.js?v=icon-family','./qabas-privacy.css?v=footer',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));

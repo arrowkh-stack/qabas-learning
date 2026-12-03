@@ -14,9 +14,8 @@
   const icon=QabasIcons.html('issue');
   const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
-  const button=(question='',kind='')=>`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport="${escape(question)}" data-qreport-kind="${escape(kind)}">${icon} واجهت مشكلة؟ أبلغنا</button>`;
   const formButton=(action,label,extra='')=>`<button type="button" data-qr-action="${action}" ${extra}>${label}</button>`;
-  let dialog, form, opener, context, reference, created, selectedImage, previewReport, pdf, busy=false, adapter;
+  let dialog, form, opener, context, scope, pageTrigger, reference, created, selectedImage, previewReport, pdf, busy=false, adapter;
   function referenceId() {
     const values=crypto.getRandomValues(new Uint8Array(8));
     return 'QB-'+Array.from(values,n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -199,22 +198,36 @@
     if (!dialog) mount();
     if (dialog.open) return;
     opener=trigger;
-    context=adapter?.(trigger)||{section:QabasPdfName.pageTitle()};
+    form.reset();
+    scope=adapter?.() || {resolve:()=>({section:QabasPdfName.pageTitle()})};
+    const targets=scope.targets||[];
+    const picker=query('[data-qr-target]');
+    picker.replaceChildren(new Option('الصفحة أو النشاط عمومًا',''),
+      ...targets.map(({label},index)=>new Option(label,String(index))));
+    picker.value=scope.current===undefined?'':String(scope.current);
+    picker.parentElement.hidden=!targets.length;
+    chooseContext();
     reference=referenceId();created=dates.format(new Date());
     selectedImage=null;
     invalidate();
-    form.reset();
+    form.elements.type.value='';
     form.querySelector('[name=description]').setCustomValidity('');
     query('[data-qr-image]').removeAttribute('src');
     query('[data-qr-image-preview]').hidden=true;
     query('[data-qr-message]').value='';
-    const priority=context.priority||[];
-    const order=[...new Set([...priority,...types.keys()])];
-    form.querySelector('[name=type]').innerHTML='<option value="">اختر نوع المشكلة</option>'+
-      order.map(type=>`<option value="${type}">${types.get(type)}</option>`).join('');
     changeMethod();
     dialog.showModal();
-    context.pause?.();
+    scope.pause?.();
+  }
+  function chooseContext() {
+    const target=query('[data-qr-target]').value;
+    const input=form.elements.type;
+    const prior=input.value;
+    context=scope.resolve(target===''?undefined:Number(target));
+    const order=[...new Set([...(context.priority||[]),...types.keys()])];
+    input.replaceChildren(new Option('اختر نوع المشكلة',''),
+      ...order.map(type=>new Option(types.get(type),type)));
+    input.value=prior;
   }
   function mount() {
     dialog=document.createElement('dialog');
@@ -224,6 +237,7 @@
       <div class="qr-body">
       <p>بملاحظاتك نطوّر قَبَس ونرتقي بتجربة التعلّم.</p>
       <form><fieldset>
+        <label hidden>السؤال المرتبط بالمشكلة <select name="target" data-qr-target></select></label>
         <label>نوع المشكلة<select name="type" required></select></label>
         <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟" aria-describedby="qr-private-note"></textarea></label>
         <small id="qr-private-note">صف المشكلة دون أسماء أو نتائج شخصية.</small>
@@ -264,6 +278,7 @@
     document.body.append(dialog);
     form.addEventListener('submit',submit);
     form.addEventListener('input',event=>{
+      if (event.target.name==='target') chooseContext();
       if (event.target.name==='description') event.target.setCustomValidity('');
       if (event.target.name) { invalidate();changeMethod(); }
     });
@@ -273,8 +288,8 @@
     dialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
     dialog.addEventListener('keydown',event=>event.stopPropagation());
     dialog.addEventListener('close',()=>{
-      context?.resume?.();
-      invalidate();selectedImage=null;context=null;
+      scope?.resume?.();
+      invalidate();selectedImage=null;context=null;scope=null;
       if (opener?.isConnected) opener.focus({preventScroll:true});
     });
     dialog.addEventListener('click',async event=>{
@@ -299,39 +314,43 @@
       }
     });
   }
-  document.addEventListener('click',event=>{
-    const trigger=event.target.closest('[data-qreport]');
-    if(trigger) open(trigger);
-  });
-  document.addEventListener('DOMContentLoaded',()=>{
-    const trigger=document.createElement('div');
-    trigger.className='qr-page-trigger';
-    trigger.innerHTML=button();
+  function mountPageTrigger() {
+    if (pageTrigger?.isConnected) return;
+    pageTrigger=document.createElement('div');
+    pageTrigger.className='qr-page-trigger qb-no-print';
+    pageTrigger.innerHTML=`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport>${icon} واجهت مشكلة؟ أبلغنا</button>`;
+    const button=pageTrigger.firstElementChild;
+    button.addEventListener('click',()=>open(button));
     const footer=document.querySelector('body > .qabas-site-footer');
-    if (footer) footer.before(trigger);
-    else document.body.append(trigger);
-  },{once:true});
+    if (footer) footer.before(pageTrigger);
+    else document.body.append(pageTrigger);
+  }
+  document.addEventListener('DOMContentLoaded',mountPageTrigger,{once:true});
   function configureGame({id,title,snapshot}) {
     adapter=()=>{
-      const {question:q,stage,reveal,pause,resume,save}=snapshot();
-      const fields={activityId:id,grade:'الرابع الابتدائي',subject:'الرياضيات',stage,
-        questionId:q?id+'-'+q.j+'-'+q.k:'',skill:q?.skill};
-      let markup='';
-      if(q) {
-        const instruction=QabasQuestionInstructions.gameInstruction(q);
-        const options=(q.opts||[]).map((option,index)=>'<li><span class="qr-letter">'+
-          ('أبجدهو'[index]||'')+'</span> '+escape(option)+'</li>').join('');
-        markup='<p>'+escape(QabasQuestionInstructions.cleanPrompt(q.t))+'</p>'+
-          (instruction?'<p>'+escape(instruction)+'</p>':'')+(q.v?.kind==='qabas'?q.v.html:'')+
-          (options?'<ul class="worksheet-options">'+options+'</ul>':'')+
-          (reveal?'<p><b>الإجابة المعتمدة</b> | '+escape(q.a)+'</p><p>'+escape(q.e)+'</p>':'');
+      const {question,questions=[],stage,stageFor,reveal,pause,resume,save}=snapshot();
+      const key=q=>q.j+'-'+q.k;
+      const items=[...new Map([...(question?[question]:[]),...questions].map(q=>[key(q),q])).values()];
+      const targets=items.map((q,index)=>({label:'السؤال '+qabasNumberText(index+1)+' | '+
+        QabasStudyName.clip(QabasQuestionInstructions.cleanPrompt(q.t),85)}));
+      function resolve(index) {
+        const q=items[index];
+        const fields={activityId:id,grade:'الرابع الابتدائي',subject:'الرياضيات',stage:q?stageFor?.(q)||stage:stage,
+          questionId:q?id+'-'+q.j+'-'+q.k:'',skill:q?.skill};
+        let markup='';
+        if(q) {
+          const instruction=QabasQuestionInstructions.gameInstruction(q);
+          const options=(q.opts||[]).map((option,index)=>'<li><span class="qr-letter">'+
+            ('أبجدهو'[index]||'')+'</span> '+escape(option)+'</li>').join('');
+          markup='<p>'+escape(QabasQuestionInstructions.cleanPrompt(q.t))+'</p>'+
+            (instruction?'<p>'+escape(instruction)+'</p>':'')+(q.v?.kind==='qabas'?q.v.html:'')+
+            (options?'<ul class="worksheet-options">'+options+'</ul>':'')+
+            (q===question&&reveal?'<p><b>الإجابة المعتمدة</b> | '+escape(q.a)+'</p><p>'+escape(q.e)+'</p>':'');
+        }
+        return {section:title,fields,markup,priority:['game','answer','visual'],save};
       }
-      return {section:title,fields,markup,priority:['game','answer','visual'],pause,resume,save};
+      return {targets,current:question?0:undefined,resolve,pause,resume};
     };
-    document.addEventListener('DOMContentLoaded',()=>{
-      for(const area of document.querySelectorAll('#play,#result')) area.insertAdjacentHTML('beforeend',button());
-      document.getElementById('pauseDive')?.insertAdjacentHTML('afterend',button());
-    },{once:true});
   }
-  globalThis.QabasReport=Object.freeze({button,configure:fn=>{adapter=fn;},configureGame,base:root,escape});
+  globalThis.QabasReport=Object.freeze({configure:fn=>{adapter=fn;},configureGame,base:root,escape});
 })();
