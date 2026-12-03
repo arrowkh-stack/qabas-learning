@@ -1373,7 +1373,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 .qd-strip .wrong,.qd-page .support { color:#9b2029; }
 .qd-strip .partial,.qd-page .reinforce { color:#775200; }
 .qd-strip .empty,.qd-page .neutral { color:#496063; }
-.qd-legend,.qd-content .qd-note { font-size:8.5pt; color:var(--muted); }
+.qd-content .qd-note { font-size:8.5pt; color:var(--muted); }
 .qd-group,.qd-plan { border:1px solid #c2d5cb; border-radius:2.5mm; padding:1.4mm 2.6mm; background:white; }
 .qd-plan { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:2.7mm; }
 .qd-plan > div { flex:1; }
@@ -1645,14 +1645,14 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-source.js"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=mastery">
 <script src="./qabas-mastery.js?v=mastery"></script><script src="./qabas-diagnostics.js?v=mastery"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=education-reports"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=vector-reports"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=mastery"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
 <script src="./qabas-practice-cycle.js"></script>
-<script src="./qabas-print.js?v=education-reports"></script>
+<script src="./qabas-print.js?v=vector-reports"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
@@ -1674,7 +1674,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=science-games"></script>
-<script src="./qabas-report-pdf.js?v=education-reports"></script>
+<script src="./qabas-report-pdf.js?v=vector-reports"></script>
 </head>
 <body class="entry-mode">
 <qabas-floating-navigation></qabas-floating-navigation>
@@ -15945,7 +15945,7 @@ function diagOverview(report) {
     {label:'لم يُجب عنها',value:arNum(g.empty),tone:'empty'},
     {label:'إجمالي الأسئلة',value:arNum(g.total)},
     ...(g.partial?[{label:'إجابات صحيحة جزئيًا',value:arNum(g.partial),tone:'partial'}]:[]),
-    ...(g.incomplete?[{label:'إجابات غير مكتملة',value:arNum(g.incomplete),tone:'empty'}]:[]),
+    ...(g.incomplete?[{label:'إجابات غير مكتملة',value:arNum(g.incomplete),tone:'partial',icon:'incomplete'}]:[]),
     ...(g.unverified?[{label:'تعذّر التحقق منها آليًا',value:arNum(g.unverified),tone:'empty'}]:[])
   ];
   const performance={correct:'أداء مرتفع في هذا التقييم',partial:'أداء يحتاج إلى تعزيز',wrong:'أداء يحتاج إلى دعم',empty:'لم تُحتسب درجة آليًا'};
@@ -15963,9 +15963,15 @@ function diagOverview(report) {
       ...Object.entries(counts.counts).map(([key,value])=>({label:QabasMastery.labels[key][0],value:arNum(value),tone:masteryTones[key]}))]):''}
     ${g.unverifiedParts?`<p>تعذّر التحقق آليًا من ${arNum(g.unverifiedParts)} من المطالب. الدرجة تخص المطالب المصححة.</p>`:''}
     ${d.coverage?.presented?`<p class="qd-note">تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}.</p>`:''}
-    ${g.total?`${diagAnswerMap(d.rows.slice(0,45))}
-    <p class="qd-legend">${['correct','wrong',...(g.partial?['partial']:[]),'empty',...(g.incomplete?['incomplete']:[]),...(g.unverified?['unverified']:[])].map(QabasPrint.status).join(' · ')}</p>`:''}
-    <p class="qd-note">معيار النجاح ${diagPercent(d.limits.pass)} ومعيار الإتقان ${diagPercent(d.limits.master)} في التقويم المدرسي. نتائج المحاكاة مستقلة عن قياس TIMSS الدولي.</p>
+    ${g.total?`<div class="qreport-reading-key qreport-keep"><h3>معنى رموز الإجابات</h3>
+      ${diagAnswerMap(d.rows.slice(0,45))}
+      <ul class="qreport-legend">${['correct','wrong',...(g.partial?['partial']:[]),'empty',
+        ...(g.incomplete?['incomplete']:[]),...(g.unverified?['unverified']:[])].map(key=>`<li class="${key}">${QabasPrint.status(key)}</li>`).join('')}</ul></div>`:''}
+    <div class="qreport-school-scale qreport-keep"><h3>معايير التقويم المدرسي</h3>
+      ${QabasPrint.metrics([{label:'حد النجاح',value:diagPercent(d.limits.pass),tone:'info',ltr:true},
+        {label:'حد الإتقان',value:diagPercent(d.limits.master),tone:'goal',ltr:true}],'criteria')}
+      <p class="qreport-scale-note" data-report-tone="info">يُحدَّد إتقان المهارة من إجابات مستقلة عن أسئلة مختلفة.
+        وتستخدم دراسة ${QabasStudyName.html(QabasStudyName.name,diagEscape)} مقياسًا دوليًا خاصًا بها.</p></div>
     ${d.excluded?`<p class="qd-note">بنود تعذّر احتسابها: ${arNum(d.excluded)}.</p>`:''}</section>`;
 }
 function diagGroupRow(group,cognitive=false) {

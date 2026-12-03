@@ -94,7 +94,7 @@
         blocks.push({metrics:[...node.children].map(cell=>({
           label:cell.querySelector('dt')?.textContent.trim()||'',
           value:composedText(cell.querySelector('dd')).trim(),tone:cell.dataset.reportTone})),
-          columns:node.classList.contains('qreport-timing')?3:4});
+          columns:node.classList.contains('qreport-criteria')?2:node.classList.contains('qreport-timing')?3:4});
       } else if (node.classList?.contains('qd-group-head')||node.classList?.contains('qd-qhead')) {
         flush();
         blocks.push({text:[...node.children].map(composedText).join(' · '),bold:true,
@@ -129,11 +129,12 @@
           skills:node.classList.contains('qreport-skills'),familySkills:node.classList.contains('qreport-family-skills')});
       } else if (tag==='img'||tag==='svg') {
         flush();blocks.push({node});
-      } else if (node.matches?.('.qd-strip,.qd-steps')) {
+      } else if (node.matches?.('.qd-strip,.qd-steps,.qreport-legend')) {
         flush();
         blocks.push({chips:[...node.children].map(item=>({text:composedText(item).trim(),
           state:[...item.classList].find(key=>QabasPrint.states[key])})),
-          columns:node.classList.contains('qd-strip')?12:3});
+          legend:node.classList.contains('qreport-legend'),
+          columns:node.classList.contains('qd-strip')?12:node.classList.contains('qreport-legend')?4:3});
       } else if (node.matches?.('.worksheet-options') && !node.querySelector('img,svg,table')) {
         flush();
         const columns=node.classList.contains('qprint-columns-4')?4:node.classList.contains('qprint-columns-1')?1:2;
@@ -147,13 +148,13 @@
             selected:option.classList.contains('qreport-selected')};
         });
         blocks.push({columns,options});
-      } else if (node.matches?.('.qprint-section,.qprint-practice-note h3,.qprint-practice-note p,.qprint-feedback,.qprint-model,.qprint-state-line')) {
+      } else if (node.matches?.('.qprint-section,.qprint-practice-note h3,.qprint-practice-note p,.qprint-feedback,.qprint-model,.qprint-state-line,.qreport-scale-note')) {
         flush();
         const state=['correct','wrong','partial','empty','incomplete','unverified'].find(key=>node.classList.contains(key));
         blocks.push({text:composedText(node).trim(),bold:node.matches('.qprint-section,h3'),
           section:node.matches('.qprint-section,h3'),tone:node.closest('[data-report-tone]')?.dataset.reportTone,
           state:node.classList.contains('qprint-model')?'correct':state,
-          note:node.matches('.qprint-feedback,.qprint-practice-note p')});
+          note:node.matches('.qprint-feedback,.qprint-practice-note p,.qreport-scale-note')});
       } else if (tag==='li' && node.querySelector(':scope > :is(.qb-choice-letter,.qr-letter,.paper-match-tag)')) {
         flush();
         const label=node.querySelector(':scope > :is(.qb-choice-letter,.qr-letter,.paper-match-tag)'), letter=label.textContent;
@@ -197,34 +198,35 @@
     flush();
     return blocks;
   }
-  async function loadImage(src) {
-    const image=new Image();
-    image.src=src;
-    await image.decode();
-    return image;
+  let vectorReady;
+  function vectorEngine() {
+    if(vectorReady) return vectorReady;
+    const script=path=>new Promise((resolve,reject)=>{
+      const element=document.createElement('script');
+      element.src=new URL(path,base).href;
+      element.onload=resolve;
+      element.onerror=()=>{element.remove();reject(Error('Unable to load PDF engine'));};
+      document.head.append(element);
+    });
+    vectorReady=Promise.all([
+      globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
+      globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
+      globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
+    ]).then(()=>script('qabas-vector-pdf.js')).then(()=>QabasVectorPdf)
+      .catch(error=>{vectorReady=null;throw error;});
+    return vectorReady;
   }
   async function blockImage(node) {
+    const vector=await vectorEngine();
     if(node.localName==='img') {
-      const image=await loadImage(node.src);
       const masks=[...(node.closest('.qview-source-frame')?.querySelectorAll('.qview-image-mask') || [])];
-      if (!masks.length) return image;
-      const canvas=document.createElement('canvas');
-      canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
-      const ctx=canvas.getContext('2d'), w=canvas.width/100,h=canvas.height/100;
-      ctx.drawImage(image,0,0);
-      for(const {style} of masks){
-        ctx.fillStyle=style.backgroundColor||'#fff';
-        ctx.fillRect(parseFloat(style.left)*w,parseFloat(style.top)*h,parseFloat(style.width)*w,parseFloat(style.height)*h);
-      }
-      return loadImage(canvas.toDataURL('image/png'));
+      if(!masks.length && /\.svg(?:[?#]|$)/i.test(node.src)) return vector.svgAsset(node.src);
+      return vector.bitmap(node.src,masks);
     }
     const graphic=node.cloneNode(true);
-    const [, ,width,height]=(graphic.getAttribute('viewBox')||'').trim().split(/[ ,]+/).map(Number);
-    graphic.setAttribute('width',String(Math.max(1,width||Number.parseFloat(graphic.getAttribute('width'))||320)*2));
-    graphic.setAttribute('height',String(Math.max(1,height||Number.parseFloat(graphic.getAttribute('height'))||180)*2));
-    if (!graphic.hasAttribute('font-family')) graphic.setAttribute('font-family','Arial, sans-serif');
+    if (!graphic.hasAttribute('font-family')) graphic.setAttribute('font-family','IBM Plex Sans Arabic');
     if (!graphic.hasAttribute('font-size')) graphic.setAttribute('font-size','14');
-    return loadImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(graphic)));
+    return vector.svg(graphic);
   }
   const prepareBlocks=blocks=>Promise.all(blocks.map(async block=>block.node?{...block,image:await blockImage(block.node)}:block));
   async function create(report) {
@@ -250,9 +252,10 @@
   }
   async function renderPdf({heading:pageTitle,details,groups,report,notes='',timss:showTimss=true}) {
     const {fonts,palette,institution,logo,timssLogo}=QabasPrint;
-    const [brand,timss]=await Promise.all([loadImage(logo),showTimss?loadImage(timssLogo):null,QabasPrint.ready()]);
+    const vector=await vectorEngine();
+    const [brand,timss,pdf]=await Promise.all([vector.svgAsset(logo),showTimss?vector.bitmap(timssLogo):null,vector.create(pageTitle)]);
     const width=1240,height=1754,margin=79,right=width-margin,body=width-margin*2,bottom=height-140;
-    const pages=[];
+    let pageCount=0;
     let ctx,y,activeQuestion;
     function rect(x,top,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,top,w,h);}
     function font(size,bold,heading=false) {ctx.font=(bold?'600 ':'400 ')+size+'px "'+(heading?fonts.heading:fonts.body)+'",Tahoma,sans-serif';}
@@ -267,14 +270,14 @@
       return sh;
     }
     function page() {
-      const canvas=document.createElement('canvas');
-      canvas.width=width;canvas.height=height;
-      pages.push(canvas);ctx=canvas.getContext('2d');
-      rect(0,0,width,height,'#fff');
-      const first=pages.length===1;
+      ctx=pdf.page(width,height);
+      const first=++pageCount===1;
       if (first) {
         imageAt(brand,right-94,margin,94,72);
-        if (timss) imageAt(timss,margin,margin,110,70);
+        if (timss) {
+          const pixelsPerUnit=300*595.28/(72*width);
+          imageAt(timss,margin,margin,Math.min(110,timss.naturalWidth/pixelsPerUnit),70);
+        }
         text('قَبَس للتعلّم',right-108,margin,{size:27,bold:true,heading:true});
         text(institution,right-108,margin+41,{size:20,color:palette.muted});
       } else {
@@ -513,7 +516,9 @@
             const left=right-(column+1)*cell-column*gap;
             const state=QabasPrint.states[chip.state];
             rect(left,y,cell,35,state?.background||palette.academic);
-            text(chip.text,left+cell/2,y+4,{size:21,color:state?.color||palette.ink,align:'center'});
+            const ink=['empty','unverified'].includes(chip.state)?color('empty'):state?.color||palette.ink;
+            if(block.legend) rect(left+cell-3,y,3,35,ink);
+            text(chip.text,left+cell/2,y+4,{size:21,color:ink,align:'center'});
             if(column===block.columns-1||index===block.chips.length-1)y+=41;
           }
           y+=8;
@@ -556,7 +561,7 @@
           if(block.letter) circle(block.letter,right-19,y,block.state==='correct');
           for (const row of rows) {
             ensure(38);
-            if(status||block.note) rect(margin,y,body,37,status?.background||palette.partialBg);
+            if(status||block.note) rect(margin,y,body,37,status?.background||(block.tone?palette[block.tone+'Bg']:palette.partialBg));
             text(row,right-indent-(status||block.note?9:0),y,{size:26,bold:block.bold,color:status?.color||(block.tone?color(block.tone):palette.ink)});
             y+=38;
           }
@@ -565,10 +570,12 @@
       }
       y+=9;
     }
-    pages.forEach((canvas,index)=>QabasFooter.drawPage(canvas.getContext('2d'),{
-      width,height,margin,index,count:pages.length,note:notes,ink:palette.ink,gold:palette.gold
-    }));
-    return QabasPrint.encodePdf(pages,width,height);
+    for(let index=0;index<pageCount;index++) {
+      QabasFooter.drawPage(pdf.switchToPage(index),{
+        width,height,margin,index,count:pageCount,note:notes,ink:palette.ink,gold:palette.gold
+      });
+    }
+    return pdf.finish();
   }
   function filename(report) {
     const from=label=>report.details.find(([name])=>name===label)?.[1];

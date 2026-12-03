@@ -131,16 +131,16 @@
 .qprint-footer .qabas-credit { grid-column: 2; }
 .qprint-footer .qd-folio { grid-column: 3; justify-self: end; white-space: nowrap; }
 .qprint-status, .qprint-state-line { color: var(--state-ink,var(--qprint-ink)); }
-:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record).correct {
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record,.qreport-legend li).correct {
   --state-ink: var(--qprint-correct); --state-bg: var(--qprint-correct-bg);
 }
-:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record).wrong {
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qprint-game-record,.qreport-legend li).wrong {
   --state-ink: var(--qprint-wrong); --state-bg: var(--qprint-wrong-bg);
 }
-:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question):is(.partial,.incomplete) {
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qreport-legend li):is(.partial,.incomplete) {
   --state-ink: var(--qprint-partial); --state-bg: var(--qprint-partial-bg);
 }
-:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question):is(.empty,.unverified) {
+:is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qreport-legend li):is(.empty,.unverified) {
   --state-ink: #4d5b63; --state-bg: var(--qprint-empty-bg);
 }
 .qprint-state-line { background: var(--state-bg); padding: .65mm 1.7mm; }
@@ -172,6 +172,16 @@
 .qreport-ring .qreport-number { z-index:1; }
 .qreport-summary { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem 1rem; }
 .qreport-summary p { margin:.15em 0; }
+.qreport-reading-key, .qreport-school-scale { margin-block:1em; }
+.qreport-reading-key h3, .qreport-school-scale h3 { margin:0 0 .35em; font-size:1em; }
+.qreport-reading-key .qd-strip li { color:var(--state-ink); background:var(--state-bg); }
+.qreport-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(10.5em,100%),1fr)); gap:.45em;
+  list-style:none; padding:0; margin:.6em 0; }
+.qreport-legend li { list-style:none; background:var(--state-bg); border:1px solid var(--state-ink);
+  border-inline-start-width:3px; border-radius:.45em; padding:.35em .55em; font-size:.92em; }
+.qreport-criteria { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.qreport-scale-note { margin:.45em 0 0; padding:.45em .65em; background:var(--report-bg);
+  color:var(--report-tone); border-inline-start:2px solid var(--report-tone); border-radius:.35em; }
 .qreport-callout { border-inline-start:2px solid var(--report-tone); padding:.4em .65em;
   background:var(--report-bg); color:var(--report-tone); border-radius:.3rem; }
 .qreport-keep, .qreport-answer, .qprint-table tr { break-inside:avoid; }
@@ -182,6 +192,11 @@
 .qd-page .qreport-ring { inline-size:19mm; font-size:10pt; }
 .qd-page .qreport-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1mm; margin:1mm 0; }
 .qd-page .qreport-timing { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.qd-page .qreport-criteria { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.qd-page :is(.qreport-reading-key,.qreport-school-scale) { margin-block:2mm; }
+.qd-page .qreport-legend { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1mm; margin:1.3mm 0 0; }
+.qd-page .qreport-legend li { font-size:8pt; padding:.5mm .9mm; }
+.qd-page .qreport-scale-note { font-size:8.5pt; }
 .qd-page .qreport-metrics > div { padding:.8mm 1.2mm; }
 .qd-page .qreport-metrics dd { font-size:10pt; }
 .qd-page .qreport-metrics dt { font-size:8pt; }
@@ -213,7 +228,6 @@
 .qd-page .qd-strip { display: grid; grid-template-columns: repeat(auto-fill,minmax(10mm,1fr)); }
 .qd-page .qd-strip li { display:flex; flex-direction:column; text-align:center; color:var(--state-ink); background:var(--state-bg); line-height:1.4; }
 .qd-page .qd-strip li.empty { border-color:var(--qprint-empty); }
-.qd-page .qd-legend { display:flex; flex-wrap:wrap; column-gap:2.2mm; }
 .qd-page .qd-group, .qd-page .qd-plan { border: 0; border-radius: 0; border-block-end: .45pt solid #cbdadc; padding-block: .85mm; }
 .qd-page .qd-question { --card: var(--state-ink); border: 0; border-inline-start: 1pt solid var(--state-ink);
   border-block-end: .4pt solid #d8e0e3; border-radius: 0; padding: 1.35mm 2mm; }

@@ -118,7 +118,12 @@ async function main(){
     const downloading=page.waitForEvent('download');
     await page.locator('.qdoc-dialog [type=submit]').click();
     const pdf=await downloading;
-    assert.equal(fs.readFileSync(await pdf.path()).subarray(0,5).toString(),'%PDF-');
+    const exported=fs.readFileSync(await pdf.path()).toString('latin1');
+    assert.equal(exported.slice(0,5),'%PDF-');
+    assert.match(exported,/\/FontFile2\b/);
+    assert.match(exported,/\/ToUnicode\b/);
+    assert.match(exported,/\/CIDToGIDMap\b/);
+    assert.doesNotMatch(exported,/\/Width\s+1240\s+\/Height\s+1754\b/);
     if(process.env.QABAS_MASTERY_OUT) await pdf.saveAs(path.join(process.env.QABAS_MASTERY_OUT,'diagnostic.pdf'));
     await page.locator('.qdoc-dialog').waitFor({state:'hidden'});
     await page.locator('.result-report').getByRole('button',{name:/طباعة/}).first().click();
@@ -129,6 +134,12 @@ async function main(){
     const printedTiming=await page.locator('#resultPrintSheet .qreport-timing').textContent();
     assert.match(printedTiming,/الزمن المستغرق.*[٠-٩]{2}:[٠-٩]{2}/s);
     assert.doesNotMatch(printedTiming,/البحرين/);
+    const reportKey=page.locator('#resultPrintSheet .qreport-legend');
+    assert.equal(await reportKey.locator('li.correct').count(),1);
+    assert.equal(await reportKey.locator('li.wrong').count(),1);
+    assert.equal(await reportKey.locator('li.empty').count(),1);
+    assert.deepEqual(await page.locator('#resultPrintSheet .qreport-criteria bdi[dir=ltr]').allTextContents(),['٦٠٪','٨٠٪']);
+    assert.equal(await page.locator('#resultPrintSheet .qreport-scale-note [data-qabas-study-name]').textContent(),'TIMSS 2027');
     assert.equal(await page.locator('#resultPrintSheet .qd-block').evaluateAll(blocks=>
       blocks.some(block=>block.firstElementChild?.textContent==='معًا نحو الإتقان'&&!block.querySelector('p'))),false);
     if(process.env.QABAS_MASTERY_OUT)
@@ -173,6 +184,13 @@ async function main(){
     await phone.context.setOffline(true);
     await phone.page.reload();
     await phone.page.locator('.qmaster-card.neutral').first().waitFor();
+    const offlinePdf=await phone.page.evaluate(async()=>{
+      const section=document.createElement('section');
+      section.innerHTML='<p>تقرير المهارات بدون اتصال</p>';
+      const file=await QabasReportPdf.documentPdf(section,{title:'تقرير المهارات'});
+      return new TextDecoder('iso-8859-1').decode(await file.arrayBuffer()).includes('/FontFile2');
+    });
+    assert(offlinePdf);
 
     assert.deepEqual(errors,[]);
     assert.deepEqual(external,[]);
