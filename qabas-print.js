@@ -20,13 +20,13 @@
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[ch]);
   const digits = value => QabasStudyName.transform(String(value),part=>part.replace(/[0-9]/g,d => '٠١٢٣٤٥٦٧٨٩'[d]));
-  const logo = new URL('icons/qabas-192.png',base).href;
+  const logo = new URL('icons/qabas-print-mark.svg',base).href;
   const timssLogo = new URL('icons/timss-2027.webp',base).href;
   function header({title, subject='', variant='', context='', first=true, timss=true}) {
     const detail = [subject,variant].filter(Boolean).join(' | ');
     const text = value => QabasStudyName.html(value,escape);
     return '<div class="qprint-header'+(first?'':' qprint-header-short')+'">'+
-      '<div class="qprint-masthead"><div class="qprint-brand"><img src="'+logo+'" alt="شعار قَبَس"><div>'+
+      '<div class="qprint-masthead"><div class="qprint-brand"><img class="qprint-logo" src="'+logo+'" alt="شعار قَبَس"><div>'+
       '<strong>قَبَس للتعلّم</strong>'+(first?'<small>'+institution+'</small>':'')+'</div></div>'+
       (timss?'<img class="qprint-timss" src="'+timssLogo+'" alt="شعار '+QabasStudyName.name+'">':'')+'</div>'+
       '<'+(first?'h1':'h2')+'>'+text(title)+'</'+(first?'h1':'h2')+'>'+

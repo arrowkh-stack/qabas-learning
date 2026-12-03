@@ -232,16 +232,20 @@
       rect(0,0,width,height,'#fff');
       const first=pages.length===1;
       if (first) {
-        imageAt(brand,right-72,margin,72,70);
+        imageAt(brand,right-94,margin,94,72);
         if (timss) imageAt(timss,margin,margin,110,70);
-        text('قَبَس للتعلّم',right-92,margin,{size:27,bold:true,heading:true});
-        text(institution,right-92,margin+41,{size:20,color:palette.muted});
+        text('قَبَس للتعلّم',right-108,margin,{size:27,bold:true,heading:true});
+        text(institution,right-108,margin+41,{size:20,color:palette.muted});
+      } else {
+        imageAt(brand,right-54,margin,54,42);
       }
       y=first?margin+83:margin;
       const titleSize=first?39:25;
-      for(const part of lines(pageTitle,titleSize,body,true)){
-        text(part,right,y,{size:titleSize,bold:true,heading:true});y+=first?53:34;
+      const titleInset=first?0:68;
+      for(const part of lines(pageTitle,titleSize,body-titleInset,true)){
+        text(part,right-titleInset,y,{size:titleSize,bold:true,heading:true});y+=first?53:34;
       }
+      if(!first) y=Math.max(y,margin+43);
       if (first) for(const part of lines(details,22,body)){
         if(part) {text(part,right,y+4,{size:22,color:palette.muted});y+=32;}
       }
@@ -441,7 +445,7 @@
     if(!report) return;
     const frame=document.createElement('iframe');
     frame.className='qr-print-frame';frame.title=title;
-    const styles=['qabas-print.css?v=educational-output','qabas-footer.css','qabas-question-view.css','qabas-question-visuals.css','qabas-report.css']
+    const styles=['qabas-print.css?v=print-mark','qabas-footer.css','qabas-question-view.css','qabas-question-visuals.css','qabas-report.css']
       .map(path=>`<link rel="stylesheet" href="${new URL(path,base).href}">`).join('');
     frame.srcdoc=`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>${escape(filename(report).slice(0,-4))}</title>
       ${styles}<style>${QabasFooter.nativeRules('qabas-report')} body{page:qabas-report;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>${preview(report).outerHTML}</html>`;
