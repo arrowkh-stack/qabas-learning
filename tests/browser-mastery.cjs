@@ -180,6 +180,10 @@ async function main(){
     }
     await go(tablet.page,'progress~family-timss8science');
     assert.equal(await tablet.page.evaluate(()=>QabasProgress.family().collect().data.evidence.length),3);
+    const familyBoard=tablet.page.locator('[data-mastery-layout="units"]');
+    assert.equal(await familyBoard.locator('.qmaster-card').count(),0);
+    await familyBoard.locator('[data-mastery-filter=master]').click();
+    await familyBoard.locator('[data-family-unit]:visible').first().click();
     await tablet.page.locator('.qmaster-card.master').waitFor();
     assert.equal(await tablet.page.locator('.qmaster-card.master').count(),1);
     assert.equal(await tablet.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

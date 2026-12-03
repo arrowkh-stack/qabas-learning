@@ -25,7 +25,9 @@
   const link=(route,label,main=false)=>'<a class="btn '+(main?'primary':'secondary')+'" href="#'+esc(route)+'"><span>'+content(label)+'</span></a>';
 
   function build(data,path,adapter) {
-    const skills=new Map(adapter.skills(path).map(({key,label})=>[key,{key,label,samples:[]}]));
+    const skills=new Map(adapter.skills(path).map(({key,label,chapterId,chapter,semester})=>[key,{
+      key,label,unit:Number.isInteger(chapterId)&&chapter&&[1,2].includes(semester)?{id:chapterId,title:chapter,semester}:null
+    }]));
     const label=key=>skills.get(key)?.label||adapter.skillLabel(path,key);
     const scoreRows=(items)=>dedup(items,item=>item.key+'|'+item.identity);
     const fromEvidence=row=>({key:row.skill,label:label(row.skill),identity:row.item,
@@ -101,7 +103,7 @@
       const first=QabasMastery.assessment(samples.filter(row=>row.date===dates[0]));
       const last=QabasMastery.assessment(samples.filter(row=>row.date===dates.at(-1)));
       const change=dates.length>=2&&first.percentage!==null&&last.percentage!==null?last.percentage-first.percentage:null;
-      return {key:skill.key,id:skill.key,label:skill.label,...mastery,value:mastery.percentage,level:mastery.status,change,attempts:dates.length};
+      return {key:skill.key,id:skill.key,label:skill.label,unit:skill.unit,...mastery,value:mastery.percentage,level:mastery.status,change,attempts:dates.length};
     });
     const assessed=all.filter(skill=>skill.percentage!==null),unassessed=all.filter(skill=>skill.percentage===null);
     return {activities:ordered,assessed,unassessed,all,gameSummary,legacySkills:ordered.some(row=>row.legacy?.length)};
@@ -156,8 +158,7 @@
       gameSummary.map(game=>'<p>'+content(game.title)+' · '+number.format(game.stages)+' من ٦ مراحل متقنة'+
         (game.best!==null?' · أفضل نتيجة مرحلة '+percent(game.best):'')+'</p>').join('')+'</section>';
   }
-  function mastery(model,path,exporting=false) {
-    if(!exporting) return QabasDiagnostics.cards(model.all,path);
+  function mastery(model) {
     const available=model.all.filter(skill=>skill.n||skill.assisted);
     const table=available.length?QabasPrint.table('مستوى إتقان المهارات',['المهارة','التقييم','صحيحة / محتسبة','النسبة أو المطلوب'],
       available.map(skill=>[content(skill.label),status[skill.status][0]+(skill.preliminary?' · تقييم أولي':''),
@@ -167,6 +168,127 @@
     return '<section class="learning-box">'+table+
       '<p>مهارات لم تُقيّم بعد · '+number.format(model.all.filter(skill=>skill.status==='neutral').length)+'</p></section>';
   }
+
+  function unitIcon(path,title) {
+    if (/بيانات|إحصاء|احتمال/.test(title)) return 'report';
+    if (/خلايا|تصنيف المخلوقات/.test(title)) return 'cell';
+    if (/نبات|حيوان|أنظم.*بيئ/.test(title)) return 'leaf';
+    if (/فضاء|أرض|غلاف جوي/.test(title)) return 'earth';
+    if (/دوران|مناعة/.test(title)) return 'heart';
+    if (/صوت|ضوء|موجات/.test(title)) return 'sound';
+    if (/قوى|حركة|طاقة|دعامة/.test(title)) return 'motion';
+    if (/مادة|موائع/.test(title)) return 'lab';
+    return path.endsWith('math')?'math':'science';
+  }
+
+  function unitCard(unit,path,index) {
+    const totals=QabasMastery.summary(unit.rows);
+    const counts=totals.counts;
+    const items=[
+      ['total','إجمالي المهارات',totals.total],
+      ['master','متقن',counts.master],
+      ['reinforce','يحتاج إلى تعزيز',counts.reinforce],
+      ['support','يحتاج إلى تدخل علاجي',counts.support],
+      ['thin','يحتاج إلى مزيد من التقييم',counts.thin],
+      ['neutral','لم تُقيّم بعد',counts.neutral]
+    ];
+    return `<button class="family-unit-card" type="button" data-family-unit="${index}"
+        data-unit-term="${unit.semester}" data-unit-chapter="${unit.id}" data-unit-total="${totals.total}"
+        aria-expanded="false" aria-controls="family-unit-skills">
+      <span class="family-unit-title">${QabasIcons.tile(unitIcon(path,unit.title))}
+        <strong>${content(unit.title)}</strong><span class="family-unit-arrow" aria-hidden="true">⌄</span></span>
+      <span class="family-unit-counts">${items.map(([tone,label,n])=>`
+        <span class="family-unit-count ${tone}"><span>${label}</span> <b>${number.format(n)}</b></span>`).join('')}</span>
+      <span class="family-unit-coverage"><span>التغطية بالتقييم</span> <b>${percent(totals.coverage)}</b>
+        <meter min="0" max="100" value="${totals.coverage}" aria-label="التغطية بالتقييم"></meter></span>
+      <span class="family-unit-match" hidden></span></button>`;
+  }
+
+  function mountMastery(root,rows,path) {
+    const groups=new Map();
+    const supplements=[];
+    for(const row of rows) {
+      const unit=row.unit;
+      if(!unit) {
+        supplements.push(row);
+        continue;
+      }
+      const key=unit.semester+':'+unit.id;
+      if(!groups.has(key)) groups.set(key,{...unit,rows:[]});
+      groups.get(key).rows.push(row);
+    }
+    const units=[...groups.values()].sort((a,b)=>a.semester-b.semester||a.id-b.id);
+    let selectedTerm=0, filter='all', opened=null;
+    const matches=row=>filter==='all'||row.status===filter;
+    const matchedRows=index=>(index==='extra'?supplements:units[Number(index)]?.rows||[]).filter(matches);
+    function displayPanel() {
+      const panel=root.querySelector('#family-unit-skills');
+      const active=opened===null?[]:matchedRows(opened);
+      panel.hidden=!active.length;
+      if(!active.length) {
+        panel.replaceChildren();
+        return;
+      }
+      const title=opened==='extra'?'مهارات بلا وحدة مرتبطة':units[Number(opened)].title;
+      panel.innerHTML=`<div class="family-unit-panel-content"><h4 id="family-unit-heading">${content(title)}</h4>
+        ${QabasDiagnostics.skillGrid(active,path)}</div>`;
+    }
+    function refresh() {
+      for(const button of root.querySelectorAll('[data-mastery-filter]'))
+        button.setAttribute('aria-pressed',String(button.dataset.masteryFilter===filter));
+      let hasMatch=false;
+      for(const button of root.querySelectorAll('[data-family-unit]')) {
+        const index=button.dataset.familyUnit;
+        const matching=matchedRows(index);
+        button.hidden=!matching.length;
+        if(button.hidden&&opened===index) opened=null;
+        hasMatch||=!button.hidden;
+        button.setAttribute('aria-expanded',String(!button.hidden&&opened===index));
+        const label=button.querySelector('.family-unit-match');
+        label.hidden=filter==='all'||button.hidden;
+        label.textContent=label.hidden?'':`مهارات مطابقة: ${number.format(matching.length)}`;
+      }
+      root.querySelector('.qmaster-filter-status').hidden=hasMatch;
+      displayPanel();
+    }
+    function draw() {
+      const termRows=selectedTerm?rows.filter(row=>row.unit?.semester===selectedTerm):rows;
+      const cards=units.map((unit,index)=>!selectedTerm||unit.semester===selectedTerm?unitCard(unit,path,index):'').join('');
+      const extra=!selectedTerm&&supplements.length?`<button class="btn secondary family-unit-extra" type="button"
+        data-family-unit="extra" aria-expanded="false" aria-controls="family-unit-skills">
+        مهارات بلا وحدة مرتبطة <b>${number.format(supplements.length)}</b>
+        <span class="family-unit-arrow" aria-hidden="true">⌄</span><span class="family-unit-match" hidden></span></button>`:'';
+      root.querySelector('[data-family-unit-board]').innerHTML=QabasDiagnostics.cards(termRows,path,{results:
+        `<div class="family-unit-grid">${cards}</div>${extra}
+        <section id="family-unit-skills" class="family-unit-panel" aria-labelledby="family-unit-heading" hidden></section>`});
+      refresh();
+    }
+    if(!rows.length) return;
+    root.innerHTML=`<label class="family-unit-term">الفصل الدراسي
+      <select data-family-unit-term><option value="0">الفصلان الدراسيان</option>
+        <option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option></select></label>
+      <div data-family-unit-board></div>`;
+    root.querySelector('[data-family-unit-term]').addEventListener('change',event=>{
+      selectedTerm=Number(event.target.value);
+      opened=null;
+      draw();
+    });
+    root.addEventListener('click',event=>{
+      const button=event.target.closest('[data-mastery-filter],[data-family-unit]');
+      if(!button) return;
+      const unit=button.dataset.familyUnit;
+      if(unit===undefined) filter=button.dataset.masteryFilter;
+      else opened=opened===unit?null:unit;
+      refresh();
+      if(unit!==undefined&&opened!==null&&event.detail>0) {
+        const panel=root.querySelector('#family-unit-skills');
+        if(panel.getBoundingClientRect().top>window.innerHeight-110)
+          panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+    });
+    draw();
+  }
+
   function trends(model) {
     const graded=model.activities.filter(row=>row.date!==null&&row.total>0).slice(0,8).reverse();
     const bars=graded.length?'<ol class="family-trend">'+graded.map(row=>{
@@ -242,7 +364,8 @@
       (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
       introduction()+(path?'<p>'+link('progress','تغيير الصف أو المادة')+'</p>':'<h3>اختر الصف والمادة</h3>'+cards(path,data,adapter))+
       (!model?(models.length?documentActions('all'):empty(false)):model.activities.length||model.gameSummary.length?
-        '<h3>'+content(adapter.label(path))+'</h3><div class="family-panels">'+summary(model)+mastery(model,path)+trends(model)+recommendations(model,path,adapter)+'</div>'+adapter.certificate(path,data.evidence)+
+        '<h3>'+content(adapter.label(path))+'</h3><div class="family-panels">'+summary(model)+'<div data-family-unit-view></div>'+
+        '<div class="family-insights">'+trends(model)+recommendations(model,path,adapter)+'</div></div>'+adapter.certificate(path,data.evidence)+
         '<section class="learning-box family-log"><h3>سجل الأنشطة التعليمية</h3><form class="family-filters qb-no-print">'+
         '<label>نوع النشاط<select name="type"><option value="">جميع الأنشطة</option>'+Object.entries(types).map(([id,name])=>
           '<option value="'+id+'">'+esc(name)+'</option>').join('')+'</select></label>'+
@@ -250,9 +373,11 @@
           '<option value="'+esc(key)+'">'+esc(label)+'</option>').join('')+'</select></label>'+
         '<label>من تاريخ<input type="date" name="from"></label><label>إلى تاريخ<input type="date" name="to"></label></form>'+
         '<p class="family-log-status" aria-live="polite"></p><div data-family-report-actions>'+documentActions('filtered')+'</div>'+
-        '<div data-family-activities></div></section>':empty(true))+'</div>',title);
+        '<div data-family-activities></div></section>':empty(true)+'<div data-family-unit-view></div>')+'</div>',title);
     const page=document.querySelector('.family-progress');
     if (!page) return;
+    const units=page.querySelector('[data-family-unit-view]');
+    if(units) mountMastery(units,model.all,path);
     page.querySelector('[data-family-student]')?.addEventListener('click',adapter.student);
     page.querySelector('[data-family-source]')?.addEventListener('click',()=>{
       const next=QabasRoles.familySource()==='parent'?'learner':'parent';
@@ -312,7 +437,7 @@
     if(key==='all' && models.length) {
       const source=document.createElement('article');
       source.innerHTML=models.map(([subject,report])=>'<section><h3 class="qprint-section">'+content(adapter.label(subject))+
-        '</h3>'+summary(report,true)+mastery(report,subject,true)+recommendations(report,subject,adapter,true)+report.activities.map(activity).join('')+'</section>').join('');
+        '</h3>'+summary(report,true)+mastery(report)+recommendations(report,subject,adapter,true)+report.activities.map(activity).join('')+'</section>').join('');
       adapter.export(mode,source,'رحلة تقدّم ابني | التقرير الكامل','','تقرير رحلة تقدّم ابني','');
       return;
     }
@@ -326,7 +451,7 @@
     if(!rows.length&&(single||filtered||!model.gameSummary.length)) return;
     const reportTitle=single?'تقرير نشاط | '+(chosen.shortTitle||chosen.title):filtered?'تقرير التقدّم حسب عوامل التصفية':'رحلة تقدّم ابني | تقرير التقدّم الكامل';
     const source=document.createElement('article');
-    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':summary(model,true)+mastery(model,path,true)+recommendations(model,path,adapter,true)):'')+
+    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':summary(model,true)+mastery(model)+recommendations(model,path,adapter,true)):'')+
       rows.map(activity).join('');
     const scope=filters.from||filters.to?[filters.from&&dateText(Date.parse(filters.from)),filters.to&&dateText(Date.parse(filters.to))].filter(Boolean).join(' إلى '):'';
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope);
