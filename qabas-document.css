@@ -65,3 +65,8 @@
 .qdoc-status:empty { display: none; }
 @media (prefers-reduced-motion:reduce) { .qdoc-card,.qdoc-dialog button { transition: none; } }
 @media print { .qdoc-dialog,.qdoc-grid,.qdoc-card { display: none !important; } }
+
+.qdoc-preview { margin: 0 1rem 1rem; }
+.qdoc-preview[hidden] { display: none; }
+.qdoc-preview a { display: inline-block; margin-block: .25rem .45rem; color: var(--q-green,#23776e); }
+.qdoc-preview iframe { display: block; inline-size: 100%; min-block-size: min(52dvh, 36rem); border: 1px solid var(--q-gold,#C99C48); }

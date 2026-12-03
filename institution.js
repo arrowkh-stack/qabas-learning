@@ -55,7 +55,7 @@ window.addEventListener('beforeprint',()=>{
   QabasPrint.suggestPreparedName();
 });
 function openInstitutionDocument(mode) {
-  QabasDocument.open(mode,{identity:false,async action() {
+  QabasDocument.open(mode,{identity:false,preview:()=>QabasReportPdf.documentPdf(source,{title:institutionPdfOptions.type,timss:false}),async action() {
     if (mode==='download') {
       const source=document.getElementById('records').closest('section');
       return QabasPdfName.download(await QabasReportPdf.documentPdf(source,{title:institutionPdfOptions.type,timss:false}),institutionPdfOptions);

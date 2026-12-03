@@ -25,7 +25,7 @@
     return {...metadata,student,subject:'',scope:'',dated:false};
   }
   let dialog;
-  function open(mode,{documentName='التقرير',identity=true,student,remember=true,school,action}) {
+  function open(mode,{documentName='التقرير',identity=true,student,remember=true,school,action,preview}) {
     if(dialog?.open) return;
     if (identity && student===undefined) student=QabasPdfName.profile();
     const opener=document.activeElement;
@@ -43,7 +43,8 @@
         (school===undefined?'':'<label>'+icon('school')+'<span>اسم المدرسة (اختياري)</span><input name="school" maxlength="80" autocomplete="off" placeholder="اسم المدرسة"></label>')+
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
-      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>';
+      (preview?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
+      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>'+(preview?'<section class="qdoc-preview" hidden><a target="_blank" rel="noopener noreferrer">فتح معاينة PDF</a></section>':'');
     const form=el.querySelector('form'), status=form.querySelector('[role="status"]');
     if(identity) {
       form.elements.name.value=student?.name||'';
@@ -51,12 +52,57 @@
       if(school!==undefined) form.elements.school.value=school||'';
     }
     document.body.append(el);
-    let busy=false;
+    let busy=false, previewUrl;
+    const previewSection=el.querySelector('.qdoc-preview');
+    const previewButton=el.querySelector('[data-qdoc-preview]');
+    const selectedFrom=values=>identity?QabasPdfName.normalize({name:values.get('name'),section:values.get('section')}):student;
+    const clearPreview=()=>{
+      if (!previewUrl) return;
+      URL.revokeObjectURL(previewUrl);
+      previewUrl=undefined;
+      previewSection.hidden=true;
+      previewSection.querySelector('iframe')?.remove();
+      previewSection.querySelector('a').removeAttribute('href');
+    };
+    if (previewButton) {
+      form.addEventListener('input',clearPreview);
+      previewButton.onclick=async()=>{
+        if(busy) return;
+        clearPreview();
+        busy=true;
+        const fields=[...form.querySelectorAll('button,input')];
+        const values=new FormData(form);
+        fields.forEach(field=>field.disabled=true);
+        status.textContent='جارٍ إعداد المعاينة…';
+        try {
+          const file=await preview(selectedFrom(values),values.get('school')||'');
+          if (!el.open) return;
+          previewUrl=URL.createObjectURL(file);
+          previewSection.querySelector('a').href=previewUrl;
+          if(navigator.pdfViewerEnabled) {
+            const frame=document.createElement('iframe');
+            frame.title='معاينة المستند PDF';
+            frame.src=previewUrl;
+            previewSection.append(frame);
+          }
+          previewSection.hidden=false;
+          status.textContent='المعاينة جاهزة.';
+          previewSection.querySelector('a').focus();
+        } catch(error) {
+          console.error(error);
+          if(el.open)status.textContent='تعذّرت معاينة المستند. حاول مجددًا.';
+        } finally {
+          fields.forEach(field=>field.disabled=false);
+          busy=false;
+        }
+      };
+    }
     function close() { if(!busy) el.close(); }
     el.querySelector('.qdoc-close').onclick=close;
     el.querySelector('[data-qdoc-cancel]').onclick=close;
     el.addEventListener('cancel',event=>{if(busy) event.preventDefault();});
     el.addEventListener('close',()=>{
+      clearPreview();
       el.remove();
       if(dialog===el) dialog=null;
       if(opener?.isConnected) opener.focus({preventScroll:true});
@@ -66,7 +112,7 @@
       if(busy) return;
       busy=true;
       const values=new FormData(form);
-      const selected=identity?QabasPdfName.normalize({name:values.get('name'),section:values.get('section')}):student;
+      const selected=selectedFrom(values);
       if(identity && remember) {
         QabasPdfName.saveProfile(selected);
         QabasPdfName.syncFields();
@@ -78,7 +124,7 @@
         catch(error) {
           console.error(error);
           if (roleVersion!==globalThis.QabasRoles?.version) return;
-          open(mode,{documentName,identity,student:selected,remember,school:values.get('school')??school,action});
+          open(mode,{documentName,identity,student:selected,remember,school:values.get('school')??school,action,preview});
           dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح الطباعة. حاول مجددًا.');
         }
         return;

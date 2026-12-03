@@ -299,7 +299,7 @@
       if(action==='copy') copy();
       if(action==='download' || action==='print'){
         const report=previewReport;
-        if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,
+        if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,preview:()=>QabasReportPdf.create(report),
           action:()=>action==='download'?makePdf():QabasReportPdf.print(report)});
       }
       if(action==='remove') {

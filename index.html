@@ -1620,12 +1620,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-source.js"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css">
 <script src="./qabas-diagnostics.js?v=platform-art"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=footer"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=educational-output"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=platform-art"></script><script src="./qabas-role-ui.js?v=icon-family"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
-<link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js?v=icon-family"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=footer"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
@@ -1644,8 +1644,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy-data.js?v=role-home"></script>
 <script src="./qabas-privacy.js?v=icon-family"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
-<script src="./qabas-report.js?v=page-trigger"></script>
-<script src="./qabas-report-pdf.js?v=document-ui"></script>
+<script src="./qabas-report.js?v=educational-output"></script>
+<script src="./qabas-report-pdf.js?v=educational-output"></script>
 </head>
 <body class="entry-mode">
 <qabas-floating-navigation></qabas-floating-navigation>
@@ -1991,7 +1991,7 @@ function qabasPaperChoices(q,key=false) {
     const correct=key && (valid?valid.includes(math4Normalize(value)):i===q.answer);
     return `<li${correct?' class="qprint-choice-correct"':''}>${qabasChoiceContent(i,qabasQuestionChoice(q,value))}${correct?'<span aria-label="اختيار صحيح">✓</span>':''}</li>`;
   },
-    {tag:'ul',className:'worksheet-options qb-choice-paper',single:qabasLongChoices(values,!!(q.diagram || q.mathVisual))});
+    {tag:'ul',className:'worksheet-options qb-choice-paper qprint-columns-'+paperColumns(values,Boolean(q.diagram || q.mathVisual || q.optionMedia)),single:qabasLongChoices(values,!!(q.diagram || q.mathVisual))});
 }
 
 function qabasRevealChoices(container,q,picked) {
@@ -11515,6 +11515,8 @@ const qbExamples={
   'timss4math|5-5':['نحسب ناتج ضرب العشرات ثم الآحاد ونجمعهما.','٢١ × ٣ تعني ٢٠ × ٣ و١ × ٣. نجمع ٦٠ و٣ فنحصل على ٦٣.'],
   'timss4science|3-2':['المادة قد تتغير حالتها مع التسخين والتبريد.','عندما ينصهر الثلج يصير ماءً سائلًا. ظلّت المادة ماءً وتغيّرت حالتها.'],
   'timss4science|3-1':['للمادة كتلة وتشغل حيزًا.','نقارن كتلتَي جسمين بالميزان؛ رؤية الحجم بالعين وحدها لا تكفي.'],
+  'timss8math|3-1':['الجذر التربيعي الرئيس هو العدد غير السالب الذي مربّعه يساوي العدد المعطى.','لإيجاد الجذر التربيعي لـ ١٢١ نبحث عن العدد غير السالب الذي حاصل ضربه في نفسه ١٢١. بما أن ١١ × ١١ = ١٢١، فالجذر هو ١١.'],
+  'timss8science|1-1':['يختلف المحلول المتجانس عن المخلوط الذي تبقى مكوّناته مميّزة.','عند ذوبان قليل من السكر في ماء دافئ يتوزع السكر في الماء. إذا أضيفت نشارة خشب إلى الماء بقيت النشارة مميّزة، فيكون مخلوطها مع الماء غير متجانس.'],
 };
 function renderQbLessons(path) {
   const skills=qbPathSkills(path).filter(s=>s.items.length);
@@ -11634,11 +11636,12 @@ function qbExport(mode,source=document.querySelector('#detailView'),options={}) 
   const metadata=options.filename || pagePdfOptions();
   const heading=document.querySelector('#detailView .detail-head h2')?.textContent;
   const title=options.title || heading || metadata.type;
-  QabasDocument.open(mode,{student:metadata.student,identity:options.identity??true,remember:options.remember??true,
+  const preview=student=>QabasReportPdf.documentPdf(source,{...options,title,student});
+  QabasDocument.open(mode,{student:metadata.student,identity:options.identity??true,remember:options.remember??true,preview,
     async action(student) {
       const filename=QabasDocument.options(metadata,student);
       if (mode==='download') {
-        return QabasPdfName.download(await QabasReportPdf.documentPdf(source,{...options,title,student}),filename);
+        return QabasPdfName.download(await preview(student),filename);
       }
       const context=[student?.name,student?.section].filter(Boolean).join(' | ');
       const sheet=QabasPrint.prepare(source,{...options,title,context,filename});
@@ -12593,18 +12596,12 @@ function openWorksheetDocument(mode,key=false) {
   const source=document.querySelector(key?'.worksheet-key':'.worksheet-page');
   if (!source) return;
   const metadata=paperPdfOptions(key);
-  QabasDocument.open(mode,{documentName:key?'نموذج الإجابة':'الاختبار',identity:!key,
+  const preview=student=>worksheetPdf(source,metadata,key,student);
+  QabasDocument.open(mode,{documentName:key?'نموذج الإجابة':metadata.type==='ورقة عمل'?'ورقة العمل':'الاختبار',identity:!key,preview,
     async action(student) {
       if (!source.isConnected) return;
       const filename=QabasDocument.options(metadata,key?undefined:student);
-      if (mode==='download') {
-        const copy=source.cloneNode(true);
-        setWorksheetStudent(copy,key?undefined:student);
-        const title=key?'نموذج إجابة الاختبار الورقي':assessmentDisplay.worksheet.title;
-        return QabasPdfName.download(await QabasReportPdf.documentPdf(copy,{
-          title,subject:[metadata.subject,metadata.grade,metadata.scope].filter(Boolean).join(' | ')
-        }),filename);
-      }
+      if (mode==='download') return QabasPdfName.download(await preview(student),filename);
       if (key) return qbPrintWorksheetKey();
       setWorksheetStudent(source,student);
       await QabasPrint.ready(source);
@@ -12613,6 +12610,15 @@ function openWorksheetDocument(mode,key=false) {
       QabasPdfName.print(filename,window,()=>setWorksheetStudent(source));
     }
   });
+}
+
+function worksheetPdf(source,metadata,key,student) {
+  if (!source.isConnected) throw new Error('Worksheet no longer available');
+  const copy=source.cloneNode(true);
+  setWorksheetStudent(copy,key?undefined:student);
+  return QabasReportPdf.documentPdf(copy,{title:metadata.type,
+    subject:[metadata.subject,metadata.grade,metadata.scope].filter(Boolean).join(' | '),
+    context:'عدد الأسئلة: '+arNum(copy.querySelectorAll('.worksheet-question').length)});
 }
 
 function pdfPathParts(path) {
@@ -12628,7 +12634,7 @@ function pdfScope(scope,semester) {
 
 function paperPdfOptions(key=false) {
   const paper=document.querySelector('.worksheet[data-path]');
-  return {type:key?'نموذج إجابة':'اختبار ورقي',...pdfPathParts(paper?.dataset.path),scope:paper?.dataset.pdfScope};
+  return {type:key?'نموذج إجابة':paper?.dataset.document==='practice'?'ورقة عمل':'اختبار ورقي',...pdfPathParts(paper?.dataset.path),scope:paper?.dataset.pdfScope};
 }
 
 function setWorksheetStudent(source,student) {
@@ -12676,6 +12682,7 @@ function assessmentReadScope(semester,query='',path='timss4science') {
   const term=fields?.get('term');
   return {path,semester:['0','1','2'].includes(term)?Number(term):semester,
     chapter:fields?.get('chapter') || '',lesson:fields?.get('lesson') || '',
+    ...(fields?.get('document')==='practice'?{document:'practice'}:{}),
     domain:fields?.get('domain') || '',cognitive:fields?.get('cognitive') || '',
     level:fields?.get('level') || '',type:fields?.get('type') || '',
     origin:QabasQuestionSources.validFilter(fields?.get('origin')),
@@ -12773,11 +12780,13 @@ function assessmentScopedForm(scope,mode) {
 function openAssessmentSelection(path,mode) {
   const scope=assessmentScopeFromFields(path);
   const query=assessmentScopeKey(scope);
+  const params=new URLSearchParams(query || 'term='+scope.semester);
+  if(mode==='practice') params.set('document','practice');
   const suffix=scope.semester && (query || path==='timss4math' || scope.semester===2)?'-s'+scope.semester:'';
   const bankUrl=new URL(location.href);
   bankUrl.hash=assessmentScopeBankRoute(scope);
   history.replaceState(history.state,'',bankUrl);
-  goPage(mode+'-'+path+suffix+'~'+(query || 'term='+scope.semester));
+  goPage((mode==='practice'?'worksheet':mode)+'-'+path+suffix+'~'+params);
 }
 function assessmentScopeFromFields(path) {
   return path==='timss4math'?math4ScopeFromFields()
@@ -12818,6 +12827,7 @@ function assessmentScopedActions(scope,pool) {
   return `${['simulation','worksheet'].map(mode=>assessmentAction(mode,{
       onClick:`openAssessmentSelection('${scope.path}','${mode}')`,disabled:!(mode==='simulation'?electronic:count),
     })).join('')}
+    ${assessmentAction('worksheet',{label:'إنشاء ورقة عمل',onClick:`openAssessmentSelection('${scope.path}','practice')`,disabled:!count})}
     <button type="button" class="btn secondary assessment-reset" onclick="goPage('${assessmentScopeBankRoute({path:scope.path,semester:0})}')">إعادة ضبط البحث</button>
     ${hint?`<p role="status">${hint}</p>`:''}`;
 }
@@ -13098,7 +13108,12 @@ function renderGrade8Assessment(id,query='') {
   updateGrade8Assessment(path);
 }
 
-function printWorksheetQuestion(q,index,key=false,{report=false}={}) {
+function paperColumns(values,hasMedia=false) {
+  if (hasMedia || qabasLongChoices(values,false)) return 1;
+  return values.length===4 && values.every(value=>String(value).length<=12)?4:2;
+}
+
+function printWorksheetQuestion(q,index,key=false,{report=false,section=''}={}) {
   const compound=assessmentCompound(q);
   const parts=compound?.parts || [];
   const splitAtParts=(parts.length>=6 && (q.sourceGraph || compound?.chart || q.diagram)) ||
@@ -13112,12 +13127,13 @@ function printWorksheetQuestion(q,index,key=false,{report=false}={}) {
   const rubric=openRubrics[q.id];
   const answer=key && !compound?(q.answerRule || q.options?qabasAnswerKey(q):math4Safe(rubric?.model || q.modelAnswer || '')):'';
   return `<li class="worksheet-question" data-question="${math4Safe(q.id)}"${splitAtParts?' data-paper-flow="parts"':''}>
+    ${section?`<h3 class="qprint-section">${qbEscape(section)}</h3>`:''}
     ${report?'':`<div class="worksheet-question-heading"><div class="worksheet-question-label">
       <h4>${QabasQuestionView.number(index+1)}</h4>${assessmentOriginBadge(q)}
     </div></div>`}
     ${prompt?`<p>${prompt}</p>`:''}${assessmentInstructionMarkup(q,key?'key':'paper')}${questionDataTable(q,true,{zoom:false})}${response}
     ${key?`${answer?`<p class="qprint-model"><strong>الإجابة النموذجية</strong> ${answer}</p>`:''}
-      ${q.explanation?`<p><strong>التفسير</strong> ${q.explanation}</p>`:''}
+      ${q.explanation?`<p class="qprint-feedback"><strong>التفسير</strong> ${q.explanation}</p>`:''}
       ${rubric?.feedback && rubric.feedback!==q.explanation?`<p class="qprint-academic-note">${math4Safe(rubric.feedback)}</p>`:''}
       ${assessmentSourceLinks(q)}
       ${q.rubric?`<ul>${q.rubric.map(([score,criterion])=>`<li>${diagNumber(score)} من ${diagNumber(q.rubric[0][0])} | ${criterion}</li>`).join('')}</ul>`:''}
@@ -13125,8 +13141,32 @@ function printWorksheetQuestion(q,index,key=false,{report=false}={}) {
   </li>`;
 }
 
+function paperSections(items,practice) {
+  const groups=items.map(q=>practice
+    ? ({'المعرفة':'أتدرّب','التطبيق':'أطبّق ما تعلّمت','الاستدلال':'أتحدّى تفكيري'}[q.cognitive] || 'أتدرّب')
+    : q.options || q.selection ? 'اختر الإجابة الصحيحة' : q.answerRule && !assessmentCompound(q) ? 'أكمل ما يأتي' : 'أجب عمّا يأتي');
+  const starts=groups.filter((label,index)=>label!==groups[index-1]);
+  if (new Set(starts).size!==starts.length) return items.map((_,i)=>i?'':practice?'أتدرّب':'الأسئلة');
+  return groups.map((label,index)=>label===groups[index-1]?'':label);
+}
+
+function worksheetNotes(path,scope,items) {
+  if(scope?.document!=='practice') return '';
+  const skill=scope.lesson || (scope.skills?.length===1?scope.skills[0]:'');
+  const example=qbExamples[path+'|'+skill];
+  const skills=[...new Set(items.map(item=>item.skillName || item.skill).filter(Boolean))].slice(0,6);
+  const showExample=example && !items.some(item=>{
+    const answer=String(item.options?.[item.answer] ?? item.answerRule?.[1] ?? item.modelAnswer ?? '').trim();
+    return answer && math4Normalize(example[1]).includes(math4Normalize(answer));
+  });
+  return (skills.length?`<section class="qprint-practice-note"><h3>مهاراتي</h3><p>${qbEscape(skills.join('، '))}</p></section>`:'')+
+    (showExample?`<section class="qprint-practice-note"><h3>أتذكّر</h3><p>${qbEscape(example[0])}</p>
+      <h3>أتعلّم من المثال</h3><p>${qbEscape(example[1])}</p></section>`:'');
+}
+
 function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherPaper = false) {
-  const paperTitle=assessmentDisplay.worksheet.title;
+  const practice=scope?.document==='practice';
+  const paperTitle=practice?'ورقة عمل':assessmentDisplay.worksheet.title;
   const qs = scope?.paperQuestions || custom || assessmentScopedForm(scope || {path:id,semester},'worksheet');
   reportPaperQuestions=qs;
   if (!qs.length) {
@@ -13135,19 +13175,21 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
   }
   const auditedMath=id==='timss4math';
   const subject=[subjectTitle(id),semester?math4Term(semester):'',scope?assessmentScopeLabel(scope):''].filter(Boolean).join(' | ');
-  const studentHeader=QabasPrint.header({title:paperTitle,subject,variant:'نسخة الطالب'});
+  const studentHeader=QabasPrint.header({title:paperTitle,subject,variant:'نسخة الطالب',context:'عدد الأسئلة: '+arNum(qs.length)});
+  const grade=id.includes('4')?'4':'8';
+  const sections=paperSections(qs,practice);
   const canShowKey=QabasRoles.role!=='student';
-  const key=canShowKey?`<details class="learning-box worksheet-key qprint-paper"><summary>نموذج الإجابة</summary>
-      <div class="qb-key-heading">${QabasPrint.header({title:'نموذج إجابة الاختبار الورقي',subject,variant:'نسخة المعلم'})}</div>
-      <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i,true)).join('')}</ol>${QabasFooter.printFallback()}</details>`:'';
+  const key=canShowKey?`<details class="learning-box worksheet-key qprint-paper" data-grade="${grade}"><summary>نموذج الإجابة</summary>
+      <div class="qb-key-heading">${QabasPrint.header({title:practice?'نموذج إجابة ورقة العمل':'نموذج إجابة الاختبار الورقي',subject,variant:'نسخة المعلم',context:'عدد الأسئلة: '+arNum(qs.length)})}</div>
+      <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i,true,{section:sections[i]})).join('')}</ol>${QabasFooter.printFallback()}</details>`:'';
   const teacherScope=teacherPaper?[
     qbPathSkills(id).find(skill=>skill.key===qbTeacherWorksheetForm?.skill)?.label || qbTeacherWorksheetForm?.chapter,
     semester?math4Term(semester):'',
   ].filter(Boolean).join(' - '):'';
   const contentScope=teacherScope || pdfScope(scope,semester);
-  showLearningPage('library', `<article data-path="${id}" data-pdf-scope="${qbEscape(contentScope)}" class="worksheet${auditedMath?' math4-worksheet':''}"${semester===2?' data-semester="2"':''} aria-label="${paperTitle} • ${subjectTitle(id)}">
+  showLearningPage('library', `<article data-path="${id}" data-document="${practice?'practice':'test'}" data-pdf-scope="${qbEscape(contentScope)}" class="worksheet${auditedMath?' math4-worksheet':''}"${semester===2?' data-semester="2"':''} aria-label="${paperTitle} • ${subjectTitle(id)}">
     <div class="qdoc-grid qb-no-print worksheet-actions">
-      ${QabasDocument.pair('طباعة الاختبار','تنزيل PDF',"openWorksheetDocument('MODE')")}
+      ${QabasDocument.pair(practice?'طباعة ورقة العمل':'طباعة الاختبار','تنزيل PDF',"openWorksheetDocument('MODE')")}
       ${scope?.skills || custom?'':QabasDocument.card('renew','اختبار جديد',scope?'onclick="route()"':
         `onclick="renderWorksheet('${id}',${semester});document.querySelector('.worksheet-title').focus()"`)}
       ${scope?.skills?QabasDocument.card('edit','تعديل الاختيار',`href="#${QabasDiagnostics.route(id,scope.skills,'setup',{...scope,mode:'worksheet'})}"`)
@@ -13157,11 +13199,12 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
           semester===2?'grade4-science-bank-s2':'library'}"`)}
     </div>
     ${canShowKey?documentReportCards("openWorksheetDocument('MODE',true)",'طباعة نموذج الإجابة','تنزيل نموذج الإجابة PDF'):''}
-    <section class="worksheet-page qprint-paper">
+    <section class="worksheet-page qprint-paper" data-grade="${grade}">
       <div class="worksheet-title" tabindex="-1">${studentHeader}</div>
       <div class="worksheet-meta"><span><b>الاسم</b> <span data-pdf-paper-student>................................................</span></span>
         <span data-pdf-paper-section hidden><b>الصف والشعبة</b> <span></span></span><span><b>التاريخ</b> ........................</span></div>
-      <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i)).join('')}</ol>
+      ${worksheetNotes(id,scope,qs)}
+      <ol class="worksheet-questions">${qs.map((q,i)=>printWorksheetQuestion(q,i,false,{section:sections[i]})).join('')}</ol>
       ${QabasFooter.printFallback()}
     </section>${key}</article>`,paperTitle);
 }
@@ -15929,9 +15972,10 @@ function diagQuestion(row) {
       <small>${QabasPrint.status(row.status)}</small></h3>
     <div class="qd-qbody"><p class="qd-prompt">${assessmentInteractivePrompt(row.question)}</p>${assessmentInstructionMarkup(row.question,'report')}
       <p class="qd-tags">${[row.domain,row.cognitive].filter(Boolean).map(diagText).join(' | ')} ${assessmentOriginBadge(row.question)}</p>${diagMedia(row.question)}
+      ${!row.parts && (row.question.options || row.question.selection)?qabasPaperChoices(row.question):''}
       ${diagnosticLines(row).filter(([,value])=>value).map(([label,value,partStatus,detail])=>{
         const style=label==='إجابة الطالب'?(partStatus || row.status):['الإجابة الصحيحة','الإجابة النموذجية','التفسير النموذجي'].includes(label)?'correct':'';
-        return `<p${style?` class="qprint-state-line ${style}"`:''}><b>${label}:</b> ${comparisonDiagnosticValue(detail,partStatus) || qabasReportedChoice(row.question,row.selected,label) || diagText(value)}</p>`;
+        return `<p${style?` class="qprint-state-line ${style}"`:label==='التغذية الراجعة'?' class="qprint-feedback"':''}><b>${label}:</b> ${comparisonDiagnosticValue(detail,partStatus) || qabasReportedChoice(row.question,row.selected,label) || diagText(value)}</p>`;
       }).join('')}</div></section>`;
 }
 function diagHistoryView(history,limits) {
@@ -15941,9 +15985,9 @@ function diagHistoryView(history,limits) {
   const points=history.entries.map((a,i)=>[xs[i],scale(a.percent)]);
   const graph=`<svg class="qd-history-chart" role="img" aria-label="نتائج المحاولات المعروضة في الجدول" viewBox="0 0 310 122">
     <path d="M 24 98 H 284 M 24 12 V 98" stroke="#8fa9a3" fill="none"/>
-    <path d="M 24 ${scale(limits.master)} H 284" stroke="#87662e" stroke-dasharray="4 3" fill="none"/>
-    <polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#17665d" stroke-width="2"/>
-    ${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#17665d"/>`).join('')}</svg>`;
+    <path d="M 24 ${scale(limits.master)} H 284" stroke="${QabasPrint.palette.gold}" stroke-dasharray="4 3" fill="none"/>
+    <polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${QabasPrint.palette.ink}" stroke-width="2"/>
+    ${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${QabasPrint.palette.gold}" stroke="${QabasPrint.palette.ink}" stroke-width=".7"/>`).join('')}</svg>`;
   const change=history.change;
   return `${graph}<p>عدد المحاولات المعروضة ${arNum(history.entries.length)} | أفضل نتيجة ${diagPercent(history.best)}
     | الفرق عن آخر محاولة ${change>0?'+':change<0?'−':''}${diagNumber(Math.abs(change))} نقطة مئوية.</p>
@@ -16431,10 +16475,29 @@ function prepareResultPrint(anonymous = false) {
   return true;
 }
 
+async function readyResultSheet(report) {
+  await QabasPrint.ready();
+  let sheet=diagCreateSheet(report);
+  if (sheet.querySelector('img')) {
+    await QabasPrint.ready(sheet);
+    sheet.remove();
+    sheet=diagCreateSheet(report);
+  }
+  return sheet;
+}
+
 function openResultDocument(mode,anonymous=false) {
   const state=challengeState;
   if (!getResultReport(anonymous)) return;
-  QabasDocument.open(mode,{identity:!anonymous,school:anonymous?undefined:diagnosticSchool,
+  const preview=async (student,school)=>{
+    if(state!==challengeState) throw new Error('Result no longer available');
+    const current=getResultReport(anonymous,student,school);
+    const sheet=await readyResultSheet(current.report);
+    try {
+      return await QabasReportPdf.documentPdf(sheet,{title:current.report.title,subject:current.report.subject});
+    } finally { sheet.remove(); }
+  };
+  QabasDocument.open(mode,{identity:!anonymous,school:anonymous?undefined:diagnosticSchool,preview,
     async action(student,school) {
       if (state!==challengeState) return;
       const current=getResultReport(anonymous,student,school);
@@ -16443,18 +16506,10 @@ function openResultDocument(mode,anonymous=false) {
       const filename=QabasDocument.options(current.filename,anonymous?undefined:student);
       clearResultPrint();
       try {
-        await QabasPrint.ready();
-        let sheet=diagCreateSheet(current.report);
-        if (sheet.querySelector('img')) {
-          await QabasPrint.ready(sheet);
-          sheet.remove();
-          sheet=diagCreateSheet(current.report);
-        }
         if (mode==='download') {
-          const pdf=await QabasReportPdf.documentPdf(sheet,{title:current.report.title,subject:current.report.subject});
-          QabasPdfName.download(pdf,filename);
-          clearResultPrint();
+          QabasPdfName.download(await preview(student,school),filename);
         } else {
+          await readyResultSheet(current.report);
           document.body.classList.add('print-result-report');
           QabasPdfName.print(filename,window,clearResultPrint);
         }

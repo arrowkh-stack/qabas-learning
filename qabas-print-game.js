@@ -201,12 +201,9 @@
       y+=8;
     });
     paragraph('تقرير تدريبي محلي. نتائج اللعبة مستقلة عن نتائج دراسة TIMSS الرسمية.',{size:20,color:palette.muted});
-    pages.forEach((canvas,index)=>{
-      context=canvas.getContext('2d');
-      rect(margin,height-margin-12,right-margin,2,palette.gold);
-      QabasFooter.draw(context,{right,top:height-margin,ink:palette.muted,gold:palette.gold});
-      text('صفحة '+(index+1)+' من '+pages.length,margin,height-margin,{size:18,color:palette.muted,align:'left'});
-    });
+    pages.forEach((canvas,index)=>QabasFooter.drawPage(canvas.getContext('2d'),{
+      width,height,margin,index,count:pages.length,ink:palette.ink,gold:palette.gold
+    }));
     return QabasPrint.encodePdf(pages,width,height);
   }
 
