@@ -1,0 +1,14 @@
+html[data-qabas-science-game="true"] .qabas-science-hints {
+  margin-block:.55rem; padding:.4rem .65rem; text-align:start;
+  border-inline-start:2px solid var(--gold,#c99c48);
+}
+.qabas-science-hints [role="status"]:empty { display:none; }
+.qabas-science-hints [role="status"] { margin:.4rem 0 0; line-height:1.5; }
+.qabas-science-guide {
+  max-width:min(34rem,calc(100% - 1.5rem)); max-height:calc(100dvh - 2rem);
+  padding:1.35rem; border:1px solid var(--gold,#c99c48); border-radius:1rem;
+  background:var(--panel,#fffdf5); color:var(--ink,#153d50);
+  font:inherit;
+}
+.qabas-science-guide::backdrop { background:#061d2cb5; }
+#result .sharebox [hidden] { display:none!important; }

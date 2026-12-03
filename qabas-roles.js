@@ -30,7 +30,7 @@
   const changeHandlers=new Set();
   const namespace='qabas-role-data:';
   const realm=()=>role==='teacher'?'teacher':role==='parent'&&!familyAccess?'parent':'learner';
-  const localKeys=/^(?:qabas-learning-(?:attempts-v1$|last-form-v1-)|qabas-pdf-student-v1$|qabas-next-v1-(?:evidence$|reviews$|lab-log$|lesson-resume$|last-subject$|science8-last-forms$|draft-|math8-form-)|pearls-v1:|bahrain-drive-v1:|qabas-(?:privacy-reset-v1$|transfer-))/;
+  const localKeys=/^(?:qabas-learning-(?:attempts-v1$|last-form-v1-)|qabas-pdf-student-v1$|qabas-next-v1-(?:evidence$|reviews$|lab-log$|lesson-resume$|last-subject$|science8-last-forms$|draft-|math8-form-)|qabas-science-timss[48]science-[12]-(?:drive|treasures):|pearls-v1:|bahrain-drive-v1:|qabas-(?:privacy-reset-v1$|transfer-))/;
   function scopedStorage(area) {
     const physical=key=>area()!=='learner'&&localKeys.test(key)?namespace+area()+':'+key:key;
     function visibleKeys() {
@@ -99,6 +99,12 @@
       Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
       family==='qb-lessons'?'companion':'training',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
     if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'lab','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
+  }
+  for(const path of ['timss4science','timss8science']) for(const term of [1,2]) {
+    const subject=path==='timss4science'?'علوم الرابع':'علوم الثامن';
+    const semester=term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني';
+    rows.push(['science-games-'+path+'-s'+term,'الألعاب | '+subject+' | '+semester,'science','explore','tps','simple',
+      'سباق المعرفة ومغامرة كنوز العلوم.']);
   }
   function item([route,title,icon,group,visible,level,description,order,keywords='']) {
     return Object.freeze({route,title,icon,group,visible,level,description,order,keywords,enabled:true});

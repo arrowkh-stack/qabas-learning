@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-icons.js?v=family-progress"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-icons.js?v=science-games"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -1647,7 +1647,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-diagnostics.js?v=platform-art"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=print-mark"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=family-progress"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
+<script src="./qabas-roles.js?v=science-games"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
@@ -1666,14 +1666,15 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
-<script src="./qabas-privacy-data.js?v=family-progress"></script>
-<script src="./qabas-progress-data.js?v=family-progress"></script>
-<script src="./qabas-family.js?v=family-progress"></script>
+<script src="./qabas-privacy-data.js?v=science-games"></script>
+<script src="./qabas-science-games.js?v=science-games"></script>
+<script src="./qabas-progress-data.js?v=science-games"></script>
+<script src="./qabas-family.js?v=science-games"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-progress">
 <script src="./qabas-privacy.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
-<script src="./qabas-report.js?v=educational-output"></script>
-<script src="./qabas-report-pdf.js?v=family-progress"></script>
+<script src="./qabas-report.js?v=science-games"></script>
+<script src="./qabas-report-pdf.js?v=science-games"></script>
 </head>
 <body class="entry-mode">
 <qabas-floating-navigation></qabas-floating-navigation>
@@ -11343,10 +11344,24 @@ function renderQbSimulation(path) {
     ${learningBox(activityTitle('simulation','full'),'<p>٢٠ سؤالًا، ٣٠ دقيقة. يمكنك تخطّي السؤال.</p>'+
       assessmentLink('simulation','qb-full-'+path,'ابدأ الاختبار'))}</div>`);
 }
+function renderScienceGames(path,term) {
+  const scope=QabasScienceGames.context(path,term);
+  const parent=QabasRoles.role==='parent';
+  const cards=parent?gameCard('#progress~family-'+path,'family-progress','رحلة تقدّم ابني','اطّلع على نتائج اللعب والتوصيات.') :
+    Object.entries(QabasScienceGames.flavors).map(([kind,game])=>
+      gameCard(QabasScienceGames.url(kind,path,term),game.icon,game.name,game.description)).join('');
+  showLearningPage('games','<div class="learning-grid">'+cards+'</div>'+
+    actionButton('qb-games-'+path,'اختر فصلًا دراسيًا آخر'), 'ألعاب '+scope);
+}
+function scienceGameOptions(path) {
+  return [1,2].map(term=>gameCard('#'+QabasScienceGames.route(path,term),'science',
+    term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني','سباق المعرفة ومغامرة كنوز العلوم في هذا الفصل.')).join('');
+}
 function renderQbGames(path) {
   qbPage(path,'عالم ألعاب قَبَس',`<div class="qb-cards">
     ${path==='timss4math'?gameCard('#fourth-math-games','games','مغامرات قَبَس','مغامرة كنوز الأعداد')+
       gameCard('#qb-labs-'+path,'lab','تحدّي مساحة المستطيل','ابنِ مستطيلات لها المحيط نفسه.'):''}
+    ${path.endsWith('science')?scienceGameOptions(path):''}
     ${gameCard('#games-'+path,'games','جولة النجوم','أجب وراجع شرح الإجابة.')}
     ${gameCard('#qb-daily-'+path,'daily','التحدي المدرسي','تحديات يومية وأسبوعية.')}</div>`);
 }
@@ -12466,7 +12481,7 @@ function showLearningPage(id, body, title = sections.find(item => item.id === id
 function subjectChoices(prefix, asLinks = false) {
   return `<div class="training-choices">${Object.entries(routesData).map(([id, data]) => {
     const target = ['worksheet','simulation'].includes(prefix) ? assessmentScopeBankRoute({path:id})
-      : prefix ? `${prefix}-${id}` : id;
+      : prefix==='games'&&id.endsWith('science')?'qb-games-'+id:prefix ? `${prefix}-${id}` : id;
     const isMath = id.endsWith('math');
     const style = `training-choice ${isMath ? 'math' : 'science'}`;
     const label = `<span class="training-choice-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(isMath?'math':'science')}</span>
@@ -16743,6 +16758,57 @@ function exportProgressReports(mode) {
   }
   qbExport(mode,source);
 }
+let scienceRounds=[];
+function scienceProgressMarkup(games) {
+  scienceRounds=Object.entries(games).flatMap(([id,game])=>{
+    const config=QabasScienceGames.identify(id);
+    return config?(game.history||[]).map(round=>({config,round})):[];
+  }).sort((a,b)=>b.round.date-a.round.date);
+  if(!scienceRounds.length) return '';
+  return learningBox('نتائج ألعاب العلوم','<div class="family-progress">'+scienceRounds.map(({config,round},i)=>
+    '<details><summary>'+config.name+' · '+QabasScienceGames.context(config.path,config.term)+' · '+qbDate.format(round.date)+
+    '</summary>'+scienceRoundReport(config,round)+documentReportCards("exportScienceRound('MODE',"+i+")")+'</details>').join('')+'</div>');
+}
+function scienceEnrichment(path,key,term) {
+  return assessmentScopeBankRoute({path,semester:term,cognitive:'الاستدلال',lesson:/^[0-9]+-[0-9]+$/.test(key)?key:''});
+}
+function scienceRoundReport(config,round) {
+  const items=round.items||[];
+  const grouped=new Map();
+  for(const entry of items) {
+    const q=qbQuestion(config.path,entry.id);
+    if(!q||q.semester!==config.term) continue;
+    const key=QabasDiagnostics.skill(q).primary;
+    const current=grouped.get(key)||{label:q.skill,independent:0,assisted:0,total:0};
+    current.total++;
+    if(entry.ok) current[entry.hints?'assisted':'independent']++;
+    grouped.set(key,current);
+  }
+  const independent=items.filter(entry=>entry.ok&&!entry.hints).length;
+  const assisted=items.filter(entry=>entry.ok&&entry.hints).length;
+  return '<p>تاريخ الجولة: '+qbDate.format(round.date)+' · النتيجة: '+arNum(round.score)+' من '+arNum(round.total)+
+    ' · الإجابات الخاطئة: '+arNum(round.total-round.score)+'</p>'+
+    (items.length?'<p>صحيحة مستقلة: '+arNum(independent)+' · صحيحة بمساعدة: '+arNum(assisted)+
+      ' · عدد التلميحات: '+arNum(items.reduce((sum,entry)=>sum+entry.hints,0))+'</p><ul>'+
+      [...grouped.entries()].map(([key,skill])=>{
+        const rate=100*skill.independent/skill.total;
+        const recommendation=skill.independent===skill.total?'تدريب إثرائي':'تدريب إضافي';
+        const target=skill.independent===skill.total?scienceEnrichment(config.path,key,config.term):
+          'qb-lessons-'+config.path+(qbLearningPath(config.path,key)?.items.length?'~'+encodeURIComponent(key):'');
+        return '<li><strong>'+qbEscape(skill.label)+'</strong> · '+diagPercent(rate)+' صحيحة مستقلة'+
+          ' <a class="qb-no-print" href="#'+target+'">'+recommendation+'</a></li>';
+      }).join('')+'</ul>':'');
+}
+function exportScienceRound(mode,index) {
+  if(QabasRoles.role!=='student') return;
+  const entry=scienceRounds[index];
+  if(!entry) return;
+  const {config,round}=entry;
+  const source=document.createElement('article');
+  source.innerHTML=scienceRoundReport(config,round);
+  qbExport(mode,source,{title:'تقرير '+config.name,subject:QabasScienceGames.context(config.path,config.term),
+    filename:{...pdfPathParts(config.path),scope:QabasScienceGames.context(config.path,config.term),type:'تقرير '+config.name,dated:true}});
+}
 function renderFamilyProgress(path='') {
   QabasFamily.show(path,{
     show:(body,title)=>showLearningPage('progress',body,title),
@@ -16750,6 +16816,12 @@ function renderFamilyProgress(path='') {
     label:subjectTitle,skills:qbPathSkills,certificate:familyCertificate,
     legacySkill:(key,index)=>assessedSkills[key]?.[index],
     skillLabel:(key,id)=>transferSkills.get(key)?.get(id),
+    enrich:(key,skill)=>scienceEnrichment(key,skill,0),
+    gameScienceSkill(key,id,term) {
+      const item=qbQuestion(key,id);
+      if(!item||item.semester!==term) return null;
+      return {key:QabasDiagnostics.skill(item).primary,label:item.skill};
+    },
     lab:(key,index)=>'مختبر قَبَس · '+qbLabs[key].title+' · '+qbLabTrial(key,index).label,
     attemptTitle:(row,type)=>type==='diagnostic'?'التشخيص التعليمي':
       row.mode==='daily'?'تحدي TIMSS 2027':modes[row.mode].title,
@@ -16804,7 +16876,7 @@ function renderProgress(diagnosticPath='') {
   }).join('');
   let games={};
   try { ({games}=QabasProgress.collect().data); } catch { /* Keep saved attempts visible if game storage is unavailable. */ }
-  const gameStats=Object.entries(games).map(([id,data])=>learningBox(
+  const gameStats=Object.entries(games).filter(([id])=>id==='treasures'||id==='drive').map(([id,data])=>learningBox(
     id==='treasures'?'مغامرة كنوز الأعداد':'سباق المعرفة – طرق البحرين',
     '<p>المراحل المكتملة: '+arNum(Object.values(data.stages).filter(stage=>stage.done).length)+' من ٦.</p>'));
   showLearningPage('progress', `${documentReportCards("exportProgressReports('MODE')",'طباعة جميع التقارير','تنزيل جميع التقارير PDF')}
@@ -16812,7 +16884,7 @@ function renderProgress(diagnosticPath='') {
     ${learningBox('نتائجي على هذا المتصفح', `<p>${policy}</p>${attempts?.length ? '' : empty}
       <a class="btn secondary qb-no-print" href="#privacy~data">إدارة البيانات ومسح السجل</a>
       ${actionButton('privacy','خصوصيتك')}${actionButton('training','اختر مسارك')}${actionButton('daily','تحدي اليوم')}`)}
-    ${summaries}${gameStats.join('')}
+    ${summaries}${gameStats.join('')}${scienceProgressMarkup(games)}
     ${diagnosticPath?`<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
       QabasDiagnostics.subjects.map(QabasDiagnostics.progress).join('')}
@@ -16866,11 +16938,12 @@ function route() {
   const reportQuestion=/^report-question-(timss[48](?:math|science))~([\w.-]{1,110})$/.exec(id);
   const privacyMode=/^privacy~(parent|teacher|data)$/.exec(id)?.[1];
   const diagnosticPath=/^progress~diagnostic-(timss[48](?:math|science))$/.exec(id)?.[1];
+  const scienceScope=/^science-games-(timss[48]science)-s([12])$/.exec(id);
   const familyPath=/^progress~family-(timss[48](?:math|science))$/.exec(id)?.[1];
   const transferGuide=id==='progress-transfer~guide';
   const home = document.getElementById('homeView');
   const detail = document.getElementById('detailView');
-  const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || familyPath || transferGuide || ['story','timss','timss4','timss8'].includes(id)
+  const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || familyPath || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
   document.body.classList.toggle('qprivacy-route',id==='privacy'||Boolean(privacyMode));
@@ -16897,6 +16970,7 @@ function route() {
   updateInteriorNavigation(privacyMode?'privacy':id, activity);
   if (privacyMode) renderPrivacy(privacyMode==='data'?QabasRoles.role:privacyMode);
   else if (familyPath) renderFamilyProgress(familyPath);
+  else if (scienceScope) renderScienceGames(scienceScope[1],Number(scienceScope[2]));
   else if (diagnosticPath) renderProgress(diagnosticPath);
   else if (transferGuide) renderProgressTransfer(true);
   else if (reportQuestion) {
@@ -17145,6 +17219,7 @@ function showHomeForRole() {
   resetLearnerViews('all');
   QabasProgressView.disconnect();
   visibleProgressAttempts=[];
+  scienceRounds=[];
   reportPaperQuestions=[];
   math4BrowseQuestion=math4BrowseChoice=null;
   qbClassId=qbDraggedStudent='';

@@ -250,7 +250,7 @@
       y=first?margin+83:margin;
       const titleSize=first?39:25;
       const titleInset=first?0:68;
-      for(const part of lines(pageTitle,titleSize,body-titleInset,true)){
+      for(const part of lines(pageTitle,titleSize,body-titleInset,true,true)){
         text(part,right-titleInset,y,{size:titleSize,bold:true,heading:true});y+=first?53:34;
       }
       if(!first) y=Math.max(y,margin+43);
@@ -261,8 +261,8 @@
       rect(margin,y,body,2,palette.gold);y+=19;
     }
     function ensure(space) {if(y+space>bottom) page();}
-    function lines(value,size,max,bold=false) {
-      font(size,bold);
+    function lines(value,size,max,bold=false,heading=false) {
+      font(size,bold,heading);
       const rows=[];
       for (const paragraph of QabasStudyName.nonbreaking(value).split('\n')) {
         let line='';

@@ -328,15 +328,15 @@
   document.addEventListener('DOMContentLoaded',mountPageTrigger,{once:true});
   function configureGame({id,title,snapshot}) {
     adapter=()=>{
-      const {question,questions=[],stage,stageFor,reveal,pause,resume,save}=snapshot();
+      const {question,questions=[],stage,stageFor,reveal,pause,resume,save,scope}=snapshot();
       const key=q=>q.j+'-'+q.k;
       const items=[...new Map([...(question?[question]:[]),...questions].map(q=>[key(q),q])).values()];
       const targets=items.map((q,index)=>({label:'السؤال '+qabasNumberText(index+1)+' | '+
         QabasStudyName.clip(QabasQuestionInstructions.cleanPrompt(q.t),85)}));
       function resolve(index) {
         const q=items[index];
-        const fields={activityId:id,grade:'الرابع الابتدائي',subject:'الرياضيات',stage:q?stageFor?.(q)||stage:stage,
-          questionId:q?id+'-'+q.j+'-'+q.k:'',skill:q?.skill};
+        const fields={activityId:scope?.id||id,grade:scope?.path==='timss8science'?'الثامن':'الرابع الابتدائي',subject:scope?'العلوم':'الرياضيات',stage:q?stageFor?.(q)||stage:stage,
+          questionId:q?(scope?q.itemId:id+'-'+q.j+'-'+q.k):'',skill:q?.competency||q?.skill};
         let markup='';
         if(q) {
           const instruction=QabasQuestionInstructions.gameInstruction(q);

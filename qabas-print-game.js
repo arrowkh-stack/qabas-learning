@@ -92,7 +92,7 @@
       text('قَبَس للتعلّم',brandTextRight,margin,{size:first?27:23,bold:true,heading:true});
       if (first) text(institution,brandTextRight,margin+35,{size:19,color:palette.muted});
       text('تقرير أداء لعبة تعليمية',right,margin+(first?69:59),{size:first?40:24,bold:true,heading:true});
-      text(report.game+' | الرياضيات – الصف الرابع | '+QabasStudyName.name,right,margin+(first?128:95),{size:first?25:20,color:palette.muted});
+      text(report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name,right,margin+(first?128:95),{size:first?25:20,color:palette.muted});
       y=margin+(first?154:117);
       rect(margin,y,right-margin,2,palette.gold);y+=19;
     }
@@ -189,11 +189,17 @@
       const feedback='التغذية الراجعة: '+record.feedback;
       const lineCount=wrap(question,25,true).length+wrap(student,24,false,right-margin-24).length+
         (record.status==='correct'?0:wrap(answer,24,false,right-margin-24).length)+wrap(feedback,23).length;
-      ensure(Math.min(260,42+lineCount*34));
+      if(report.subjectContext) {
+        const visual=visuals[index];
+        const visualHeight=visual?.height||(visual?.rows?.length||0)*44;
+        const sectionHeight=110+lineCount*37+visualHeight;
+        ensure(sectionHeight<bottom-margin-160?sectionHeight:Math.min(260,sectionHeight));
+      } else ensure(Math.min(260,42+lineCount*34));
       const top=y, pageIndex=pages.length;
       text(state.symbol+' '+state.label+' | '+record.skill,right-13,y+3,{size:21,color:state.color,bold:true});
       y+=36;
       paragraph(question,{bold:true});
+      if (record.hints!==undefined) paragraph(record.hints?'بمساعدة · التلميحات المستخدمة: '+digits(record.hints):'إجابة مستقلة',{size:21,color:palette.muted});
       if (record.instruction) paragraph(record.instruction,{size:22,color:palette.muted});
       drawQuestionVisual(visuals[index]);
       paragraph(student,{size:24,color:state.color,background:state.background});
@@ -222,7 +228,7 @@
       <h2 class="qprint-section">التوصية التعليمية</h2><p>${escape(report.recommendation)}</p><p><b>الإتقان النهائي</b> ${digits(report.mastery)}</p>
       <h2 class="qprint-section">سجل جميع الاستجابات</h2>${report.records.length?report.records.map((row,index)=>`
       <article class="qprint-game-record ${row.status}"><h3>${QabasQuestionView.number(index+1)} | ${escape(row.skill)} ${status(row.status)}</h3>
-        <p><b>${escape(QabasQuestionView.prompt(row.prompt))}</b></p>${row.instruction?`<p class="qabas-question-instruction">${escape(row.instruction)}</p>`:''}${row.visual?`<div class="qprint-game-visual">${QabasQuestionVisuals.game(row.visual)}</div>`:''}
+        <p><b>${escape(QabasQuestionView.prompt(row.prompt))}</b></p>${row.hints!==undefined?'<p>'+(row.hints?'بمساعدة · التلميحات المستخدمة: '+digits(row.hints):'إجابة مستقلة')+'</p>':''}${row.instruction?`<p class="qabas-question-instruction">${escape(row.instruction)}</p>`:''}${row.visual?`<div class="qprint-game-visual">${QabasQuestionVisuals.game(row.visual)}</div>`:''}
         <p class="qprint-state-line ${row.status}"><b>إجابة الطالب</b> ${escape(row.student || states[row.status].label)}</p>
         ${row.status==='correct'?'':`<p class="qprint-state-line correct"><b>الإجابة الصحيحة</b> ${escape(row.answer)}</p>`}
         <p><b>التغذية الراجعة</b> ${escape(row.feedback)}</p></article>`).join(''):'<p>لا توجد استجابات مسجلة.</p>'}

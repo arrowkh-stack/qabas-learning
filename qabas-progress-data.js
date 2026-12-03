@@ -8,7 +8,7 @@
   const paths=['timss4math','timss4science','timss8math','timss8science'];
   const keys={attempts:'qabas-learning-attempts-v1',evidence:prefix+'evidence',reviews:prefix+'reviews',
     labs:prefix+'lab-log', labHistory:prefix+'lab-history', resume:prefix+'lesson-resume',subject:prefix+'last-subject'};
-  const gameTypes={treasures:['pearls-v1:',':run-v14-audit1'],drive:['bahrain-drive-v1:',':drive-audit1']};
+  const gameTypes={treasures:['pearls-v1:',':run-v14-audit1'],drive:['bahrain-drive-v1:',':drive-audit1'],...globalThis.QabasScienceGames?.keys};
   const draftPattern=/^qabas-next-v1-draft-(timss[48](?:math|science))-(simulation|games)-([012])-(short|full|diagnostic|filtered|skills(?:-games)?)$/;
   const kinds=['short','full','diagnostic','filtered','skills','skills-practice','skills-games'];
   const sources=['practice','daily','games',...kinds,'simulation','review','lesson','independent','reasoning','example','guided','prerequisite'];
@@ -155,7 +155,15 @@
       /^[0-5]$/.test(i)&&record(value)&&integer(value.best,0,100)&&typeof value.done==='boolean'?
       [[i,{best:value.best,done:value.done}]]:[]));
   }
-  const questionRef=q=>q&&integer(q.j,0,5)&&integer(q.k,0,140)?{j:q.j,k:q.k}:null;
+  const questionRef=q=>{
+    if(!q||!integer(q.j,0,5)||!integer(q.k,0,140)) return null;
+    const ref={j:q.j,k:q.k};
+    if(integer(q.hintsUsed,1,3)) ref.hintsUsed=q.hintsUsed;
+    const order=Array.isArray(q.choiceOrder)&&q.choiceOrder.every(value=>typeof value==='string')&&Array.isArray(q.opts)?
+      q.choiceOrder.map(value=>[q.a,...q.opts].indexOf(value)):q.order;
+    if(list(order,4)&&order.length===4&&new Set(order).size===4&&order.every(value=>integer(value,0,3))) ref.order=order;
+    return ref;
+  };
   function gameRun(row,legacy=false) {
     if (!record(row)||!list(row.queue,800)||!row.queue.length||!integer(row.i,0,row.queue.length-1)
       ||!integer(row.energy,1,3)||!stamp(row.started)||!list(row.selection,6)
@@ -163,13 +171,23 @@
     const queue=row.queue.map(questionRef);
     if (queue.includes(null)||queue.some(q=>!row.selection.includes(q.j))) return null;
     const logs=items=>values(items,item=>questionRef(item?.q)&&typeof item.ok==='boolean',1600).map(item=>({
-      q:questionRef(item.q),ok:item.ok,choice:legacy?(Array.isArray(item.q.opts)?item.q.opts.indexOf(item.value):-1):integer(item.choice,-1,40)?item.choice:-1,
+      q:questionRef(item.q),ok:item.ok,
+      ...(integer(item.hints,1,3)?{hints:item.hints}:{}),
+      ...(legacy&&Array.isArray(item.q.opts)&&item.value===item.q.a||item.correctChoice===true?{correctChoice:true}:{}),
+      choice:legacy?(Array.isArray(item.q.opts)?item.q.opts.indexOf(item.value):-1):integer(item.choice,-1,40)?item.choice:-1,
       ...((typeof item.value==='string'||typeof item.value==='number')&&/^[0-9٠-٩۰-۹\s+−.٫/%()-]{1,60}$/.test(String(item.value))?{value:String(item.value)}:{})}));
     const log=logs(row.log);
     if (log.length!==row.i) return null;
     const safe={selection:row.selection,queue,log,i:row.i,energy:row.energy,started:row.started,
       hits:0,totalCrystals:0,batchCollected:0,
       attempts:logs(row.attempts),mode:'learn'};
+    if(row.remedial===true) {
+      const baseQueue=values(row.baseQueue,ref=>questionRef(ref),800).map(questionRef);
+      if (!baseQueue.length||!queue.every(q=>baseQueue.some(base=>base.j===q.j&&base.k===q.k))) return null;
+      safe.remedial=true;
+      safe.baseQueue=baseQueue;
+      safe.first=logs(row.first);
+    }
     pickNumbers(row,safe,['hits','totalCrystals','check','batchCollected','position','distance','stageIndex','finish']);
     if (numeric(row.lane,-2,2)) safe.lane=row.lane;
     if (list(row.savedGemIds,2000)) safe.savedGemIds=row.savedGemIds.filter(x=>typeof x==='string'&&/^\d{1,4}:\d{1,2}$/.test(x));
@@ -183,7 +201,10 @@
       !integer(row.total,1,800)||!integer(row.score,0,row.total)) return null;
     const skills=values(row.skills,item=>integer(item?.stage,0,5)&&integer(item.total,1,row.total)&&
       integer(item.score,0,item.total),6).map(({stage,score,total})=>({stage,score,total}));
-    return {started:row.started,date:row.date,score:row.score,total:row.total,skills};
+    const items=values(row.items,item=>idValue(item?.id)&&integer(item.stage,0,5)&&typeof item.ok==='boolean'&&
+      integer(item.hints,0,3),800).map(({id,stage,ok,hints})=>({id,stage,ok,hints}));
+    return {started:row.started,date:row.date,score:row.score,total:row.total,skills,
+      ...(items.length===row.total&&new Set(items.map(item=>item.id)).size===items.length?{items}:{})};
   };
   function gameHistory(input) {
     const rows=values(input,record,3000).map(gameActivity).filter(Boolean);
@@ -510,16 +531,27 @@
             after:JSON.stringify(mergeGame(gamePayload(id,parse(claimed,null)),portable))});
           let skipped=false;
           if (portable.run && result.run===portable.run) {
-            const get=ref=>questions(ref.j,ref.k);
+            const get=ref=>{
+              const q=questions(ref.j,ref.k);
+              if(!q) return null;
+              if(ref.hintsUsed) q.hintsUsed=ref.hintsUsed;
+              if(ref.order&&q.opts?.length===3) q.choiceOrder=ref.order.map(index=>[q.a,...q.opts][index]);
+              return q;
+            };
             const queue=result.run.queue.map(get);
-            if (queue.some(x=>!x)||(id==='drive'&&!Array.isArray(result.run.objects))) skipped=true;
+            if (queue.some(x=>!x)||((id==='drive'||id.endsWith('-drive'))&&!Array.isArray(result.run.objects))) skipped=true;
             else {
               const logs=items=>items.flatMap(row=>{
                 const q=get(row.q);
-                return q?[{q,ok:row.ok,value:row.choice>=0?q.opts?.[row.choice]??'':row.value??''}]:[];
+                return q?[{q,ok:row.ok,...(row.hints?{hints:row.hints}:{}),
+                  value:row.correctChoice?q.a:row.choice>=0?q.opts?.[row.choice]??'':row.value??''}]:[];
               });
               const ready={...result.run,queue,log:logs(result.run.log),attempts:logs(result.run.attempts)};
-              if (ready.log.length===ready.i) changes.push({key:runKey,before:localRun,after:JSON.stringify(ready)});
+              if (result.run.remedial) {
+                ready.baseQueue=result.run.baseQueue.map(get);
+                ready.first=logs(result.run.first);
+              }
+              if (ready.log.length===ready.i&&!ready.baseQueue?.includes(null)) changes.push({key:runKey,before:localRun,after:JSON.stringify(ready)});
               else skipped=true;
             }
           }

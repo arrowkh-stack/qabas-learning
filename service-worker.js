@@ -1,16 +1,16 @@
-const version='2026-12-03-family-progress-adaptive-roles';
+const version='2026-12-03-science-games-adaptive-roles';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
-const paths=['./','./qabas-icons.js?v=family-progress','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=educational-output','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
-  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js?v=platform-art','./qabas-diagnostics.css','./qabas-print.css?v=print-mark','./qabas-footer.css','./qabas-footer.js?v=educational-output','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=family-progress','./qabas-role-ui.js?v=family-progress','./qabas-roles.css?v=learning-companion','./qabas-cards.css','./qabas-pdf-name.js?v=role-home','./qabas-document.js?v=educational-output','./qabas-document.css?v=educational-output','./qabas-print-game.js?v=print-mark','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-print-mark.svg','./games/number-treasures.html',
+const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=educational-output','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
+  './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js?v=platform-art','./qabas-diagnostics.css','./qabas-print.css?v=print-mark','./qabas-footer.css','./qabas-footer.js?v=educational-output','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=science-games','./qabas-role-ui.js?v=family-progress','./qabas-roles.css?v=learning-companion','./qabas-cards.css','./qabas-pdf-name.js?v=role-home','./qabas-document.js?v=educational-output','./qabas-document.css?v=educational-output','./qabas-print-game.js?v=science-games','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-print-mark.svg','./games/number-treasures.html',
   './icons/pwa/favicon-16.png','./icons/pwa/favicon-32.png','./icons/pwa/qabas-app-180.png','./icons/pwa/qabas-app-192.png','./icons/pwa/qabas-app-512.png','./icons/pwa/qabas-app-maskable-512.png',
   './icons/role-teacher.svg','./icons/role-parent.svg','./icons/role-student.svg','./icons/learning-companion.svg',
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
   './games/bahrain-knowledge-drive.html','./qabas-install.js?v=app-icon','./qabas-install.css',
-  './qabas-progress-data.js?v=family-progress','./qabas-progress-view.js?v=family-progress','./qabas-progress.css','./qabas-family.js?v=family-progress','./qabas-family.css?v=family-progress',
-  './qabas-report.js?v=educational-output','./qabas-report-pdf.js?v=family-progress','./qabas-report.css?v=page-trigger','./qabas-print.js?v=print-mark',
-  './qabas-privacy-data.js?v=family-progress','./qabas-privacy.js?v=family-progress','./qabas-privacy.css?v=footer',
+  './qabas-progress-data.js?v=science-games','./qabas-progress-view.js?v=family-progress','./qabas-progress.css','./qabas-family.js?v=science-games','./qabas-science-games.js?v=science-games','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=family-progress',
+  './qabas-report.js?v=science-games','./qabas-report-pdf.js?v=science-games','./qabas-report.css?v=page-trigger','./qabas-print.js?v=print-mark',
+  './qabas-privacy-data.js?v=science-games','./qabas-privacy.js?v=family-progress','./qabas-privacy.css?v=footer',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
@@ -32,12 +32,15 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const stored = entry => caches.match(entry,{cacheName});
     if (request.mode!=='navigate') return (await stored(url.href)) || fetch(request);
+    const localGame=url.searchParams.has('science')&&/(?:^|\/)games\/(?:number-treasures|bahrain-knowledge-drive)\.html$/.test(url.pathname)
+      ?new URL(url.pathname,url):null;
+    const localPage=async()=>await stored(request)||(localGame?await stored(localGame):null);
     try {
       const response=await fetch(request);
-      if (!response.ok) return (await stored(request)) || response;
+      if (!response.ok) return (await localPage()) || response;
       return response;
     } catch {
-      return (await stored(request)) || (await stored(new URL('./offline.html',self.registration.scope)));
+      return (await localPage()) || (await stored(new URL('./offline.html',self.registration.scope)));
     }
   })());
 });

@@ -24,7 +24,7 @@
     [/^(?:simulation|qb-sim|qb-full)-/, 'simulation'], [/^(?:worksheet|qb-skills-paper)-/, 'paper'],
     [/^qb-desk-/, 'desk'], [/^qb-map-/, 'map'], [/^qb-mistakes-/, 'review'],
     [/^qb-lessons-/, 'companion'], [/^qb-skills-practice-/, 'remedial'], [/^(?:qb-)?daily-/, 'daily'],
-    [/^(?:qb-)?games-|^qb-skills-games-/, 'games'], [/^qb-labs-/, 'lab'], [/^qb-parent-/, 'family-progress'],
+    [/^(?:qb-)?games-|^qb-skills-games-/, 'games'], [/^science-games-/, 'science'], [/^qb-labs-/, 'lab'], [/^qb-parent-/, 'family-progress'],
     [/^timss[48]math/, 'math'], [/^timss[48]science/, 'science']
   ];
   // Lesson artwork changes only pictographs; equations, numbers and diagram symbols remain text.

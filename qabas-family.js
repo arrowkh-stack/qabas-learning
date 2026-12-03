@@ -76,14 +76,20 @@
       }
     }
     const gameSummary=[];
-    if(path==='timss4math') for(const [key,game] of Object.entries(data.games)) {
+    for(const [key,game] of Object.entries(data.games)) {
+      const scope=globalThis.QabasScienceGames?.identify(key);
+      if(scope ? scope.path!==path : path!=='timss4math'||!games[key]) continue;
+      const subject=scope?globalThis.QabasScienceGames.context(scope.path,scope.term):'';
+      const title=scope?scope.name+' · '+subject:games[key];
       const stages=Object.values(game.stages);
-      if(stages.length||game.history?.length) gameSummary.push({key,title:games[key],
+      if(stages.length||game.history?.length) gameSummary.push({key,title,
         stages:stages.filter(stage=>stage.done).length,best:stages.length?Math.max(...stages.map(stage=>stage.best)):null});
       for(const row of game.history||[]) {
-        const skills=row.skills.map(skill=>({...skill,key:'game:'+key+':'+skill.stage,
-          label:gameTopics[key][skill.stage]}));
-        activities.push({...row,id:'game:'+key+':'+row.started,type:'game',kind:key,title:games[key],skills});
+        const skills=scope? (row.items||[]).flatMap(item=>{
+          const skill=adapter.gameScienceSkill?.(path,item.id,scope.term);
+          return skill?[{...skill,identity:item.id,score:Number(item.ok),total:1,date:row.date,hint:item.hints>0}]:[];
+        }):row.skills.map(skill=>({...skill,key:'game:'+key+':'+skill.stage,label:gameTopics[key][skill.stage]}));
+        activities.push({...row,id:'game:'+key+':'+row.started,type:'game',kind:key,title,shortTitle:scope?.name,skills});
       }
     }
     const ordered=activities.sort((a,b)=>(b.date??-1)-(a.date??-1));
@@ -116,7 +122,8 @@
       (grade===4?'الصف الرابع':'الصف الثامن')+'</h3><div class="family-cards">'+paths.filter(key=>key.startsWith('timss'+grade)).map(key=>{
         const found=data.attempts.some(row=>row.id===key)||data.evidence.some(row=>row.path===key&&independent.has(row.origin))||
           data.labs[key]?.length||data.labHistory?.some(row=>row.path===key)||
-          key==='timss4math'&&Object.values(data.games).some(game=>Object.keys(game.stages).length||game.history?.length);
+          Object.entries(data.games).some(([id,game])=>(globalThis.QabasScienceGames?.identify(id)?.path||
+            (games[id]?'timss4math':''))===key&&(Object.keys(game.stages).length||game.history?.length));
         const route='progress~family-'+key;
         return '<a class="card home-card family-path" href="#'+route+'" '+(key===path?'aria-current="page"':'')+'>'+
           '<span class="icon qabas-icon-tile">'+QabasIcons.html(key.endsWith('math')?'math':'science')+'</span>'+
@@ -198,12 +205,16 @@
   }
   function recommendations(model,path,adapter,exporting=false) {
     const improved=model.assessed.filter(skill=>skill.attempts>=2&&skill.change>=10).sort((a,b)=>b.change-a.change).slice(0,3);
+    const enrichment=path.endsWith('science')&&model.activities.some(row=>row.kind?.startsWith('science-'))?
+      model.assessed.filter(skill=>skill.attempts>=2&&skill.level==='master').slice(0,2):[];
     const support=model.assessed.filter(skill=>skill.attempts>=2&&skill.level!=='master').sort((a,b)=>a.value-b.value).slice(0,3);
     const items=(skills,lead)=>skills.map(skill=>'<li><p>'+lead+' <strong>'+content(skill.label)+'</strong>.</p>'+
       (exporting?'':link(adapter.practice(path,skill.key),'افتح التدريب المقترح'))+'</li>').join('');
+    const next=enrichment.map(skill=>'<li><p>وسّعوا التدرّب على <strong>'+content(skill.label)+'</strong> بسؤال استدلال.</p>'+
+      (exporting?'':link(adapter.enrich(path,skill.key),'استعرض أسئلة الاستدلال'))+'</li>').join('');
     return '<section class="learning-box"><h3>توصيات تربوية للأسرة</h3>'+
-      (improved.length||support.length?'<ul class="family-tips">'+items(improved,'ظهر تحسّن بين المحاولات في')+
-        items(support,'خصّصوا وقتًا قصيرًا لمراجعة')+'</ul>':'<p>تتضح فرص الدعم بعد حفظ نتائج أكثر من محاولة في المهارة نفسها.</p>')+
+      (improved.length||support.length||enrichment.length?'<ul class="family-tips">'+items(improved,'ظهر تحسّن بين المحاولات في')+
+        items(support,'خصّصوا وقتًا قصيرًا لمراجعة')+next+'</ul>':'<p>تتضح فرص الدعم بعد حفظ نتائج أكثر من محاولة في المهارة نفسها.</p>')+
       '<p>جلسات قصيرة ومنتظمة تساعد ابنك في الاستعداد لـ '+QabasStudyName.html('TIMSS 2027')+'.</p>'+
       (exporting?'':link('qb-lessons-'+path,'اختر نشاطًا مع رفيق التعلّم'))+'</section>';
   }
@@ -275,6 +286,9 @@
     }
     const skills=[...grouped.values()];
     return '<section class="family-activity"><h4>'+content(row.title)+'</h4><p>'+dateText(row.date)+' · '+scoreText(row)+'</p>'+
+      (row.items?.length?'<p>صحيحة مستقلة: '+number.format(row.items.filter(item=>item.ok&&!item.hints).length)+
+        ' · صحيحة بمساعدة: '+number.format(row.items.filter(item=>item.ok&&item.hints).length)+
+        ' · التلميحات: '+number.format(row.items.reduce((sum,item)=>sum+item.hints,0))+'</p>':'')+
       (skills.length?'<ul class="family-scores">'+skills.map(skill=>{
         const ratio=pct(skill.score,skill.total);
         const checked=ratio===100?'correct':ratio===0?'wrong':'partial';
@@ -317,7 +331,7 @@
     const rows=single?(chosen?[chosen]:[]):matchRows(model,filters);
     const filtered=Object.values(filters).some(Boolean);
     if(!rows.length&&(single||filtered||!model.gameSummary.length)) return;
-    const reportTitle=single?'تقرير نشاط | '+chosen.title:filtered?'تقرير التقدّم حسب عوامل التصفية':'رحلة تقدّم ابني | تقرير التقدّم الكامل';
+    const reportTitle=single?'تقرير نشاط | '+(chosen.shortTitle||chosen.title):filtered?'تقرير التقدّم حسب عوامل التصفية':'رحلة تقدّم ابني | تقرير التقدّم الكامل';
     const source=document.createElement('article');
     source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':summary(model,true)+mastery(model,true)+recommendations(model,path,adapter,true)):'')+
       rows.map(activity).join('');
