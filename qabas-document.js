@@ -14,7 +14,7 @@
   function card(key,label,attrs) {
     const anchor=attrs.startsWith('href=');
     const tag=anchor?'a':'button';
-    return '<'+tag+(anchor?'':' type="button"')+' class="qdoc-card" '+attrs+'>'+(QabasIcons.html(cardIcons[key])||icon(key))+'<span>'+label+'</span></'+tag+'>';
+    return '<'+tag+(anchor?'':' type="button"')+' class="qdoc-card" '+attrs+'>'+(QabasIcons.tile(cardIcons[key])||icon(key))+'<span>'+label+'</span></'+tag+'>';
   }
   function pair(printLabel,downloadLabel,action) {
     return card('print',printLabel,'onclick="'+action.replace('MODE','print')+'"')+

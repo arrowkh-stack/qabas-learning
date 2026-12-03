@@ -1,11 +1,5 @@
 (() => {
-  const directory = new URL('./icons/', document.currentScript.src);
-  const files = Object.freeze({
-    vision:'map-vision.svg', timss:'map-timss.svg', 'teacher-tools':'map-teacher-tools.svg',
-    'teacher-guide':'map-teacher-guide.svg',
-    teacher:'role-teacher.svg', parent:'role-parent.svg', student:'role-student.svg'
-  });
-  // The transparent WebP atlas uses eight columns and seven rows of equal square tiles.
+  // The transparent WebP atlas uses eight columns and eight rows of equal square tiles.
   const atlasRows = [
     'achievement android-device answers apple-device bank cell companion daily',
     'desk diagnostic download earth enrichment family-progress family flag',
@@ -13,7 +7,8 @@
     'issue lab leaf library map mastery math motion',
     'paper print privacy progress race remedial report review',
     'science settings simulation sound-off sound system training transfer',
-    'treasure water',
+    'treasure water student parent teacher vision timss teacher-guide',
+    'teacher-tools',
   ];
   const atlasTiles = new Map(atlasRows.flatMap((row,y)=>row.split(' ').map((name,x)=>[name,[x,y]])));
   const routes = Object.freeze({
@@ -45,15 +40,15 @@
   });
 
   function html(name) {
-    if (Object.hasOwn(files,name)) {
-      return '<img class="qabas-art" data-qabas-art="'+name+'" aria-hidden="true" src="'+new URL(files[name],directory).href+
-        '" alt="" width="96" height="96">';
-    }
     const tile=atlasTiles.get(name);
     if (!tile) return '';
     const [x,y]=tile;
     return '<span class="qabas-art qabas-raster" data-qabas-art="'+name+'" aria-hidden="true" style="--q-art-x:'+
-      (x*100/7).toFixed(5)+'%;--q-art-y:'+(y*100/6).toFixed(5)+'%"></span>';
+      (x*100/7).toFixed(5)+'%;--q-art-y:'+(y*100/7).toFixed(5)+'%"></span>';
+  }
+  function tile(name) {
+    const artwork=html(name);
+    return artwork ? '<span class="qabas-icon-tile qabas-icon-small" aria-hidden="true">'+artwork+'</span>' : '';
   }
   function forRoute(route,role) {
     if (typeof route!=='string') return '';
@@ -71,6 +66,6 @@
       slot.innerHTML=html(slot.dataset.qabasIcon);
     }
   }
-  globalThis.QabasIcons=Object.freeze({html,forRoute,lesson,mount});
+  globalThis.QabasIcons=Object.freeze({html,tile,forRoute,lesson,mount});
   document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});
 })();

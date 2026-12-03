@@ -18,7 +18,7 @@
   const cardArrow='<span class="arrow" aria-hidden="true">←</span>';
   const mapAction='<span class="role-map-action" aria-hidden="true">استعرض <span>←</span></span>';
   const card=(icon,title,description,attributes,action=cardArrow)=>'<button class="role-card" type="button" '+attributes+
-    '><span aria-hidden="true" class="icon">'+icon+'</span><span class="role-card-title">'+title+'</span>'+
+    '><span aria-hidden="true" class="icon qabas-icon-tile">'+icon+'</span><span class="role-card-title">'+title+'</span>'+
     '<span class="role-card-copy">'+description+'</span>'+action+'</button>';
   function mapCard(tool) {
     const artwork=mapArtwork[tool.route];
@@ -163,7 +163,7 @@
         if(typeof tool.title!=='string') existing.querySelector('h2').textContent=title;
         continue;
       }
-      grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon" aria-hidden="true">'+
+      grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon qabas-icon-tile" aria-hidden="true">'+
         QabasIcons.html(QabasIcons.forRoute(tool.route,R.role)||tool.icon)+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
     }
     for(const route of Object.keys(mapArtwork)){

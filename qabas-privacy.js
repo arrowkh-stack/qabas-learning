@@ -47,7 +47,7 @@
       ?`<button type="button" class="btn secondary" data-privacy-jump>${label}</button>`
       :href?link(href,label):'';
     return `<details class="qprivacy-card"><summary>
-      <span class="qprivacy-icon">${icon(symbol)}</span>
+      <span class="qprivacy-icon qabas-icon-tile">${icon(symbol)}</span>
       <span class="qprivacy-card-title">${title}</span>
       <span class="qprivacy-chevron">${icon('chevron')}</span>
     </summary><div class="qprivacy-card-body"><p>${description}</p>${action}</div></details>`;
@@ -55,7 +55,7 @@
   function markup(role) {
     return `<div class="qprivacy" dir="rtl">
       <div class="qprivacy-overview">
-      <div class="qprivacy-intro"><span class="qprivacy-icon">${icon('shield')}</span><div><h3>تعلّم بثقة، وتدرّب بأمان.</h3>
+      <div class="qprivacy-intro"><span class="qprivacy-icon qabas-icon-tile">${icon('shield')}</span><div><h3>تعلّم بثقة، وتدرّب بأمان.</h3>
         <p>صُمّمت منصة قَبَس لتساعدك على تطوير مهاراتك والتعلّم من أخطائك في بيئة تعليمية آمنة تحترم خصوصيتك.</p></div></div>
       <section class="qprivacy-promise"><h3>بياناتك الشخصية لا تُرسل إلى معلمك</h3>
         <p>لا ترسل منصة قَبَس بياناتك الشخصية أو إجاباتك أو نتائج تدريباتك أو اختباراتك أو سجل أخطائك إلى معلمك أو إدارة المدرسة. تُحفظ بيانات تقدّمك التعليمي على جهازك، وأنت من يقرر مشاركة تقاريره مع الآخرين.</p>
@@ -63,13 +63,13 @@
       <div class="qprivacy-tools"><nav class="qprivacy-actions" aria-label="عرض الخصوصية بحسب الدور">${Object.entries(roles).map(([id,label])=>
         `<a class="btn secondary" href="#privacy${id==='student'?'':'~'+id}"${id===role?' aria-current="page"':''}>${label}</a>`).join('')}</nav></div>
       ${role==='parent'?parentMessage():''}
-      ${role==='teacher'?`<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon">${icon('users')}</span> بيانات الصف والتقويم الصفي</h3>
+      ${role==='teacher'?`<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon qabas-icon-tile">${icon('users')}</span> بيانات الصف والتقويم الصفي</h3>
         <p>تُحفظ الصفوف والأسماء وأعمال التقويم التي تدخلها في أدوات المعلم في هذا المتصفح. يحتفظ التدريب الفردي بسجله الخاص، وتدير أنت قوائم الصف من أداة التقويم المعنية. استخدم جهازًا مدرسيًا موثوقًا واحمِ التقارير التي تصدّرها.</p>
         <div class="qprivacy-actions">${link('#qb-teacher','إدارة بيانات الصف')}</div>
         <p>اختيار الدور يغيّر العرض فقط. تحمي صلاحيات جهازك والوصول إلى متصفحك هذه السجلات.</p></section>`:''}
       <div class="qprivacy-cards">${rules.map(topicCard).join('')}</div>
       ${role!=='parent'?parentMessage():''}
-      <section class="qprivacy-section" aria-labelledby="qprivacy-data" id="privacy-manage"><h3 class="qprivacy-section-title" id="qprivacy-data" tabindex="-1"><span class="qprivacy-icon">${icon('controls')}</span> إدارة بياناتي</h3>
+      <section class="qprivacy-section" aria-labelledby="qprivacy-data" id="privacy-manage"><h3 class="qprivacy-section-title" id="qprivacy-data" tabindex="-1"><span class="qprivacy-icon qabas-icon-tile">${icon('controls')}</span> إدارة بياناتي</h3>
         <div class="qprivacy-actions">${link('#progress','عرض سجل المحاولات')}${link('#progress-transfer','نقل التقدّم التعليمي')}</div>
         <label>اختر المادة لعرض بياناتها <select data-privacy-path><option value="timss4math">الرابع · الرياضيات</option><option value="timss4science">الرابع · العلوم</option>
           <option value="timss8math">الثامن · الرياضيات</option><option value="timss8science">الثامن · العلوم</option></select></label>
@@ -96,7 +96,7 @@
     </div>`;
   }
   function parentMessage() {
-    return `<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon">${icon('users')}</span> رسالتنا لأولياء الأمور</h3>
+    return `<section class="qprivacy-section"><h3 class="qprivacy-section-title"><span class="qprivacy-icon qabas-icon-tile">${icon('users')}</span> رسالتنا لأولياء الأمور</h3>
       <p>نحرص في منصة قَبَس على توفير بيئة تعليمية تحترم خصوصية أبنائكم، وتساعدهم على تطوير مهاراتهم في الرياضيات والعلوم، وتعزيز ثقتهم بأنفسهم واستعدادهم لاختبارات ${QabasStudyName.markup()}.</p>
       <p>لا تُرسل المنصة البيانات الشخصية لأبنائكم أو نتائج تدريباتهم الفردية إلى المعلمين أو إدارة المدرسة، ويمكنكم متابعة تقدّمهم التعليمي من خلال استعراض نتائجهم وتقاريرهم على أجهزتهم.</p>
       <p>هدفنا أن يتعلّم الطالب بثقة، ويستفيد من أخطائه، ويتقدّم وفق قدراته واحتياجاته التعليمية.</p></section>`;

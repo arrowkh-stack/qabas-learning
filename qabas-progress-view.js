@@ -53,11 +53,11 @@
       <div class="qp-intro"><p>احتفظ بإنجازاتك وواصل تعلّمك على جهاز آخر دون الحاجة إلى إنشاء حساب.</p>
       ${btn('guide',icons.help+' كيف أنقل تقدّمي؟',false,'aria-haspopup="dialog"')}</div>
       <div class="qp-cards">
-        <article class="qp-card"><header>${QabasIcons.html('transfer')}<h3>إرسال تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>إرسال تقدّمي</h3></header>
           <p>انقل إنجازاتك من هذا الجهاز إلى جهاز آخر.</p><div data-qp-summary></div>
           <div class="qp-actions">${btn('download','تنزيل نسخة احتياطية',true,'disabled')}
           ${btn('share','مشاركة النسخة',false,'hidden disabled')}</div></article>
-        <article class="qp-card"><header>${QabasIcons.html('transfer')}<h3>استعادة تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>استعادة تقدّمي</h3></header>
           <p>استكمل تعلّمك باستخدام تقدّمك المحفوظ من جهاز آخر.</p>
           <div class="qp-actions">${btn('choose','استعادة نسخة احتياطية',true)}
           ${btn('undo','التراجع عن آخر استعادة',false,'hidden')}</div>

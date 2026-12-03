@@ -143,7 +143,7 @@
   const currentBadge=id=>id===current || (id==='computer' && ['windows','mac'].includes(current))
     ?'<span class="qi-current">جهازك الحالي</span>':'';
   const deviceArtwork={apple:'apple-device',android:'android-device',computer:'system',windows:'system'};
-  const choices=items=>`<div class="qi-choices">${items.map(item=>button('choose',`${QabasIcons.html(deviceArtwork[item.icon])}<strong>${item.name}</strong>
+  const choices=items=>`<div class="qi-choices">${items.map(item=>button('choose',`${QabasIcons.tile(deviceArtwork[item.icon])}<strong>${item.name}</strong>
     <span>${item.detail}</span>${currentBadge(item.id)}`,`class="qi-choice" data-device="${item.id}"`)).join('')}</div>`;
   const help=()=>`<details class="qi-help" ${inApp?'open':''}><summary>فتحت قَبَس من داخل تطبيق آخر؟</summary>
     <p>في Microsoft Teams أو WhatsApp، افتح قائمة الرابط أو قائمة المتصفح الداخلي وابحث عن «فتح في المتصفح» (Open in browser). إذا لم يظهر الخيار، انسخ الرابط والصقه في Safari على أجهزة Apple وMac، أو Chrome على Android، أو Chrome/Edge على Windows.</p>

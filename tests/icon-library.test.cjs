@@ -10,7 +10,7 @@ const sandbox = {URL, document:{currentScript:{src:'https://example.test/qabas-l
 vm.runInNewContext(read('qabas-roles.js'),sandbox);
 vm.runInNewContext(read('qabas-icons.js'),sandbox);
 const icons = sandbox.QabasIcons;
-const atlas = 'icons/glossy-platform.webp';
+const atlas = 'icons/qabas-icon-family.webp';
 
 test('every registered tool resolves to local decorative artwork with a real asset', () => {
   const worker = read('service-worker.js');
@@ -21,18 +21,17 @@ test('every registered tool resolves to local decorative artwork with a real ass
     for (const tool of sandbox.QabasRoles.catalog) {
       const markup = icons.html(icons.forRoute(tool.route,role) || tool.icon);
       assert.match(markup,/aria-hidden="true"/,tool.route);
-      if (markup.includes('qabas-raster')) {
-        const coordinates = markup.match(/--q-art-x:([\d.]+)%;--q-art-y:([\d.]+)%/);
-        assert(coordinates,tool.route);
-        assert(coordinates.slice(1).every(value=>Number(value)>=0 && Number(value)<=100),tool.route);
-      } else {
-        const source = new URL(markup.match(/src="([^"]+)"/)[1]);
-        assert.equal(source.origin,'https://example.test');
-        const asset = source.pathname.replace('/qabas-learning/','');
-        assert(fs.existsSync(path.join(root,asset)),asset);
-        assert(worker.includes('./'+asset),asset);
-      }
+      assert.match(markup,/qabas-raster/,tool.route);
+      const coordinates = markup.match(/--q-art-x:([\d.]+)%;--q-art-y:([\d.]+)%/);
+      assert(coordinates,tool.route);
+      assert(coordinates.slice(1).every(value=>Number(value)>=0 && Number(value)<=100),tool.route);
     }
+  }
+});
+test('uses a shared decorative tile for role artwork and secondary cards', () => {
+  for (const name of ['student','parent','teacher','family','teacher-guide','simulation','paper','diagnostic','report']) {
+    assert.match(icons.tile(name),/qabas-icon-tile qabas-icon-small/);
+    assert.match(icons.tile(name),new RegExp('data-qabas-art="'+name+'"'));
   }
 });
 test('distinguishes family follow-up, learner progress and daily challenges', () => {

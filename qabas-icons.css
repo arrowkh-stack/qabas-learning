@@ -1,52 +1,109 @@
+:root {
+  --q-icon-fill: linear-gradient(145deg, #fffdf7, #fff0be);
+  --q-icon-rim: #fff;
+  --q-icon-base: #eddfbc;
+  --q-icon-shadow: #153d501c;
+  --q-icon-tilt: -5deg;
+  --q-icon-ratio: 72%;
+  --q-icon-major: clamp(2.65rem, 8.2cqi, 4.65rem);
+}
+
 .qabas-art {
   display: inline-block;
   inline-size: 1.5em;
   block-size: 1.5em;
-  object-fit: contain;
   vertical-align: middle;
   flex: none;
 }
-#homeView .home-card .icon > .qabas-art,
-:is(.icon,.compact-nav-icon,.training-choice-icon,.qabas-game-card-icon,.qb-journey-icon) > .qabas-art {
-  display: block;
-  inline-size: 87%;
-  block-size: 87%;
+.qabas-raster {
+  background-image: url('./icons/qabas-icon-family.webp');
+  background-size: 800% 800%;
+  background-position: var(--q-art-x) var(--q-art-y);
+  background-repeat: no-repeat;
+  print-color-adjust: exact;
 }
-:is(.qabas-install-entry,.qb-settings [data-qabas-install]) > span > .qabas-art { display: block; inline-size: 74%; block-size: 74%; }
+
+/* These selectors match the old card-specific skin without changing card layout. */
+:is(#homeView .home-card:nth-child(n) .qabas-icon-tile,
+    body:not(.entry-mode) .detail .card:nth-child(n) .qabas-icon-tile,
+    body:not(.entry-mode) .interior-compact-nav button .qabas-icon-tile,
+    .role-dialog .role-card .qabas-icon-tile,
+    .qabas-icon-tile) {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--q-icon-size, 2.25rem);
+  block-size: var(--q-icon-size, 2.25rem);
+  flex: none;
+  padding: 0;
+  border: var(--q-icon-border, 1.5px) solid var(--q-icon-rim);
+  border-radius: var(--q-icon-radius, .62rem);
+  background: var(--q-icon-fill);
+  box-shadow: 0 var(--q-icon-depth, 3px) 0 var(--q-icon-base), 0 7px 14px var(--q-icon-shadow);
+  color: #23776e;
+  transform: rotate(var(--q-icon-tilt));
+  transition: transform .2s ease;
+}
+.qabas-icon-tile.icon {
+  --q-icon-size: var(--q-icon-major);
+  --q-icon-radius: .85rem;
+  --q-icon-border: 2px;
+  --q-icon-depth: 6px;
+}
+#homeView .home-card .qabas-icon-tile { --q-icon-size: 68px; }
+.qabas-icon-tile:is(.compact-nav-icon,.qabas-icon-small) {
+  --q-icon-size: 1.85rem;
+  --q-icon-radius: .5rem;
+  --q-icon-depth: 2px;
+}
+.qabas-icon-tile:is(.training-choice-icon,.qabas-game-card-icon,.float-symbol) {
+  --q-icon-size: clamp(1.95rem, 4vw, 2.75rem);
+}
+.qabas-icon-tile.qb-journey-icon {
+  --q-icon-size: 3.5rem;
+  --q-icon-radius: .8rem;
+  --q-icon-border: 2px;
+  --q-icon-depth: 5px;
+}
+.qabas-icon-tile.qprivacy-icon { --q-icon-size: 2.25rem; }
+.qprivacy-intro .qabas-icon-tile { --q-icon-size: clamp(2rem, 6vw, 3.5rem); }
+:is(.qabas-install-entry,.qb-settings [data-qabas-install]) > .qabas-icon-tile {
+  --q-icon-size: 2.65rem;
+  --q-icon-radius: .7rem;
+  --q-icon-depth: 4px;
+}
+.qabas-icon-tile > .qabas-art,
+.qprivacy-intro .qabas-icon-tile > .qabas-art {
+  display: block;
+  inline-size: var(--q-icon-ratio);
+  block-size: var(--q-icon-ratio);
+}
 :is(.assessment-action-icon,.role-switch,.qr-trigger,.qb-toolbar,.detail-head h2) .qabas-art {
   inline-size: 1.24em;
   block-size: 1.24em;
 }
 .detail-head h2 > .qabas-art { margin-inline-end: .16em; }
-.qdoc-card > .qabas-art { inline-size: 1.4rem; block-size: 1.4rem; }
-.qabas-install-guide .qi-choice > .qabas-art { inline-size: 1.85rem; block-size: 1.85rem; }
 .role-dialog-header h2 > .qabas-art { inline-size: 2em; block-size: 2em; margin-inline-end: .2em; }
 [data-qabas-standalone="game"] .shell > .qabas-art { inline-size: 1em; block-size: 1em; }
-.qb-dashboard-grid > .card:active .icon,
-#homeView .home-card:active .icon,
-.role-card:active .icon { transform: scale(.97); }
-@media(prefers-reduced-motion: reduce) {
-  .qb-dashboard-grid > .card:active .icon,
-  #homeView .home-card:active .icon,
-  .role-card:active .icon { transform: none; }
-}
-
-.qabas-raster {
-  background-image: url('./icons/glossy-platform.webp');
-  background-size: 800% 700%;
-  background-position: var(--q-art-x) var(--q-art-y);
-  background-repeat: no-repeat;
-  print-color-adjust: exact;
-}
-#homeView .home-card .icon > .qabas-raster,
-.role-card .icon > .qabas-raster,
-.qb-dashboard-grid .card .icon > .qabas-raster {
-  inline-size: 68%;
-  block-size: 68%;
-}
-.qp-card header .qabas-raster { inline-size: 2.3rem; block-size: 2.3rem; }
-.qprivacy-icon .qabas-raster { inline-size: 1.35rem; block-size: 1.35rem; }
-.qprivacy-intro .qprivacy-icon .qabas-raster { inline-size: 62%; block-size: 62%; }
 @media (max-width: 540px) {
-  .qi-choice > .qabas-raster { grid-column: 1; grid-row: 1 / span 2; }
+  .qi-choice > .qabas-icon-tile { grid-column: 1; grid-row: 1 / span 2; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(#homeView .home-card:nth-child(n):hover,
+      body:not(.entry-mode) .detail .card:nth-child(n):hover,
+      body:not(.entry-mode) .interior-compact-nav button:hover,
+      .role-dialog .role-card:hover,
+      .training-choice:hover,.qabas-game-card:hover,.qi-choice:hover,.qdoc-card:hover,
+      .qabas-install-entry:hover,.qprivacy-card > summary:hover) .qabas-icon-tile {
+    transform: translateY(-2px) rotate(0) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#homeView .home-card:nth-child(n):active,
+      body:not(.entry-mode) .detail .card:nth-child(n):active,
+      .role-dialog .role-card:active) .qabas-icon-tile { transform: rotate(var(--q-icon-tilt)) scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#homeView .home-card:nth-child(n),.role-dialog .role-card,.detail .card) .qabas-icon-tile,
+  .qabas-icon-tile { transition: none; transform: rotate(var(--q-icon-tilt)); }
 }
