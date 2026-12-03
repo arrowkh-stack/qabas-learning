@@ -171,6 +171,8 @@
         readChildren(node);flush();
         if (blocks[start]) {
           blocks[start].questionStart=true;
+          if(node.matches('.qd-question,.qprint-game-record'))
+            blocks[start].questionTitle=blocks[start].text;
           blocks.at(-1).groupEnd=true;
         }
       } else if (tag==='li' && node.classList.contains('worksheet-question')) {
@@ -251,7 +253,7 @@
     const [brand,timss]=await Promise.all([loadImage(logo),showTimss?loadImage(timssLogo):null,QabasPrint.ready()]);
     const width=1240,height=1754,margin=79,right=width-margin,body=width-margin*2,bottom=height-140;
     const pages=[];
-    let ctx,y;
+    let ctx,y,activeQuestion;
     function rect(x,top,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,top,w,h);}
     function font(size,bold,heading=false) {ctx.font=(bold?'600 ':'400 ')+size+'px "'+(heading?fonts.heading:fonts.body)+'",Tahoma,sans-serif';}
     function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right'}={}) {
@@ -290,6 +292,12 @@
       }
       y+=12;
       rect(margin,y,body,2,palette.gold);y+=19;
+      if(activeQuestion) {
+        const continuation=lines('تابع · '+activeQuestion,22,body-18,true);
+        rect(margin,y,body,continuation.length*30+6,palette.infoBg);
+        continuation.forEach((line,index)=>text(line,right-9,y+index*30+3,{size:22,bold:true,color:palette.info}));
+        y+=continuation.length*30+13;
+      }
     }
     function ensure(space) {if(y+space>bottom) page();}
     function lines(value,size,max,bold=false,heading=false) {
@@ -483,7 +491,9 @@
       if (label) {ensure(58+firstHeight(blocks[0]));heading(label);}
       for (const [i,block] of blocks.entries()) {
         if (block.questionStart) {
+          activeQuestion=null;
           ensure(groupHeight(blocks,i));
+          activeQuestion=block.questionTitle;
           rect(margin,y,body,1,'#aabcc3');y+=11;
         }
         if(block.answerLength) {
@@ -551,6 +561,7 @@
             y+=38;
           }
         }
+        if(block.groupEnd) activeQuestion=null;
       }
       y+=9;
     }

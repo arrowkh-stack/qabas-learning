@@ -1,4 +1,4 @@
-const version='2026-12-03-education-reports';
+const version='2026-12-03-education-reports-continuation';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=mastery','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
