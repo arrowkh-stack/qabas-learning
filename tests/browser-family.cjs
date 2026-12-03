@@ -91,6 +91,15 @@ async function main(){
     assert.equal(await stats(page,'timss8science'),0);
     await role(page,'student');
     await go(page,'qb-lessons-timss4math');
+    const journey=page.locator('#qbJourney');
+    assert.equal(await journey.locator('[data-lesson-step]:visible').count(),1);
+    assert.equal(await journey.locator('[data-lesson-guide]').isVisible(),false);
+    await journey.getByRole('button',{name:'التالي',exact:true}).click();
+    assert.match(await journey.locator('[data-lesson-step-status]').innerText(),/٢/);
+    await journey.getByRole('button',{name:'السابق',exact:true}).click();
+    await journey.getByRole('button',{name:'عرض كل الخطوات'}).click();
+    assert(await journey.locator('[data-lesson-step]:visible').count()>1);
+    assert(await journey.locator('[data-lesson-guide]').isVisible());
     await page.evaluate(()=>{
       const skill=qbPathSkills('timss4math').find(section=>section.items.some(q=>q.options&&!q.answerRule));
       const question=skill.items.find(q=>q.options&&!q.answerRule);
@@ -160,7 +169,7 @@ async function main(){
     await go(tablet.page,'progress');
     await tablet.page.locator('.family-empty').getByText('رحلة التقدّم تبدأ بخطوة').waitFor();
     assert.equal(await tablet.page.locator('meter').count(),0);
-    await tablet.page.locator('.family-empty').getByRole('link',{name:'استيراد التقدّم التعليمي'}).click();
+    await tablet.page.locator('.family-empty').getByRole('link',{name:'استيراد تقدّم ابني'}).click();
     const file=tablet.page.locator('[data-qp-file]');
     const payload={name:packet.name,mimeType:'application/json',buffer:Buffer.from(packet.text)};
     await file.setInputFiles({...payload,buffer:Buffer.from(packet.text.replace(/("checksum":")([0-9a-f])/,(_,start,digit)=>start+(digit==='0'?'1':'0')))});

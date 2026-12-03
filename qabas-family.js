@@ -132,7 +132,7 @@
       '<h3>رحلة التقدّم تبدأ بخطوة</h3><p>'+ (path?'لا توجد نتائج تعليمية محفوظة في هذا المسار حتى الآن.':
       'لا توجد نتائج تعليمية محفوظة في هذا المتصفح حتى الآن.')+' ستظهر هنا نتائج ابنك بعد مشاركته في الأنشطة التعليمية.</p>'+
       '<p>قد لا تظهر النتائج المحفوظة في جهاز أو متصفح آخر.</p><div class="family-actions">'+
-      link('progress-transfer','استيراد التقدّم التعليمي',true)+
+      link('progress-transfer','استيراد تقدّم ابني',true)+
       '<button class="btn secondary" type="button" data-family-student>'+QabasIcons.html('student')+' الانتقال إلى دور الطالب</button></div></section>';
   }
   function summary(model,exporting=false) {

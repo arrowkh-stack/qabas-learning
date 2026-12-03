@@ -1,4 +1,4 @@
-const version='2026-12-03-qabas-ux';
+const version='2026-12-03-qabas-ux-2';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=mastery','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -8,7 +8,7 @@ const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teache
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
   './games/bahrain-knowledge-drive.html','./qabas-install.js?v=app-icon','./qabas-install.css',
-  './qabas-progress-data.js?v=education-reports','./qabas-progress-view.js?v=mastery','./qabas-progress.css','./qabas-family.js?v=ux','./qabas-science-games.js?v=ux','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=family-progress',
+  './qabas-progress-data.js?v=education-reports','./qabas-progress-view.js?v=mastery','./qabas-progress.css','./qabas-family.js?v=ux-2','./qabas-science-games.js?v=ux','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=family-progress',
   './qabas-report.js?v=ux','./qabas-report-pdf.js?v=vector-reports','./qabas-report.css?v=page-trigger','./qabas-print.js?v=vector-reports',
   './qabas-vector-pdf.js','./vendor/educational-pdf/pdfkit.js','./vendor/educational-pdf/bidi.js',
   './vendor/educational-pdf/svg-to-pdfkit.js','./fonts/NotoSansSymbols2-PDF.ttf',
