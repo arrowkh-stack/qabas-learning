@@ -73,6 +73,7 @@
       return [result];
     });
     for (const name of ['points','evaluatedTotal','presented']) if (numeric(row[name],0,3000)) item[name]=row[name];
+    if (integer(row.durationMs,0,Number.MAX_SAFE_INTEGER)) item.durationMs=row.durationMs;
     if (numeric(row.pointsPossible) && numeric(row.pointsEarned,0,row.pointsPossible)) {
       item.pointsPossible=row.pointsPossible; item.pointsEarned=row.pointsEarned;
     }

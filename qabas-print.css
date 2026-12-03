@@ -152,6 +152,56 @@
 }
 .qprint-generic { display: none; }
 .qprint-preserve-space { white-space: pre-wrap; }
+[data-report-tone=info] { --report-tone:var(--qprint-info); --report-bg:var(--qprint-info-bg); }
+[data-report-tone=correct] { --report-tone:var(--qprint-correct); --report-bg:var(--qprint-correct-bg); }
+[data-report-tone=partial] { --report-tone:var(--qprint-partial); --report-bg:var(--qprint-partial-bg); }
+[data-report-tone=wrong] { --report-tone:var(--qprint-wrong); --report-bg:var(--qprint-wrong-bg); }
+[data-report-tone=empty] { --report-tone:#56616a; --report-bg:var(--qprint-empty-bg); }
+[data-report-tone=reasoning] { --report-tone:var(--qprint-reasoning); --report-bg:var(--qprint-reasoning-bg); }
+[data-report-tone=goal] { --report-tone:var(--qprint-goal); --report-bg:var(--qprint-goal-bg); }
+.qreport-number { direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.qreport-sr { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); }
+.qreport-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr)); gap:.45rem; margin:.55em 0; }
+.qreport-metrics > div { background:var(--report-bg); color:var(--report-tone); border:1px solid var(--report-tone);
+  border-inline-start-width:3px; border-radius:.55rem; padding:.45em .6em; break-inside:avoid; min-inline-size:0; }
+.qreport-metrics dt { font-size:.89em; line-height:1.35; }
+.qreport-metrics dd { color:inherit; font-size:1.2em; font-weight:700; line-height:1.35; margin:.15em 0 0; }
+.qreport-ring { position:relative; inline-size:5.5rem; aspect-ratio:1; display:grid; place-items:center; flex:none;
+  font:700 .8rem/1 "IBM Plex Sans Arabic",Tahoma,sans-serif; color:var(--report-tone); }
+.qreport-ring svg { position:absolute; inset:0; width:100%; height:100%; }
+.qreport-ring .qreport-number { z-index:1; }
+.qreport-summary { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem 1rem; }
+.qreport-summary p { margin:.15em 0; }
+.qreport-callout { border-inline-start:2px solid var(--report-tone); padding:.4em .65em;
+  background:var(--report-bg); color:var(--report-tone); border-radius:.3rem; }
+.qreport-keep, .qreport-answer, .qprint-table tr { break-inside:avoid; }
+.qprint-table thead { display:table-header-group; }
+.qreport-selected { box-shadow:inset 0 0 0 1px var(--qprint-info); }
+.qreport-choice-note { font-size:.78em; color:var(--qprint-info); }
+.qprint-choice-correct .qreport-choice-note { color:var(--qprint-correct); }
+.qd-page .qreport-ring { inline-size:19mm; font-size:10pt; }
+.qd-page .qreport-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1mm; margin:1mm 0; }
+.qd-page .qreport-timing { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.qd-page .qreport-metrics > div { padding:.8mm 1.2mm; }
+.qd-page .qreport-metrics dd { font-size:10pt; }
+.qd-page .qreport-metrics dt { font-size:8pt; }
+.qd-page .qd-group { border-inline-start:.8mm solid var(--report-tone); }
+.qd-page .qd-group-head { color:var(--report-tone); }
+.qd-page .qd-group .qreport-metrics { margin-block:.6mm; }
+.qreport-skills { table-layout:fixed; }
+.qreport-skills th:first-child { width:24%; }
+.qreport-skills th:nth-last-child(2) { width:31%; }
+.qreport-skills th:last-child { width:12%; }
+.qreport-skills tbody tr:nth-child(even) { background:#f5f7f9; }
+.qreport-family-skills { width:100%; table-layout:fixed; font-size:.88em; }
+.qreport-family-skills th:first-child { width:42%; }
+.qreport-family-skills th:nth-child(2) { width:26%; }
+.qreport-family-skills :is(td,th) { padding:.3em .4em; border-block-end:1px solid var(--qprint-empty-bg); }
+.qreport-family-skills tbody tr:nth-child(even) { background:#f5f7f9; }
+@media print {
+  .qreport-metrics, .qreport-ring, .qreport-callout { print-color-adjust:exact; }
+  .qprint-generic .qreport-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 .qd-page.qd-page { --ink: var(--qprint-ink); --muted: var(--qprint-muted); padding: 13mm 14mm 12mm; gap: 1.6mm; }
 .qd-page .qd-content > * { margin-block-end: 1.25mm; }
 .qd-page .qprint-header h1 { font-size: 16pt; }

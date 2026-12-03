@@ -126,9 +126,15 @@ async function main(){
     await page.waitForFunction(()=>window.printCalls===1);
     const printed=await page.locator('#resultPrintSheet').textContent();
     assert(printed.includes('١٠٠٪')&&printed.includes('تقييم أولي'));
+    const printedTiming=await page.locator('#resultPrintSheet .qreport-timing').textContent();
+    assert.match(printedTiming,/الزمن المستغرق.*[٠-٩]{2}:[٠-٩]{2}/s);
+    assert.doesNotMatch(printedTiming,/البحرين/);
+    assert.equal(await page.locator('#resultPrintSheet .qd-block').evaluateAll(blocks=>
+      blocks.some(block=>block.firstElementChild?.textContent==='معًا نحو الإتقان'&&!block.querySelector('p'))),false);
     if(process.env.QABAS_MASTERY_OUT)
       await page.pdf({path:path.join(process.env.QABAS_MASTERY_OUT,'diagnostic-native.pdf'),preferCSSPageSize:true,printBackground:true});
     await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
+    if(process.env.QABAS_REPORT_SAMPLES) await reportSamples(page,process.env.QABAS_REPORT_SAMPLES);
 
     const before=await page.evaluate(()=>qbStoredEvidence('timss8science').length);
     await go(page,'simulation-timss8science~term=0&count=5');
@@ -172,5 +178,52 @@ async function main(){
     assert.deepEqual(external,[]);
     console.log('Four banks, 10×3 allocation, shortage, pause/resume, real grading, statistics filters, printable agreement, cancelled activity, duplicate import, pathway/role separation and offline passed.');
   } finally {await browser.close();}
+}
+async function reportSamples(page,output) {
+  const names=['metrics','zero','mixed','long'];
+  for(const name of names) {
+    const data=await page.evaluate(async name=>{
+      const subject='timss8science', completedAt=Date.UTC(2026,11,3,13,54);
+      const pool=assessmentScopedPool({path:subject,semester:0},'simulation');
+      const choice=pool.filter(q=>q.options?.length===4&&!q.answerRule);
+      const source=document.createElement('article');
+      let title='نماذج المؤشرات الرقمية';
+      if(name==='metrics') {
+        const times=[2,9,59,60,64,635,3599,3600,3903].map(seconds=>
+          ({label:'الزمن المستغرق',value:QabasPrint.duration(seconds*1000),ltr:true,icon:'duration'}));
+        source.innerHTML=QabasPrint.metrics([...times,{label:'الزمن المستغرق',value:QabasPrint.duration(null)}],'timing')+
+          [0,1,5,10,25,50,60,75,80,99,100].map(value=>QabasPrint.ring(value)).join('');
+        source.style.cssText='position:absolute;left:-250vw;top:0;display:flex;gap:8px;flex-wrap:wrap;width:80vw';
+        document.body.append(source);
+        for(const ring of source.querySelectorAll('.qreport-ring')){
+          const a=ring.getBoundingClientRect(),b=ring.querySelector('bdi').getBoundingClientRect();
+          if(Math.abs(a.x+a.width/2-b.x-b.width/2)>1||Math.abs(a.y+a.height/2-b.y-b.height/2)>1)
+            throw Error('Uncentered percentage '+ring.innerText);
+        }
+        source.remove();
+      } else {
+        const groups=Map.groupBy(choice,QabasMastery.skill);
+        const skill=[...groups.values()].find(rows=>rows.length>=5).slice(0,5);
+        const visuals=choice.filter(q=>q.sourceGraph||q.diagram||q.table||q.mathVisual);
+        const questions=name==='long'?[...new Set([...visuals.slice(0,5),...choice.slice(0,18)])]:skill;
+        const answers=questions.map((q,i)=>name==='zero'?(q.answer+1)%4:i%5===4?undefined:i%5<3?q.answer:(q.answer+1)%4);
+        const state={id:subject,completedAt,startedAt:name==='zero'?undefined:completedAt-(name==='long'?3903000:64000),
+          semester:0,kind:'skills',mode:'simulation',questions,answers};
+        const result=buildResultReport(state);
+        source.innerHTML=diagBlocks(result).join('');
+        title=result.title;
+        if(name==='zero'&&(result.diagnostic.overall.percent!==0||!source.textContent.includes('غير متاح')))throw Error('Zero case');
+        if(name==='mixed'&&(!source.querySelector('.qreport-selected')||!source.querySelector('.qd-question.empty')))throw Error('Mixed case');
+        if(name==='long'&&!source.querySelector('.qd-qbody :is(img,svg,table)'))throw Error('Missing report visual');
+      }
+      const file=await QabasReportPdf.documentPdf(source,{title,subject:'العلوم – الصف الثامن'});
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(reader.error);
+        reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(file);
+      });
+    },name);
+    fs.writeFileSync(path.join(output,name+'.pdf'),Buffer.from(data,'base64'));
+  }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

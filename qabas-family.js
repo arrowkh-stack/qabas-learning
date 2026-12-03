@@ -11,13 +11,12 @@
   const status=QabasMastery.labels;
   const independent=new Set(['lesson','independent','reasoning','review','guided','prerequisite','bank']);
   const number=new Intl.NumberFormat('ar-BH-u-nu-arab',{maximumFractionDigits:1});
-  const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeZone:'Asia/Bahrain'});
   const civil=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Bahrain'});
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const pct=(score,total)=>total>0?100*score/total:null;
   const percent=value=>value===null?'لم يُقيّم بعد':number.format(Math.floor(value*10)/10)+'٪';
   const scoreText=row=>row.total>0?number.format(row.score)+' من '+number.format(row.total)+' · '+percent(pct(row.score,row.total)):'لم تُسجّل درجة';
-  const dateText=date=>date===null?'التاريخ غير محفوظ':dates.format(date);
+  const dateText=date=>date===null?'التاريخ غير محفوظ':QabasPrint.date(date);
   const day=date=>{const parts=Object.fromEntries(civil.formatToParts(date).map(({type,value})=>[type,value]));return parts.year+'-'+parts.month+'-'+parts.day;};
   const dedup=(rows,key)=>[...new Map(rows.map(row=>[key(row),row])).values()];
   const content=text=>QabasStudyName.html(text,esc);
@@ -55,7 +54,7 @@
       }
       const legacy=(row.assessed||[]).map(index=>adapter.legacySkill(path,index)).filter(Boolean);
       const score=row.pointsEarned??row.points??row.score;
-      return {id:'attempt:'+row.date+':'+kind,type,date:row.date,kind,score,total:row.pointsPossible??(row.evaluatedTotal??row.total),
+      return {id:'attempt:'+row.date+':'+kind,type,date:row.date,durationMs:row.durationMs,kind,score,total:row.pointsPossible??(row.evaluatedTotal??row.total),
         title:adapter.attemptTitle(row,type),skills:results,legacy,legacyMissed:row.missed.map(index=>adapter.legacySkill(path,index)).filter(Boolean)};
     });
     for(const row of evidence) {
@@ -151,9 +150,7 @@
       ['تغطية المهارات بالتقييم',percent(mastery.coverage)],
       ...(assessed.length?[['متوسط إتقان المهارات المقاسة',percent(mastery.average)]]:[])
     ];
-    const metrics=exporting?'<table class="qprint-table"><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+
-      cards.map(([key,value])=>'<tr><td>'+key+'</td><td>'+value+'</td></tr>').join('')+'</tbody></table>':
-      '<dl class="family-metrics">'+cards.map(([key,value])=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+    const metrics=QabasPrint.metrics(cards.map(([label,value],index)=>({label,value,tone:index===4?'goal':'info',ltr:value.endsWith('٪')})));
     return '<section class="learning-box family-summary"><h3>نظرة عامة على الأداء</h3>'+metrics+
       (latest?'<p><strong>آخر نشاط تعليمي:</strong> '+content(latest.title)+' · '+dateText(latest.date)+'</p>':'')+
       gameSummary.map(game=>'<p>'+content(game.title)+' · '+number.format(game.stages)+' من ٦ مراحل متقنة'+
@@ -162,10 +159,12 @@
   function mastery(model,path,exporting=false) {
     if(!exporting) return QabasDiagnostics.cards(model.all,path);
     const available=model.all.filter(skill=>skill.n||skill.assisted);
-    return '<section class="learning-box"><h3>مستوى إتقان المهارات</h3>'+
-      (available.length?'<ul class="family-skills">'+available.map(skill=>'<li><strong>'+content(skill.label)+
-        '</strong> · '+status[skill.status][0]+' · '+QabasDiagnostics.measuredText(skill)+'</li>').join('')+'</ul>':
-        '<p>لا توجد بعد نتائج مفصّلة تكفي لحساب إتقان المهارات.</p>')+
+    const table=available.length?QabasPrint.table('مستوى إتقان المهارات',['المهارة','التقييم','صحيحة / محتسبة','النسبة أو المطلوب'],
+      available.map(skill=>[content(skill.label),status[skill.status][0]+(skill.preliminary?' · تقييم أولي':''),
+        number.format(skill.correct)+' / '+number.format(skill.n),
+        skill.percentage===null?'المتبقي '+number.format(skill.remaining):'<bdi class="qreport-number" dir="ltr">'+QabasPrint.percent(skill.percentage)+'</bdi>']),
+      'qreport-family-skills'):'<h3 class="qprint-section">مستوى إتقان المهارات</h3><p>لا توجد بعد نتائج مفصّلة تكفي لحساب إتقان المهارات.</p>';
+    return '<section class="learning-box">'+table+
       '<p>مهارات لم تُقيّم بعد · '+number.format(model.all.filter(skill=>skill.status==='neutral').length)+'</p></section>';
   }
   function trends(model) {
@@ -276,7 +275,9 @@
       grouped.set(key,current);
     }
     const skills=[...grouped.values()];
-    return '<section class="family-activity"><h4>'+content(row.title)+'</h4><p>'+dateText(row.date)+' · '+scoreText(row)+'</p>'+
+    const duration=row.durationMs??(row.type==='game'?QabasPrint.elapsed(row.started,row.date):null);
+    return '<section class="family-activity"><h4>'+content(row.title)+'</h4>'+
+      QabasPrint.metrics(QabasPrint.timing(row.date,duration),'timing')+'<p>'+scoreText(row)+'</p>'+
       (row.items?.length?'<p>صحيحة مستقلة: '+number.format(row.items.filter(item=>item.ok&&!item.hints).length)+
         ' · صحيحة بمساعدة: '+number.format(row.items.filter(item=>item.ok&&item.hints).length)+
         ' · التلميحات: '+number.format(row.items.reduce((sum,item)=>sum+item.hints,0))+'</p>':'')+

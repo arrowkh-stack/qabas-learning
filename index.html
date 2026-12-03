@@ -1645,14 +1645,14 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-source.js"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=mastery">
 <script src="./qabas-mastery.js?v=mastery"></script><script src="./qabas-diagnostics.js?v=mastery"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=print-mark"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=education-reports"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=mastery"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
 <script src="./qabas-practice-cycle.js"></script>
-<script src="./qabas-print.js?v=print-mark"></script>
+<script src="./qabas-print.js?v=education-reports"></script>
 <link rel="stylesheet" href="./qabas-question-view.css">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
@@ -1668,13 +1668,13 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-privacy.css?v=footer">
 <script src="./qabas-privacy-data.js?v=mastery"></script>
 <script src="./qabas-science-games.js?v=science-games"></script>
-<script src="./qabas-progress-data.js?v=mastery"></script>
-<script src="./qabas-family.js?v=mastery"></script>
+<script src="./qabas-progress-data.js?v=education-reports"></script>
+<script src="./qabas-family.js?v=education-reports"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-progress">
 <script src="./qabas-privacy.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=science-games"></script>
-<script src="./qabas-report-pdf.js?v=science-games"></script>
+<script src="./qabas-report-pdf.js?v=education-reports"></script>
 </head>
 <body class="entry-mode">
 <qabas-floating-navigation></qabas-floating-navigation>
@@ -2013,12 +2013,14 @@ function qabasQuestionChoice(q,value) {
   return /[□√∛]|\u2067|[٠-٩] *[/+×÷=−]/u.test(text) ? `<span class="qb-choice-expression">${markup}</span>` : markup;
 }
 
-function qabasPaperChoices(q,key=false) {
+function qabasPaperChoices(q,key=false,selection) {
   const values=q.options || q.selection;
   const valid=q.selection && key?q.answerRule.slice(1).map(math4Normalize):null;
   return qabasChoiceGrid(values,(value,i)=>{
     const correct=key && (valid?valid.includes(math4Normalize(value)):i===q.answer);
-    return `<li${correct?' class="qprint-choice-correct"':''}>${qabasChoiceContent(i,qabasQuestionChoice(q,value))}${correct?'<span aria-label="اختيار صحيح">✓</span>':''}</li>`;
+    const picked=selection!==undefined && (q.selection?Array.isArray(selection)&&selection.includes(value):selection===i);
+    const classes=[correct?'qprint-choice-correct':'',picked?'qreport-selected':''].filter(Boolean).join(' ');
+    return `<li${classes?' class="'+classes+'"':''}>${qabasChoiceContent(i,qabasQuestionChoice(q,value))}${picked||correct?'<span class="qreport-choice-note">'+(picked&&correct?'✓ اختيار الطالب والإجابة الصحيحة':picked?'اختيار الطالب':'✓ الإجابة الصحيحة')+'</span>':''}</li>`;
   },
     {tag:'ul',className:'worksheet-options qb-choice-paper qprint-columns-'+paperColumns(values,Boolean(q.diagram || q.mathVisual || q.optionMedia)),single:qabasLongChoices(values,!!(q.diagram || q.mathVisual))});
 }
@@ -11285,7 +11287,7 @@ function qbTick() {
   const st=challengeState;
   const remaining=Math.max(0,Math.ceil((st.startedAt+st.limit-Date.now())/1000));
   if (!remaining) { qbFinishChallenge(st); drawChallenge(); return; }
-  label.textContent='الوقت المتبقي '+arNum(Math.floor(remaining/60))+':'+arNum(String(remaining%60).padStart(2,'0'));
+  label.innerHTML='الوقت المتبقي <bdi class="qreport-number" dir="ltr">'+QabasPrint.duration(remaining*1000)+'</bdi>';
 }
 
 const qbRouteLink=(code,path,label)=>actionButton('qb-'+code+'-'+path,label);
@@ -11753,11 +11755,13 @@ function qbChooseLab(button,id,index) {
 }
 function qbRenderLabLog(path,rows) {
   const entries=Array.isArray(rows)?[...new Set(rows)].filter(i=>qbLabTrial(path,i)):[];
+  const history=qbRead('lab-history',[]);
+  const latest=Array.isArray(history)?history.find(row=>row.path===path):null;
   document.getElementById('qbLabLog').innerHTML=entries.length?questionDataTable({table:[
     ['قيمة المتغيّر','الملاحظة'],...entries.map(i=>{
       const trial=qbLabTrial(path,i); return [trial.label,trial.observation];
     }),
-  ]}):'<p>تظهر ملاحظاتك هنا بعد إجراء التجربة.</p>';
+  ]})+QabasPrint.metrics(QabasPrint.timing(latest?.date,null),'timing'):'<p>تظهر ملاحظاتك هنا بعد إجراء التجربة.</p>';
 }
 function qbRunLab() {
   const path=qbCurrentPath();
@@ -12013,7 +12017,7 @@ function qbClassTick() {
   const el=document.getElementById('qbClassTime');
   if (!el || !qbClassEnd) return;
   const n=Math.max(0,Math.ceil((qbClassEnd-Date.now())/1000));
-  el.textContent=n?arNum(Math.floor(n/60))+':'+arNum(String(n%60).padStart(2,'0')):'انتهى الوقت.';
+  el.innerHTML=n?'<bdi class="qreport-number" dir="ltr">'+QabasPrint.duration(n*1000)+'</bdi>':'انتهى الوقت.';
 }
 function qbSaveThresholds(event) {
   event.preventDefault();
@@ -13361,6 +13365,7 @@ function saveAttempt(st) {
   const missed = [...new Set(skillIndices.filter((index, i) => index>=0 && evaluated[i]?.status!=='correct'))];
   const partialPoints = evaluated.reduce((sum,row)=>sum+(row?.status==='partial'?row.points/row.max:0),0);
   attempts.unshift({id:st.id, mode:st.mode, date:st.completedAt ?? Date.now(), score:st.score, total, missed, assessed,
+    durationMs:QabasPrint.elapsed(st.startedAt,st.completedAt),
     ...(evaluated.some(row=>row?.parts) ? {
       pointsEarned:evaluated.reduce((sum,row)=>sum+(row?.points || 0),0),
       pointsPossible:evaluated.reduce((sum,row)=>sum+(row?.max || 0),0),
@@ -15701,7 +15706,7 @@ var qrcode = function() {
 
 const diagStatusLabels = openAnswerStates;
 const diagCognition = ['المعرفة','التطبيق','الاستدلال'];
-const diagPercent = value => value == null ? '—' : arNum((Math.floor(value*10+1e-8)/10).toString().replace('.', '٫')) + '٪';
+const diagPercent = QabasPrint.percent;
 const diagNumber = value => arNum(Number(value.toFixed(3)).toString().replace('.', '٫'));
 const diagLimits = () => QabasDiagnostics.goals;
 
@@ -15771,7 +15776,8 @@ function diagBreakdown(rows,key,label,limits,hints) {
     const level=[mastery.status,QabasMastery.labels[mastery.status][0],mastery.n];
     const importance=Math.max(...items.map(r=>r.importance));
     const priority=(mastery.percentage===null?0:(100-mastery.percentage)/100)*(2+Math.log2(Math.max(1,mastery.n)))+importance*.35;
-    return {...result,percent:mastery.percentage,mastery,id,label:items[0][label],level,priority,items};
+    const performancePercent=items.some(item=>item.max>0&&!item.empty)?result.percent:null;
+    return {...result,percent:mastery.percentage,performancePercent,mastery,id,label:items[0][label],level,priority,items};
   });
 }
 const diagCognitiveAdvice={
@@ -15832,6 +15838,10 @@ function analyzeDiagnostic(state,options={}) {
   for (const group of skills) if (group.level[0]==='support' && foundational.has(group.id)) group.priority+=1;
   skills.sort((a,b)=>b.priority-a.priority || b.total-a.total);
   const cognition=diagBreakdown(rows,'cognitive','cognitive',limits,state.hints);
+  for (const label of diagCognition) {
+    if (!cognition.some(group=>group.id===label)) cognition.push({...diagAggregate([]),id:label,label,
+      performancePercent:null,mastery:QabasMastery.assessment([]),level:['neutral',QabasMastery.labels.neutral[0]]});
+  }
   cognition.sort((a,b)=>[...diagCognition,'غير مصنّف'].indexOf(a.id)-[...diagCognition,'غير مصنّف'].indexOf(b.id));
   const content=diagBreakdown(rows,'domain','domain',limits,state.hints);
   const chapters=['timss4math','timss4science','timss8science','timss8math'].includes(state.id)
@@ -15860,8 +15870,6 @@ function analyzeDiagnostic(state,options={}) {
 
 const diagEscape = value => String(value ?? '').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const diagText = value => diagEscape(arNum(value ?? ''));
-const diagDate = new Intl.DateTimeFormat('ar-BH-u-ca-gregory-nu-arab',{dateStyle:'long',timeZone:'Asia/Bahrain'});
-const diagClock = new Intl.DateTimeFormat('ar-BH-u-ca-gregory-nu-arab',{timeStyle:'short',timeZone:'Asia/Bahrain'});
 const diagSteps=['أقرأ','أفهم','أحدّد المطلوب','أختار الاستراتيجية','أحلّ','أراجع'];
 
 function diagTextbookReview(row) {
@@ -15927,44 +15935,53 @@ function diagAnswerMap(rows) {
   return `<ol class="qd-strip" aria-label="حالة كل سؤال">${rows.map(row=>`<li class="${row.status}" title="${diagStatusLabels[row.status]}" aria-label="${QabasQuestionView.label(row.number)}، ${diagStatusLabels[row.status]}">${arNum(row.number)} <span aria-hidden="true">${QabasPrint.states[row.status].symbol}</span></li>`).join('')}</ol>`;
 }
 function diagOverview(report) {
-  const d=report.diagnostic, g=d.overall;
-  const rated=report.kind==='skills'?d.mastery.percentage:g.percent;
-  const pct=rated==null?0:Math.max(0,Math.min(100,rated));
-  const unresolved=rated==null || g.unverified>0 || g.unverifiedParts>0;
-  const pass=unresolved || ['neutral','thin'].includes(d.level[0])?'—':rated>=d.limits.pass?'تحقق':'لم يتحقق بعد';
-  const master=unresolved || ['neutral','thin'].includes(d.level[0])?'—':rated>=d.limits.master?'تحقق في هذا الاختبار':'لم يتحقق بعد';
-  const circle=`<svg class="qd-donut" viewBox="0 0 44 44" aria-hidden="true">
-    <circle cx="22" cy="22" r="17" fill="none" stroke="#dbe5e1" stroke-width="4"/>
-    <circle cx="22" cy="22" r="17" fill="none" stroke="${QabasPrint.palette[['neutral','thin'].includes(d.level[0])?'empty':d.level[0]==='master'?'correct':d.level[0]==='reinforce'?'partial':'wrong']}" stroke-width="4" transform="rotate(-90 22 22)"
-      pathLength="100" stroke-dasharray="${pct} ${100-pct}"/><text x="22" y="24.4" text-anchor="middle" direction="ltr" unicode-bidi="bidi-override">${diagPercent(rated)}</text></svg>`;
+  const d=report.diagnostic,g=d.overall;
+  const overall=QabasPrint.performance(g.percent,d.limits.pass,d.limits.master);
+  const counts=QabasMastery.summary(d.skills.map(group=>group.mastery));
+  const masteryTones={master:'correct',reinforce:'partial',support:'wrong',thin:'empty',neutral:'empty'};
+  const metrics=[
+    {label:'الإجابات الصحيحة',value:arNum(g.correct),tone:'correct'},
+    {label:'الإجابات غير الصحيحة',value:arNum(g.wrong),tone:'wrong'},
+    {label:'لم يُجب عنها',value:arNum(g.empty),tone:'empty'},
+    {label:'إجمالي الأسئلة',value:arNum(g.total)},
+    ...(g.partial?[{label:'إجابات صحيحة جزئيًا',value:arNum(g.partial),tone:'partial'}]:[]),
+    ...(g.incomplete?[{label:'إجابات غير مكتملة',value:arNum(g.incomplete),tone:'empty'}]:[]),
+    ...(g.unverified?[{label:'تعذّر التحقق منها آليًا',value:arNum(g.unverified),tone:'empty'}]:[])
+  ];
+  const performance={correct:'أداء مرتفع في هذا التقييم',partial:'أداء يحتاج إلى تعزيز',wrong:'أداء يحتاج إلى دعم',empty:'لم تُحتسب درجة آليًا'};
+  const evidence=d.mastery.percentage===null?QabasDiagnostics.measuredText(d.mastery):d.mastery.preliminary?
+    'تقييم أولي · '+arNum(d.mastery.n)+' إجابات مستقلة محتسبة':
+    'شواهد التقييم الحالي · '+arNum(d.mastery.n)+' إجابات مستقلة محتسبة';
   return `<section class="qd-overview"><div class="qd-meta">${diagField('اسم الطالب',report.name)}
-    ${diagField('الصف / الشعبة',report.section)}${diagField('المدرسة',report.school)}
-    ${diagField('تاريخ الإكمال',report.date)}${diagField('وقت الإكمال | البحرين',report.time)}
-    ${diagField('مدة الأداء',report.duration)}${diagField('المحاولة',report.attempt)}</div>
-    <div class="qd-kpis">${circle}<div><strong class="qd-score">النتيجة ${diagEscape(report.score)}</strong>
-      <p class="qd-level ${d.level[0]}">${d.level[1]}</p>
-      <p>المهارات ${arNum(d.skills.length)} | متقنة ${arNum(d.skills.filter(s=>s.level[0]==='master').length)} | تعزيز ${arNum(d.skills.filter(s=>s.level[0]==='reinforce').length)} | تدخل علاجي ${arNum(d.skills.filter(s=>s.level[0]==='support').length)} | مزيد من التقييم ${arNum(d.skills.filter(s=>s.level[0]==='thin').length)} | لم تُقيّم بعد ${arNum(d.skills.filter(s=>s.level[0]==='neutral').length)}</p>
-      <p>الإجابات الصحيحة ${arNum(g.correct)} | الإجابات غير الصحيحة ${arNum(g.wrong)} | لم يُجب عنها ${arNum(g.empty)}${g.partial?' | الصحيحة جزئيًا '+arNum(g.partial):''}${g.incomplete?' | غير مكتملة '+arNum(g.incomplete):''} | إجمالي الأسئلة ${arNum(g.total)}</p>
-      ${g.unverified?`<p>تعذّر التحقق آليًا من ${arNum(g.unverified)}. الدرجة تخص الجزء الذي أمكن تقييمه.</p>`:''}
-      ${g.unverifiedParts?`<p>عدد المطالب التي تعذّر التحقق منها آليًا ${arNum(g.unverifiedParts)}. مجموع النقاط يخصّ المطالب التي أمكن تصحيحها.</p>`:''}
-      ${report.kind==='skills'?'<p>التقييم الأولي · '+QabasDiagnostics.measuredText(d.mastery)+'</p>':`<p>النجاح ${diagPercent(d.limits.pass)} | ${pass} | الإتقان ${diagPercent(d.limits.master)} | ${master}</p>`}</div></div>
-    ${d.coverage?.presented?`<p class="qd-note">تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}،  المهارات المقاسة بتقييم أولي ${arNum(d.skills.filter(group=>group.mastery.percentage!==null).length)} من ${arNum(d.skills.length)}.</p>`:''}
+    ${diagField('الصف / الشعبة',report.section)}${diagField('المدرسة',report.school)}${diagField('المحاولة',report.attempt)}</div>
+    ${QabasPrint.metrics(QabasPrint.timing(report.completed,report.durationMs),'timing')}
+    <div class="qreport-summary">${QabasPrint.ring(g.percent,overall,'نسبة الدرجة في التقييم')}
+      <div><p class="qd-score"><strong>النتيجة</strong> ${diagEscape(report.score)}</p>
+      <p>${performance[overall]}</p><p>${evidence}</p></div></div>
+    ${QabasPrint.metrics(metrics)}
+    ${counts.total?QabasPrint.metrics([{label:'المهارات المقاسة',value:arNum(counts.measured)},
+      ...Object.entries(counts.counts).map(([key,value])=>({label:QabasMastery.labels[key][0],value:arNum(value),tone:masteryTones[key]}))]):''}
+    ${g.unverifiedParts?`<p>تعذّر التحقق آليًا من ${arNum(g.unverifiedParts)} من المطالب. الدرجة تخص المطالب المصححة.</p>`:''}
+    ${d.coverage?.presented?`<p class="qd-note">تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}.</p>`:''}
     ${g.total?`${diagAnswerMap(d.rows.slice(0,45))}
-    <p class="qd-legend">${['correct','wrong',...(g.partial?['partial']:[]),'empty',...(g.incomplete?['incomplete']:[]),...(g.unverified?['unverified']:[])].map(QabasPrint.status).join(' ')}</p>`:''}
-    <p class="qd-note">معايير الأداء للتقويم المدرسي الداخلي. نتائج المحاكاة مستقلة عن المقاييس الدولية لدراسة <bdi dir="ltr" lang="en">TIMSS</bdi>.</p>
-    ${report.variant==='مفصّل'?`<div class="qd-method"><b>خطواتي نحو الإتقان</b>
-      <ol class="qd-steps">${diagSteps.map(x=>'<li>'+x+'</li>').join('')}</ol>
-      <p class="qd-note">لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.</p></div>`:''}
-    ${d.excluded?`<p class="qd-note">بنود تعذّر احتسابها ${arNum(d.excluded)}.</p>`:''}</section>`;
+    <p class="qd-legend">${['correct','wrong',...(g.partial?['partial']:[]),'empty',...(g.incomplete?['incomplete']:[]),...(g.unverified?['unverified']:[])].map(QabasPrint.status).join(' · ')}</p>`:''}
+    <p class="qd-note">معيار النجاح ${diagPercent(d.limits.pass)} ومعيار الإتقان ${diagPercent(d.limits.master)} في التقويم المدرسي. نتائج المحاكاة مستقلة عن قياس TIMSS الدولي.</p>
+    ${d.excluded?`<p class="qd-note">بنود تعذّر احتسابها: ${arNum(d.excluded)}.</p>`:''}</section>`;
 }
 function diagGroupRow(group,cognitive=false) {
   const {level}=group;
-  return `<div class="qd-group"><div class="qd-group-head"><b>${diagText(group.label)}</b><bdi class="${level[0]}">${diagPercent(group.percent)}</bdi></div>
-  <div class="qd-bar" aria-hidden="true"><i class="${level[0]}" style="width:${Math.max(0,Math.min(100,group.percent || 0))}%"></i></div>
-  <p>${arNum(group.total)} سؤال | صحيحة ${arNum(group.correct)} | غير صحيحة ${arNum(group.wrong)} | لم يُجب عنها ${arNum(group.empty)}
-  ${group.partial?' | جزئية '+arNum(group.partial):''} | ${group.mastery.preliminary?level[1]+' · تقييم أولي':level[1]}</p>
-  ${cognitive?`<p>${diagCognitiveAdvice[group.label] || diagCognitiveAdvice['غير مصنّف']}</p>`:
-    `<p>الأسئلة ${group.numbers.map(arNum).join('، ')}${group.empty===group.total?' | أعد التقويم':level[0]==='support'?' | أولوية دعم':''}</p>`}</div>`;
+  const tone=cognitive?({'المعرفة':'info','التطبيق':'goal','الاستدلال':'reasoning'}[group.label]||'empty'):'info';
+  const ratio=group.performancePercent;
+  const resultTone=QabasPrint.performance(ratio);
+  const metrics=[{label:'الأسئلة',value:arNum(group.total)},{label:'الصحيحة',value:arNum(group.correct),tone:'correct'},
+    {label:'غير الصحيحة',value:arNum(group.wrong),tone:'wrong'},{label:'بلا إجابة',value:arNum(group.empty),tone:'empty'}];
+  return `<div class="qd-group qreport-keep" data-report-tone="${tone}">
+    <div class="qd-group-head"><b>${QabasPrint.glyphs[tone]} ${diagText(group.label)}</b>${ratio===null?'':'<bdi class="qreport-number" dir="ltr">'+diagPercent(ratio)+'</bdi>'}</div>
+    ${group.total?QabasPrint.metrics(metrics):''}
+    ${ratio===null?'':`<div class="qd-bar" aria-hidden="true"><i data-report-tone="${resultTone}" style="width:${ratio}%;background:var(--report-tone)"></i></div>`}
+    <p>${ratio===null?'لم يُقَس بعد':group.mastery.preliminary?level[1]+' · تقييم أولي':level[1]}${group.partial?' · إجابات جزئية: '+arNum(group.partial):''}</p>
+    ${cognitive&&ratio!==null&&resultTone!=='correct'?`<p>${diagCognitiveAdvice[group.label] || diagCognitiveAdvice['غير مصنّف']}</p>`:
+      group.numbers.length?`<p>الأسئلة: ${group.numbers.map(arNum).join('، ')}</p>`:''}</div>`;
 }
 function diagMedia(q) {
   if (assessmentCompound(q) || assessmentTranscribedItems[q.id] || q.reviewedImageAlt) return questionDataTable(q,true);
@@ -16010,12 +16027,12 @@ function diagQuestion(row) {
     <h3 class="qd-qhead">${QabasQuestionView.number(row.number)}<span>${diagText(row.skill)}</span>
       <small>${QabasPrint.status(row.status)}</small></h3>
     <div class="qd-qbody"><p class="qd-prompt">${assessmentInteractivePrompt(row.question)}</p>${assessmentInstructionMarkup(row.question,'report')}
-      <p class="qd-tags">${[row.domain,row.cognitive].filter(Boolean).map(diagText).join(' | ')} ${assessmentOriginBadge(row.question)}</p>${diagMedia(row.question)}
-      ${!row.parts && (row.question.options || row.question.selection)?qabasPaperChoices(row.question):''}
-      ${diagnosticLines(row).filter(([,value])=>value).map(([label,value,partStatus,detail])=>{
+      <p class="qd-tags">${[row.domain,row.cognitive,row.questionType].filter(Boolean).map(diagText).join(' · ')} ${assessmentOriginBadge(row.question)}</p>${diagMedia(row.question)}
+      ${!row.parts && (row.question.options || row.question.selection)?qabasPaperChoices(row.question,true,row.selected):''}
+      <div class="qreport-answer">${diagnosticLines(row).filter(([,value])=>value).map(([label,value,partStatus,detail])=>{
         const style=label==='إجابة الطالب'?(partStatus || row.status):['الإجابة الصحيحة','الإجابة النموذجية','التفسير النموذجي'].includes(label)?'correct':'';
         return `<p${style?` class="qprint-state-line ${style}"`:label==='التغذية الراجعة'?' class="qprint-feedback"':''}><b>${label}:</b> ${comparisonDiagnosticValue(detail,partStatus) || qabasReportedChoice(row.question,row.selected,label) || diagText(value)}</p>`;
-      }).join('')}</div></section>`;
+      }).join('')}</div></div></section>`;
 }
 function diagHistoryView(history,limits) {
   if (!history || !history.prior) return '<p>تم تسجيل خط الأساس لأدائك، وستظهر مؤشرات تطورك بعد المحاولات القادمة.</p>';
@@ -16031,21 +16048,18 @@ function diagHistoryView(history,limits) {
   return `${graph}<p>عدد المحاولات المعروضة ${arNum(history.entries.length)} | أفضل نتيجة ${diagPercent(history.best)}
     | الفرق عن آخر محاولة ${change>0?'+':change<0?'−':''}${diagNumber(Math.abs(change))} نقطة مئوية.</p>
     <p>الخط المتقطع يبيّن معيار الإتقان ${diagPercent(limits.master)}. المقارنة وصفية لأن النماذج قد تختلف في المحتوى والصعوبة.</p>
-    <p>${history.entries.map(a=>diagDate.format(a.date)+' | '+diagPercent(a.percent)).join(' | ')}</p>`;
-}
-function printDiagnosticTable(title,head,rows,classes='') {
-  return `<section class="qd-print-table"><h2 class="qprint-section">${title}</h2>
-    <table class="qprint-table ${classes}"><thead><tr>${head.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`;
+    <p>${history.entries.map(a=>QabasPrint.date(a.date)+' · '+diagPercent(a.percent)).join('، ')}</p>`;
 }
 function printDiagnosticSkills(groups) {
-  return printDiagnosticTable('مؤشرات إتقان المهارات',['المهارة','عدد البنود','✓','✕','◐','—','الأداء','الأسئلة والدعم'],
+  return QabasPrint.table('مؤشرات إتقان المهارات',['المهارة','البنود','صحيحة','غير صحيحة','جزئية','بلا إجابة','التقييم','الأسئلة'],
     groups.map(group=>[diagText(group.label),arNum(group.total),arNum(group.correct),arNum(group.wrong),
-      arNum(group.partial),arNum(group.empty),QabasDiagnostics.measuredText(group.mastery),
-      group.numbers.map(arNum).join('، ')+(group.empty===group.total?' | أعد التقويم':group.level[0]==='support'?' | أولوية دعم':'')]));
+      arNum(group.partial),arNum(group.empty),'<b>'+diagText(group.level[1])+'</b>'+ (group.percent===null
+        ? ' · '+(group.mastery.n?'المتبقي للتقييم الأولي: '+arNum(group.mastery.remaining):'')
+        : ' · <bdi class="qreport-number" dir="ltr">'+diagPercent(group.percent)+'</bdi>'+(group.mastery.preliminary?' · تقييم أولي':'')),
+      group.numbers.map(arNum).join('، ')]),'qreport-skills');
 }
 function printDiagnosticPlan(plan) {
-  return printDiagnosticTable('خطتي نحو الإتقان',['اليوم والأولوية','المهارة والنشاط','المدة والتدريبات','الهدف وخط الأساس'],
+  return QabasPrint.table('خطتي نحو الإتقان',['اليوم والأولوية','المهارة والنشاط','المدة والتدريبات','الهدف وخط الأساس'],
     plan.map((entry,index)=>[arNum(entry.day)+' | '+(entry.enrichment?'إثراء':index===0?'دعم أولي':'دعم'),`<b>${diagText(entry.label)}</b><p>${diagText(entry.activity)} ${diagLink(entry.link,'ابدأ التدريب')}</p>
       ${entry.curriculum?`<p>كتاب الطالب | ${diagText(diagTextbookReview(entry.curriculum))}</p>`:''}${entry.day===1?diagQr(entry.link):''}`,
       `${arNum(entry.duration)} دقيقة | ${arNum(entry.count)} تدريبات`,`${entry.goal} | ${entry.baseline}`]),'qd-plan-table');
@@ -16053,7 +16067,7 @@ function printDiagnosticPlan(plan) {
 function diagBlocks(report) {
   const d=report.diagnostic, detail=report.variant==='مفصّل';
   const blocks=[diagOverview(report)];
-  const section=(title,items)=>items.forEach((markup,i)=>blocks.push(`<div class="qd-block">${i?'':`<h2 class="qprint-section">${title}</h2>`}${markup}</div>`));
+  const section=(title,items,color)=>items.forEach((markup,i)=>blocks.push(`<div class="qd-block${color?' qreport-callout':''}"${color?' data-report-tone="'+color+'"':''}>${i?'':`<h2 class="qprint-section">${title}</h2>`}${markup}</div>`));
   if (d.rows.length>45) section('تابع خريطة الإجابات',Array.from({length:Math.ceil((d.rows.length-45)/45)},(_,i)=>diagAnswerMap(d.rows.slice(45+i*45,90+i*45))));
   const groupLimit=detail?d.skills.length:6;
   if (detail && report.options.domains) section('تحليل الأداء في المجالات المعرفية',d.cognition.map(g=>diagGroupRow(g,true)));
@@ -16071,13 +16085,14 @@ function diagBlocks(report) {
     })));
   }
   const first=d.plan[0];
+  if (detail) section('خطواتي نحو الإتقان',[`<ol class="qd-steps">${diagSteps.map(x=>'<li>'+x+'</li>').join('')}</ol>`],'goal');
   if (detail) section('ماذا تخبرنا نتائج الاختبار؟',[`<p>${d.strengths.length?
     'ظهرت إجابات صحيحة في '+d.strengths.map(s=>diagText(s.label)).join('، ')+'. ':'توفّر المحاولة نقطة بداية للتدريب. '}
     ${first?(first.enrichment?'الخطوة التالية نشاط استدلال في ':'تبدأ الأولوية التعليمية بمهارة ')+diagText(first.label)+'.':''}</p>
     ${d.signs.length?`<p>مؤشرات تستحق التحقق | ${d.signs.map(diagText).join('، ')}.</p>`:''}`]);
   if (detail) {
-    section('نقاط القوة',[`<p>${d.strengths.length?d.strengths.map(g=>diagText(g.label)+' ('+arNum(g.correct)+' من '+arNum(g.total)+')').join('، '):'لم تظهر إجابات صحيحة تكفي لتحديد نقطة قوة في هذه المحاولة.'}</p>`]);
-    if (d.plan.some(entry=>!entry.enrichment)) section('أولويات التحسين',[`<p>${d.plan.filter(entry=>!entry.enrichment).map(entry=>diagText(entry.label)).join('، ')}.</p>`]);
+    section('نقاط القوة',[`<p>${d.strengths.length?d.strengths.map(g=>diagText(g.label)+' ('+arNum(g.correct)+' من '+arNum(g.total)+')').join('، '):'لم تظهر إجابات صحيحة تكفي لتحديد نقطة قوة في هذه المحاولة.'}</p>`],'correct');
+    if (d.plan.some(entry=>!entry.enrichment)) section('أولويات التحسين',[`<p>${d.plan.filter(entry=>!entry.enrichment).map(entry=>diagText(entry.label)).join('، ')}.</p>`],d.skills.some(group=>group.level[0]==='support')?'wrong':'partial');
   }
   if (first) {
     blocks.push(printDiagnosticPlan(detail?d.plan:[first]));
@@ -16087,7 +16102,7 @@ function diagBlocks(report) {
   }
   if (detail && report.options.parent) section('معًا نحو الإتقان',[`<p>${first?
     'خصصوا '+arNum(first.duration)+' دقيقة للتدرّب على '+diagText(first.label)+'. اطلبوا من الطالب شرح خطوته الأولى واحتفوا بتحسّن طريقته. '+diagLink(first.link,'افتحوا تدريب قَبَس')
-    :'ابدؤوا بمراجعة مثال من الدرس، ثم اطلبوا من الطالب أن يذكر ما فهمه وكيف تحقّق من الحل.'}</p>`]);
+    :'ابدؤوا بمراجعة مثال من الدرس، ثم اطلبوا من الطالب أن يذكر ما فهمه وكيف تحقّق من الحل.'}</p>`],'info');
   if (detail && report.options.history) section('رحلتي نحو الإتقان',[diagHistoryView(d.history,d.limits)]);
   if (detail && d.rows.length) section('تفاصيل الأسئلة والإجابات',d.rows.map(diagQuestion));
   return blocks;
@@ -16412,9 +16427,7 @@ function buildResultReport(state, name = '', section = '', school = '', settings
     subject:arNum(subjectTitle(state.id)) + (state.semester === 1 ? ' | الفصل الدراسي الأول'
       : state.semester === 2 ? ' | الفصل الدراسي الثاني' : '')+(state.scope?' | '+assessmentScopeLabel(state.scope):''),
     name:clean(name), section:clean(section), school:clean(school),
-    date:validDate?diagDate.format(state.completedAt):'', time:validDate?diagClock.format(state.completedAt):'',
-    duration:validDate && Number.isFinite(state.startedAt) && state.completedAt>=state.startedAt
-      ? arNum(Math.floor((state.completedAt-state.startedAt)/60000))+' د '+arNum(Math.floor((state.completedAt-state.startedAt)/1000)%60)+' ث' : '',
+    completed:validDate?state.completedAt:null, durationMs:QabasPrint.elapsed(state.startedAt,state.completedAt),
     attempt:Number.isInteger(state.attemptNumber) && state.attemptNumber>0?arNum(state.attemptNumber):'',
     exam:activityTitle('simulation',state.kind)+(state.scope || state.kind==='diagnostic'?'':' | '+QabasStudyName.name),
     score:g.max?`${diagNumber(g.points)} من ${diagNumber(g.max)}`:'لم تُحتسب درجة آليًا',
@@ -16431,7 +16444,7 @@ function resultReportText(report) {
     ...(report.name ? [`اسم الطالب: ${report.name}`] : []),
     ...(report.section ? [`الصف / الشعبة: ${report.section}`] : []),
     ...(report.school ? [`المدرسة: ${report.school}`] : []),
-    ...(report.date?[`تاريخ الإكمال: ${report.date} | ${report.time} (بتوقيت البحرين)`]:[]),
+    ...QabasPrint.timing(report.completed,report.durationMs).map(({label,value,ltr})=>label+': '+(ltr?QabasPrint.isolated(value):value)),
     `النتيجة: ${report.score} | ${diagPercent(d.overall.percent)} | ${d.level[1]}`,
     ...(d.coverage?.presented?[`تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}،  المهارات المقاسة بتقييم أولي ${arNum(d.skills.filter(group=>group.mastery.percentage!==null).length)} من ${arNum(d.skills.length)}.`]:[]),
     `الإجابات الصحيحة: ${report.correct} • الإجابات غير الصحيحة: ${report.incorrect} • لم يُجب عنها: ${arNum(d.overall.empty)}${d.overall.partial?' • الصحيحة جزئيًا: '+arNum(d.overall.partial):''}${d.overall.incomplete?' • غير مكتملة: '+arNum(d.overall.incomplete):''}`,
@@ -16531,10 +16544,9 @@ function openResultDocument(mode,anonymous=false) {
   const preview=async (student,school)=>{
     if(state!==challengeState) throw new Error('Result no longer available');
     const current=getResultReport(anonymous,student,school);
-    const sheet=await readyResultSheet(current.report);
-    try {
-      return await QabasReportPdf.documentPdf(sheet,{title:current.report.title,subject:current.report.subject});
-    } finally { sheet.remove(); }
+    const source=document.createElement('article');
+    source.innerHTML=diagBlocks(current.report).join('');
+    return QabasReportPdf.documentPdf(source,{title:current.report.title,subject:current.report.subject});
   };
   QabasDocument.open(mode,{identity:!anonymous,school:anonymous?undefined:diagnosticSchool,preview,
     async action(student,school) {
@@ -16596,7 +16608,8 @@ function drawChallenge(moveFocus = false) {
       : st.mode==='simulation' && (written || st.questions.some(q=>q.partialCredit))
         ? `<p>نتيجة التصحيح الآلي: <b>${buildResultReport(st).score}</b></p>${unverified?`<p>تعذّر التحقق من ${arNum(unverified)}. الدرجة المعروضة تخص الجزء الذي أمكن تقييمه.</p>`:''}`
         : `<p>إجابات صحيحة من المحاولة الأولى: <b>${arNum(st.score)} من ${arNum(st.questions.length)}</b></p>`;
-    el.innerHTML = `<h3 tabindex="-1">أتممت الجولة!</h3>${result}
+    el.innerHTML = `<h3 tabindex="-1">أتممت الجولة!</h3>${st.mode==='simulation'?diagOverview(buildResultReport(st)):
+      result+QabasPrint.metrics(QabasPrint.timing(st.completedAt,QabasPrint.elapsed(st.startedAt,st.completedAt)),'timing')}
       ${st.saveResult === false ? '<p role="status">تعذّر حفظ النتيجة في هذا المتصفح.</p>' : ''}
       ${st.mode === 'simulation' ? QabasDiagnostics.summary(analyzeDiagnostic(st),st.id) + resultReportPanel() + qbAssessmentSummary(st) :
         documentReportCards("qbExport('MODE')",'طباعة تقرير الجولة')}
@@ -16758,12 +16771,12 @@ function advanceChallenge(skip = false) {
 
 let visibleProgressAttempts=[];
 function savedAttemptMarkup(row) {
-  const date=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'long',timeZone:'Asia/Bahrain'}).format(row.date);
+  const timing=QabasPrint.metrics(QabasPrint.timing(row.date,row.durationMs),'timing');
   const groups=qbMasteryBook(row.id);
   const detail=Array.isArray(row.skillResults)?row.skillResults.filter(item=>item && typeof item.label==='string' &&
     Number.isFinite(item.points) && Number.isFinite(item.max)):[];
   const items=[...new Set(row.missed.map(i=>assessedSkills[row.id][i]).filter(Boolean))];
-  return '<p>تاريخ المحاولة: '+date+'</p><p>النتيجة: '+arNum(row.score)+' من '+arNum(row.total)+'</p>'+
+  return timing+'<p>النتيجة: '+arNum(row.score)+' من '+arNum(row.total)+'</p>'+
     (detail.length?'<h4>نتائج المهارات</h4><ul>'+detail.map(item=>{
       const evidence=(groups.get(item.key)||[]).filter(entry=>entry.date===row.date);
       const mastery=QabasMastery.assessment(evidence);
@@ -16819,7 +16832,7 @@ function scienceRoundReport(config,round) {
   }
   const independent=items.filter(entry=>entry.ok&&!entry.hints).length;
   const assisted=items.filter(entry=>entry.ok&&entry.hints).length;
-  return '<p>تاريخ الجولة: '+qbDate.format(round.date)+' · النتيجة: '+arNum(round.score)+' من '+arNum(round.total)+
+  return QabasPrint.metrics(QabasPrint.timing(round.date,QabasPrint.elapsed(round.started,round.date)),'timing')+'<p>النتيجة: '+arNum(round.score)+' من '+arNum(round.total)+
     ' · الإجابات الخاطئة: '+arNum(round.total-round.score)+'</p>'+
     (items.length?'<p>صحيحة مستقلة: '+arNum(independent)+' · صحيحة بمساعدة: '+arNum(assisted)+
       ' · عدد التلميحات: '+arNum(items.reduce((sum,entry)=>sum+entry.hints,0))+'</p><ul>'+

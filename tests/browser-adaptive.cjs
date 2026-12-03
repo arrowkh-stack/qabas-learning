@@ -43,7 +43,10 @@ async function main(){
      await page.locator('.role-dialog[open] [data-role-pick="student"]').waitFor();
      assert.equal(await page.evaluate(key=>localStorage.getItem(key),progressKey),'[]');
      const newCaches=await page.evaluate(()=>caches.keys());
-     assert(newCaches.some(key=>key.endsWith('adaptive-roles')));
+     const worker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
+     const version=/^const version='([^']+)'/m.exec(worker)?.[1];
+     assert(version);
+     assert(newCaches.includes('qabas:'+base+':'+version));
      assert(!newCaches.some(key=>oldCaches.includes(key)));
      await ctx.close();
      console.log('service worker upgrade and preservation of existing records pass');

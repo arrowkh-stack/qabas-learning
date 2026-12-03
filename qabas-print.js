@@ -6,7 +6,9 @@
   const palette = {
     ink:'#153D50', gold:'#C99C48', muted:'#526671', academic:'#EAF2F5',
     correct:'#23776E', wrong:'#B52C3B', partial:'#A37A28', empty:'#89939B',
-    correctBg:'#EDF6F2', wrongBg:'#FDF0F0', partialBg:'#F8F1DF', emptyBg:'#F0F2F4'
+    correctBg:'#EDF6F2', wrongBg:'#FDF0F0', partialBg:'#F8F1DF', emptyBg:'#F0F2F4',
+    info:'#265E87', infoBg:'#EEF5FA', reasoning:'#684A93', reasoningBg:'#F5F0FA',
+    goal:'#795825', goalBg:'#FBF6E7'
   };
   const states = {
     correct:{label:'إجابة صحيحة', symbol:'✓', color:palette.correct, background:palette.correctBg},
@@ -20,6 +22,52 @@
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[ch]);
   const digits = value => QabasStudyName.transform(String(value),part=>part.replace(/[0-9]/g,d => '٠١٢٣٤٥٦٧٨٩'[d]));
+  const timeZone='Asia/Bahrain';
+  const calendar=new Intl.DateTimeFormat('ar-BH-u-ca-gregory-nu-arab',{dateStyle:'long',timeZone});
+  const clock=new Intl.DateTimeFormat('ar-BH-u-ca-gregory-nu-arab',{hour:'numeric',minute:'2-digit',hour12:true,timeZone});
+  const missing='غير متاح';
+  const formatDate=(formatter,value)=>Number.isFinite(value)&&Math.abs(value)<=8640000000000000?formatter.format(value):missing;
+  const date=value=>formatDate(calendar,value);
+  const time=value=>formatDate(clock,value);
+  const elapsed=(start,end)=>Number.isFinite(start)&&Number.isFinite(end)&&end>=start?end-start:null;
+  function duration(value) {
+    if(!Number.isFinite(value)||value<0) return missing;
+    const seconds=Math.floor(value/1000), hours=Math.floor(seconds/3600);
+    const units=[Math.floor(seconds/60)%60,seconds%60];
+    if(hours) units.unshift(hours);
+    return digits(units.map(unit=>String(unit).padStart(2,'0')).join(':'));
+  }
+  const isolated=value=>'\u2066'+value+'\u2069';
+  const rate=value=>Number.isFinite(value)?Math.min(100,Math.max(0,value)):null;
+  const percent=value=>rate(value)===null?'—':digits(String(Math.floor(rate(value)*10+1e-8)/10).replace('.','٫'))+'٪';
+  const performance=(value,pass=60,master=80)=>rate(value)===null?'empty':value>=master?'correct':value>=pass?'partial':'wrong';
+  const tones=['info','correct','partial','wrong','empty','reasoning','goal'];
+  const tone=value=>tones.includes(value)?value:'info';
+  const glyphs={date:'▦',time:'◷',duration:'◴',score:'◉',correct:'✓',partial:'◐',wrong:'✕',empty:'—',
+    info:'◆',reasoning:'✦',goal:'◇'};
+  const direction=(text,ltr)=>ltr?'<bdi class="qreport-number" dir="ltr">'+escape(text)+'</bdi>':escape(text);
+  const timing=(completed,durationMs)=>[
+    {label:'تاريخ الإكمال',value:date(completed),icon:'date'},
+    {label:'وقت الإكمال',value:time(completed),icon:'time'},
+    {label:'الزمن المستغرق',value:duration(durationMs),icon:'duration',ltr:Number.isFinite(durationMs)&&durationMs>=0}
+  ];
+  function metrics(entries,kind='') {
+    return '<dl class="qreport-metrics'+(kind==='timing'?' qreport-timing':'')+'">'+entries.map(
+      ({label,value,tone:color,ltr,icon})=>'<div data-report-tone="'+tone(color)+'"><dt><span aria-hidden="true">'+
+        (glyphs[icon||tone(color)]||glyphs.info)+'</span> '+escape(label)+'</dt><dd>'+direction(value,ltr)+'</dd></div>').join('')+'</dl>';
+  }
+  function ring(value,color=performance(value),label='نسبة الأداء') {
+    const amount=rate(value), valueText=percent(value), appearance=tone(color);
+    return '<div class="qreport-ring" data-report-tone="'+appearance+'" data-rate="'+(amount??'')+'" data-rate-label="'+escape(label)+'">'+
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--qprint-empty-bg)" stroke-width="3.5"/>'+
+      (amount>0?'<circle cx="24" cy="24" r="20" fill="none" stroke="var(--report-tone)" stroke-width="3.5" pathLength="100" transform="rotate(-90 24 24)" stroke-dasharray="'+amount+' '+(100-amount)+'"/>':'')+
+      '</svg><span class="qreport-sr">'+escape(label)+' </span>'+direction(valueText,true)+'</div>';
+  }
+  function table(title,head,rows,classes='') {
+    return '<section class="qd-print-table"><h2 class="qprint-section">'+escape(title)+'</h2>'+
+      '<table class="qprint-table '+escape(classes)+'"><thead><tr>'+head.map(label=>'<th scope="col">'+escape(label)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></section>';
+  }
   const logo = new URL('icons/qabas-print-mark.svg',base).href;
   const timssLogo = new URL('icons/timss-2027.webp',base).href;
   function header({title, subject='', variant='', context='', first=true, timss=true}) {
@@ -135,5 +183,6 @@
   window.addEventListener('beforeprint',suggestPreparedName);
   window.addEventListener('afterprint',clear);
   globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,logo,timssLogo,escape,digits,
+    date,time,duration,elapsed,isolated,percent,performance,timing,metrics,ring,table,tone,glyphs,
     header,footer,setPageNumbers,status,ready,prepare,clear,encodePdf,suggestPreparedName});
 })();
