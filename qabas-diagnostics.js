@@ -239,7 +239,7 @@
         return `<details class="qb-skill"><summary>${esc(row.label)} | ${state[1]} ${state[0]} | ${diagPercent(row.percent)}</summary>
           <p>أدلة مستقلة ${arNum(row.level[2]||0)} · أسئلة ${arNum(row.total)}</p>
           ${link(path,ids,'setup',row.level[0]==='master'?'تدريب إثرائي':'تدرّب على هذه المهارة',{per:3,mode:'practice'})}
-          ${actionButton('qb-lessons-'+path+'~'+encodeURIComponent(row.id),'راجع المفهوم والأمثلة')}
+          ${actionButton('qb-lessons-'+path+'~'+encodeURIComponent(row.id),'راجع المفهوم والأمثلة مع رفيق التعلّم')}
           ${previous[0]?actionButton('qb-lessons-'+path+'~'+encodeURIComponent(previous[0]),'راجع المتطلب السابق'):''}
           ${link(path,ids,'games','العب وتعلّم',{per:1})}
           ${hasLab?qbRouteLink('labs',path,'المختبر التفاعلي'):''}

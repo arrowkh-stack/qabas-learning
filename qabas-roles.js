@@ -72,6 +72,11 @@
     ['install','تثبيت تطبيق قَبَس','📲','services','tps','full','دليل التثبيت حسب الجهاز.'],
     ['issue','الإبلاغ عن مشكلة','💬','services','tps','full','معاينة البلاغ ومشاركته باختيارك.']
   ];
+  const learningCompanion=Object.freeze({
+    title:'رفيق التعلّم',
+    description:'يساعدك على فهم الدروس، وتنمية مهاراتك، والتدرّب خطوة بخطوة نحو الإتقان.',
+    artwork:'learning-companion.svg'
+  });
   const subjects=[['timss4math','رياضيات الرابع'],['timss4science','علوم الرابع'],['timss8math','رياضيات الثامن'],['timss8science','علوم الثامن']];
   for (const [path,subject] of subjects) {
     rows.push([path,subject,'📘','practice','tps','simple','لوحة المسار وخيارات التعلّم والاختبار.']);
@@ -84,7 +89,7 @@
       ['qb-games','عالم ألعاب قَبَس','explore','tps','ألعاب بحسب الصف والمادة.'],
       ['qb-daily','التحدي المدرسي','explore','ps','التحديات اليومية والأسبوعية.'],
       ['qb-diagnostic','تشخيص المهارات','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
-      ['qb-lessons',{student:'معلّمي الخصوصي',parent:'المعلم الخصوصي لابني',teacher:'المعلم الخصوصي'},'practice','tps','شرح ومثال وتدريب متدرج.'],
+      ['qb-lessons',learningCompanion.title,'practice','tps',learningCompanion.description],
       ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.'],
       ['qb-parent','ملخص المتابعة الأسرية','family','p','simple']
     ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
@@ -93,7 +98,8 @@
     if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'🔬','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
   }
   function item([route,title,icon,group,visible,level,description,order,keywords='']) {
-    return Object.freeze({route,title,icon,group,visible,level,description,order,keywords,enabled:true});
+    const artwork=route.startsWith('qb-lessons-')?learningCompanion.artwork:undefined;
+    return Object.freeze({route,title,icon,artwork,group,visible,level,description,order,keywords,enabled:true});
   }
   const catalog=rows.map(item);
   const byRoute=new Map(catalog.map(item=>[item.route,item]));
@@ -132,7 +138,7 @@
     if (!nextRole || nextRole===initial && (nextRole==='parent'&&current.familyAccess===true)===familyAccess) return false;
     return applyActiveRole(nextRole,current);
   }
-  globalThis.QabasRoles=Object.freeze({roles,storage,labels,catalog,entry,level,title,visible,allowed,save,select,activate,sync,
+  globalThis.QabasRoles=Object.freeze({roles,storage,labels,catalog,learningCompanion,entry,level,title,visible,allowed,save,select,activate,sync,
     get initial(){return initial;},get role(){return role;},get realm(){return realm();},
     get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},
     onChange:handler=>changeHandlers.add(handler),settings:()=>({...settings})});

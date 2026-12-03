@@ -1620,11 +1620,11 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-question-source.css">
 <script src="./qabas-question-source.js"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css">
-<script src="./qabas-diagnostics.js?v=roles"></script>
+<script src="./qabas-diagnostics.js?v=learning-companion"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=footer"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=role-home"></script><script src="./qabas-role-ui.js?v=role-home"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=card-layout">
+<script src="./qabas-roles.js?v=learning-companion"></script><script src="./qabas-role-ui.js?v=learning-companion"></script>
+<link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css"><script src="./qabas-document.js?v=role-home"></script>
 <script src="./qabas-practice-cycle.js"></script>
@@ -11268,7 +11268,7 @@ const qbRouteLink=(code,path,label)=>actionButton('qb-'+code+'-'+path,label);
 const qbWeekdays=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const qbDescriptions=[
   ['daily','🏆','تحدي اليوم','سؤال مدرسي بحسب توقيت البحرين.'],
-  ['lessons','💡','تعلّم واستكشف','اختر مهارة وطبّق خطوات الحل.'],
+  ['lessons',QabasRoleUI.artwork(QabasRoles.learningCompanion.artwork),QabasRoles.learningCompanion.title,QabasRoles.learningCompanion.description],
   ['map','🗺️','خريطة إتقاني','تقدير الإتقان وأدلة كل مهارة.'],
   ['mistakes','🔍','أخطائي','راجع الإجابات واختر سؤالًا مكافئًا.'],
   ['games','🎮','عالم الألعاب','تحديات صفية ومغامرات قَبَس.'],
@@ -11304,7 +11304,7 @@ function qbPathPreview(path) {
   const lesson=qbRead('lesson-resume',null);
   return qbJourneyCard(due?'لديك '+arNum(due)+' مراجعات حلّ موعدها.'
     : lesson?.path===path?'تابع المهارة التي اخترتها في زيارتك الماضية.':'لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.',
-    (due?qbRouteLink('mistakes',path,'أخطائي'):qbRouteLink('lessons',path,'تعلّم واستكشف'))+
+    (due?qbRouteLink('mistakes',path,'أخطائي'):qbRouteLink('lessons',path,'افتح '+QabasRoles.learningCompanion.title))+
     qbRouteLink('map',path,'خريطة إتقاني'));
 }
 function renderQbDashboard(path) {
@@ -11316,7 +11316,7 @@ function renderQbDashboard(path) {
   const resume=skillsResume?.startsWith('qb-skills-run-'+path+'~')?actionButton(skillsResume,'استأنف تشخيص المهارات'):draft ? (draft[0]==='short'
     ? assessmentLink('simulation','simulation-'+path+(draft[1]===2?'-s2':(draft[1]===1 && path==='timss4math'?'-s1':'')),'استأنف الاختبار الإلكتروني')
     : actionButton('qb-'+draft[0]+'-'+path+(draft[0]==='diagnostic'?'~legacy=1':''),'استأنف المحاولة المحفوظة'))
-    : lesson?.path===path && qbLearningPath(path,lesson.skill) ? qbRouteLink('lessons',path,'أكمل الدرس') : qbRouteLink('diagnostic',path,'ابدأ التشخيص');
+    : lesson?.path===path && qbLearningPath(path,lesson.skill) ? qbRouteLink('lessons',path,'تابع درسَك مع '+QabasRoles.learningCompanion.title) : qbRouteLink('diagnostic',path,'ابدأ التشخيص');
   const priority=qbPathSkills(path).find(s=>qbAssess(qbEvidence(path).filter(e=>e.skill===s.key)).status==='support');
   const heading=QabasRoles.role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
   const cards=qbDescriptions.filter(([slug])=>slug!=='labs'||path.startsWith('timss4'));
@@ -11331,7 +11331,7 @@ function renderQbDashboard(path) {
 }
 function renderQbSimulation(path) {
   qbPage(path,'التقويم والاختبارات',`<div class="qb-cards">
-    ${learningBox('التدريب الحر',qbRouteLink('lessons',path,'تدرّب على مهارة'))}
+    ${learningBox(QabasRoles.learningCompanion.title,qbRouteLink('lessons',path,'اختر مهارة لتتدرّب عليها'))}
     ${learningBox('تشخيص المهارات','<p>اختر مهارة واحدة أو عدة مهارات وعدد الأسئلة لكل مهارة.</p>'+qbRouteLink('diagnostic',path,'ابدأ التشخيص'))}
     ${learningBox(`${assessmentDisplay.simulation.title} و${assessmentDisplay.worksheet.title}`,
       actionButton(assessmentScopeBankRoute({path}),'اختر الأسئلة'))}
@@ -11541,8 +11541,13 @@ const qbExamples={
 function renderQbLessons(path) {
   const skills=qbPathSkills(path).filter(s=>s.items.length);
   const stored=qbRead('lesson-resume',null);
-  const lessonCopy={teacher:['المعلم الخصوصي','استعرض المهارات والأمثلة لتختار ما يناسب التدريس والعلاج والإثراء.'],parent:['المعلم الخصوصي لابني','اختاروا مهارة للمراجعة، ثم ناقشوا المثال وجرّبوا التدريب معًا.'],student:['معلّمي الخصوصي','تعلّم المهارة، وراجع المثال، ثم جرّب تمرينًا وتابع تقدّمك.']}[QabasRoles.role];
-  qbPage(path,lessonCopy[0],`<p>${lessonCopy[1]}</p>
+  const {title,description}=QabasRoles.learningCompanion;
+  const guidance={
+    student:'اختر درسًا أو مهارة، وجرّب بنفسك، ثم راجع تغذيتك الراجعة لتحدّد خطوتك التالية.',
+    parent:'شجّع ابنك على اختيار مهارة وشرح طريقة تفكيره، وامنحه وقتًا ليحاول بنفسه.',
+    teacher:'وجّه طلبتك إلى المهارات التي يحتاجونها، ودعهم يجرّبون الحل ويحدّدون ما يحتاج إلى مراجعة.'
+  }[QabasRoles.role];
+  qbPage(path,title,`<p>${description} ${guidance}</p>
     ${lessonPickerField('الدرس أو المهارة','qbLessonSelect',skills.map(s=>`<option value="${qbEscape(s.key)}"${stored?.path===path && stored.skill===s.key?' selected':''}>${qbEscape(s.label)}</option>`).join(''),'onchange="qbShowLesson()"')}
     <div class="qb-journey" id="qbJourney"></div>`);
   qbShowLesson();
@@ -11566,7 +11571,7 @@ function qbShowLesson() {
       ${plan.prerequisite?'<p>أراجع أولًا | '+qbEscape(plan.prerequisite)+'</p>':''}
       ${prerequisites?`<details><summary>تدرّب على المتطلبات السابقة</summary>${prerequisites}</details>`:''}`],
     ['تعلّم بالمثال',example?`<p>${example[1]}</p>`:null],
-    ['تدرّب معي',button(guided,'guided','ابدأ تدريبًا مع تلميحات')],
+    ['تدرّب خطوة بخطوة',button(guided,'guided','ابدأ تدريبًا مع تلميحات')],
     ['تدرّب بنفسك',`<button id="qbIndependentExercise" class="btn secondary" type="button" onclick="qbNextIndependentExercise()">حلّ تمرينًا</button>
       <p id="qbIndependentStatus" class="qb-practice-status" role="status"></p>`],
     ['تحدَّ تفكيرك',reasoning?`<button id="qbReasoningExercise" class="btn secondary" type="button" onclick="qbNextIndependentExercise(true)">حلّ سؤال الاستدلال</button>
@@ -12484,7 +12489,7 @@ function subjectChoices(prefix, asLinks = false) {
 }
 
 function renderConcepts(id) {
-  if (id==='timss4math' || id.startsWith('timss8')) return learningBox('تعلّم المفاهيم',actionButton('qb-lessons-'+id,'اختر درسًا من كتاب الطالب'));
+  if (id==='timss4math' || id.startsWith('timss8')) return learningBox(QabasRoles.learningCompanion.title,actionButton('qb-lessons-'+id,'اختر درسًا من كتاب الطالب'));
   return learningBox('تعلّم المفاهيم', `<div class="lesson-catalog">${banks[id].map(q=>
     `<details><summary class="lesson-row">${lessonRowContent(q.skill,{},'⌄')}</summary>
       <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`);
@@ -12514,7 +12519,7 @@ function renderAbout() {
 function renderParents() {
   showLearningPage('guide', `<div class="learning-grid">
     ${learningBox('عن قَبَس للتعلّم', `<p>${platformIntroduction} وتقدّم المنصة أنشطة في الرياضيات والعلوم.</p>${actionButton('timss-about','تعرّف إلى '+QabasStudyName.name)}`)}
-    ${learningBox('التدريب في المنزل', `<ul class="guide-list"><li>اتفقا على هدف صغير وجلسة قصيرة منتظمة في مكان هادئ.</li><li>اطلب من ابنك أن يشرح فكرته ويذكر الدليل، ثم امنحه وقتًا للمراجعة والمحاولة مجددًا.</li><li>امدح الاستراتيجية والمثابرة، واتفقا على المهارة التالية عندما يطمئن إلى فهمه.</li><li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li></ul>${actionButton('mastery','خطواتي نحو الإتقان')}`)}
+    ${learningBox('التدريب في المنزل', `<ul class="guide-list"><li>اتفقا على هدف صغير وجلسة قصيرة منتظمة في مكان هادئ.</li><li>استخدما رفيق التعلّم لاختيار مهارة. اطلب من ابنك أن يشرح فكرته، ثم امنحه وقتًا للمراجعة والمحاولة بنفسه.</li><li>امدح الاستراتيجية والمثابرة، واتفقا على المهارة التالية عندما يطمئن إلى فهمه.</li><li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li></ul>${actionButton('mastery','خطواتي نحو الإتقان')}`)}
     ${learningBox(assessmentDisplay.worksheet.title, `<p>اختر الصف والمادة، ثم اطبع الاختبار. راجع نموذج الإجابة مع ابنك بعد الحل.</p>${assessmentLink('worksheet','paper-assessment','اختيار المادة')}`)}
     ${learningBox('متابعة الإنجاز', `<p>راجعا نتيجة المحاولة الأولى معًا، واختارا مهارة واحدة لإعادة التدريب ثم قارنا المحاولة التالية بالسابقة. نتائج الأنشطة المدمجة تُحفظ على المتصفح والجهاز المستخدمين فقط.</p>${actionButton('progress','رحلة تقدمي')}`)}
     ${learningBox('الاحتفاظ بالتقرير', `<p>يمكن نسخ التقرير أو حفظه بصيغة PDF على الجهاز.</p>${actionButton('privacy','خصوصيتك')}`)}
@@ -12578,7 +12583,7 @@ function renderTeachers() {
     <section class="training-banner"><h3>اختر اختبارًا لطلبتك</h3>${subjectChoices('simulation',true)}</section>
     <div class="learning-grid teacher-guide-grid">
       ${learningBox('استخدم التدريب في الحصة', `<ol class="guide-list"><li>اختر المسار لعرض أنشطته، ثم شارك رابط النشاط الذي تختاره مع الصف.</li>
-        <li>خصّص وقتًا للحل الفردي، ثم ناقش تفسير الإجابات غير الصحيحة.</li>
+        <li>وجّه الطلبة إلى رفيق التعلّم للحل الفردي ومراجعة التغذية الراجعة، ثم ناقش معهم طرائق الحل.</li>
         <li>اطلب التقرير المدرسي عبر قناة التسليم المعتمدة في مدرستك عند الحاجة.</li></ol>${subjectChoices('',true)}`)}
       ${learningBox('قراءة النتيجة', `<p>توضح الدرجة أداء الطلبة في الأسئلة التي اختارها المعلم. استخدم التغذية الراجعة لاختيار مهارات المراجعة.</p>
         ${actionButton('timss-about','عن الدراسة والجاهزية الرقمية')}<a class="btn secondary" href="#privacy~teacher">خصوصية التقارير</a>`)}
@@ -15842,7 +15847,7 @@ function diagRoute(link) {
 }
 function diagLink(link,label) {
   const url=diagRoute(link);
-  return url ? `<a href="${diagEscape(url)}">${label}</a>` : link ? '<span>من «تعلّم واستكشف» في قَبَس.</span>' : '';
+  return url ? `<a href="${diagEscape(url)}">${label}</a>` : link ? '<span>من «رفيق التعلّم» في قَبَس.</span>' : '';
 }
 function diagQr(link) {
   const url=diagRoute(link);

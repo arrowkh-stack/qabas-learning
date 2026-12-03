@@ -25,7 +25,8 @@
     '<span class="role-card-copy">'+description+'</span>'+action+'</button>';
   function mapCard(tool) {
     const artwork=mapArtwork[tool.route];
-    return card(artwork?roleArtwork(artwork.file):tool.icon,R.title(tool),artwork?.summary??tool.description,
+    const file=artwork?.file||tool.artwork;
+    return card(file?roleArtwork(file):tool.icon,R.title(tool),artwork?.summary??tool.description,
       'data-role-tool="'+tool.route+'"'+(artwork?.featured?' data-map-featured':''),mapAction);
   }
   function show(title,body,closable=true) {
@@ -178,5 +179,5 @@
     cards.sort((a,b)=>(R.entry(a.hash)?.order??100)-(R.entry(b.hash)?.order??100));
     grid.append(...cards);
   }
-  globalThis.QabasRoleUI=Object.freeze({init,adapt,home,choose});
+  globalThis.QabasRoleUI=Object.freeze({init,adapt,home,choose,artwork:roleArtwork});
 })();
