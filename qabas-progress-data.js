@@ -1,11 +1,13 @@
 (() => {
-  const dataStorage=globalThis.QabasRoles?.storage || localStorage;
-  const format='qabas-learning-progress', schema=2, release='2026-12-02-progress-transfer';
+  let catalog;
+  const roles=globalThis.QabasRoles;
+  function service(dataStorage, scoped=false) {
+  const format='qabas-learning-progress', schema=3, release='2026-12-03-family-progress';
   const maxBytes=2*1024*1024, prefix='qabas-next-v1-';
   const journalKey='qabas-transfer-journal-v1', undoKey='qabas-transfer-undo-v1';
   const paths=['timss4math','timss4science','timss8math','timss8science'];
   const keys={attempts:'qabas-learning-attempts-v1',evidence:prefix+'evidence',reviews:prefix+'reviews',
-    labs:prefix+'lab-log', resume:prefix+'lesson-resume',subject:prefix+'last-subject'};
+    labs:prefix+'lab-log', labHistory:prefix+'lab-history', resume:prefix+'lesson-resume',subject:prefix+'last-subject'};
   const gameTypes={treasures:['pearls-v1:',':run-v14-audit1'],drive:['bahrain-drive-v1:',':drive-audit1']};
   const draftPattern=/^qabas-next-v1-draft-(timss[48](?:math|science))-(simulation|games)-([012])-(short|full|diagnostic|filtered|skills(?:-games)?)$/;
   const kinds=['short','full','diagnostic','filtered','skills','skills-practice','skills-games'];
@@ -22,7 +24,6 @@
   const list=(x,max=25000)=>Array.isArray(x)&&x.length<=max;
   const values=(x,f,max)=>list(x,max)?x.filter(f):[];
   const union=(a=[],b=[])=>[...new Set([...a,...b])];
-  let catalog;
 
   function failure(code) { const error=new Error(code); error.code=code; return error; }
   function parse(raw,fallback) {
@@ -51,7 +52,7 @@
       row.points??'',row.pointsEarned??''].join('|');
   }
   function attempt(row) {
-    if (!record(row)||!safePath(row.id)||!['practice','simulation','daily'].includes(row.mode)||!stamp(row.date)
+    if (!record(row)||!safePath(row.id)||!['practice','simulation','daily','games'].includes(row.mode)||!stamp(row.date)
       ||!integer(row.total,1,3000)||!integer(row.score,0,row.total)||!list(row.missed,3000)) return null;
     const skillIndex=i=>integer(i,0,Math.max(-1,(catalog?.skillCount(row.id)||0)-1));
     if (!row.missed.every(skillIndex) || (own(row,'assessed')&&(!list(row.assessed,3000)||!row.assessed.every(skillIndex)))) return null;
@@ -103,6 +104,9 @@
     const rows=union(values(input?.[path],i=>integer(i,0,50)&&catalog?.lab(path,i),51));
     return rows.length?[[path,rows]]:[];
   }));
+  const labEntry=row=>record(row)&&safePath(row.path)&&stamp(row.date)&&integer(row.trial,0,50)&&catalog?.lab(row.path,row.trial)?
+    {path:row.path,date:row.date,trial:row.trial}:null;
+  const labId=row=>[row.path,row.date,row.trial].join('|');
   const resume=row=>record(row)&&safePath(row.path)&&knownSkill(row.path,row.skill)?{path:row.path,skill:row.skill}:null;
   function draft(key,row) {
     const match=draftPattern.exec(key);
@@ -173,6 +177,27 @@
       ['gem','car','cone'].includes(x.type)&&typeof x.taken==='boolean').map(({z,x,type,taken})=>({z,x,type,taken}));
     return safe;
   }
+  const activityKey=key=>key+':activity-v1';
+  const gameActivity=row=>{
+    if (!record(row)||!stamp(row.started)||!stamp(row.date)||row.date<row.started||
+      !integer(row.total,1,800)||!integer(row.score,0,row.total)) return null;
+    const skills=values(row.skills,item=>integer(item?.stage,0,5)&&integer(item.total,1,row.total)&&
+      integer(item.score,0,item.total),6).map(({stage,score,total})=>({stage,score,total}));
+    return {started:row.started,date:row.date,score:row.score,total:row.total,skills};
+  };
+  function gameHistory(input) {
+    const rows=values(input,record,3000).map(gameActivity).filter(Boolean);
+    const recent=new Map();
+    for (const row of rows) if (!recent.has(row.started)||recent.get(row.started).date<row.date) recent.set(row.started,row);
+    return [...recent.values()].sort((a,b)=>b.date-a.date);
+  }
+  function recordGame(id,profile,run) {
+    if (!own(gameTypes,id)||!profileKey(profile,id)||!QabasPrivacyData.canWrite(activityKey(profile))) return;
+    const row=gameActivity(run);
+    if (!row) return;
+    try { dataStorage.setItem(activityKey(profile),JSON.stringify(gameHistory([row,...gameHistory(read(activityKey(profile),[]))
+      .filter(item=>item.started!==row.started)].slice(0,3000)))); } catch { /* Keep the game playable. */ }
+  }
   function mergeGame(a,b) {
     const results={...a?.stages};
     for (const [i,row] of Object.entries(b?.stages||{})) {
@@ -181,14 +206,17 @@
     }
     const first=a?.run, second=b?.run;
     const run=!first||second&&(second.started>first.started || second.started===first.started&&second.i>first.i)?second:first;
-    return {stages:results,...(run?{run,version:(run===second?b:a).version}:{})};
+    const history=gameHistory([...(a?.history||[]),...(b?.history||[])].sort((x,y)=>y.date-x.date).slice(0,3000));
+    return {stages:results,...(history.length?{history}:{}),...(run?{run,version:(run===second?b:a).version}:{})};
   }
   function gamePayload(id,row) {
     if (!record(row)) return null;
     const result={stages:stages(row.stages)};
     const run=row.version===gameTypes[id][1]?gameRun(row.run):null;
     if (run) { result.run=run; result.version=row.version; }
-    return Object.keys(result.stages).length||run?result:null;
+    const history=gameHistory(row.history);
+    if (history.length) result.history=history;
+    return Object.keys(result.stages).length||run||history.length?result:null;
   }
   const profileKey=(key,id)=>{
     try {
@@ -205,7 +233,8 @@
     const selected=dataStorage.getItem(activeKey(id));
     const profile=candidates.includes(selected)?selected:candidates.length===1?candidates[0]:null;
     if (!profile) return {data:stored,ambiguous:candidates.length>1};
-    const local={stages:stages(read(profile,{})),version,run:gameRun(read(profile+version,null),true)};
+    const local={stages:stages(read(profile,{})),version,run:gameRun(read(profile+version,null),true),
+      history:gameHistory(read(activityKey(profile),[]))};
     const data=mergeGame(local,stored);
     return {data:gamePayload(id,data),ambiguous:false};
   }
@@ -214,6 +243,7 @@
     const data={attempts:values(read(keys.attempts,[]),record).map(attempt).filter(Boolean),
       evidence:values(read(keys.evidence,[]),record).map(evidence).filter(Boolean),
       reviews:reviews(read(keys.reviews,{})),labs:labs(read(keys.labs,{})),
+      labHistory:values(read(keys.labHistory,[]),record,25000).map(labEntry).filter(Boolean),
       resume:resume(read(keys.resume,null)),subject:read(keys.subject,null),drafts:{},games:{}};
     if (!safePath(data.subject)) data.subject=null;
     let skipped=0;
@@ -234,7 +264,7 @@
     const evidenceSkills=new Set([...data.evidence.map(e=>e.path+'|'+e.skill),
       ...Object.values(data.reviews).map(row=>row.path+'|'+row.skill)]);
     const mastery=catalog?.mastery(data.evidence)||{lessons:0,skills:0};
-    return {lessons:mastery.lessons, practice:data.attempts.filter(x=>x.mode!=='simulation').length,
+    return {lessons:mastery.lessons, practice:data.attempts.filter(x=>x.mode==='practice'||x.mode==='daily').length,
       exams:data.attempts.filter(x=>x.mode==='simulation').length, mastery:mastery.skills,
       evidence:data.evidence.length, skills:evidenceSkills.size, reviews:Object.keys(data.reviews).length,
       labs:Object.values(data.labs).reduce((n,rows)=>n+rows.length,0), games:Object.keys(data.games).length,
@@ -242,7 +272,7 @@
       resumed:Object.keys(data.drafts).length+Number(!!data.resume)+Object.values(data.games).filter(g=>g.run).length};
   }
   const hasProgress=data=>!!(data.attempts.length||data.evidence.length||Object.keys(data.reviews).length||
-    Object.keys(data.labs).length||data.resume||Object.keys(data.drafts).length||Object.keys(data.games).length);
+    Object.keys(data.labs).length||data.labHistory?.length||data.resume||Object.keys(data.drafts).length||Object.keys(data.games).length);
   async function createBackup(data=collect().data) {
     if (!hasProgress(data)) throw failure('empty');
     const packet={format,schema,release,created:new Date().toISOString(),data};
@@ -261,20 +291,20 @@
       return value;
     }); } catch(error) { throw failure(error.code||'damaged'); }
     if (!record(input)||input.format!==format) throw failure('format');
-    if (![1,schema].includes(input.schema)) throw failure('version');
+    if (![1,2,schema].includes(input.schema)) throw failure('version');
     const {checksum:hash,...packet}=input;
     if (!record(input.data)||!/^[a-f0-9]{64}$/.test(hash)||typeof input.created!=='string'||
       !Number.isFinite(Date.parse(input.created))||
       (input.schema===schema&&(typeof input.release!=='string'||!/^[a-z0-9-]{1,80}$/i.test(input.release)))) throw failure('format');
     if (await checksum(packet)!==hash) throw failure('damaged');
     const x=input.data;
-    if (Object.keys(x).some(k=>!['attempts','evidence','reviews','labs','resume','subject','drafts','games'].includes(k))||
-      !list(x.attempts||[])||!list(x.evidence||[])||!record(x.reviews||{})||!record(x.labs||{})||
+    if (Object.keys(x).some(k=>!['attempts','evidence','reviews','labs','labHistory','resume','subject','drafts','games'].includes(k))||
+      !list(x.attempts||[])||!list(x.evidence||[])||!list(x.labHistory||[])||!record(x.reviews||{})||!record(x.labs||{})||
       !record(x.drafts||{})||!record(x.games||{})) throw failure('format');
     const data={attempts:(x.attempts||[]).map(attempt).filter(Boolean),evidence:(x.evidence||[]).map(evidence).filter(Boolean),
-      reviews:reviews(x.reviews),labs:labs(x.labs),resume:resume(x.resume),subject:safePath(x.subject)?x.subject:null,drafts:{},games:{}};
+      reviews:reviews(x.reviews),labs:labs(x.labs),labHistory:(x.labHistory||[]).map(labEntry).filter(Boolean),resume:resume(x.resume),subject:safePath(x.subject)?x.subject:null,drafts:{},games:{}};
     let skipped=(x.attempts?.length||0)-data.attempts.length+(x.evidence?.length||0)-data.evidence.length+
-      Object.keys(x.reviews||{}).length-Object.keys(data.reviews).length+(x.resume&&!data.resume?1:0);
+      (x.labHistory?.length||0)-data.labHistory.length+Object.keys(x.reviews||{}).length-Object.keys(data.reviews).length+(x.resume&&!data.resume?1:0);
     for (const [key,row] of Object.entries(x.drafts||{})) {
       const ready=draft(key,row);
       if (ready) data.drafts[key]=ready;
@@ -306,7 +336,7 @@
       changes.push({key,before,after});
     }
     const addList=(name,identity,portable)=>{
-      if (!data[name].length) return;
+      if (!data[name]?.length) return;
       merge(keys[name],[],current=>{
         if (!Array.isArray(current)) throw failure('local');
         const known=new Set(current.map(row=>portable(row)).filter(Boolean).map(identity));
@@ -320,6 +350,7 @@
     };
     addList('attempts',attemptId,attempt);
     addList('evidence',evidenceId,evidence);
+    addList('labHistory',labId,labEntry);
     if (Object.keys(data.reviews).length) merge(keys.reviews,{},current=>{
       if (!record(current)) throw failure('local');
       const next={...current};
@@ -367,7 +398,7 @@
     return {changes,counts};
   }
   const validStorageKey=key=>Object.values(keys).includes(key)||draftPattern.test(key)||
-    Object.keys(gameTypes).some(id=>key===gameKey(id)||key===claimedKey(id)||profileKey(key,id)||(
+    Object.keys(gameTypes).some(id=>key===gameKey(id)||key===claimedKey(id)||profileKey(key,id)||key.endsWith(':activity-v1')&&profileKey(key.slice(0,-':activity-v1'.length),id)||(
       key.endsWith(gameTypes[id][1])&&profileKey(key.slice(0,-gameTypes[id][1].length),id)));
   function validChanges(changes) {
     return list(changes,200)&&changes.every(row=>record(row)&&validStorageKey(row.key)&&
@@ -394,7 +425,7 @@
   function transaction(changes,undo) {
     recover();
     if (!changes.length) return;
-    if (!validChanges(changes)||changes.some(row=>!QabasPrivacyData.canWrite(row.key)||dataStorage.getItem(row.key)!==row.before)) throw failure('changed');
+    if (!validChanges(changes)||changes.some(row=>!scoped&&!QabasPrivacyData.canWrite(row.key)||dataStorage.getItem(row.key)!==row.before)) throw failure('changed');
     try { dataStorage.setItem(journalKey,JSON.stringify({changes,undo})); }
     catch { throw failure('quota'); }
     const written=[];
@@ -422,11 +453,11 @@
     };
     return navigator.locks?.request?navigator.locks.request('qabas-progress-transfer',task):Promise.resolve().then(task);
   };
-  globalThis.QabasRoles?.onChange(()=>exclusive(recover).catch(()=>{}));
+  if (!scoped) roles?.onChange(()=>exclusive(recover).catch(()=>{}));
   function restore(data) {
-    const privacyStamp=QabasPrivacyData.stamp();
+    const privacyStamp=QabasPrivacyData.stamp(scoped?dataStorage:undefined);
     return exclusive(()=>{
-      if(QabasPrivacyData.stamp()!==privacyStamp) throw failure('changed');
+      if(QabasPrivacyData.stamp(scoped?dataStorage:undefined)!==privacyStamp) throw failure('changed');
       recover();
       const {changes,counts}=changesFor(data);
       transaction(changes,true);
@@ -469,8 +500,11 @@
           const raw=dataStorage.getItem(sourceKey), portable=gamePayload(id,parse(raw,null));
           if (!portable) { button.hidden=true;return; }
           const previous=dataStorage.getItem(key), localRun=dataStorage.getItem(runKey);
-          const result=mergeGame({stages:stages(parse(previous,{})),version,run:gameRun(parse(localRun,null),true)},portable);
+          const historyKey=activityKey(key), previousHistory=dataStorage.getItem(historyKey);
+          const result=mergeGame({stages:stages(parse(previous,{})),version,run:gameRun(parse(localRun,null),true),
+            history:gameHistory(parse(previousHistory,[]))},portable);
           const changes=[{key,before:previous,after:JSON.stringify(result.stages)},{key:sourceKey,before:raw,after:null}];
+          if (result.history?.length) changes.push({key:historyKey,before:previousHistory,after:JSON.stringify(result.history)});
           const claimed=dataStorage.getItem(claimedKey(id));
           changes.push({key:claimedKey(id),before:claimed,
             after:JSON.stringify(mergeGame(gamePayload(id,parse(claimed,null)),portable))});
@@ -498,6 +532,17 @@
       finally { button.disabled=false; }
     });
   }
-  globalThis.QabasProgress=Object.freeze({configure:adapter=>{catalog=adapter;exclusive(recover).catch(()=>{});},collect,summary,hasProgress,
-    createBackup,openBackup,restore,undo,canUndo:()=>!!dataStorage.getItem(undoKey),attachGame});
+  return Object.freeze({recover:()=>exclusive(recover).catch(()=>{}),collect,summary,hasProgress,
+    createBackup,openBackup,restore,undo,canUndo:()=>!!dataStorage.getItem(undoKey),attachGame,recordGame});
+  }
+  const primary=service(roles?.storage || localStorage);
+  const family=Object.fromEntries(Object.entries(roles?.familyStores||{}).map(([key,store])=>[key,service(store,true)]));
+  globalThis.QabasProgress=Object.freeze({...primary,
+    configure(adapter) {
+      catalog=adapter;
+      primary.recover();
+      Object.values(family).forEach(store=>store.recover());
+    },
+    family:(source=roles?.familySource())=>family[source]||primary
+  });
 })();

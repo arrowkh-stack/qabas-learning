@@ -2,14 +2,14 @@
   const dataStorage=globalThis.QabasRoles?.storage || localStorage;
   const attempts='qabas-learning-attempts-v1';
   const rollback=new Set(['qabas-transfer-journal-v1','qabas-transfer-undo-v1']);
-  const personal=new Set([attempts,'qabas-pdf-student-v1','qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log',
+  const personal=new Set([attempts,'qabas-pdf-student-v1','qabas-next-v1-evidence','qabas-next-v1-reviews','qabas-next-v1-lab-log','qabas-next-v1-lab-history',
     'qabas-next-v1-lesson-resume','qabas-next-v1-last-subject','qabas-next-v1-science8-last-forms']);
   const personalKeys=/^(?:qabas-next-v1-(?:draft-|math8-form-)|qabas-learning-last-form-v1-|pearls-v1:|bahrain-drive-v1:|qabas-transfer-(?:game-v1-|game-used-v1-|active-profile-))/;
   const resetKey='qabas-privacy-reset-v1';
   const matches=(key,scope)=>rollback.has(key)||key===attempts||
     (scope==='all'&&(personal.has(key)||personalKeys.test(key)));
-  function revision() {
-    const raw=dataStorage.getItem(resetKey);
+  function revision(storage=dataStorage) {
+    const raw=storage.getItem(resetKey);
     let stored;
     try { stored=JSON.parse(raw)||{}; } catch { stored={}; }
     return {all:Number(stored.all)||0,attempts:Number(stored.attempts)||0};
@@ -42,7 +42,7 @@
     const now=revision();
     return known.all===now.all&&(!matches(key,'attempts')||known.attempts===now.attempts);
   }
-  const stamp=()=>JSON.stringify(revision());
+  const stamp=storage=>JSON.stringify(revision(storage));
   function clear(scope) {
     if(!['attempts','all'].includes(scope)) return Promise.reject(new Error('scope'));
     const erase=()=>{

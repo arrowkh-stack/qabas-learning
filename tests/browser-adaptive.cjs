@@ -134,7 +134,7 @@ async function main(){
        assert.equal(await page.locator('#homeView .home-card[href="#guide"]:visible').count(),to==='parent'?1:0);
        const progress=page.locator('#homeView .home-card[href="#progress"]:visible h2');
        if(to==='teacher') assert.equal(await progress.count(),0);
-       else assert.equal(await progress.innerText(),to==='parent'?'رحلة تقدم ابني':'رحلة تقدمي');
+       else assert.equal(await progress.innerText(),to==='parent'?'رحلة تقدّم ابني':'رحلة تقدمي');
        from=to;
      }
      await page.evaluate(()=>history.back());
@@ -251,9 +251,9 @@ async function main(){
    await page.locator('[data-role-welcome="skip"]').click();
    assert.equal(await page.evaluate(()=>QabasRoles.storage.getItem('qabas-pdf-student-v1')),null);
    await page.goto(base+'index.html#progress');
-   await page.locator('[data-role-family]').click();
-   await Promise.all([page.waitForEvent('domcontentloaded'),page.locator('[data-role-family-confirm]').click()]);
-   assert.equal(await page.evaluate(()=>QabasRoles.storage.getItem('qabas-pdf-student-v1')),'learner profile test');
+   await page.locator('a.family-path[href="#progress~family-timss4math"]').click();
+   await page.locator('.family-log-row').first().waitFor();
+   assert.equal(await page.evaluate(()=>QabasRoles.storage.getItem('qabas-pdf-student-v1')),null);
    await page.evaluate(()=>navigator.serviceWorker.ready);
    await page.reload();
    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
@@ -262,7 +262,7 @@ async function main(){
    await page.locator('.role-switch [data-role-choose]').waitFor();
    assert.equal(await page.evaluate(()=>QabasRoles.role),'parent');
    assert.deepEqual(errors,[]);
-   console.log('single browser role switch, consent, progress PDF and offline pass');
+   console.log('single browser role switch, family read-only view, progress PDF and offline pass');
  }finally{await browser.close();server.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;server.close()});

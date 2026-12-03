@@ -22,7 +22,7 @@
     '<span class="role-card-copy">'+description+'</span>'+action+'</button>';
   function mapCard(tool) {
     const artwork=mapArtwork[tool.route];
-    return card(QabasIcons.html(QabasIcons.forRoute(tool.route,R.role)||tool.icon),R.title(tool),artwork?.summary??tool.description,
+    return card(QabasIcons.html(QabasIcons.forRoute(tool.route,R.role)||tool.icon),R.title(tool),artwork?.summary??R.description(tool),
       'data-role-tool="'+tool.route+'"'+(artwork?.featured?' data-map-featured':''),mapAction);
   }
   function show(title,body,closable=true) {
@@ -57,15 +57,19 @@
     page.addEventListener('click',event=>{
       const selected=event.target.closest('[data-role-pick]')?.dataset.rolePick;
       if(!selected) return;
-      const pending=activity();
-      if(pending && !window.confirm('لديك اختبار أو نشاط غير مكتمل. سيبقى التقدّم المحفوظ في مسارك الحالي. هل تريد تغيير الدور؟')) return;
-      pending?.();
-      const saved=showHome?R.activate(selected):R.select(selected);
-      if(!saved){
-        notice(page,'تعذّر حفظ الدور على هذا المتصفح. فعّل التخزين المحلي وحاول مجددًا.');return;
-      }
-      returnToRoleHome();
+      switchTo(selected,page);
     });
+  }
+  function switchTo(selected,element=dialog) {
+    const pending=activity();
+    if(pending && !window.confirm('لديك اختبار أو نشاط غير مكتمل. سيبقى التقدّم المحفوظ في مسارك الحالي. هل تريد تغيير الدور؟')) return;
+    pending?.();
+    const saved=showHome?R.activate(selected):R.select(selected);
+    if(!saved){
+      if(element?.querySelector('[role="status"]')) notice(element,'تعذّر حفظ الدور على هذا المتصفح.');
+      return;
+    }
+    returnToRoleHome();
   }
   function returnToRoleHome() {
     document.querySelectorAll('dialog[open]').forEach(element=>element.close());
@@ -103,18 +107,6 @@
     show(R.roles[R.role].map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+primary+groups+'<p role="status"></p>')
       .classList.add('role-map-dialog');
   }
-  function family() {
-    if(R.role!=='parent') return;
-    const prompt=R.familyAccess?'العودة إلى مساحة الأسرة المستقلة':'استخدام سجل الطالب الموجود على هذا الجهاز';
-    const page=show('بيانات رحلة تقدم ابني','<p>يعرض قَبَس السجلات المحفوظة في المتصفح أو التي اخترت استيرادها. على جهاز مشترك، تأكد من موافقة الطالب الذي يعود إليه السجل.</p>'+
-      '<button class="btn primary" data-role-family-confirm type="button">'+prompt+'</button>'+
-      '<p role="status"></p>');
-    page.querySelector('[data-role-family-confirm]').onclick=()=>{
-      if(activity()){notice(page,'أكمل النشاط أو احفظه أولًا.');return;}
-      if(!R.save({familyAccess:!R.familyAccess})){notice(page,'تعذّر حفظ الخيار.');return;}
-      location.reload();
-    };
-  }
   function init(options={}) {
     ({activity=()=>null,showHome}=options);
     control=document.createElement('div');control.className='role-switch qb-no-print';
@@ -126,7 +118,6 @@
       if(event.target.closest('[data-role-close]')) close();
       if(event.target.closest('[data-role-choose]')) choose();
       if(event.target.closest('[data-role-map]')) map();
-      if(event.target.closest('[data-role-family]')) family();
       const next=event.target.closest('[data-role-welcome]')?.dataset.roleWelcome;
       if(next) welcomed(next);
       const tool=event.target.closest('[data-role-tool]')?.dataset.roleTool;
@@ -151,7 +142,7 @@
       const href=node.getAttribute('href')?.slice(1) ?? node.dataset.roleRoute ?? node.dataset.route;
       if(href===undefined) return;
       node.toggleAttribute('data-role-hidden',!R.allowed(href));
-      if(href==='progress' && R.role==='parent' && node.textContent.trim()!=='رحلة تقدم ابني' && !node.querySelector('h2,svg,span')) node.textContent='رحلة تقدم ابني';
+      if(href==='progress' && R.role==='parent' && node.textContent.trim()!=='رحلة تقدّم ابني' && !node.querySelector('h2,svg,span')) node.textContent='رحلة تقدّم ابني';
     });
   }
   function home(grid) {
@@ -164,7 +155,7 @@
         continue;
       }
       grid.insertAdjacentHTML('beforeend','<a class="card home-card" data-role-generated href="#'+tool.route+'"><span class="icon qabas-icon-tile" aria-hidden="true">'+
-        QabasIcons.html(QabasIcons.forRoute(tool.route,R.role)||tool.icon)+'</span><h2>'+title+'</h2><p>'+tool.description+'</p><span class="arrow" aria-hidden="true">←</span></a>');
+        QabasIcons.html(QabasIcons.forRoute(tool.route,R.role)||tool.icon)+'</span><h2>'+title+'</h2><p>'+R.description(tool)+'</p><span class="arrow">'+(tool.route==='progress'&&R.role==='parent'?'استعرض التقدّم ←':'←')+'</span></a>');
     }
     for(const route of Object.keys(mapArtwork)){
       const icon=grid.querySelector('a[href="#'+route+'"] .icon');
@@ -175,5 +166,5 @@
     cards.sort((a,b)=>(R.entry(a.hash)?.order??100)-(R.entry(b.hash)?.order??100));
     grid.append(...cards);
   }
-  globalThis.QabasRoleUI=Object.freeze({init,adapt,home,choose});
+  globalThis.QabasRoleUI=Object.freeze({init,switchTo,adapt,home,choose});
 })();

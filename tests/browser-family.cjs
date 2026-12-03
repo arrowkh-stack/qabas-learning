@@ -1,0 +1,196 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
+const root=path.resolve(__dirname,'..'), scope='/qabas-learning/';
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml',
+  '.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+  const {pathname}=new URL(req.url,'http://localhost');
+  const file=path.resolve(root,decodeURIComponent(pathname.slice(scope.length))||'index.html');
+  if(!pathname.startsWith(scope)||!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())
+    return res.writeHead(404).end();
+  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
+  fs.createReadStream(file).pipe(res);
+});
+
+async function main(){
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=process.env.QABAS_RELEASE_URL||'http://127.0.0.1:'+server.address().port+scope;
+  const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME||undefined});
+  const contexts=[];
+  const errors=[];
+  const outbound=[];
+  async function setup(role,viewport,theme){
+    const context=await browser.newContext({viewport,colorScheme:theme,hasTouch:viewport.width<800,acceptDownloads:true});
+    contexts.push(context);
+    await context.route('**/*',route=>{
+      const url=route.request().url();
+      if(/^https?:/.test(url)&&!url.startsWith(base)) {
+        outbound.push(url);
+        return route.abort();
+      }
+      return route.continue();
+    });
+    await context.addInitScript(role=>{
+      if(!localStorage.getItem('qabas-roles-v1')) localStorage.setItem('qabas-roles-v1',JSON.stringify({role}));
+      window.print=()=>{window.printCount=(window.printCount||0)+1;};
+    },role);
+    const page=await context.newPage();
+    page.on('pageerror',error=>errors.push(error.stack));
+    page.on('dialog',dialog=>dialog.accept());
+    return {context,page};
+  }
+  const go=(page,route)=>page.goto(base+'index.html#'+route);
+  const role=async(page,selection)=>{
+    await page.locator('[data-role-choose]').first().click();
+    await page.locator('[data-role-pick='+selection+']').click();
+    await page.locator('[data-role-welcome=skip]').click();
+    assert.equal(await page.evaluate(()=>location.hash),'');
+  };
+  const select=async(page,key)=>{
+    await go(page,'progress');
+    await page.locator('a.family-path[href="#progress~family-'+key+'"]').click();
+    await page.locator('.family-progress').waitFor();
+  };
+  const stats=(page,key)=>page.evaluate(key=>QabasProgress.family().collect().data.attempts.filter(row=>row.id===key).length,key);
+  const downloadPdf=async(page,button,filename)=>{
+    await button.click();
+    const dialog=page.locator('.qdoc-dialog[open]');
+    await dialog.locator('[name=name]').fill('طالب تجريبي فقط');
+    await dialog.locator('[name=section]').fill('رابع ١');
+    const pending=page.waitForEvent('download');
+    await dialog.locator('[type=submit]').click();
+    const file=await pending;
+    assert.match(file.suggestedFilename(),/^طالب تجريبي فقط - رابع ١ - .+\.pdf$/);
+    assert.equal(fs.readFileSync(await file.path()).subarray(0,5).toString(),'%PDF-');
+    if(process.env.QABAS_FAMILY_PDF_DIR) await file.saveAs(path.join(process.env.QABAS_FAMILY_PDF_DIR,filename+'.pdf'));
+    await dialog.waitFor({state:'hidden'});
+  };
+
+  try {
+    const {page,context}=await setup('student',{width:1366,height:900},'light');
+    await go(page,'simulation-timss4math~term=0&count=5');
+    await page.locator('#challengeBody .challenge-counter').waitFor();
+    const questions=await page.evaluate(()=>{
+      const run=challengeState;
+      for(const [i,q] of run.questions.entries()) {
+        if(i%2===1) continue;
+        if(q.options?.length&&!q.answerRule) run.answers[i]=q.answer;
+        else if(q.answerRule?.[0]==='number') run.answers[i]=String(q.answerRule[1]);
+      }
+      qbFinishChallenge(run);
+      drawChallenge();
+      return run.questions.length;
+    });
+    assert(questions>=5);
+    await go(page,'simulation-timss8science~term=0&count=5');
+    await page.locator('#challengeBody .challenge-counter').waitFor();
+    await role(page,'parent');
+    assert.equal(await stats(page,'timss8science'),0);
+    await role(page,'student');
+    await go(page,'qb-lessons-timss4math');
+    await page.evaluate(()=>{
+      const skill=qbPathSkills('timss4math').find(section=>section.items.some(q=>q.options&&!q.answerRule));
+      const question=skill.items.find(q=>q.options&&!q.answerRule);
+      const completed=Date.now()-10000;
+      qbRecord('timss4math',question,(question.answer+1)%question.options.length,'independent',completed-10000);
+      qbRecord('timss4math',question,question.answer,'independent',completed);
+      qbRecord('timss4math',question,question.answer,'independent',completed);
+    });
+    await go(page,'qb-labs-timss4science');
+    await page.locator('#qbPrediction').waitFor({state:'attached'});
+    await page.evaluate(()=>{document.getElementById('qbPrediction').value='0';document.getElementById('qbTrial').value='0';qbRunLab();});
+
+    for(const file of ['number-treasures','bahrain-knowledge-drive']){
+      await page.goto(base+'games/'+file+'.html');
+      await page.locator('#all').click();
+      await page.evaluate(()=>{
+        audio=false;
+        log=baseQueue.map(q=>({q,ok:true,value:q.a}));
+        result(false);
+      });
+    }
+    await go(page,'progress');
+    await role(page,'parent');
+    assert.equal(await page.locator('#homeView a[href="#progress"]').count(),1);
+    await select(page,'timss4math');
+    assert.equal(await page.locator('.family-log-row').count(),5);
+    await page.getByRole('link',{name:'تغيير الصف أو المادة',exact:true}).waitFor();
+    assert.match(await page.locator('.family-log').innerText(),/تحدي|الاختبار|الألعاب/);
+    assert.match(await page.locator('.family-log').innerText(),/مغامرة كنوز الأعداد/);
+    assert.match(await page.locator('.family-log').innerText(),/سباق المعرفة/);
+    await page.locator('.family-filters [name=type]').selectOption('game');
+    assert.equal(await page.locator('.family-log-row').count(),2);
+    await page.locator('.family-filters [name=from]').fill('2099-01-01');
+    assert.equal(await page.locator('.family-log-row').count(),0);
+    await page.locator('.family-filters [name=from]').fill('');
+    await page.locator('.family-filters [name=type]').selectOption('practice');
+    assert.equal(await page.locator('.family-log-row').count(),2);
+    await page.locator('.family-filters [name=skill]').selectOption({index:1});
+    await page.locator('.family-filters [name=skill]').selectOption('');
+    await page.locator('.family-filters [name=type]').selectOption('exam');
+    await page.locator('.family-log-row summary').first().click();
+    const record=page.locator('.family-log-row').first();
+    await downloadPdf(page,record.getByRole('button',{name:'تنزيل النشاط PDF'}),'family-activity');
+    await record.getByRole('button',{name:'طباعة النشاط'}).click();
+    await page.locator('.qdoc-dialog [name=name]').fill('طالب تجريبي فقط');
+    await page.locator('.qdoc-dialog [name=section]').fill('رابع ١');
+    await page.locator('.qdoc-dialog [type=submit]').click();
+    await page.waitForFunction(()=>window.printCount===1);
+    assert.match(await page.locator('.qprint-generic').innerHTML(),/qabas-print-mark\.svg/);
+    assert.match(await page.locator('.qprint-generic').innerText(),/طالب تجريبي فقط/);
+    if(process.env.QABAS_FAMILY_PDF_DIR)
+      await page.pdf({path:path.join(process.env.QABAS_FAMILY_PDF_DIR,'family-native.pdf'),preferCSSPageSize:true,printBackground:true});
+    await page.evaluate(()=>{window.dispatchEvent(new Event('afterprint'));});
+    await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقرير التقدّم PDF'}),'family-filtered');
+    await go(page,'progress');
+    await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقرير التقدّم PDF'}),'family-complete');
+    await page.goto(base+'index.html#qb-parent-timss4science');
+    await page.getByText(/الماء يتغيّر/).first().waitFor();
+    assert.equal(await page.locator('.family-log-row').count(),1);
+    await page.reload();
+    assert.equal(await page.locator('.family-log-row').count(),1);
+
+    await go(page,'progress-transfer');
+    const packet=await page.evaluate(async()=>await QabasProgress.family().createBackup());
+    assert(!packet.text.includes('طالب تجريبي فقط'));
+    const tablet=await setup('parent',{width:768,height:950},'dark');
+    await go(tablet.page,'progress');
+    await tablet.page.locator('.family-empty').getByText('رحلة التقدّم تبدأ بخطوة').waitFor();
+    assert.equal(await tablet.page.locator('meter').count(),0);
+    await tablet.page.locator('.family-empty').getByRole('link',{name:'استيراد التقدّم التعليمي'}).click();
+    const file=tablet.page.locator('[data-qp-file]');
+    const payload={name:packet.name,mimeType:'application/json',buffer:Buffer.from(packet.text)};
+    await file.setInputFiles({...payload,buffer:Buffer.from(packet.text.replace(/("checksum":")([0-9a-f])/,(_,start,digit)=>start+(digit==='0'?'1':'0')))});
+    await tablet.page.getByText(/التحقّق من سلامتها/).waitFor();
+    for(let i=0;i<2;i++){
+      await file.setInputFiles(payload);
+      await tablet.page.locator('[data-qp-action=confirm]').click();
+      await tablet.page.getByText(i?'إنجازات هذه النسخة محفوظة بالفعل':'تمت استعادة تقدّمك بنجاح!',{exact:true}).waitFor();
+      await tablet.page.locator('[data-qp-action=continue]').click();
+      if(i===0) await go(tablet.page,'progress-transfer');
+    }
+    await select(tablet.page,'timss4math');
+    assert.equal(await tablet.page.locator('.family-log-row').count(),5);
+    assert.equal(await tablet.page.evaluate(()=>QabasRoles.storage.getItem('qabas-learning-attempts-v1')),null);
+    assert.equal(await tablet.page.evaluate(()=>QabasProgress.family().collect().data.games.drive.history.length),1);
+    await tablet.page.evaluate(()=>navigator.serviceWorker.ready);
+    await tablet.page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+    await tablet.context.setOffline(true);
+    await tablet.page.reload();
+    assert.equal(await tablet.page.locator('.family-log-row').count(),5);
+    assert.equal(await tablet.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    const mobile=await setup('parent',{width:360,height:800},'dark');
+    await select(mobile.page,'timss8math');
+    assert.equal(await mobile.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await mobile.page.locator('.family-empty [data-family-student]').click();
+    await mobile.page.locator('[data-role-welcome=skip]').click();
+    assert.equal(await mobile.page.evaluate(()=>QabasRoles.role),'student');
+    assert.deepEqual(outbound,[]);
+    assert.deepEqual(errors,[]);
+    console.log('Family dashboard: local roles, cancelled test, both games, repeated practice, lab, filters, PDF/print, backup, repeat import, isolation, responsive and offline passed.');
+  }finally{await Promise.all(contexts.map(context=>context.close()));await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

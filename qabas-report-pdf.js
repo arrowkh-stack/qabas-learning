@@ -134,6 +134,14 @@
         label.remove();
         blocks.push({letter,text:composedText(node).trim(),state:node.classList.contains('qprint-choice-correct')?'correct':undefined});
         for (const image of node.querySelectorAll('img,svg')) blocks.push({node:image});
+      } else if (node.classList?.contains('family-activity')) {
+        flush();
+        const start=blocks.length;
+        readChildren(node);flush();
+        if (blocks[start]) {
+          blocks[start].questionStart=true;
+          blocks.at(-1).groupEnd=true;
+        }
       } else if (tag==='li' && node.classList.contains('worksheet-question')) {
         flush();
         const start=blocks.length;
@@ -372,7 +380,7 @@
       for (const [i,block] of blocks.entries()) {
         if (block.questionStart) {
           let end=i+1;
-          while(end<blocks.length&&!blocks[end].questionStart) end++;
+          while(end<blocks.length&&!blocks[end-1].groupEnd&&!blocks[end].questionStart) end++;
           const height=12+blocks.slice(i,end).reduce((sum,part)=>sum+blockHeight(part),0);
           ensure(height<=bottom-margin-160?height:Math.min(height,220));
           rect(margin,y,body,1,'#aabcc3');y+=11;

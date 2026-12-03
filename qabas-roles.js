@@ -30,18 +30,22 @@
   const changeHandlers=new Set();
   const namespace='qabas-role-data:';
   const realm=()=>role==='teacher'?'teacher':role==='parent'&&!familyAccess?'parent':'learner';
-  const prefix=()=>namespace+realm()+':';
   const localKeys=/^(?:qabas-learning-(?:attempts-v1$|last-form-v1-)|qabas-pdf-student-v1$|qabas-next-v1-(?:evidence$|reviews$|lab-log$|lesson-resume$|last-subject$|science8-last-forms$|draft-|math8-form-)|pearls-v1:|bahrain-drive-v1:|qabas-(?:privacy-reset-v1$|transfer-))/;
-  const physical=key=>realm()!=='learner'&&localKeys.test(key)?prefix()+key:key;
-  function visibleKeys() {
-    const current=realm(), currentPrefix=prefix();
-    return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)
-      .filter(key=>key.startsWith(currentPrefix) || (!key.startsWith(namespace) && (current==='learner'||!localKeys.test(key))))
-      .map(key=>key.startsWith(currentPrefix)?key.slice(currentPrefix.length):key);
+  function scopedStorage(area) {
+    const physical=key=>area()!=='learner'&&localKeys.test(key)?namespace+area()+':'+key:key;
+    function visibleKeys() {
+      const current=area(), prefix=namespace+current+':';
+      return Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(Boolean)
+        .filter(key=>key.startsWith(prefix) || (!key.startsWith(namespace) && (current==='learner'||!localKeys.test(key))))
+        .map(key=>key.startsWith(prefix)?key.slice(prefix.length):key);
+    }
+    return Object.freeze({getItem:key=>localStorage.getItem(physical(key)),setItem:(key,value)=>localStorage.setItem(physical(key),value),
+      removeItem:key=>localStorage.removeItem(physical(key)),keys:visibleKeys,get length(){return visibleKeys().length;},
+      key:index=>visibleKeys()[index]??null,eventKey:physical});
   }
-  const storage=Object.freeze({getItem:key=>localStorage.getItem(physical(key)),setItem:(key,value)=>localStorage.setItem(physical(key),value),
-    removeItem:key=>localStorage.removeItem(physical(key)),keys:visibleKeys,get length(){return visibleKeys().length;},
-    key:index=>visibleKeys()[index]??null,eventKey:physical});
+  const storage=scopedStorage(realm);
+  const familyStores={learner:scopedStorage(()=>'learner'),parent:scopedStorage(()=>'parent')};
+  const familySource=()=>settings.familyProgressSource==='parent'?'parent':'learner';
   const labels={family:'دعم التعلّم',practice:'التعلّم والتدريب',assess:'الاختبارات والتشخيص',progress:'التقدّم والتقارير',
     professional:'الإعداد والتقويم',explore:'الألعاب والاستكشاف',services:'الخدمات'};
   // [route, label, icon, group, visible roles, level for other roles, benefit, homepage order, keywords]
@@ -60,7 +64,7 @@
     ['daily','تحدي اليوم','daily','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
     ['games','الألعاب التعليمية','games','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.',70],
     ['fourth-math-games','ألعاب رياضيات الصف الرابع','games','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
-    ['progress',{parent:'رحلة تقدم ابني',student:'رحلة تقدمي'},'progress','progress','ps','simple','مراجعة المحاولات المحفوظة على الجهاز.',58,'تقارير إتقان نتائج'],
+    ['progress',{parent:'رحلة تقدّم ابني',student:'رحلة تقدمي'},'progress','progress','ps','simple',{parent:'تابع تقدّم ابنك التعليمي، وتعرّف على نقاط قوته والمهارات التي تحتاج إلى دعم.',student:'مراجعة المحاولات المحفوظة على الجهاز.'},58,'تقارير إتقان نتائج'],
     ['progress-transfer',{student:'نقل تقدّمي التعليمي',parent:'نقل تقدم ابني',teacher:'نقل تقدم التجارب المهنية'},'transfer','services','tps','simple','تصدير واستعادة السجل المحلي في مساحة العمل الحالية.'],
     ['guide','ركن أولياء الأمور','family','family','p','simple','إرشادات وتدريب للأسرة.',12,'الأسرة الأهل الوالدين'],
     ['teachers','دليل المعلم','teacher-guide','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
@@ -90,8 +94,7 @@
       ['qb-daily','التحدي المدرسي','explore','ps','التحديات اليومية والأسبوعية.'],
       ['qb-diagnostic','تشخيص المهارات','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
       ['qb-lessons',learningCompanion.title,'practice','tps',learningCompanion.description],
-      ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.'],
-      ['qb-parent','ملخص المتابعة الأسرية','family','p','simple']
+      ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.']
     ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
       Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
       family==='qb-lessons'?'companion':'training',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
@@ -105,12 +108,14 @@
   const idFor=route=>route.replace(/^#/,'').split('~')[0].replace(/-s[12]$/,'');
   function entry(route) {
     const id=idFor(route);
-    return byRoute.get(id) || (id.startsWith('qb-parent-')?byRoute.get('qb-parent-timss4math'):undefined);
+    return byRoute.get(id) || (id.startsWith('qb-parent-')?byRoute.get('progress'):undefined);
   }
   const level=(tool,as=role)=>!tool?.enabled||!tool.visible.includes(as[0])?'hidden':as==='teacher'?'full':tool.level;
   const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];
+  const description=(tool,as=role)=>typeof tool.description==='string'?tool.description:tool.description[as];
   const visible=(as=role)=>catalog.filter(tool=>level(tool,as)!=='hidden');
-  const allowed=(route,as=role)=>!entry(route)||level(entry(route),as)!=='hidden';
+  const allowed=(route,as=role)=>/^#?(?:qb-parent-timss|progress~family-)/.test(route)?as==='parent':
+    !entry(route)||level(entry(route),as)!=='hidden';
   function save(update) {
     const next={...preferences(),...update};
     try { localStorage.setItem(preference,JSON.stringify(next)); }
@@ -137,7 +142,7 @@
     if (!nextRole || nextRole===initial && (nextRole==='parent'&&current.familyAccess===true)===familyAccess) return false;
     return applyActiveRole(nextRole,current);
   }
-  globalThis.QabasRoles=Object.freeze({roles,storage,labels,catalog,learningCompanion,entry,level,title,visible,allowed,save,select,activate,sync,
+  globalThis.QabasRoles=Object.freeze({roles,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,save,select,activate,sync,
     get initial(){return initial;},get role(){return role;},get realm(){return realm();},
     get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},
     onChange:handler=>changeHandlers.add(handler),settings:()=>({...settings})});

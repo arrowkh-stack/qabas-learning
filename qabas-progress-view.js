@@ -38,7 +38,8 @@
     `<li><b>${number.format(data[k])}</b> ${labels[k]}</li>`).join('')}</ul>`;
   let section, dialog, pending, origin, busy=false, guideStep=0, source='', target='';
   let visit=0;
-  const progress=()=>globalThis.QabasProgress;
+  const parent=()=>globalThis.QabasRoles?.role==='parent';
+  const progress=()=>parent()?globalThis.QabasProgress.family():globalThis.QabasProgress;
   const currentDevice=()=>{
     const agent=navigator.userAgent, platform=navigator.userAgentData?.platform||navigator.platform||'';
     if (/iPhone|iPad|iPod/i.test(agent)||/Mac/i.test(platform)&&navigator.maxTouchPoints>1) return 'apple';
@@ -53,16 +54,17 @@
       <div class="qp-intro"><p>احتفظ بإنجازاتك وواصل تعلّمك على جهاز آخر دون الحاجة إلى إنشاء حساب.</p>
       ${btn('guide',icons.help+' كيف أنقل تقدّمي؟',false,'aria-haspopup="dialog"')}</div>
       <div class="qp-cards">
-        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>إرسال تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>${parent()?'تصدير تقدّم ابني':'إرسال تقدّمي'}</h3></header>
           <p>انقل إنجازاتك من هذا الجهاز إلى جهاز آخر.</p><div data-qp-summary></div>
           <div class="qp-actions">${btn('download','تنزيل نسخة احتياطية',true,'disabled')}
           ${btn('share','مشاركة النسخة',false,'hidden disabled')}</div></article>
-        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>استعادة تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.tile('transfer')}<h3>${parent()?'استيراد تقدّم ابني':'استعادة تقدّمي'}</h3></header>
           <p>استكمل تعلّمك باستخدام تقدّمك المحفوظ من جهاز آخر.</p>
           <div class="qp-actions">${btn('choose','استعادة نسخة احتياطية',true)}
           ${btn('undo','التراجع عن آخر استعادة',false,'hidden')}</div>
           <input data-qp-file type="file" accept=".json,application/json" aria-label="اختر ملف تقدّم قَبَس" hidden></article>
       </div>
+      ${parent()?'<p>ادمج النسخ التي تخص ابنك والسجل المعروض فقط. تُحفظ النتائج على هذا المتصفح.</p><a class="btn secondary" href="#progress">رحلة تقدّم ابني</a>':''}
       <p class="qp-privacy">${QabasIcons.html('privacy')} يُنشأ الملف على جهازك ويحتوي على تقدّمك التعليمي فقط. عند مشاركته، تنطبق سياسة الخدمة التي تختارها.</p>
       <p class="qp-state" aria-live="polite" data-qp-status></p>
     </section>`;
@@ -77,7 +79,7 @@
         '<p><strong>لا يوجد تقدّم محفوظ بعد.</strong></p><p>ابدأ رحلتك التعليمية، وستتمكن من نقل إنجازاتك لاحقًا.</p>';
       buttonOf('download').disabled=!enabled;
       buttonOf('share').disabled=!enabled;
-      buttonOf('share').hidden=!(navigator.share&&navigator.canShare&&navigator.canShare({
+      buttonOf('share').hidden=parent()||!(navigator.share&&navigator.canShare&&navigator.canShare({
         files:[new File(['{}'],'Qabas-Progress.json',{type:'application/json'})]}));
       buttonOf('undo').hidden=!progress().canUndo();
     } catch { status(messages.local); }
@@ -143,7 +145,7 @@
       const {text,name}=await progress().createBackup();
       if(current!==visit) return;
       const file=new File([text],name,{type:'application/json'});
-      if (sharing && navigator.canShare?.({files:[file]})) {
+      if (sharing && !parent() && navigator.canShare?.({files:[file]})) {
         await navigator.share({files:[file]});
       } else {
         const url=URL.createObjectURL(file), link=document.createElement('a');
@@ -193,7 +195,7 @@
         <li>سجلات موجودة ${number.format(result.existing)}</li>
         ${entry.skipped?`<li>سجلات غير متوافقة ${number.format(entry.skipped)}</li>`:''}
         ${result.games?`<li>افتح اللعبة واختر «استخدام التقدّم المنقول» في ملف اللعب الذي تختاره.</li>`:''}</ul>`,
-        btn('continue','واصل تعلّمك',true)+btn('home','العودة إلى المنصة'));
+        btn('continue',parent()?'عرض رحلة تقدّم ابني':'واصل تعلّمك',true)+btn('home','العودة إلى المنصة'));
     } catch(error) {
       if(current!==visit) return;
       setBusy(false);
@@ -237,6 +239,7 @@
         btn('confirm-undo','تأكيد التراجع',true)+btn('close','إلغاء'),control);break;
       case 'confirm-undo': confirmUndo();break;
       case 'continue': {
+        if(parent()){dialog.close();goPage('progress');break;}
         const {data:saved}=progress().collect();
         const path=saved.resume?.path||saved.subject;
         dialog.close();goPage(path?'qb-desk-'+path:'training');break;

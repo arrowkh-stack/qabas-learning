@@ -40,6 +40,7 @@
   });
 
   function html(name) {
+    if (name==='family-progress') return '<span class="qabas-art qabas-family-art" data-qabas-art="family-progress" aria-hidden="true">'+html('family')+html('report')+'</span>';
     const tile=atlasTiles.get(name);
     if (!tile) return '';
     const [x,y]=tile;
