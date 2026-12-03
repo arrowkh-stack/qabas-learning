@@ -10,19 +10,29 @@ const sandbox = {URL, document:{currentScript:{src:'https://example.test/qabas-l
 vm.runInNewContext(read('qabas-roles.js'),sandbox);
 vm.runInNewContext(read('qabas-icons.js'),sandbox);
 const icons = sandbox.QabasIcons;
-const sprite = read('icons/platform.svg');
+const atlas = 'icons/glossy-platform.webp';
 
 test('every registered tool resolves to local decorative artwork with a real asset', () => {
   const worker = read('service-worker.js');
-  assert(worker.includes('./icons/platform.svg'));
-  for (const tool of sandbox.QabasRoles.catalog) {
-    const artwork = icons.html(icons.forRoute(tool.route,'student') || tool.icon);
-    assert.match(artwork,/aria-hidden="true"/,tool.route);
-    const asset = artwork.match(/https:\/\/example\.test\/qabas-learning\/(icons\/[^"#]+)(?:#([^"]+))?/);
-    assert(asset,tool.route);
-    assert(fs.existsSync(path.join(root,asset[1])),asset[1]);
-    assert(worker.includes('./'+asset[1]),asset[1]);
-    if (asset[2]) assert(sprite.includes('<symbol id="'+asset[2]+'"'),asset[2]);
+  assert(worker.includes('./'+atlas));
+  assert(read('qabas-icons.css').includes('./'+atlas));
+  assert.equal(fs.readFileSync(path.join(root,atlas)).toString('ascii',8,12),'WEBP');
+  for (const role of ['student','parent','teacher']) {
+    for (const tool of sandbox.QabasRoles.catalog) {
+      const markup = icons.html(icons.forRoute(tool.route,role) || tool.icon);
+      assert.match(markup,/aria-hidden="true"/,tool.route);
+      if (markup.includes('qabas-raster')) {
+        const coordinates = markup.match(/--q-art-x:([\d.]+)%;--q-art-y:([\d.]+)%/);
+        assert(coordinates,tool.route);
+        assert(coordinates.slice(1).every(value=>Number(value)>=0 && Number(value)<=100),tool.route);
+      } else {
+        const source = new URL(markup.match(/src="([^"]+)"/)[1]);
+        assert.equal(source.origin,'https://example.test');
+        const asset = source.pathname.replace('/qabas-learning/','');
+        assert(fs.existsSync(path.join(root,asset)),asset);
+        assert(worker.includes('./'+asset),asset);
+      }
+    }
   }
 });
 test('distinguishes family follow-up, learner progress and daily challenges', () => {

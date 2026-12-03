@@ -30,3 +30,23 @@
   #homeView .home-card:active .icon,
   .role-card:active .icon { transform: none; }
 }
+
+.qabas-raster {
+  background-image: url('./icons/glossy-platform.webp');
+  background-size: 800% 700%;
+  background-position: var(--q-art-x) var(--q-art-y);
+  background-repeat: no-repeat;
+  print-color-adjust: exact;
+}
+#homeView .home-card .icon > .qabas-raster,
+.role-card .icon > .qabas-raster,
+.qb-dashboard-grid .card .icon > .qabas-raster {
+  inline-size: 68%;
+  block-size: 68%;
+}
+.qp-card header .qabas-raster { inline-size: 2.3rem; block-size: 2.3rem; }
+.qprivacy-icon .qabas-raster { inline-size: 1.35rem; block-size: 1.35rem; }
+.qprivacy-intro .qprivacy-icon .qabas-raster { inline-size: 62%; block-size: 62%; }
+@media (max-width: 540px) {
+  .qi-choice > .qabas-raster { grid-column: 1; grid-row: 1 / span 2; }
+}

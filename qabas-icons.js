@@ -1,15 +1,21 @@
 (() => {
   const directory = new URL('./icons/', document.currentScript.src);
-  const sprite = new URL('platform.svg', directory);
   const files = Object.freeze({
-    vision:'map-vision.svg', timss:'map-timss.svg', 'grade-four':'map-grade-four.svg',
-    'grade-eight':'map-grade-eight.svg', 'teacher-tools':'map-teacher-tools.svg',
-    'teacher-guide':'map-teacher-guide.svg', companion:'learning-companion.svg',
+    vision:'map-vision.svg', timss:'map-timss.svg', 'teacher-tools':'map-teacher-tools.svg',
+    'teacher-guide':'map-teacher-guide.svg',
     teacher:'role-teacher.svg', parent:'role-parent.svg', student:'role-student.svg'
   });
-  const symbols = new Set(('home daily training math science bank simulation paper answers lab games progress family-progress '+
-    'diagnostic map print download transfer privacy report issue install library mastery achievement family settings review desk '+
-    'treasure race sound sound-off system apple-device android-device earth leaf cell motion water remedial enrichment gem flag heart heart-empty').split(' '));
+  // The transparent WebP atlas uses eight columns and seven rows of equal square tiles.
+  const atlasRows = [
+    'achievement android-device answers apple-device bank cell companion daily',
+    'desk diagnostic download earth enrichment family-progress family flag',
+    'games gem grade-eight grade-four heart-empty heart home install',
+    'issue lab leaf library map mastery math motion',
+    'paper print privacy progress race remedial report review',
+    'science settings simulation sound-off sound system training transfer',
+    'treasure water',
+  ];
+  const atlasTiles = new Map(atlasRows.flatMap((row,y)=>row.split(' ').map((name,x)=>[name,[x,y]])));
   const routes = Object.freeze({
     '':'home', story:'vision', timss:'timss', 'timss-about':'timss', timss4:'grade-four', timss8:'grade-eight',
     training:'training', simulation:'simulation', 'paper-assessment':'paper', library:'library', mastery:'mastery',
@@ -39,12 +45,15 @@
   });
 
   function html(name) {
-    const attributes = ' class="qabas-art" data-qabas-art="'+name+'" width="96" height="96" aria-hidden="true"';
     if (Object.hasOwn(files,name)) {
-      return '<img'+attributes+' src="'+new URL(files[name],directory).href+'" alt="">';
+      return '<img class="qabas-art" data-qabas-art="'+name+'" aria-hidden="true" src="'+new URL(files[name],directory).href+
+        '" alt="" width="96" height="96">';
     }
-    if (!symbols.has(name)) return '';
-    return '<svg'+attributes+' focusable="false" viewBox="0 0 96 96"><use href="'+sprite.href+'#'+name+'"></use></svg>';
+    const tile=atlasTiles.get(name);
+    if (!tile) return '';
+    const [x,y]=tile;
+    return '<span class="qabas-art qabas-raster" data-qabas-art="'+name+'" aria-hidden="true" style="--q-art-x:'+
+      (x*100/7).toFixed(5)+'%;--q-art-y:'+(y*100/6).toFixed(5)+'%"></span>';
   }
   function forRoute(route,role) {
     if (typeof route!=='string') return '';

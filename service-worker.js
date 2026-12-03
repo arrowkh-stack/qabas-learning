@@ -1,7 +1,7 @@
-const version='2026-12-03-platform-art-adaptive-roles';
+const version='2026-12-03-glossy-art-adaptive-roles';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
-const paths=['./','./qabas-icons.js','./qabas-icons.css','./icons/platform.svg','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=role-home','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
+const paths=['./','./qabas-icons.js?v=glossy-art','./qabas-icons.css?v=glossy-art','./icons/glossy-platform.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=role-home','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
   './qabas-question-source.css','./qabas-question-source.js','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-diagnostics.js?v=platform-art','./qabas-diagnostics.css','./qabas-print.css?v=footer','./qabas-footer.css','./qabas-footer.js','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=platform-art','./qabas-role-ui.js?v=platform-art','./qabas-roles.css?v=learning-companion','./qabas-cards.css','./qabas-pdf-name.js?v=role-home','./qabas-document.js?v=platform-art','./qabas-document.css','./qabas-print-game.js?v=footer','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-192.png','./icons/qabas-512.png','./games/number-treasures.html',
   './icons/role-teacher.svg','./icons/role-parent.svg','./icons/role-student.svg','./icons/learning-companion.svg',
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
