@@ -46,31 +46,31 @@
     professional:'الإعداد والتقويم',explore:'الألعاب والاستكشاف',services:'الخدمات'};
   // [route, label, icon, group, visible roles, level for other roles, benefit, homepage order, keywords]
   const rows=[
-    ['', 'الصفحة الرئيسية','⌂','services','tps','full','العودة إلى واجهتك.'],
-    ['story','رؤيتنا ورسالتنا','🧭','services','tps','full','هوية المنصة وأهدافها.',10],
-    ['timss','رحلة TIMSS 2027','🌐','practice','tps','full','التعرّف إلى الدراسة والتدريب.',20],
-    ['timss-about','عن دراسة TIMSS','🌐','practice','tps','full','المجالات المعرفية والجاهزية الرقمية.'],
-    ['timss4','الصف الرابع الابتدائي','💡','practice','tps','simple','مسارا الرياضيات والعلوم.',30],
-    ['timss8','الصف الثامن','🤝','practice','tps','simple','مسارا الرياضيات والعلوم.',40],
-    ['training','التدريب','📚','practice','tps','simple','تدريبات ومصادر بحسب المادة.',55],
-    ['simulation','الاختبار الإلكتروني','🖥️','assess','tps','simple','اختبار بالتصحيح الإلكتروني.',61],
-    ['paper-assessment','الاختبار الورقي','📄','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.',62],
-    ['library','زاد المعرفة','📚','practice','tps','full','أوراق وموارد إثرائية.'],
-    ['mastery','خطواتي نحو الإتقان','🧠','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
-    ['daily','تحدي اليوم','🏆','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
-    ['games','الألعاب التعليمية','🎮','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.',70],
-    ['fourth-math-games','ألعاب رياضيات الصف الرابع','💎','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
-    ['progress',{parent:'رحلة تقدم ابني',student:'رحلة تقدمي'},'⭐','progress','ps','simple','مراجعة المحاولات المحفوظة على الجهاز.',58,'تقارير إتقان نتائج'],
-    ['progress-transfer',{student:'نقل تقدّمي التعليمي',parent:'نقل تقدم ابني',teacher:'نقل تقدم التجارب المهنية'},'⇄','services','tps','simple','تصدير واستعادة السجل المحلي في مساحة العمل الحالية.'],
-    ['guide','ركن أولياء الأمور','🏅','family','p','simple','إرشادات وتدريب للأسرة.',12,'الأسرة الأهل الوالدين'],
-    ['teachers','دليل المعلم','📖','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
-    ['qb-teacher','مركز أدوات المعلم','▤','professional','t','full','التقويم الصفي وإدارة سجلات الصف اليدوية.',12,'إدارة الصفوف'],
-    ['institution','الإنجازات المؤسسية','▤','professional','t','full','مؤشرات مجمعة دون أسماء الطلبة.'],
-    ['qb-teacher-worksheet','إعداد الاختبار الورقي','📄','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
-    ['privacy','الخصوصية والأمان','🛡️','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
-    ['qb-settings','إعدادات القراءة','⚙️','services','tps','full','تكبير النص وتقليل الحركة.'],
-    ['install','تثبيت تطبيق قَبَس','📲','services','tps','full','دليل التثبيت حسب الجهاز.'],
-    ['issue','الإبلاغ عن مشكلة','💬','services','tps','full','معاينة البلاغ ومشاركته باختيارك.']
+    ['', 'الصفحة الرئيسية','home','services','tps','full','العودة إلى واجهتك.'],
+    ['story','رؤيتنا ورسالتنا','vision','services','tps','full','هوية المنصة وأهدافها.',10],
+    ['timss','رحلة TIMSS 2027','timss','practice','tps','full','التعرّف إلى الدراسة والتدريب.',20],
+    ['timss-about','عن دراسة TIMSS','timss','practice','tps','full','المجالات المعرفية والجاهزية الرقمية.'],
+    ['timss4','الصف الرابع الابتدائي','grade-four','practice','tps','simple','مسارا الرياضيات والعلوم.',30],
+    ['timss8','الصف الثامن','grade-eight','practice','tps','simple','مسارا الرياضيات والعلوم.',40],
+    ['training','التدريب','training','practice','tps','simple','تدريبات ومصادر بحسب المادة.',55],
+    ['simulation','الاختبار الإلكتروني','simulation','assess','tps','simple','اختبار بالتصحيح الإلكتروني.',61],
+    ['paper-assessment','الاختبار الورقي','paper','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.',62],
+    ['library','زاد المعرفة','library','practice','tps','full','أوراق وموارد إثرائية.'],
+    ['mastery','خطواتي نحو الإتقان','mastery','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
+    ['daily','تحدي اليوم','daily','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
+    ['games','الألعاب التعليمية','games','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.',70],
+    ['fourth-math-games','ألعاب رياضيات الصف الرابع','games','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
+    ['progress',{parent:'رحلة تقدم ابني',student:'رحلة تقدمي'},'progress','progress','ps','simple','مراجعة المحاولات المحفوظة على الجهاز.',58,'تقارير إتقان نتائج'],
+    ['progress-transfer',{student:'نقل تقدّمي التعليمي',parent:'نقل تقدم ابني',teacher:'نقل تقدم التجارب المهنية'},'transfer','services','tps','simple','تصدير واستعادة السجل المحلي في مساحة العمل الحالية.'],
+    ['guide','ركن أولياء الأمور','family','family','p','simple','إرشادات وتدريب للأسرة.',12,'الأسرة الأهل الوالدين'],
+    ['teachers','دليل المعلم','teacher-guide','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
+    ['qb-teacher','مركز أدوات المعلم','teacher-tools','professional','t','full','التقويم الصفي وإدارة سجلات الصف اليدوية.',12,'إدارة الصفوف'],
+    ['institution','الإنجازات المؤسسية','achievement','professional','t','full','مؤشرات مجمعة دون أسماء الطلبة.'],
+    ['qb-teacher-worksheet','إعداد الاختبار الورقي','paper','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
+    ['privacy','الخصوصية والأمان','privacy','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
+    ['qb-settings','إعدادات القراءة','settings','services','tps','full','تكبير النص وتقليل الحركة.'],
+    ['install','تثبيت تطبيق قَبَس','install','services','tps','full','دليل التثبيت حسب الجهاز.'],
+    ['issue','الإبلاغ عن مشكلة','issue','services','tps','full','معاينة البلاغ ومشاركته باختيارك.']
   ];
   const learningCompanion=Object.freeze({
     title:'رفيق التعلّم',
@@ -79,9 +79,9 @@
   });
   const subjects=[['timss4math','رياضيات الرابع'],['timss4science','علوم الرابع'],['timss8math','رياضيات الثامن'],['timss8science','علوم الثامن']];
   for (const [path,subject] of subjects) {
-    rows.push([path,subject,'📘','practice','tps','simple','لوحة المسار وخيارات التعلّم والاختبار.']);
+    rows.push([path,subject,'library','practice','tps','simple','لوحة المسار وخيارات التعلّم والاختبار.']);
     const bank=path.replace(/^timss([48])(math|science)$/,'grade$1-$2-bank');
-    rows.push([bank,'بنك أسئلة '+subject,'📚','assess','tps','simple','البحث في الأسئلة حسب الفصل والدرس.']);
+    rows.push([bank,'بنك أسئلة '+subject,'bank','assess','tps','simple','البحث في الأسئلة حسب الفصل والدرس.']);
     for (const [family,title,group,visible,benefit] of [
       ['qb-desk','لوحة التعلّم','progress','tps','توصيات بحسب المهارات ونتائج المساحة المحلية.'],
       ['qb-mistakes','مراجعة الأخطاء','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
@@ -94,12 +94,11 @@
       ['qb-parent','ملخص المتابعة الأسرية','family','p','simple']
     ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
       Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
-      family==='qb-lessons'?'📖':'◈',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
-    if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'🔬','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
+      family==='qb-lessons'?'companion':'training',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
+    if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'lab','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
   }
   function item([route,title,icon,group,visible,level,description,order,keywords='']) {
-    const artwork=route.startsWith('qb-lessons-')?learningCompanion.artwork:undefined;
-    return Object.freeze({route,title,icon,artwork,group,visible,level,description,order,keywords,enabled:true});
+    return Object.freeze({route,title,icon,group,visible,level,description,order,keywords,enabled:true});
   }
   const catalog=rows.map(item);
   const byRoute=new Map(catalog.map(item=>[item.route,item]));

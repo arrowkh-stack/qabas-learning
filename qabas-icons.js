@@ -1,0 +1,67 @@
+(() => {
+  const directory = new URL('./icons/', document.currentScript.src);
+  const sprite = new URL('platform.svg', directory);
+  const files = Object.freeze({
+    vision:'map-vision.svg', timss:'map-timss.svg', 'grade-four':'map-grade-four.svg',
+    'grade-eight':'map-grade-eight.svg', 'teacher-tools':'map-teacher-tools.svg',
+    'teacher-guide':'map-teacher-guide.svg', companion:'learning-companion.svg',
+    teacher:'role-teacher.svg', parent:'role-parent.svg', student:'role-student.svg'
+  });
+  const symbols = new Set(('home daily training math science bank simulation paper answers lab games progress family-progress '+
+    'diagnostic map print download transfer privacy report issue install library mastery achievement family settings review desk '+
+    'treasure race sound sound-off system apple-device android-device earth leaf cell motion water remedial enrichment gem flag heart heart-empty').split(' '));
+  const routes = Object.freeze({
+    '':'home', story:'vision', timss:'timss', 'timss-about':'timss', timss4:'grade-four', timss8:'grade-eight',
+    training:'training', simulation:'simulation', 'paper-assessment':'paper', library:'library', mastery:'mastery',
+    daily:'daily', games:'games', 'fourth-math-games':'games', progress:'progress', 'progress-transfer':'transfer',
+    guide:'family', teachers:'teacher-guide', 'qb-teacher':'teacher-tools', 'qb-teacher-worksheet':'paper',
+    'qb-teacher-exam':'simulation', institution:'achievement', privacy:'privacy', 'qb-settings':'settings',
+    install:'install', issue:'issue'
+  });
+  const families = [
+    [/^grade[48]-(?:math|science)-bank/, 'bank'], [/^qb-(?:diagnostic|skills-run)-/, 'diagnostic'],
+    [/^(?:simulation|qb-sim|qb-full)-/, 'simulation'], [/^(?:worksheet|qb-skills-paper)-/, 'paper'],
+    [/^qb-desk-/, 'desk'], [/^qb-map-/, 'map'], [/^qb-mistakes-/, 'review'],
+    [/^qb-lessons-/, 'companion'], [/^qb-skills-practice-/, 'remedial'], [/^(?:qb-)?daily-/, 'daily'],
+    [/^(?:qb-)?games-|^qb-skills-games-/, 'games'], [/^qb-labs-/, 'lab'], [/^qb-parent-/, 'family-progress'],
+    [/^timss[48]math/, 'math'], [/^timss[48]science/, 'science']
+  ];
+  // Lesson artwork changes only pictographs; equations, numbers and diagram symbols remain text.
+  const pictographs = Object.freeze({
+    '📋':'paper','📁':'bank','📊':'report','📈':'report','📉':'report','📐':'math','📏':'math','🔢':'math','🧮':'math',
+    '✏':'paper','✍':'paper','🔍':'diagnostic','🔎':'diagnostic','🧠':'mastery','💡':'companion','🧩':'remedial',
+    '⚖':'math','🎲':'math','🪙':'math','🍕':'math','💯':'math','🔗':'map','🔄':'review','⚗':'lab','🧪':'lab',
+    '🔬':'science','🦠':'cell','🧬':'cell','🌱':'leaf','🌿':'leaf','🍃':'leaf','🌻':'leaf','🐾':'leaf','🦋':'leaf',
+    '🌲':'leaf','🌳':'leaf','🌾':'leaf','🌍':'earth','🌎':'earth','🌏':'earth','🌋':'earth','⛰':'earth','🌧':'earth',
+    '🌊':'water','💧':'water','☔':'water','🧊':'water','🛢':'lab','🔋':'motion','🔌':'motion','⚡':'motion',
+    '🔥':'motion','🧲':'motion','🛹':'motion','🎈':'motion','⏱':'motion','🎚':'settings','🔺':'math','🔵':'math','🪞':'science',
+    '⚛':'science','🟰':'math','🏫':'teacher-tools','🧱':'grade-four','🔊':'sound','🏅':'achievement'
+  });
+
+  function html(name) {
+    const attributes = ' class="qabas-art" data-qabas-art="'+name+'" width="96" height="96" aria-hidden="true"';
+    if (Object.hasOwn(files,name)) {
+      return '<img'+attributes+' src="'+new URL(files[name],directory).href+'" alt="">';
+    }
+    if (!symbols.has(name)) return '';
+    return '<svg'+attributes+' focusable="false" viewBox="0 0 96 96"><use href="'+sprite.href+'#'+name+'"></use></svg>';
+  }
+  function forRoute(route,role) {
+    if (typeof route!=='string') return '';
+    const key = route.replace(/^#/,'').split('~')[0];
+    if (key==='progress' && role==='parent') return 'family-progress';
+    return Object.hasOwn(routes,key) ? routes[key] : families.find(([pattern])=>pattern.test(key))?.[1] || '';
+  }
+  function lesson(value,fallback) {
+    const glyph = value.replace(/\ufe0f/g,'');
+    const name = Object.hasOwn(pictographs,glyph) ? pictographs[glyph] : /\p{Extended_Pictographic}/u.test(glyph) ? fallback : '';
+    return html(name) || value;
+  }
+  function mount(root) {
+    for (const slot of root.querySelectorAll('[data-qabas-icon]')) {
+      slot.innerHTML=html(slot.dataset.qabasIcon);
+    }
+  }
+  globalThis.QabasIcons=Object.freeze({html,forRoute,lesson,mount});
+  document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});
+})();

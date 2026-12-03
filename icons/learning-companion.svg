@@ -14,12 +14,9 @@
   <path d="M8 30q23-5 40 6 17-11 40-6v41q-24-4-40 8-16-12-40-8z" fill="url(#cover)" stroke="#153d50" stroke-width="1.7" stroke-linejoin="round"/>
   <path d="M13 24q20-4 35 7 15-11 35-7v42q-21-4-35 7-14-11-35-7z" fill="url(#paper)" stroke="#c99c48" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M48 32v39M21 41q11-1 20 4m-20 5q11-1 20 4m-20 5q11-1 20 4m14 0q10-5 20-4" fill="none" stroke="#468b7d" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M55 57c12-5 1-14 12-17" fill="none" stroke="#337c71" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 4"/>
-  <circle cx="55" cy="57" r="2.4" fill="#23776e"/>
-  <circle cx="69" cy="30" r="18" fill="#9e6d3b"/>
-  <circle cx="69" cy="27" r="18" fill="url(#guide)" stroke="#a97843" stroke-width="1.2"/>
-  <circle cx="69" cy="27" r="13.5" fill="url(#cover)" stroke="#fff3cb" stroke-width="1.5"/>
-  <path d="m75 20-2.6 9.6-9.4 4.4 3-9.8z" fill="#fff4c7"/>
-  <path d="m75 20-2.6 9.6-6.4-5.4z" fill="#ecc36c"/>
-  <circle cx="69" cy="27" r="1.55" fill="#165453"/>
+  <circle cx="67" cy="27" r="18" fill="#f6d47a" opacity=".23"/>
+  <path d="M67 12a13 13 0 0 0-9 22c3 3 4 5 4 8h10c0-3 1-5 4-8a13 13 0 0 0-9-22z" fill="url(#guide)" stroke="#a97843" stroke-width="1.5"/>
+  <path d="M61 43h12l-2 7h-8z" fill="url(#cover)"/>
+  <path d="m62 28 5 5 5-5m-5 5v8m-8-19q2-5 7-6" fill="none" stroke="#fff7d9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M67 4v3m-17 3 2 2m-6 13h4m31-13 2-2m1 15h4" fill="none" stroke="#c99c48" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

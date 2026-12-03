@@ -11,7 +11,7 @@
   ]);
   const detailed=new Set(['answer','grading','visual','lab','game','assessment']);
   const technical=new Set(['function','links','visual','game','lab','assessment','grading']);
-  const icon='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z"/><path d="M12 7.5v3.5m0 2.8h.01"/></svg>';
+  const icon=QabasIcons.html('issue');
   const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
   const button=(question='',kind='')=>`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport="${escape(question)}" data-qreport-kind="${escape(kind)}">${icon} واجهت مشكلة؟ أبلغنا</button>`;

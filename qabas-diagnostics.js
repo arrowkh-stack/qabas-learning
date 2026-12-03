@@ -225,8 +225,9 @@
   }
   function summary(data,path) {
     const levels=Object.groupBy(data.skills,s=>s.level[0]);
-    const buttons=[['support','تدريب المهارات التي تحتاج إلى تدخل'],['reinforce','تعزيز المهارات'],['master','إثراء المهارات المتقنة']].map(([key,label])=>
-      levels[key]?.length?link(path,levels[key].map(s=>s.id),'setup',label,{per:'auto',mode:'practice'}):'').join('');
+    const buttons=[['support','remedial','تدريب المهارات التي تحتاج إلى تدخل'],['reinforce','training','تعزيز المهارات'],
+      ['master','enrichment','إثراء المهارات المتقنة']].map(([key,icon,label])=>
+      levels[key]?.length?link(path,levels[key].map(s=>s.id),'setup',QabasIcons.html(icon)+' '+label,{per:'auto',mode:'practice'}):'').join('');
     const redo=[...(levels.support||[]),...(levels.reinforce||[])].map(s=>s.id);
     return `<section class="qmd-box"><h3>نتائج المهارات · ${arNum(data.skills.length)}</h3>
       <div class="qmd-actions">${Object.entries(labels).map(([key,[name,icon]])=>`<span class="qb-pill ${key}">${icon} ${name} ${arNum(levels[key]?.length||0)}</span>`).join('')}</div>

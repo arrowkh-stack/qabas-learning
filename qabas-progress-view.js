@@ -4,11 +4,11 @@
   const icons={
     send:svg('<path d="M12 16V4m-4 4 4-4 4 4M5 14v6h14v-6"/>'),
     restore:svg('<path d="M12 4v12m-4-4 4 4 4-4M5 14v6h14v-6"/>'),
+    shield:svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4"/>'),
     help:svg('<circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.2 2c-1.2.9-1.6 1.1-1.6 2m0 3h.01"/>'),
     device:svg('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 17h2"/>'),
     computer:svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'),
     document:svg('<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8"/>'),
-    shield:svg('<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6zM9 12l2 2 4-4"/>'),
     close:svg('<path d="m6 6 12 12m0-12L6 18"/>')
   };
   const devices=[
@@ -53,17 +53,17 @@
       <div class="qp-intro"><p>احتفظ بإنجازاتك وواصل تعلّمك على جهاز آخر دون الحاجة إلى إنشاء حساب.</p>
       ${btn('guide',icons.help+' كيف أنقل تقدّمي؟',false,'aria-haspopup="dialog"')}</div>
       <div class="qp-cards">
-        <article class="qp-card"><header>${icons.send}<h3>إرسال تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.html('transfer')}<h3>إرسال تقدّمي</h3></header>
           <p>انقل إنجازاتك من هذا الجهاز إلى جهاز آخر.</p><div data-qp-summary></div>
           <div class="qp-actions">${btn('download','تنزيل نسخة احتياطية',true,'disabled')}
           ${btn('share','مشاركة النسخة',false,'hidden disabled')}</div></article>
-        <article class="qp-card"><header>${icons.restore}<h3>استعادة تقدّمي</h3></header>
+        <article class="qp-card"><header>${QabasIcons.html('transfer')}<h3>استعادة تقدّمي</h3></header>
           <p>استكمل تعلّمك باستخدام تقدّمك المحفوظ من جهاز آخر.</p>
           <div class="qp-actions">${btn('choose','استعادة نسخة احتياطية',true)}
           ${btn('undo','التراجع عن آخر استعادة',false,'hidden')}</div>
           <input data-qp-file type="file" accept=".json,application/json" aria-label="اختر ملف تقدّم قَبَس" hidden></article>
       </div>
-      <p class="qp-privacy">${icons.shield} يُنشأ الملف على جهازك ويحتوي على تقدّمك التعليمي فقط. عند مشاركته، تنطبق سياسة الخدمة التي تختارها.</p>
+      <p class="qp-privacy">${QabasIcons.html('privacy')} يُنشأ الملف على جهازك ويحتوي على تقدّمك التعليمي فقط. عند مشاركته، تنطبق سياسة الخدمة التي تختارها.</p>
       <p class="qp-state" aria-live="polite" data-qp-status></p>
     </section>`;
   }
