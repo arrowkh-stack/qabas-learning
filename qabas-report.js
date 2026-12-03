@@ -225,9 +225,23 @@
     const prior=input.value;
     context=scope.resolve(target===''?undefined:Number(target));
     const order=[...new Set([...(context.priority||[]),...types.keys()])];
+    const groups=[
+      ['content','الأسئلة والشرح',['answer','content','grading','feedback','language']],
+      ['tools','العرض والأدوات',['function','visual','links','game','lab','assessment']],
+      ['other','المقترحات وغيرها',['idea','other']]
+    ];
+    const picker=form.elements.topic;
+    const topic=picker.value;
+    const sorted=groups.slice().sort((a,b)=>Math.min(...a[2].map(key=>order.indexOf(key)))-
+      Math.min(...b[2].map(key=>order.indexOf(key))));
+    picker.replaceChildren(new Option('اختر فئة عامة',''),...sorted.map(([key,name])=>new Option(name,key)));
+    picker.value=topic;
+    const keys=groups.find(([key])=>key===topic)?.[2]||[];
+    input.parentElement.hidden=!keys.length;
+    input.disabled=!keys.length;
     input.replaceChildren(new Option('اختر نوع المشكلة',''),
-      ...order.map(type=>new Option(types.get(type),type)));
-    input.value=prior;
+      ...order.filter(type=>keys.includes(type)).map(type=>new Option(types.get(type),type)));
+    input.value=keys.includes(prior)?prior:'';
   }
   function mount() {
     dialog=document.createElement('dialog');
@@ -238,7 +252,8 @@
       <p>بملاحظاتك نطوّر قَبَس ونرتقي بتجربة التعلّم.</p>
       <form><fieldset>
         <label hidden>السؤال المرتبط بالمشكلة <select name="target" data-qr-target></select></label>
-        <label>نوع المشكلة<select name="type" required></select></label>
+        <label>فئة المشكلة<select name="topic" required></select></label>
+        <label hidden>نوع المشكلة<select name="type" required disabled></select></label>
         <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟" aria-describedby="qr-private-note"></textarea></label>
         <small id="qr-private-note">صف المشكلة دون أسماء أو نتائج شخصية.</small>
         <details><summary>التصحيح أو الحل المقترح <small>(اختياري)</small></summary>
@@ -278,7 +293,7 @@
     document.body.append(dialog);
     form.addEventListener('submit',submit);
     form.addEventListener('input',event=>{
-      if (event.target.name==='target') chooseContext();
+      if (['target','topic'].includes(event.target.name)) chooseContext();
       if (event.target.name==='description') event.target.setCustomValidity('');
       if (event.target.name) { invalidate();changeMethod(); }
     });

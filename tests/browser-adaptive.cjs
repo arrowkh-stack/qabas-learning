@@ -83,6 +83,30 @@ async function main(){
      assert.equal(await page.locator('#qabasSearchResults a[href="#library"]').count(),0);
      await page.keyboard.press('Escape');
      const detail=page.locator('#detailView');
+     await page.goto(base+'index.html#timss4science');
+     const compactToggle=page.locator('#compactNavToggle');
+     assert.equal(await compactToggle.isVisible(),width<=820);
+     if(width<=820) {
+       assert.equal(await page.locator('#interiorCompactNav').isVisible(),false);
+       await compactToggle.click();
+       assert.equal(await compactToggle.getAttribute('aria-expanded'),'true');
+       await page.locator('#interiorCompactNav').getByRole('button').first().click();
+       await page.waitForFunction(()=>!location.hash);
+       assert.equal(await compactToggle.getAttribute('aria-expanded'),'false');
+     }
+     await page.goto(base+'index.html#timss4science');
+     const sources=detail.getByText('مواد المدرسة',{exact:true});
+     assert(await sources.isVisible());
+     assert.equal(await sources.locator('..').getByRole('link').first().isVisible(),false);
+     await sources.click();
+     assert(await sources.locator('..').getByRole('link').first().isVisible());
+     await page.getByRole('button',{name:/واجهت مشكلة/}).click();
+     const typeField=page.locator('.qr-dialog [name="type"]');
+     assert.equal(await typeField.isVisible(),false);
+     await page.locator('.qr-dialog [name="topic"]').selectOption('content');
+     await typeField.selectOption('grading');
+     assert(await typeField.isVisible());
+     await page.locator('.qr-dialog [data-qr-action="close"]').click();
      for(const retired of ['library','innovation','motivation']){
        await page.goto(base+'index.html#'+retired);
        await detail.getByRole('heading',{name:'الاختبار الورقي',exact:true}).waitFor();
@@ -100,14 +124,17 @@ async function main(){
        for(const [name,subject] of [['الرياضيات','math'],['العلوم','science']]){
          const subjectRoute='timss'+grade+subject;
          const bank='grade'+grade+'-'+subject+'-bank';
-         const gradeLink=detail.locator('a[href="#'+bank+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي | '+name,exact:true}));
+         const bankEntry='#'+bank+'~intent=worksheet';
+         const gradeLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي | '+name,exact:true}));
          await gradeLink.waitFor();
-         assert.equal(await gradeLink.getAttribute('href'),'#'+bank);
+         assert.equal(await gradeLink.getAttribute('href'),bankEntry);
          await page.goto(base+'index.html#'+subjectRoute);
-         const subjectLink=detail.locator('a[href="#'+bank+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
+         const subjectLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
          await subjectLink.waitFor();
-         assert.equal(await subjectLink.getAttribute('href'),'#'+bank);
+         assert.equal(await subjectLink.getAttribute('href'),bankEntry);
          await subjectLink.click();
+         assert.match(await detail.locator('.assessment-intent').innerText(),/الاختبار الورقي/);
+         assert(await detail.getByRole('button',{name:'الاختبار الإلكتروني',exact:true}).isVisible());
          await detail.getByRole('button',{name:'الاختبار الورقي',exact:true}).click();
          await detail.locator('.worksheet-page').waitFor();
          assert.equal(await detail.locator('.worksheet').getAttribute('data-path'),subjectRoute);
@@ -125,7 +152,12 @@ async function main(){
      else await page.locator('#detailView').getByText('مركز أدوات المعلم',{exact:true}).first().waitFor();
      await page.goto(base+'index.html#worksheet-timss4math');
      await page.locator('.worksheet-page').waitFor();
-     assert.equal(await page.getByRole('button',{name:'تنزيل نموذج الإجابة PDF'}).isVisible(),role!=='student');
+     const keyDownload=page.getByRole('button',{name:'تنزيل نموذج الإجابة PDF'});
+     assert.equal(await keyDownload.isVisible(),false);
+     if(role!=='student') {
+       await detail.locator('.worksheet-key > summary').click();
+       assert(await keyDownload.isVisible());
+     }
      await page.goto(base+'institution.html');
      if(role==='teacher') await page.locator('#aggregate').waitFor();
      else assert.equal(await page.locator('#aggregate').count(),0);

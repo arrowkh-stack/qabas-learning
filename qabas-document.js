@@ -44,7 +44,7 @@
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
       (preview?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
-      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>'+(preview?'<section class="qdoc-preview" hidden><a target="_blank" rel="noopener noreferrer">فتح معاينة PDF</a></section>':'');
+      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>'+(preview?'<section class="qdoc-preview" hidden><a class="btn secondary" target="_blank" rel="noopener noreferrer">فتح معاينة PDF</a><details hidden><summary>العرض في النافذة</summary></details></section>':'');
     const form=el.querySelector('form'), status=form.querySelector('[role="status"]');
     if(identity) {
       form.elements.name.value=student?.name||'';
@@ -79,12 +79,16 @@
           if (!el.open) return;
           previewUrl=URL.createObjectURL(file);
           previewSection.querySelector('a').href=previewUrl;
-          if(navigator.pdfViewerEnabled) {
+          const inlinePreview=previewSection.querySelector('details');
+          inlinePreview.open=false;
+          inlinePreview.hidden=!navigator.pdfViewerEnabled;
+          inlinePreview.ontoggle=()=>{
+            if (!inlinePreview.open || inlinePreview.querySelector('iframe') || !previewUrl) return;
             const frame=document.createElement('iframe');
             frame.title='معاينة المستند PDF';
             frame.src=previewUrl;
-            previewSection.append(frame);
-          }
+            inlinePreview.append(frame);
+          };
           previewSection.hidden=false;
           status.textContent='المعاينة جاهزة.';
           previewSection.querySelector('a').focus();

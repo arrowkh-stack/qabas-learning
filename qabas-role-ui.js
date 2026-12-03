@@ -49,10 +49,9 @@
   function choose() {
     const first=!R.initial;
     const page=show('لكلٍّ منا دور في صناعة مستقبل البحرين',
-      '<p>بعلمنا وطموحنا وتعاوننا، نرتقي بوطننا ونصنع التميز.</p><h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
+      '<h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
       '<div class="role-grid">'+Object.entries(R.roles).map(([id,data])=>
         card(QabasIcons.html(id),data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
-      '<p class="role-motto">ثلاثة أدوار • طموح واحد • وطن يستحق التميز</p>'+
       '<p>يخصّص الدور واجهة المنصة على هذا الجهاز.</p><p role="status"></p>',!first);
     page.addEventListener('click',event=>{
       const selected=event.target.closest('[data-role-pick]')?.dataset.rolePick;
@@ -86,22 +85,29 @@
   }
   function welcome() {
     const role=R.roles[R.role];
-    show(QabasIcons.html(R.role)+' '+role.welcome,'<p>'+role.intro+'</p><p>'+role.tools+'</p><p class="role-motto">'+role.closing+
+    show(QabasIcons.html(R.role)+' '+role.welcome,'<p>'+role.tools+
       '</p><section class="role-explore"><h3>'+QabasIcons.html('vision')+' اكتشف مسارك في قَبَس</h3>'+
-      '<p>تعرّف على الأدوات والإمكانات التي أُعدّت خصيصًا لك، واكتشف كيف تستفيد منها في رحلتك نحو التميز.</p>'+
       '<div class="role-actions"><button class="btn primary" type="button" data-role-welcome="map">استكشف خارطة المنصة</button>'+
       '<button class="btn secondary" type="button" data-role-welcome="skip">تخطَّ وانتقل إلى المنصة</button></div></section>',false);
   }
   function map() {
     R.save({maps:{...R.settings().maps,[R.role]:true}});
     const tools=R.visible().filter(tool=>tool.route);
-    const highlights=Object.keys(mapArtwork).map(route=>tools.find(tool=>tool.route===route)).filter(Boolean);
-    const groups=Object.entries(R.labels).map(([id,label])=>{
-      const items=tools.filter(tool=>tool.group===id&&!mapArtwork[tool.route]);
-      if(!items.length) return '';
-      return '<details class="role-map-group"'+(['practice','professional','family'].includes(id)?' open':'')+'><summary>'+label+
-        '</summary><div class="role-grid role-map-grid">'+items.map(mapCard).join('')+'</div></details>';
-    }).join('');
+    const quick={student:['timss4','timss8','daily','progress'],parent:['progress','guide','timss4','timss8'],
+      teacher:['qb-teacher','teachers','qb-teacher-worksheet']};
+    const highlights=quick[R.role].map(route=>tools.find(tool=>tool.route===route)).filter(Boolean);
+    const remaining=tools.filter(tool=>!highlights.includes(tool));
+    const subjects={timss4math:'الرياضيات',timss4science:'العلوم',timss8math:'الرياضيات',timss8science:'العلوم'};
+    const pathFor=tool=>tool.route.match(/timss[48](?:math|science)/)?.[0]||
+      tool.route.replace(/^grade([48])-(math|science)-bank$/,'timss$1$2');
+    const group=(label,items)=>items.length?
+      '<details class="role-map-group"><summary>'+label+'</summary><div class="role-grid role-map-grid">'+
+      items.map(mapCard).join('')+'</div></details>':'';
+    const byGrade=[4,8].map(grade=>'<details class="role-map-group"><summary>الصف '+(grade===4?'الرابع الابتدائي':'الثامن')+
+      '</summary>'+Object.entries(subjects).filter(([key])=>key.startsWith('timss'+grade)).map(([key,label])=>
+        group(label,remaining.filter(tool=>pathFor(tool)===key))).join('')+'</details>').join('');
+    const groups=byGrade+Object.entries(R.labels).map(([id,label])=>
+      group(label,remaining.filter(tool=>tool.group===id&&!Object.hasOwn(subjects,pathFor(tool))))).join('');
     const primary='<div class="role-grid role-map-grid role-map-highlights" role="group" aria-label="المسارات الرئيسية">'+
       highlights.map(mapCard).join('')+'</div>';
     show(R.roles[R.role].map,'<p class="role-motto">تتكامل أدوارنا... ليرتقي وطننا.</p>'+primary+groups+'<p role="status"></p>')
@@ -163,7 +169,9 @@
     }
     adapt(grid);
     const cards=[...grid.children];
-    cards.sort((a,b)=>(R.entry(a.hash)?.order??100)-(R.entry(b.hash)?.order??100));
+    const first={student:['#timss4','#timss8','#daily'],parent:['#progress','#timss4','#timss8'],teacher:['#qb-teacher','#timss4','#timss8']}[R.role];
+    const position=card=>first.includes(card.hash)?first.indexOf(card.hash):first.length+(R.entry(card.hash)?.order??100);
+    cards.sort((a,b)=>position(a)-position(b));
     grid.append(...cards);
   }
   globalThis.QabasRoleUI=Object.freeze({init,switchTo,adapt,home,choose});

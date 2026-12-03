@@ -29,7 +29,7 @@
     const id='science-'+path+'-'+term+'-'+kind;
     const deck=globalThis.QabasScienceDecks?.[path+'-'+term];
     if(!deck?.length) {stages.splice(0);return {invalid:true};}
-    stages.splice(0,stages.length,...deck.map(stage=>({...stage,scope:context(path,term)})));
+    stages.splice(0,stages.length,...deck);
     return {id,path,term,kind,context:context(path,term),prefix:keys[id][0],...flavors[kind]};
   }
   const localNumber=value=>qabasNumberText(value);

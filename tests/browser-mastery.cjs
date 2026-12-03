@@ -71,6 +71,16 @@ async function main(){
       assert.deepEqual(row.result,Array(10).fill(['master',100,true]));
       assert.deepEqual(row.empty,['neutral',null]);
     }
+    const presentation=await page.evaluate(()=>{
+      const question=assessmentScopedPool({path:'timss4math',semester:1},'simulation').find(item=>Number.isInteger(item.answer)&&item.options.length>1);
+      const source={id:'timss4math',kind:'diagnostic',questions:[question]};
+      const empty=buildResultReport({...source,answers:[]});
+      const wrong=buildResultReport({...source,answers:[(question.answer+1)%question.options.length]});
+      return [diagOverview(empty),diagOverview(wrong)];
+    });
+    assert.match(presentation[0],/لا توجد إجابات قابلة للتقييم/);
+    assert.match(presentation[1],/النقاط المكتسبة من النقاط المتاحة/);
+    assert.match(presentation[1],/عدد الأسئلة/);
     assert(inspected.shortage?.ready);
     assert(inspected.shortage.shortage.includes(inspected.shortage.key));
     assert(inspected.shortage.available<3);

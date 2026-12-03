@@ -125,15 +125,15 @@
     return '<details class="learning-box family-guide"><summary>كيف أتابع تقدّم ابني؟</summary><ol class="guide-list">'+
       '<li>افتح منصة «قَبَس» على الجهاز والمتصفح اللذين يستخدمهما ابنك.</li><li>غيّر دور المستخدم إلى «ولي أمر».</li>'+
       '<li>اختر «رحلة تقدّم ابني».</li><li>اختر الصف والمادة للاطلاع على النتائج والتوصيات التربوية.</li></ol>'+
-      '<p>إذا كان ابنك يستخدم جهازًا آخر، يمكنك استيراد تقدّمه التعليمي باستخدام خاصية نقل التقدّم.</p>'+link('progress-transfer','نقل التقدّم')+'</details>';
+      '<p>إذا كان ابنك يستخدم جهازًا آخر، يمكنك استيراد تقدّمه التعليمي باستخدام خاصية نقل التقدّم.</p></details>';
   }
   function empty(path) {
     return '<section class="learning-box family-empty">'+QabasIcons.tile('family-progress')+
       '<h3>رحلة التقدّم تبدأ بخطوة</h3><p>'+ (path?'لا توجد نتائج تعليمية محفوظة في هذا المسار حتى الآن.':
       'لا توجد نتائج تعليمية محفوظة في هذا المتصفح حتى الآن.')+' ستظهر هنا نتائج ابنك بعد مشاركته في الأنشطة التعليمية.</p>'+
       '<p>قد لا تظهر النتائج المحفوظة في جهاز أو متصفح آخر.</p><div class="family-actions">'+
-      '<button class="btn primary" type="button" data-family-student>'+QabasIcons.html('student')+' الانتقال إلى دور الطالب</button>'+
-      link('progress-transfer','استيراد التقدّم التعليمي')+'</div></section>';
+      link('progress-transfer','استيراد التقدّم التعليمي',true)+
+      '<button class="btn secondary" type="button" data-family-student>'+QabasIcons.html('student')+' الانتقال إلى دور الطالب</button></div></section>';
   }
   function summary(model,exporting=false) {
     const {activities,assessed,all,gameSummary}=model;
@@ -229,6 +229,7 @@
     const models=path?[]:paths.map(key=>[key,build(data,key,adapter)])
       .filter(([,value])=>value.activities.length||value.gameSummary.length);
     state={path,adapter,model,models};
+    const hasResults=model?Boolean(model.activities.length||model.gameSummary.length):Boolean(models.length);
     const skillFilters=model?[
       ...model.assessed.map(skill=>[skill.key,skill.label]),
       ...dedup(model.activities.flatMap(row=>row.skills.filter(skill=>skill.key&&!model.assessed.some(item=>item.key===skill.key))
@@ -236,7 +237,7 @@
       ...[...new Set(model.activities.flatMap(row=>row.legacy||[]))].map(label=>['label:'+label,label])
     ]:[];
     adapter.show('<div class="family-progress"><p>يعرض قَبَس سجلّ التقدّم المحلي الحالي على هذا المتصفح. إذا استخدم أكثر من طالب هذا المتصفح، فتأكّد من أن السجل المعروض يخص ابنك. عند وجود ملفات لعب متعددة، تُعرض نتائج ملف اللعب النشط.</p>'+
-      '<div class="family-actions">'+link('progress-transfer','استيراد التقدّم أو تصدير نسخة احتياطية')+
+      '<div class="family-actions">'+(hasResults?link('progress-transfer','استيراد التقدّم أو تصدير نسخة احتياطية'):'')+
       (sourceAvailable?'<button class="btn secondary" type="button" data-family-source>اختيار سجل المتابعة المحلي</button>':'')+'</div>'+
       (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
       introduction()+(path?'<p>'+link('progress','تغيير الصف أو المادة')+'</p>':'<h3>اختر الصف والمادة</h3>'+cards(path,data,adapter))+

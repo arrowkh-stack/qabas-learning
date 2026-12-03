@@ -165,14 +165,16 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 .role-map-highlights:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .role-map-dialog .role-map-grid > .role-card {
   padding: .9rem clamp(.65rem, 2cqi, 1rem) .65rem;
-  background: var(--map-surface);
-  border: 1px solid var(--map-outline);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 1rem;
 }
-.role-map-dialog .role-map-grid > [data-map-featured] {
-  background: var(--map-highlight);
-  border-color: var(--map-featured-outline);
+.role-map-dialog .role-map-grid > .role-card:focus-visible {
+  background: var(--map-surface);
+  outline: 2px solid var(--map-hover-ink);
+  outline-offset: 2px;
 }
+.role-map-group > .role-map-group { margin-inline: .45rem; }
 .role-map-dialog .role-map-grid .icon {
   margin-block-end: .55rem;
   inline-size: clamp(2.85rem, 8.2cqi, 4rem);
