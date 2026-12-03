@@ -84,6 +84,14 @@ async function main(){
         const badgeTotal=await board.locator('[data-unit-total]').evaluateAll(nodes=>nodes.reduce((total,node)=>total+Number(node.dataset.unitTotal),0));
         assert.equal(badgeTotal,documented,path);
         const buttons=board.locator('[data-unit-chapter]');
+        const iconNames=await buttons.locator('[data-family-unit-art]').evaluateAll(nodes=>nodes.map(node=>node.dataset.familyUnitArt));
+        assert.equal(iconNames.length,await buttons.count(),path);
+        assert.equal(new Set(iconNames).size,iconNames.length,path);
+        const identifiers={timss4math:['place-value','fractions'],timss4science:['solar-system','pond-ecosystem'],
+          timss8math:['equations','chance'],timss8science:['circulation','waves-optics']};
+        assert(identifiers[path].every(name=>iconNames.includes(name)),path);
+        assert.match(await buttons.locator('[data-family-unit-art]').first().evaluate(node=>getComputedStyle(node).backgroundImage),
+          /qabas-curriculum-units\.webp/);
         const panel=board.locator('#family-unit-skills');
         const trend=page.locator('.family-insights').getByRole('heading',{name:'تطوّر الأداء',exact:true}).locator('..');
         const baseline=(await trend.boundingBox()).height;
@@ -138,7 +146,19 @@ async function main(){
         assert(await board.getByRole('button',{name:'تشخيص مهارات أختارها'}).isVisible());
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
       }
-      console.log(width,theme,'four pathways, terms, counts, filters, skills and stable trend height pass');
+      if(width===360) {
+        await page.evaluate(()=>navigator.serviceWorker.ready);
+        await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+        await context.setOffline(true);
+        await go('timss4math');
+        await board.locator('[data-family-unit-art="place-value"]').waitFor();
+        const cached=await page.evaluate(async()=>{
+          const response=await fetch('./icons/qabas-curriculum-units.webp');
+          return response.ok&&(await response.arrayBuffer()).byteLength>1000;
+        });
+        assert(cached);
+      }
+      console.log(width,theme,'four pathways, terms, counts, filters, unit artwork, skills and stable trend height pass');
       await context.close();
     }
     assert.deepEqual(errors,[]);

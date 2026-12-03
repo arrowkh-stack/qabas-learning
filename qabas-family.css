@@ -122,6 +122,11 @@
   --q-icon-depth:4px;
   --q-icon-border:2px;
 }
+.family-unit-title > .qabas-icon-tile > .family-unit-art {
+  inline-size:83%;
+  block-size:83%;
+  background: url('./icons/qabas-curriculum-units.webp') var(--family-unit-x) var(--family-unit-y)/800% 500% no-repeat;
+}
 .family-unit-arrow { display:inline-block; color:var(--q-green); font-size:1.3rem; line-height:1; }
 [aria-expanded="true"] > .family-unit-title > .family-unit-arrow,
 .family-unit-extra[aria-expanded="true"] > .family-unit-arrow { transform:rotate(180deg); }
