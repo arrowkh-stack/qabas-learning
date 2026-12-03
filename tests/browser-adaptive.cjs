@@ -67,6 +67,9 @@ async function main(){
      assert.equal(await chooser.locator('[data-role-tool="qb-teacher"]').count(),role==='teacher'?1:0);
      assert.equal(await chooser.locator('[data-role-tool="guide"]').count(),role==='parent'?1:0);
      assert.equal(await chooser.locator('[data-role-tool="progress"]').count(),role==='teacher'?0:1);
+     assert.equal(await chooser.locator('[data-role-tool="library"]').count(),0);
+     assert.equal(await chooser.locator('[data-role-tool="paper-assessment"]').count(),1);
+     assert.equal(await chooser.locator('[data-role-tool="training"]').count(),1);
      assert(await chooser.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
      assert.equal(await page.evaluate(()=>document.dir),'rtl');
      await page.locator('[data-role-close]').click();
@@ -76,7 +79,47 @@ async function main(){
      await page.locator('#qabasSearchTrigger').click();
      await page.locator('#qabasSearchInput').fill('مركز أدوات المعلم');
      assert.equal(await page.locator('#qabasSearchResults a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
+     await page.locator('#qabasSearchInput').fill('زاد المعرفة');
+     assert.equal(await page.locator('#qabasSearchResults a[href="#library"]').count(),0);
      await page.keyboard.press('Escape');
+     const detail=page.locator('#detailView');
+     for(const retired of ['library','innovation','motivation']){
+       await page.goto(base+'index.html#'+retired);
+       await detail.getByRole('heading',{name:'الاختبار الورقي',exact:true}).waitFor();
+       assert.equal(await page.evaluate(()=>location.hash),'#paper-assessment');
+       assert.equal(await detail.locator('.training-choice').count(),4);
+     }
+     const professionalLinks='a[href*="moe-educational-resources"],a[href*="my-digital-library"],a[href*="released-questions"],a[href*="timss-2027-frameworks"]';
+     for(const route of ['training','timss-about','teachers']){
+       await page.goto(base+'index.html#'+route);
+       await detail.locator('h2').waitFor();
+       assert.equal(await detail.locator(professionalLinks).count(),route==='teachers'&&role==='teacher'?4:0);
+     }
+     for(const grade of ['4','8']){
+       await page.goto(base+'index.html#timss'+grade);
+       for(const [name,subject] of [['الرياضيات','math'],['العلوم','science']]){
+         const subjectRoute='timss'+grade+subject;
+         const bank='grade'+grade+'-'+subject+'-bank';
+         const gradeLink=detail.locator('a[href="#'+bank+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي | '+name,exact:true}));
+         await gradeLink.waitFor();
+         assert.equal(await gradeLink.getAttribute('href'),'#'+bank);
+         await page.goto(base+'index.html#'+subjectRoute);
+         const subjectLink=detail.locator('a[href="#'+bank+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
+         await subjectLink.waitFor();
+         assert.equal(await subjectLink.getAttribute('href'),'#'+bank);
+         await subjectLink.click();
+         await detail.getByRole('button',{name:'الاختبار الورقي',exact:true}).click();
+         await detail.locator('.worksheet-page').waitFor();
+         assert.equal(await detail.locator('.worksheet').getAttribute('data-path'),subjectRoute);
+         assert(await detail.locator('.worksheet-questions > li').count());
+         await detail.getByRole('link',{name:'تعديل الاختيار',exact:true}).click();
+         assert.match(await page.evaluate(()=>location.hash),new RegExp('^#'+bank));
+         await page.goto(base+'index.html#timss'+grade);
+       }
+     }
+     await page.goto(base+'index.html#worksheet-timss4science');
+     await detail.getByRole('link',{name:'تعديل الاختيار',exact:true}).click();
+     assert.match(await page.evaluate(()=>location.hash),/^#grade4-science-bank-s1/);
      await page.goto(base+'index.html#qb-teacher');
      if(role!=='teacher') await page.locator('#detailView [data-role-choose]').waitFor();
      else await page.locator('#detailView').getByText('مركز أدوات المعلم',{exact:true}).first().waitFor();
@@ -235,7 +278,7 @@ async function main(){
    });
    await page.reload();
    await page.getByText('تقارير المحاولات',{exact:true}).click({timeout:4000});
-   const progressPair=page.locator('details[open] .qdoc-grid');
+   const progressPair=page.locator('.progress-attempts[open] .qdoc-grid');
    await progressPair.getByRole('button',{name:'تنزيل PDF'}).click();
    const downloading=page.waitForEvent('download');
    await page.locator('.qdoc-dialog [type=submit]').click();
@@ -264,6 +307,10 @@ async function main(){
    await page.reload();
    await page.locator('.role-switch [data-role-choose]').waitFor();
    assert.equal(await page.evaluate(()=>QabasRoles.role),'parent');
+   await page.goto(base+'index.html#library');
+   await page.locator('#detailView').getByRole('heading',{name:'الاختبار الورقي',exact:true}).waitFor();
+   assert.equal(await page.evaluate(()=>location.hash),'#paper-assessment');
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('qabas-learning-attempts-v1'))[0].score),1);
    assert.deepEqual(errors,[]);
    console.log('single browser role switch, family read-only view, progress PDF and offline pass');
  }finally{await browser.close();server.close();}

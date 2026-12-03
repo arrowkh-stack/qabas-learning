@@ -59,7 +59,6 @@
     ['training','التدريب','training','practice','tps','simple','تدريبات ومصادر بحسب المادة.',55],
     ['simulation','الاختبار الإلكتروني','simulation','assess','tps','simple','اختبار بالتصحيح الإلكتروني.',61],
     ['paper-assessment','الاختبار الورقي','paper','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.',62],
-    ['library','زاد المعرفة','library','practice','tps','full','أوراق وموارد إثرائية.'],
     ['mastery','خطواتي نحو الإتقان','mastery','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
     ['daily','تحدي اليوم','daily','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
     ['games','الألعاب التعليمية','games','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.',70],

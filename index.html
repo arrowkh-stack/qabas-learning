@@ -1647,7 +1647,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-mastery.js?v=mastery"></script><script src="./qabas-diagnostics.js?v=mastery"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=vector-reports"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=mastery"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
+<script src="./qabas-roles.js?v=20261203-navigation"></script><script src="./qabas-role-ui.js?v=family-progress"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=learning-companion">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=educational-output"></script>
@@ -1801,7 +1801,7 @@ const assessmentDisplay = Object.freeze({
 const sections = [
   {id:'story', title:'رؤيتنا ورسالتنا', cls:'story'},
   {id:'timss', title:'رحلة '+QabasStudyName.name, subtitle:'تعرّف إلى الدراسة وتدرّب في الرياضيات والعلوم.', cls:'timss',
-    items:[{id:'timss-about'}, {id:'training'}, {id:'timss4'}, {id:'timss8'}, {id:'simulation'}, {id:'mastery'}, {id:'library'}]},
+    items:[{id:'timss-about'}, {id:'training'}, {id:'timss4'}, {id:'timss8'}, {id:'simulation'}, {id:'mastery'}]},
   {id:'timss4', title:'الصف الرابع الابتدائي', subtitle:'مسارا الرياضيات والعلوم', cls:'timss'},
   {id:'timss8', title:'الصف الثامن – الثاني الإعدادي', subtitle:'مسارا الرياضيات والعلوم', cls:'timss'},
   {id:'training', title:'الحقيبة الإلكترونية', subtitle:'تمارين مفتوحة وموارد لكل مسار', cls:'math'},
@@ -1812,7 +1812,6 @@ const sections = [
   {id:'games', title:'العب وتعلّم', subtitle:'لعبة جولة النجوم في الرياضيات والعلوم', cls:'math'},
   {id:'daily', title:'تحدي اليوم', subtitle:'سؤال يومي لكل مسار دراسي', cls:'timss'},
   {id:'progress', title:'رحلة تقدمي', subtitle:'نتائج محاولاتك المكتملة على هذا المتصفح', cls:'story'},
-  {id:'library', title:'زاد المعرفة', subtitle:'أوراق عمل ومصادر إثرائية', cls:'math'},
   {id:'teachers', title:'دليل المعلم', cls:'community'},
   {id:'privacy', title:'خصوصيتك', cls:'community'},
 ];
@@ -1946,17 +1945,19 @@ function tone(ok){if(!soundOn)return;try{const c=new(window.AudioContext||window
 const digitalActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w380597c0933d44128a0b559a0279ccc1&amp;csf=1&amp;web=2&amp;share=IQDAlwU4PZMSRIoLVZoCeczBAYEcwmXjHf26OpIPOvea818&amp;e=AvqfDa', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/(%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D8%B1%D9%82%D9%85%D9%8A%D8%A9-(%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w6e40c073694b46ee96ed5521d54eb99f&amp;csf=1&amp;web=2&amp;share=IQBzwEBuS2nuRpbtVSHVTrmfAfuukNFC3xHD3D2JETb4F84&amp;e=YQKVqL' };
 const paperActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=we60f2522996b4786b9ff16e956437a95&amp;csf=1&amp;web=2&amp;share=IQAiJQ_ma5mGR7n_FulWQ3qVAQaLrJoM2kki9BunIBUbegQ&amp;e=vYY2Ga', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=w2186a80bef8543e8a617e0c8526d1a11&amp;csf=1&amp;web=2&amp;share=IQALqIYhhe_oQ6YX4MhSbRoRAVEGvjSFkZgxXcqhj1BGZCE&amp;e=B4pdDH' };
 const subjectDigitalActivitiesLinks = {"timss4math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA.aspx?d=wff5bbc49ceff4e5fb179d61d87d6229e&amp;csf=1&amp;web=2&amp;share=IQBJvFv__85fTrF51h2H1iKeAfiXWqbG0tpbM20GNh36zbo&amp;e=s0mso1","timss4science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85.aspx?d=wa0cfac69967f4ae698b311059d3c57bf&amp;csf=1&amp;web=2&amp;share=IQBprM-gf5bmSpizEQWdPFe_AbPPG8H4FAnpQRzPJnbspc4&amp;e=JiGDi3","timss8math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w61f9a319ab2749739af70136073dfdd4&amp;csf=1&amp;web=2&amp;share=IQAZo_lhJ6tzSZr3ATYHPf3UAVtPMaNJnJup1PAQ30DP8kg&amp;e=ZJRyd6","timss8science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w42d967f212f44352a198a6311658cf03&amp;csf=1&amp;web=2&amp;share=IQDyZ9lC9BJSQ6GYpjEWWM8DAfn4t9tJHAx_2s8yWgsmH6U&amp;e=OPtGpL"};
-function renderPath(id){const x=routesData[id],t=pathThemes[id],d=document.getElementById('detailView'),grade=id.includes('4')?'4':'8';document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="pathway ${t.cls}"><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div><section class="pathhero"><div><span class="kicker">${QabasStudyName.markup()} | الصف ${x.grade} | ${x.subject}</span><h2>${t.name}</h2><p>${t.tag}</p><div class="hero-actions"><a class="btn primary" href="#qb-desk-${id}">لوحة التعلّم</a>${assessmentLink('simulation',assessmentScopeBankRoute({path:id}))}<button class="btn secondary" onclick="document.getElementById('pathChallenge').scrollIntoView({behavior:'smooth'})">جرّب التحدي ↓</button></div></div><div class="pathart"><img src="${grade==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب في الصف ${x.grade}">${t.symbols.map(v=>`<span class="float-symbol qabas-icon-tile" aria-hidden="true">${QabasIcons.lesson(v,'science')}</span>`).join('')}</div></section>${qbPathPreview(id)}<nav class="pathnav"><button onclick="document.getElementById('pathResources').scrollIntoView()">مصادر التدريب</button><button onclick="document.getElementById('pathSkills').scrollIntoView()">مجالات الاختبار</button><button onclick="document.getElementById('pathChallenge').scrollIntoView()">تحدٍّ تفاعلي</button><button onclick="goPage('guide')">دليل الاستعداد</button></nav><div class="learning-grid" id="pathResources"><article class="learning-box"><h3>تدرّب وانطلق</h3>${safeLink(x.portal,'منصة TIMSS الإلكترونية')}${safeLink(x.page,'مجلد تدريبات '+x.subject,true)}<a class="resource-link secondary" href="${subjectDigitalActivitiesLinks[id]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية ↗</a><a class="resource-link secondary" href="${digitalActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية (حلّ المشكلات / الاستقصاء) ↗</a><a class="resource-link secondary" href="${paperActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الورقية ↗</a><p>استخدم حسابك المدرسي في <bdi lang="en" dir="ltr">Microsoft 365</bdi> عند طلب تسجيل الدخول.</p>
+function renderPath(id){const x=routesData[id],t=pathThemes[id],d=document.getElementById('detailView'),grade=id.includes('4')?'4':'8';document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="pathway ${t.cls}"><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div><section class="pathhero"><div><span class="kicker">${QabasStudyName.markup()} | الصف ${x.grade} | ${x.subject}</span><h2>${t.name}</h2><p>${t.tag}</p><div class="hero-actions"><a class="btn primary" href="#qb-desk-${id}">لوحة التعلّم</a>${assessmentLink('simulation',assessmentScopeBankRoute({path:id}))}${assessmentLink('worksheet',assessmentScopeBankRoute({path:id}))}<button class="btn secondary" onclick="document.getElementById('pathChallenge').scrollIntoView({behavior:'smooth'})">جرّب التحدي ↓</button></div></div><div class="pathart"><img src="${grade==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب في الصف ${x.grade}">${t.symbols.map(v=>`<span class="float-symbol qabas-icon-tile" aria-hidden="true">${QabasIcons.lesson(v,'science')}</span>`).join('')}</div></section>${qbPathPreview(id)}<nav class="pathnav"><button onclick="document.getElementById('pathResources').scrollIntoView()">مصادر التدريب</button><button onclick="document.getElementById('pathSkills').scrollIntoView()">مجالات الاختبار</button><button onclick="document.getElementById('pathChallenge').scrollIntoView()">تحدٍّ تفاعلي</button><button onclick="goPage('guide')">دليل الاستعداد</button></nav><div class="learning-grid" id="pathResources"><article class="learning-box"><h3>تدرّب وانطلق</h3>${safeLink(x.portal,'منصة TIMSS الإلكترونية')}${safeLink(x.page,'مجلد تدريبات '+x.subject,true)}<a class="resource-link secondary" href="${subjectDigitalActivitiesLinks[id]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية ↗</a><a class="resource-link secondary" href="${digitalActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية (حلّ المشكلات / الاستقصاء) ↗</a><a class="resource-link secondary" href="${paperActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الورقية ↗</a><p>استخدم حسابك المدرسي في <bdi lang="en" dir="ltr">Microsoft 365</bdi> عند طلب تسجيل الدخول.</p>
         <p>تدريبات قَبَس المدمجة متاحة دون حساب.</p></article><article class="learning-box"><h3>خطوات التفكير</h3>${road()}<button class="btn secondary" onclick="goPage('mastery')">خطواتي نحو الإتقان</button></article>
       ${renderConcepts(id)}
       ${id === 'timss4science' ? gameCard('#grade4-science-bank','bank','بنك أسئلة علوم الصف الرابع','تدرّب بحسب فصول كتاب الطالب ودروسه') : ''}
       ${id === 'timss4math' ? gameCard('#grade4-math-bank','bank','بنك أسئلة رياضيات الصف الرابع','تدرّب بحسب فصول كتابَي الطالب ودروسهما') : ''}
       ${id.startsWith('timss8') ? gameCard('#'+assessmentScopeBankRoute({path:id}),'bank','بنك أسئلة '+subjectTitle(id),'اختر المهارة وعدد الأسئلة') : ''}
-      ${learningBox('طبّق وراجع', assessmentLink('worksheet',assessmentScopeBankRoute({path:id})) + `
+      ${learningBox('طبّق وراجع', `
         ${id === 'timss4math' ? '' : actionButton('games-'+id,'العب وتعلّم')}
         <button class="btn secondary" onclick="goPage('progress')">نتائجي ومراجعة الأخطاء</button>`)}
       ${id === 'timss4math' ? gameCard('#fourth-math-games','games','العب وتعلّم','ألعاب رياضيات الصف الرابع') : ''}</div><div class="challenge" id="pathChallenge"><div id="challengeBody"></div></div><div class="learning-grid" id="pathSkills"><article class="learning-box"><h3>مجالات المحتوى</h3>${bars(x.content)}</article><article class="learning-box"><h3>المجالات المعرفية</h3>${bars(['المعرفة','التطبيق','الاستدلال'].map((v,i)=>[v,x.cog[i]]))}<p class="source-note">وفق إطار ${QabasStudyName.markup()} الرسمي.</p></article></div></div>`;startChallenge(id);window.scrollTo(0,0)}
-function renderGrade(id){const g=id==='timss4'?'4':'8',name=g==='4'?'الرابع الابتدائي':'الثامن (الثاني الإعدادي)',d=document.getElementById('detailView');document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="detail-head"><div><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss')">${QabasStudyName.markup()}</button></div><h2>مرحبًا بك في مسار الصف ${name}</h2><p>اختر المادة وابدأ رحلة التدريب.</p></div></div><div class="grade-select">${['math','science'].map((m,i)=>`<button onclick="goPage('timss${g}${m}')"><img src="${g==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب"><strong>${QabasIcons.tile(i?'science':'math')} ${i?'العلوم':'الرياضيات'}</strong><span>${pathThemes['timss'+g+m].name}</span></button>`).join('')}</div><div class="learning-box"><h3>تدرّب في قَبَس</h3><p>اختر الرياضيات أو العلوم للبدء دون تسجيل الدخول.</p>${actionButton('training','الحقيبة الإلكترونية')}</div>`;window.scrollTo(0,0)}
+function renderGrade(id){const g=id==='timss4'?'4':'8',name=g==='4'?'الرابع الابتدائي':'الثامن (الثاني الإعدادي)',d=document.getElementById('detailView');document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="detail-head"><div><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss')">${QabasStudyName.markup()}</button></div><h2>مرحبًا بك في مسار الصف ${name}</h2><p>اختر المادة وابدأ رحلة التدريب.</p></div></div><div class="grade-select">${['math','science'].map((m,i)=>`<button onclick="goPage('timss${g}${m}')"><img src="${g==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب"><strong>${QabasIcons.tile(i?'science':'math')} ${i?'العلوم':'الرياضيات'}</strong><span>${pathThemes['timss'+g+m].name}</span></button>`).join('')}</div><div class="learning-box"><h3>تدرّب في قَبَس</h3><p>اختر الرياضيات أو العلوم للبدء دون تسجيل الدخول.</p>${actionButton('training','الحقيبة الإلكترونية')}
+  <div class="hero-actions">${['math','science'].map(subject=>assessmentLink('worksheet',assessmentScopeBankRoute({path:'timss'+g+subject}),
+    'الاختبار الورقي | '+(subject==='math'?'الرياضيات':'العلوم'))).join('')}</div></div>`;window.scrollTo(0,0)}
 
 
 const qabasChoiceLetters = ['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
@@ -11353,7 +11354,7 @@ function renderQbDashboard(path) {
       `<a class="card" href="#qb-${slug}-${path}"><span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
         <h3>${title}</h3><p>${description}</p><span class="arrow" aria-hidden="true">←</span></a>`).join('')}</nav>
     <div class="qb-toolbar">${actionButton('mastery','خطواتي نحو الإتقان')}${actionButton('progress','إنجازاتي وسجل المحاولات')}
-    ${actionButton('library','مكتبتي')}${actionButton('qb-settings','إعدادات القراءة')}</div>`);
+    ${actionButton('qb-settings','إعدادات القراءة')}</div>`);
 }
 function renderQbSimulation(path) {
   qbPage(path,'التقويم والاختبارات',`<div class="qb-cards">
@@ -12524,15 +12525,14 @@ function renderTraining() {
     <div class="learning-grid">
       ${learningBox('تدريب مفتوح', assessmentLink('simulation','simulation')+assessmentLink('worksheet','paper-assessment'))}
       ${learningBox('مصادر خارجية', `<p>قد تتطلّب بعض خدمات البوابة التعليمية حسابًا توفره المدرسة.</p>
-        ${resource(nationalResources.ministry,'الموارد التعليمية')}${resource(nationalResources.edunet,'البوابة التعليمية eduNET')}`)}
+        ${resource(nationalResources.edunet,'البوابة التعليمية eduNET')}`)}
     </div>`);
 }
 
 function renderAbout() {
   showLearningPage('timss-about', `<div class="learning-grid">
     ${learningBox('ما دراسة TIMSS؟', `<p>دراسة دولية تُجرى كل أربع سنوات لقياس تحصيل طلبة الصفَّين الرابع والثامن في الرياضيات والعلوم. تساعد نتائجها الأنظمة التعليمية على تحديد مجالات القوة والتحسين ومتابعة التغيّر عبر الدورات.</p>${resource(studyUrl,'عن الدراسة لدى IEA')}`)}
-    ${learningBox('المعرفة والتطبيق والاستدلال', `<p><strong>المعرفة</strong> تسترجع مفهومًا أو إجراءً.</p><p><strong>التطبيق</strong> تستخدم ما تعلمته في مسألة أو موقف.</p><p><strong>الاستدلال</strong> تربط المعطيات وتستنتج وتفسّر بالدليل.</p>${resource(frameworkUrl,'إطار '+QabasStudyName.name+' الرسمي')}`)}
-    ${learningBox('الأسئلة الدولية المحرّرة', `<p>تصفّح أسئلة من دورات سابقة في الرياضيات والعلوم للصفين الرابع والثامن، ثم اشرح كيف وصلت إلى إجابتك.</p>${resource(releasedUrl,'الأسئلة الدولية المنشورة')}`)}
+    ${learningBox('المعرفة والتطبيق والاستدلال', `<p><strong>المعرفة</strong> تسترجع مفهومًا أو إجراءً.</p><p><strong>التطبيق</strong> تستخدم ما تعلمته في مسألة أو موقف.</p><p><strong>الاستدلال</strong> تربط المعطيات وتستنتج وتفسّر بالدليل.</p>`)}
     ${learningBox('الجاهزية الرقمية', `<ul class="guide-list"><li>جرّب تدريبات قَبَس على الجهاز الذي تستخدمه وتعرّف إلى أزرار التنقّل.</li><li>اقرأ تعليمات التفاعل قبل الكتابة أو السحب والإفلات أو تغيير اختيارك.</li><li>تحقّق من المعطيات والوحدات ومدى معقولية الإجابة. في الاختبار الإلكتروني، اضغط «${QabasQuestionView.confirmAnswerLabel}» بعد المراجعة.</li></ul>${actionButton('training','الحقيبة الإلكترونية')}`)}
     ${learningBox('جرّب بنفسك', assessmentLink('simulation','simulation') + actionButton('daily','تحدي اليوم'))}
   </div>`);
@@ -12583,16 +12583,6 @@ function answerQuiz(button,correct,type) {
   }
 }
 
-function renderLibrary() {
-  showLearningPage('library', `
-    <section class="training-banner"><h3>${assessmentDisplay.worksheet.title}</h3>${subjectChoices('worksheet')}</section>
-    <div class="learning-grid">
-      ${learningBox('أنشطة قَبَس', actionButton('training','الحقيبة الإلكترونية') + actionButton('teachers','دليل المعلم'))}
-      ${learningBox('موارد وزارة التربية والتعليم', resource(nationalResources.ministry,'الموارد التعليمية') + resource(nationalResources.digitalLibrary,'مكتبتي الرقمية'))}
-      ${learningBox('موارد TIMSS', resource(releasedUrl,'أسئلة دولية منشورة') + resource(frameworkUrl,'إطار '+QabasStudyName.name))}
-    </div>`);
-}
-
 function renderPaperAssessmentMenu() {
   showLearningPage('paper-assessment', `<section class="training-banner"><p>اختر الصف والمادة، ثم حدّد الأسئلة للطباعة.</p>
     ${subjectChoices('worksheet')}</section>`,assessmentDisplay.worksheet.title);
@@ -12608,6 +12598,9 @@ function renderTeachers() {
         <li>اطلب التقرير المدرسي عبر قناة التسليم المعتمدة في مدرستك عند الحاجة.</li></ol>${subjectChoices('',true)}`)}
       ${learningBox('قراءة النتيجة', `<p>توضح الدرجة أداء الطلبة في الأسئلة التي اختارها المعلم. استخدم التغذية الراجعة لاختيار مهارات المراجعة.</p>
         ${actionButton('timss-about','عن الدراسة والجاهزية الرقمية')}<a class="btn secondary" href="#privacy~teacher">خصوصية التقارير</a>`)}
+      ${learningBox('مراجع للمعلم', resource(nationalResources.ministry,'الموارد التعليمية للوزارة') +
+        resource(nationalResources.digitalLibrary,'مكتبتي الرقمية') + resource(releasedUrl,'الأسئلة الدولية المنشورة') +
+        resource(frameworkUrl,'إطار '+QabasStudyName.name+' الرسمي'))}
       ${learningBox('أبلغ عن سؤال أو رابط', '<p>أرسل الملاحظة إلى منسّق المبادرة في مدرستك، مع اسم المسار ورقم السؤال أو اسم الرابط. صف المشكلة دون إرفاق أسماء الطلبة أو نتائجهم.</p>')}
     </div>`);
 }
@@ -13227,16 +13220,14 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
     semester?math4Term(semester):'',
   ].filter(Boolean).join(' - '):'';
   const contentScope=teacherScope || pdfScope(scope,semester);
-  showLearningPage('library', `<article data-path="${id}" data-document="${practice?'practice':'test'}" data-pdf-scope="${qbEscape(contentScope)}" class="worksheet${auditedMath?' math4-worksheet':''}"${semester===2?' data-semester="2"':''} aria-label="${paperTitle} • ${subjectTitle(id)}">
+  showLearningPage('worksheet', `<article data-path="${id}" data-document="${practice?'practice':'test'}" data-pdf-scope="${qbEscape(contentScope)}" class="worksheet${auditedMath?' math4-worksheet':''}"${semester===2?' data-semester="2"':''} aria-label="${paperTitle} • ${subjectTitle(id)}">
     <div class="qdoc-grid qb-no-print worksheet-actions">
       ${QabasDocument.pair(practice?'طباعة ورقة العمل':'طباعة الاختبار','تنزيل PDF',"openWorksheetDocument('MODE')")}
       ${scope?.skills || custom?'':QabasDocument.card('renew','اختبار جديد',scope?'onclick="route()"':
         `onclick="renderWorksheet('${id}',${semester});document.querySelector('.worksheet-title').focus()"`)}
       ${scope?.skills?QabasDocument.card('edit','تعديل الاختيار',`href="#${QabasDiagnostics.route(id,scope.skills,'setup',{...scope,mode:'worksheet'})}"`)
         :custom?QabasDocument.card('edit','تعديل الاختيار',`onclick="document.body.classList.remove('print-worksheet');renderQbTeacherWorksheet()"`)
-        :QabasDocument.card('edit','تعديل الاختيار',`href="#${scope?assessmentScopeBankRoute(scope):
-          auditedMath?math4BankRoute(semester):id.startsWith('timss8')?assessmentScopeBankRoute({path:id}):
-          semester===2?'grade4-science-bank-s2':'library'}"`)}
+        :QabasDocument.card('edit','تعديل الاختيار',`href="#${assessmentScopeBankRoute(scope||{path:id,semester})}"`)}
     </div>
     ${canShowKey?documentReportCards("openWorksheetDocument('MODE',true)",'طباعة نموذج الإجابة','تنزيل نموذج الإجابة PDF'):''}
     <section class="worksheet-page qprint-paper" data-grade="${grade}">
@@ -16934,7 +16925,7 @@ function renderProgressTransfer(openGuide=false) {
 
 const learningPages = {
   training:renderTraining, guide:renderParents, 'timss-about':renderAbout, mastery:renderMastery,
-  library:renderLibrary, 'paper-assessment':renderPaperAssessmentMenu, progress:() => renderProgress(),
+  'paper-assessment':renderPaperAssessmentMenu, progress:() => renderProgress(),
   'progress-transfer':renderProgressTransfer,
   simulation:renderActivityMenu, daily:renderActivityMenu, games:renderActivityMenu,
   teachers:renderTeachers, privacy:()=>renderPrivacy(), 'fourth-math-games':renderFourthMathGames, 'grade4-science-bank':renderGrade4ScienceBank,
@@ -16943,8 +16934,8 @@ const learningPages = {
   'grade4-math-bank':renderMath4Bank, 'grade4-math-bank-s1':renderMath4Bank, 'grade4-math-bank-s2':renderMath4Bank,
   'qb-settings':renderQbSettings, 'qb-teacher':renderQbTeacher, 'qb-teacher-worksheet':renderQbTeacherWorksheet,
 };
-const aliases = {partners:'guide', math:'training', science:'training', innovation:'library',
-  motivation:'library', champions:'daily', stars:'progress'};
+const aliases = {partners:'guide', math:'training', science:'training', champions:'daily', stars:'progress'};
+const retiredLibraryRoutes = new Set(['library','innovation','motivation']);
 const interiorNav = document.querySelector('.interior-compact-nav');
 
 function updateInteriorNavigation(id, activity) {
@@ -16962,7 +16953,11 @@ const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science
 function route() {
   const quickNavigation=document.querySelector('qabas-floating-navigation');
   if(quickNavigation && quickNavigation.parentElement!==document.body) document.body.prepend(quickNavigation);
-  const requested = QabasRoles.initial?location.hash.slice(1):'';
+  let requested = QabasRoles.initial?location.hash.slice(1):'';
+  if (retiredLibraryRoutes.has(requested.split('~',1)[0])) {
+    requested='paper-assessment';
+    history.replaceState(history.state,'','#'+requested);
+  }
   if (!requested.startsWith('progress-transfer')&&document.querySelector('.qp-transfer')) QabasProgressView.disconnect();
   const id = Object.hasOwn(aliases, requested) ? aliases[requested] : requested;
   const scopedActivity=assessmentActivityRoute.exec(id);
@@ -17126,7 +17121,7 @@ function qabasReportContext({detail,route,path,activity,paper,activeLab},{q,kind
       <p>${qbEscape(lab.question)}</p>${trial?`<p><b>قيمة المتغيّر</b> | ${qbEscape(trial.label)}</p>${trial.visual}`:''}`;
     priority=['lab','visual','function'];
   } else if (paper || activity || /report|worksheet|progress|diagnostic/.test(route)) priority=['assessment','function','visual'];
-  else if (/video|media|library/.test(route)) priority=['links','visual','content'];
+  else if (/video|media/.test(route)) priority=['links','visual','content'];
   if (!q&&detail?.querySelector('#qbLessonSelect')) {
     const selected=detail.querySelector('#qbLessonSelect').selectedOptions[0];
     fields.lesson=selected?.textContent.trim();
