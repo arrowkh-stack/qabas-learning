@@ -1668,7 +1668,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-print.css?v=table-colors"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=learning-hub"></script><script src="./qabas-role-ui.js?v=ux"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=learning-hub">
+<link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
 <script src="./qabas-pdf-name.js?v=filenames"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=filenames"></script>
 <script src="./qabas-practice-cycle.js"></script>
@@ -1682,7 +1682,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-instructions.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=learning-hub"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
+<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=mastery-card"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -2033,6 +2033,11 @@ function road() {
   return `<div class="roadmap" role="list" aria-label="خطوات الحل">${masterySteps.map(([step], i) =>
     `<span role="listitem">${arNum(i + 1)}. ${step}</span>`).join('')}</div>`;
 }
+function masteryCard() {
+  return `<a class="qabas-mastery-card" href="#mastery" dir="rtl">
+    ${QabasIcons.tile('mastery')}<span class="qabas-mastery-title">خطواتي نحو الإتقان</span>
+    <span class="qabas-mastery-arrow" aria-hidden="true">←</span></a>`;
+}
 const pathThemes={timss4math:{cls:'m4',name:'مغامرة الأرقام',tag:'فكّر وجرّب واكتشف الحل!',symbols:['×','◈','١٢٣'],questions:[]},timss4science:{cls:'s4',name:'رحلة المستكشف الصغير',tag:'اسأل ولاحظ واكتشف!',symbols:['🌱','🔍','🧲'],questions:[['نبتتان متماثلتان، إحداهما في الضوء والأخرى في الظلام. ما المتغير الذي اختلف؟',['نوع النبات','كمية الضوء','عدد النباتات','نوع التربة'],1,'المتغير هو كمية الضوء التي تتعرّض لها كل نبتة.'],['أيٌّ من المواد الآتية يجذبه المغناطيس؟',['الخشب','الزجاج','الحديد','الورق'],2,'يجذب المغناطيس الحديد.'],['ماذا يحدث للماء عند وضعه في المجمّد لمدّة كافية؟',['يتحول إلى غاز','يتجمد','يختفي','يزداد سخونة'],1,'يفقد الماء حرارة ويتحوّل من الحالة السائلة إلى الحالة الصلبة.']]},timss8math:{cls:'m8',name:'هندسة التفكير',tag:'حلّل المعطيات… وابتكر الحلول.',symbols:['x²','∠','ƒ(x)'],questions:[['إذا كان ٣س + ٥ = ٢٠، فما قيمة س؟',['٣','٥','٨','١٥'],1,'نطرح ٥ من الطرفين فنحصل على ٣س = ١٥، ثم نقسم الطرفين على ٣ فنجد أن س = ٥.'],['زاد سعر سلعة من ٤٠ إلى ٥٠ دينارًا. ما النسبة المئوية للزيادة؟',['١٠٪','٢٠٪','٢٥٪','٤٠٪'],2,'الزيادة ١٠ دنانير، ونحسب النسبة المئوية بقسمة مقدار الزيادة على السعر الأصلي، ثم ضرب الناتج في ١٠٠.'],['في كيس ٣ كرات حمراء و٥ زرقاء. ما احتمال سحب كرة حمراء عشوائيًا؟',['٣/٥','٥/٨','١/٣','٣/٨'],3,'من بين الكرات الثماني ٣ كرات حمراء، ولكل كرة الاحتمال نفسه في السحب.']]},timss8science:{cls:'s8',name:'مختبر المستقبل',tag:'استقصِ وحلّل وابتكر.',symbols:['⚛','🔬','⚡'],questions:[['يريد طالب دراسة أثر درجة الحرارة في سرعة ذوبان السكر. ما المتغير المستقل؟',['كمية السكر','درجة حرارة الماء','زمن الذوبان','حجم الكأس'],1,'درجة حرارة الماء هي العامل الذي يغيّره الطالب عمدًا.'],['أيٌّ مما يأتي يدلّ على حدوث تغيّر كيميائي؟',['انصهار الجليد','تقطيع الورق','صدأ الحديد','تبخر الماء'],2,'عند صدأ الحديد تتكوّن مواد جديدة، منها أكاسيد الحديد.'],['إذا زادت القوة المحصلة المؤثرة في جسم ثابت الكتلة، فماذا يحدث لمقدار تسارعه؟',['يزداد','يقل','يبقى ثابتًا','يصبح صفرًا دائمًا'],0,'وفق قانون نيوتن الثاني، يتناسب مقدار التسارع طرديًا مع مقدار القوة المحصّلة عند ثبات الكتلة.']]}};
 let challengeState=null;let soundOn=false;
 let activeSimulationRoute=null;
@@ -2040,7 +2045,7 @@ function tone(ok){if(!soundOn)return;try{const c=new(window.AudioContext||window
 const digitalActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w380597c0933d44128a0b559a0279ccc1&amp;csf=1&amp;web=2&amp;share=IQDAlwU4PZMSRIoLVZoCeczBAYEcwmXjHf26OpIPOvea818&amp;e=AvqfDa', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/(%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D8%B1%D9%82%D9%85%D9%8A%D8%A9-(%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w6e40c073694b46ee96ed5521d54eb99f&amp;csf=1&amp;web=2&amp;share=IQBzwEBuS2nuRpbtVSHVTrmfAfuukNFC3xHD3D2JETb4F84&amp;e=YQKVqL' };
 const paperActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=we60f2522996b4786b9ff16e956437a95&amp;csf=1&amp;web=2&amp;share=IQAiJQ_ma5mGR7n_FulWQ3qVAQaLrJoM2kki9BunIBUbegQ&amp;e=vYY2Ga', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=w2186a80bef8543e8a617e0c8526d1a11&amp;csf=1&amp;web=2&amp;share=IQALqIYhhe_oQ6YX4MhSbRoRAVEGvjSFkZgxXcqhj1BGZCE&amp;e=B4pdDH' };
 const subjectDigitalActivitiesLinks = {"timss4math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA.aspx?d=wff5bbc49ceff4e5fb179d61d87d6229e&amp;csf=1&amp;web=2&amp;share=IQBJvFv__85fTrF51h2H1iKeAfiXWqbG0tpbM20GNh36zbo&amp;e=s0mso1","timss4science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85.aspx?d=wa0cfac69967f4ae698b311059d3c57bf&amp;csf=1&amp;web=2&amp;share=IQBprM-gf5bmSpizEQWdPFe_AbPPG8H4FAnpQRzPJnbspc4&amp;e=JiGDi3","timss8math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w61f9a319ab2749739af70136073dfdd4&amp;csf=1&amp;web=2&amp;share=IQAZo_lhJ6tzSZr3ATYHPf3UAVtPMaNJnJup1PAQ30DP8kg&amp;e=ZJRyd6","timss8science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w42d967f212f44352a198a6311658cf03&amp;csf=1&amp;web=2&amp;share=IQDyZ9lC9BJSQ6GYpjEWWM8DAfn4t9tJHAx_2s8yWgsmH6U&amp;e=OPtGpL"};
-function renderPath(id){const x=routesData[id],t=pathThemes[id],d=document.getElementById('detailView'),grade=id.includes('4')?'4':'8';document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="pathway ${t.cls}"><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div><section class="pathhero"><div><span class="kicker">${QabasStudyName.markup()} | الصف ${x.grade} | ${x.subject}</span><h2>${t.name}</h2><p>${t.tag}</p><div class="hero-actions"><a class="btn primary" href="#qb-desk-${id}">لوحة التعلّم</a>${assessmentLink('simulation',assessmentScopeBankRoute({path:id}))}${assessmentLink('worksheet',assessmentScopeBankRoute({path:id}))}<button class="btn secondary" onclick="document.getElementById('pathChallenge').scrollIntoView({behavior:'smooth'})">جرّب التحدي ↓</button></div></div><div class="pathart"><img src="${grade==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب في الصف ${x.grade}">${t.symbols.map(v=>`<span class="float-symbol qabas-icon-tile" aria-hidden="true">${QabasIcons.lesson(v,'science')}</span>`).join('')}</div></section>${qbPathPreview(id)}<nav class="pathnav"><button onclick="document.getElementById('pathResources').scrollIntoView()">مصادر التدريب</button><button onclick="document.getElementById('pathSkills').scrollIntoView()">مجالات الاختبار</button><button onclick="document.getElementById('pathChallenge').scrollIntoView()">تحدٍّ تفاعلي</button><button onclick="goPage('guide')">دليل الاستعداد</button></nav><div class="learning-grid" id="pathResources"><article class="learning-box"><h3>خطوات التفكير</h3>${road()}<button class="btn secondary" onclick="goPage('mastery')">خطواتي نحو الإتقان</button></article>
+function renderPath(id){const x=routesData[id],t=pathThemes[id],d=document.getElementById('detailView'),grade=id.includes('4')?'4':'8';document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="pathway ${t.cls}"><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div><section class="pathhero"><div><span class="kicker">${QabasStudyName.markup()} | الصف ${x.grade} | ${x.subject}</span><h2>${t.name}</h2><p>${t.tag}</p><div class="hero-actions"><a class="btn primary" href="#qb-desk-${id}">لوحة التعلّم</a>${assessmentLink('simulation',assessmentScopeBankRoute({path:id}))}${assessmentLink('worksheet',assessmentScopeBankRoute({path:id}))}<button class="btn secondary" onclick="document.getElementById('pathChallenge').scrollIntoView({behavior:'smooth'})">جرّب التحدي ↓</button></div></div><div class="pathart"><img src="${grade==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب في الصف ${x.grade}">${t.symbols.map(v=>`<span class="float-symbol qabas-icon-tile" aria-hidden="true">${QabasIcons.lesson(v,'science')}</span>`).join('')}</div></section>${qbPathPreview(id)}<nav class="pathnav"><button onclick="document.getElementById('pathResources').scrollIntoView()">مصادر التدريب</button><button onclick="document.getElementById('pathSkills').scrollIntoView()">مجالات الاختبار</button><button onclick="document.getElementById('pathChallenge').scrollIntoView()">تحدٍّ تفاعلي</button><button onclick="goPage('guide')">دليل الاستعداد</button></nav><div class="learning-grid" id="pathResources"><article class="learning-box"><h3>خطوات التفكير</h3>${road()}${masteryCard()}</article>
       ${renderConcepts(id)}
       ${id === 'timss4science' ? gameCard('#grade4-science-bank','bank','بنك أسئلة علوم الصف الرابع','تدرّب بحسب فصول كتاب الطالب ودروسه') : ''}
       ${id === 'timss4math' ? gameCard('#grade4-math-bank','bank','بنك أسئلة رياضيات الصف الرابع','تدرّب بحسب فصول كتابَي الطالب ودروسهما') : ''}
@@ -11657,8 +11662,8 @@ function renderQbDashboard(path) {
     <nav class="grid qb-dashboard-grid" aria-label="أقسام لوحة التعلّم">${cards.map(([slug,icon,title,description])=>
       `<a class="card" href="#qb-${slug}-${path}"><span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
         <h3>${title}</h3><p>${description}</p><span class="arrow" aria-hidden="true">←</span></a>`).join('')}</nav>
-    <div class="qb-toolbar">${actionButton('mastery','خطواتي نحو الإتقان')}${actionButton('progress','إنجازاتي وسجل المحاولات')}
-    ${actionButton('qb-settings','إعدادات القراءة')}</div>`);
+    <div class="qb-toolbar">${actionButton('progress','إنجازاتي وسجل المحاولات')}
+    ${actionButton('qb-settings','إعدادات القراءة')}</div>${masteryCard()}`);
 }
 function renderQbSimulation(path) {
   qbPage(path,'التقويم والاختبارات',`<div class="qb-cards">
@@ -13024,7 +13029,7 @@ function renderParents() {
           <li>اختارا مهارة في رفيق التعلّم. اطلب من ابنك شرح فكرته، وأعطه وقتًا للمحاولة والمراجعة.</li>
           <li>شجّع طريقة التفكير والمثابرة، وراجعا النتائج بعد إعادة تدريب مهارة واحدة.</li>
           <li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li>
-        </ul>${actionButton('mastery','خطواتي نحو الإتقان')}
+        </ul>${masteryCard()}
       </details>
       <details><summary>جرّب مثالًا مع ابنك</summary>
         <p>اطلب منه أن يشرح طريقة تفكيره قبل الاختيار.</p>
@@ -13754,9 +13759,9 @@ function renderActivityMenu(mode) {
   };
   showLearningPage(mode, `${mode === 'games' ? gameCard('#fourth-math-games','games','ألعاب رياضيات الصف الرابع','اختر لعبة من المكتبة.') : ''}
     <section class="training-banner"><p>${intro[mode]}</p>${subjectChoices(mode)}</section>
-    <div class="learning-grid">${learningBox('تدرّب بطريقتك', actionButton('mastery','خطواتي نحو الإتقان') +
+    <div class="learning-grid">${learningBox('تدرّب بطريقتك',
       actionButton(mode === 'games' ? 'daily' : 'games',mode === 'games' ? 'تحدي اليوم' : 'العب وتعلّم') +
-      actionButton('progress','رحلة تقدمي'))}</div>`);
+      actionButton('progress','رحلة تقدمي') + masteryCard())}</div>`);
 }
 
 function renderFourthMathGames() {

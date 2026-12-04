@@ -274,3 +274,56 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     border-color: var(--q-ui-line);
   }
 }
+
+.roadmap:has(+ .qabas-mastery-card) { margin-block-end: 0; }
+
+.qabas-mastery-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(.65rem,2vw,1rem);
+  inline-size: min(100%,25rem);
+  min-block-size: 4.5rem;
+  margin-block-start: 28px;
+  padding: .75rem clamp(.7rem,2vw,1.1rem);
+  border: 1px solid var(--q-card-outline);
+  border-radius: var(--q-ui-panel-radius);
+  background: var(--q-ui-ivory);
+  color: var(--q-ui-accent);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--q-ui-shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.qabas-mastery-card > .qabas-icon-tile.qabas-icon-small {
+  --q-icon-size: clamp(2.4rem,6vw,3rem);
+}
+
+.qabas-mastery-title {
+  font-family: var(--q-ui-heading);
+  font-size: clamp(.94rem,2.5vw,1.1rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.qabas-mastery-arrow { color: var(--q-ui-gold-ink); }
+.qabas-mastery-card:focus-visible {
+  outline: 2px solid var(--q-ui-accent);
+  outline-offset: 3px;
+}
+
+.qabas-mastery-card:active { box-shadow: var(--q-card-shadow); }
+
+@media (hover: hover) {
+  .qabas-mastery-card:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: var(--q-card-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qabas-mastery-card { transition: none; }
+  .qabas-mastery-card:hover { transform: none; }
+}

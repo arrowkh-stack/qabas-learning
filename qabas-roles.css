@@ -196,6 +196,27 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   font-weight: 700;
 }
 .role-map-action > span { transition: transform .22s ease; }
+.role-map-dialog .role-map-grid > .role-card[data-role-tool="mastery"] {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  column-gap: .65rem;
+  text-align: start;
+  background: var(--map-highlight);
+  border-color: var(--map-featured-outline);
+}
+.role-map-dialog .role-map-grid [data-role-tool="mastery"] > .icon {
+  grid-area: 1 / 1 / 3 / 2;
+  inline-size: clamp(2.4rem,7cqi,3.2rem);
+  block-size: clamp(2.4rem,7cqi,3.2rem);
+  margin: 0;
+}
+.role-map-dialog .role-map-grid [data-role-tool="mastery"] > :is(.role-card-title,.role-card-copy,.role-map-action) {
+  grid-column: 2;
+}
+.role-map-dialog .role-map-grid [data-role-tool="mastery"] > .role-card-title {
+  color: var(--map-hover-ink);
+}
 .role-map-dialog .role-map-grid > .role-card:active {
   background: var(--map-hover-surface);
   border-color: var(--map-featured-outline);
@@ -219,6 +240,11 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   }
   .role-map-grid .role-card:hover .role-card-title { color: var(--map-hover-ink); }
   .role-map-grid .role-card:hover .role-map-action > span { transform: translateX(-4px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .role-map-dialog .role-map-grid > .role-card[data-role-tool="mastery"]:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
 }
 @media (max-width: 690px) {
   .role-map-highlights { grid-template-columns: repeat(2,minmax(0,1fr)); }
