@@ -8051,7 +8051,6 @@ const releasedUrl = 'https://nces.ed.gov/timss/released-questions.asp';
 const nationalResources = {
   ministry:'https://moe.gov.bh/ar/moe-educational-resources',
   digitalLibrary:'https://moe.gov.bh/ar/digital-educational-content-production-and-my-digital-library',
-  edunet:'https://moe.gov.bh/ar/educational-portal-edunet',
 };
 const storageKey = 'qabas-learning-attempts-v1';
 const masterySteps = [
@@ -12979,12 +12978,10 @@ function renderConcepts(id) {
 
 function renderTraining() {
   showLearningPage('training', `
-    <section class="training-banner"><h3>اختر الصف والمادة</h3>${subjectChoices('')}</section>
-    <details class="learning-box"><summary>الاختبارات والبوابة التعليمية</summary>
-      ${assessmentLink('simulation','simulation')}${assessmentLink('worksheet','paper-assessment')}
-      ${resource(nationalResources.edunet,'البوابة التعليمية eduNET')}
-      <p>قد تتطلّب بعض خدمات البوابة حساب المدرسة.</p>
-    </details>`);
+    <section class="training-banner">
+      <h3>اختر الصف والمادة</h3>${subjectChoices('')}
+      <div class="hero-actions">${assessmentLink('simulation','simulation')}${assessmentLink('worksheet','paper-assessment')}</div>
+    </section>`);
 }
 
 function renderAbout() {
