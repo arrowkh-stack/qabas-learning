@@ -1,4 +1,4 @@
-const version='2026-12-04-report-table-headings';
+const version='2026-12-04-simple-privacy';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js','./institution.html','./institution.js?v=mastery','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -14,7 +14,7 @@ const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teache
   './vendor/educational-pdf/svg-to-pdfkit.js','./fonts/NotoSansSymbols2-PDF.ttf',
   './vendor/educational-pdf/harfbuzz-module.js','./vendor/educational-pdf/harfbuzz.js','./vendor/educational-pdf/harfbuzz.wasm',
   './fonts/pdf/PlexBody.ttf','./fonts/pdf/PlexStrong.ttf','./fonts/pdf/KufiHeading.ttf',
-  './qabas-privacy-data.js?v=mastery','./qabas-privacy.js?v=family-progress','./qabas-privacy.css?v=footer',
+  './qabas-privacy-data.js?v=mastery','./qabas-privacy.js?v=simple-privacy','./qabas-privacy.css?v=simple-privacy',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{

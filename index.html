@@ -1659,13 +1659,13 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
-<link rel="stylesheet" href="./qabas-privacy.css?v=footer">
+<link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
 <script src="./qabas-privacy-data.js?v=mastery"></script>
 <script src="./qabas-science-games.js?v=ux"></script>
 <script src="./qabas-progress-data.js?v=cognitive-performance"></script>
 <script src="./qabas-family.js?v=table-colors"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
-<script src="./qabas-privacy.js?v=family-progress"></script>
+<script src="./qabas-privacy.js?v=simple-privacy"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=ux"></script>
 <script src="./qabas-report-pdf.js?v=table-colors"></script>
@@ -12731,9 +12731,8 @@ function resetLearnerViews(scope) {
   QabasProgressView.reset?.();
 }
 
-function renderPrivacy(role=QabasRoles.role) {
-  showLearningPage('privacy',QabasPrivacy.markup(role),'خصوصيتك أولويتنا');
-  document.querySelector('.qprivacy-tools').append(document.querySelector('qabas-floating-navigation'));
+function renderPrivacy(role=QabasRoles.role,manage=false) {
+  showLearningPage('privacy',QabasPrivacy.markup(role,manage),'خصوصيتك أولويتنا');
   QabasPrivacy.connect(resetLearnerViews,path=>'#progress~diagnostic-'+path);
 }
 
@@ -17117,7 +17116,6 @@ function route() {
   const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || familyPath || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
-  document.body.classList.toggle('qprivacy-route',id==='privacy'||Boolean(privacyMode));
   const scope=scopedActivity?assessmentScopeForRoute():null;
   const emptyScope=scope && !assessmentScopedPool(scope,activity[1]).length;
   document.body.classList.toggle('print-worksheet', activity?.[1] === 'worksheet' && !emptyScope);
@@ -17139,7 +17137,7 @@ function route() {
     return;
   }
   updateInteriorNavigation(privacyMode?'privacy':id, activity);
-  if (privacyMode) renderPrivacy(privacyMode==='data'?QabasRoles.role:privacyMode);
+  if (privacyMode) renderPrivacy(privacyMode==='data'?QabasRoles.role:privacyMode,privacyMode==='data');
   else if (familyPath) renderFamilyProgress(familyPath);
   else if (scienceScope) renderScienceGames(scienceScope[1],Number(scienceScope[2]));
   else if (diagnosticPath) renderProgress(diagnosticPath);
