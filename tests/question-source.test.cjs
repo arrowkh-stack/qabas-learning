@@ -27,12 +27,20 @@ test('requires a documented TIMSS publication and excludes repurposed material',
 });
 
 test('labels existing questions from approved files independently of TIMSS publication',()=>{
-  for(const id of ['m4-5-8','timss4science-source-g4s-paper-01-01',
-    'timss8math-source-g8-digital-002-01','timss8science-source-paper-2-1']) {
+  for(const id of ['timss4math-source-memo1-2','timss4science-source-g4s-paper-01-01','timss8science-source-paper-2-1']) {
     const question={id,sourceType:'official'};
     assert.equal(source.matches(question,'original'),true);
     assert.equal(source.verifiedPublication(question),null);
     assert.match(source.badge(question),/مصدر معتمد.*\.pdf/);
   }
   assert.equal(source.matches({id:'toString',sourceType:'official'},'original'),false);
+});
+
+test('puts members of the four math practice files in the practice filter',()=>{
+  for(const id of ['timss4math-source-ch1-2','timss8math-source-g8-digital-003-02']) {
+    const question={id,sourceType:'official'};
+    assert.equal(source.matches(question,'practice'),true);
+    assert.equal(source.matches(question,'original'),false);
+    assert.match(source.badge(question),/سؤال تدريبي/);
+  }
 });
