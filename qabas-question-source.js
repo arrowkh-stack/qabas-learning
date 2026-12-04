@@ -13,7 +13,9 @@
   const officialHosts=new Set(['timssandpirls.bc.edu','timss.bc.edu','pirls.bc.edu','isc.bc.edu','nces.ed.gov','surveys.nces.ed.gov','www.iea.nl','iea.nl']);
   const practiceTypes=['training','mock','adapted','existing','original-aligned','original-enrichment'];
   const provenance=q=>[q.questionOrigin,q.source].filter(value=>typeof value==='string').join(' ');
-  const authored=q=>practiceTypes.includes(q.sourceType)||/تأليف|تدريب\s*مدرسي|معاد\s*(?:صياغته|التأليف)|مستلهم/.test(provenance(q));
+  const authored=q=>practiceTypes.includes(q.sourceType)||
+    (q.timssPublication?.verified===true && q.timssPublication.relationship==='adapted')||
+    /تأليف|تدريب\s*مدرسي|معاد\s*(?:صياغته|التأليف)|مستلهم/.test(provenance(q));
   function verifiedPublication(q) {
     const publication=q.timssPublication;
     if (authored(q)||publication?.verified!==true||!String(publication.itemId||'').trim()||

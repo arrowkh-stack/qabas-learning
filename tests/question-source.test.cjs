@@ -11,6 +11,11 @@ test('requires a documented TIMSS publication and excludes repurposed material',
   assert.equal(source.classify(original),'original');
   assert.equal(source.classify({sourceType:'official',sourceLabel:'مذكرة تدريب المدارس'}),'review');
   assert.equal(source.classify({...original,sourceType:'adapted'}),'practice');
+  const adapted={...original,timssPublication:{...publication,relationship:'adapted',adaptationNote:'تغيّر الرسم'}};
+  assert.equal(source.classify(adapted),'practice');
+  assert.equal(source.verifiedPublication(adapted),null);
+  assert.equal(source.matches(adapted,'official'),true);
+  assert.equal(source.matches(adapted,'original'),false);
   assert.equal(source.classify({...original,questionOrigin:'قَبَس، سؤال تدريبي مستلهم من مرجع دولي'}),'practice');
   for(const overrides of [{verified:false},{itemId:''},{year:null},{url:'https://example.test/item'},{relationship:'translation'}]){
     assert.equal(source.classify({...original,timssPublication:{...publication,...overrides}}),'review');

@@ -235,12 +235,16 @@ async function main(){
       assert(await page.locator('#grade4QuestionLimit').isDisabled());
       await searched.fill('');
       assert.equal(await filter.inputValue(),'practice');
+      await page.locator('.assessment-question-fields select[id$=Cognitive]').selectOption('');
       assert(counts.practice>0);
-      for(const mode of ['simulation','worksheet','practice']) {
+      assert(counts.original>0,path+' should include a verified TIMSS item');
+      for(const origin of ['original','practice']) for(const mode of ['simulation','worksheet','practice']) {
         filter=await setup();
-        await filter.selectOption('practice');
-        assert(await page.locator('#grade4QuestionLimit option[value="2"]').count());
-        await page.locator('#grade4QuestionLimit').selectOption('2');
+        await filter.selectOption(origin);
+        const count=Math.min(2,counts[origin]);
+        const countField=page.locator('#grade4QuestionLimit');
+        assert(!await countField.isDisabled(),`${path}: ${origin} in ${mode}`);
+        await countField.selectOption(String(count));
         await page.evaluate(({path,mode})=>openAssessmentSelection(path,mode),{path,mode});
         await page.waitForFunction(mode=>mode==='simulation'?document.querySelector('#challengeBody .challenge-counter'):document.querySelector('.worksheet'),mode);
         const output=await page.evaluate(mode=>{
@@ -248,11 +252,11 @@ async function main(){
           return {origin:assessmentScopeForRoute().origin,types:questions.map(QabasQuestionSources.classify),
             printed:document.querySelector('.worksheet')?.dataset.document};
         },mode);
-        assert.equal(output.origin,'practice');
-        assert.deepEqual(output.types,['practice','practice']);
+        assert.equal(output.origin,origin);
+        assert.deepEqual(output.types,Array(count).fill(origin));
         if(mode!=='simulation') {
           assert.equal(output.printed,mode==='practice'?'practice':'test');
-          assert.equal(await page.locator('.worksheet-page .worksheet-question [data-origin=practice]').count(),2);
+          assert.equal(await page.locator('.worksheet-page .worksheet-question [data-origin="'+origin+'"]').count(),count);
         }
         if(path==='timss4math'&&mode==='practice') {
           const hasFonts=await page.evaluate(async()=>{
