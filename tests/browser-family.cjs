@@ -108,7 +108,7 @@ async function main(){
       qbRecord('timss4math',question,question.answer,'independent',completed);
       qbRecord('timss4math',question,question.answer,'independent',completed);
     });
-    await go(page,'qb-labs-timss4science');
+    await go(page,'qb-labs-timss4science~classic');
     await page.locator('#qbPrediction').waitFor({state:'attached'});
     await page.evaluate(()=>{document.getElementById('qbPrediction').value='0';document.getElementById('qbTrial').value='0';qbRunLab();});
 
@@ -197,6 +197,38 @@ async function main(){
     await mobile.page.locator('.family-empty [data-family-student]').click();
     await mobile.page.locator('[data-role-welcome=skip]').click();
     assert.equal(await mobile.page.evaluate(()=>QabasRoles.role),'student');
+    const classic=await setup('student',{width:360,height:800},'light');
+    for(const path of ['timss4math','timss4science']){
+      await go(classic.page,'qb-labs-'+path+'~classic');
+      const prediction=classic.page.locator('#qbPrediction + div button');
+      const possible=classic.page.locator('#qbConclusion + div button');
+      const verify=classic.page.locator('#qbLabVerify button');
+      const learn=classic.page.locator('#qbLegacyLabLearn');
+      const equivalent=classic.page.locator('#qbLegacyEquivalent');
+      const tryButton=classic.page.getByRole('button',{name:'جرّب وسجّل',exact:true});
+      await prediction.first().click();
+      await tryButton.click();
+      await classic.page.locator('#qbTrial').selectOption('1');
+      await tryButton.click();
+      const correct=await classic.page.evaluate(()=>qbLabs[qbCurrentPath()].correct);
+      await possible.nth(1-correct).click();
+      await verify.click();
+      await learn.waitFor();
+      assert(await verify.isDisabled());
+      assert(await possible.nth(correct).isDisabled());
+      await equivalent.locator('summary').click();
+      const correctEquivalent=await classic.page.evaluate(()=>qbLegacyLabLearn[qbCurrentPath()].correct);
+      await equivalent.locator('.qb-choice-card').nth(1-correctEquivalent).click();
+      await equivalent.locator('#qbLegacyEquivalentSubmit').click();
+      assert(await equivalent.locator('#qbLegacyEquivalentSubmit').isDisabled());
+      assert.match(await equivalent.locator('#qbLegacyEquivalentResult').innerText(),/راجع طريقة الحل/);
+      await learn.getByRole('button',{name:'أعد التجربة',exact:true}).click();
+      await prediction.first().click();
+      await possible.nth(correct).click();
+      await verify.click();
+      await learn.waitFor();
+      assert.equal(await equivalent.isVisible(),true);
+    }
     assert.deepEqual(outbound,[]);
     assert.deepEqual(errors,[]);
     console.log('Family dashboard: local roles, cancelled test, both games, repeated practice, lab, filters, PDF/print, backup, repeat import, isolation, responsive and offline passed.');

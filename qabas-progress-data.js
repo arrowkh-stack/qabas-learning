@@ -123,9 +123,20 @@
     const rows=union(values(input?.[path],i=>integer(i,0,50)&&catalog?.lab(path,i),51));
     return rows.length?[[path,rows]]:[];
   }));
-  const labEntry=row=>record(row)&&safePath(row.path)&&stamp(row.date)&&integer(row.trial,0,50)&&catalog?.lab(row.path,row.trial)?
-    {path:row.path,date:row.date,trial:row.trial}:null;
-  const labId=row=>[row.path,row.date,row.trial].join('|');
+  function labEntry(row) {
+    if (!record(row)||!safePath(row.path)||!stamp(row.date)) return null;
+    if (row.lab===undefined) return integer(row.trial,0,50)&&catalog?.lab(row.path,row.trial)?
+      {path:row.path,date:row.date,trial:row.trial}:null;
+    const reference=Object.hasOwn(globalThis.QabasLabIdentity||{},row.lab)?globalThis.QabasLabIdentity[row.lab]:null;
+    if (!reference||reference.path!==row.path||reference.lesson!==row.lesson||
+        !integer(row.sessionOrdinal,1,1000000)||!integer(row.durationMs,0,86400000)||
+        !integer(row.comparisons,2,12)||!integer(row.checks,1,3)||
+        typeof row.correct!=='boolean'||typeof row.firstCorrect!=='boolean'||
+        (row.checks===1&&row.firstCorrect!==row.correct)||(row.checks>1&&row.firstCorrect)) return null;
+    const {path,date,lab,lesson,sessionOrdinal,durationMs,comparisons,checks,correct,firstCorrect}=row;
+    return {path,date,lab,lesson,sessionOrdinal,durationMs,comparisons,checks,correct,firstCorrect};
+  }
+  const labId=row=>row.lab?[row.path,row.lab,row.date,row.sessionOrdinal].join('|'):[row.path,row.date,row.trial].join('|');
   const resume=row=>record(row)&&safePath(row.path)&&knownSkill(row.path,row.skill)?{path:row.path,skill:row.skill}:null;
   function draft(key,row) {
     const match=draftPattern.exec(key);
@@ -308,7 +319,7 @@
     return {lessons:mastery.lessons, practice:data.attempts.filter(x=>x.mode==='practice'||x.mode==='daily').length,
       exams:data.attempts.filter(x=>x.mode==='simulation').length, mastery:mastery.skills,
       evidence:data.evidence.length, skills:evidenceSkills.size, reviews:Object.keys(data.reviews).length,
-      labs:Object.values(data.labs).reduce((n,rows)=>n+rows.length,0), games:Object.keys(data.games).length,
+      labs:Object.values(data.labs).reduce((n,rows)=>n+rows.length,0)+(data.labHistory?.filter(row=>row.lab).length||0), games:Object.keys(data.games).length,
       stages:Object.values(data.games).reduce((n,g)=>n+Object.values(g.stages).filter(s=>s.done).length,0),
       resumed:Object.keys(data.drafts).length+Number(!!data.resume)+Object.values(data.games).filter(g=>g.run).length};
   }
@@ -376,22 +387,36 @@
       if ((before===null && after===JSON.stringify(fallback)) || after===before) return;
       changes.push({key,before,after});
     }
-    const addList=(name,identity,portable)=>{
+    const addList=(name,identity,portable,preferIncoming)=>{
       if (!data[name]?.length) return;
       merge(keys[name],[],current=>{
         if (!Array.isArray(current)) throw failure('local');
-        const known=new Set(current.map(row=>portable(row)).filter(Boolean).map(identity));
-        const additions=data[name].filter(item=>{
-          const key=identity(item);
-          if (known.has(key)) { counts.existing++; return false; }
-          known.add(key); counts.added++; return true;
-        });
-        return additions.length?[...current,...additions].sort((a,b)=>(b?.date||0)-(a?.date||0)):current;
+        const next=[...current];
+        let changed=false;
+        const known=new Map();
+        for(const [i,row] of current.entries()) {
+          const valid=portable(row);
+          if(valid) known.set(identity(valid),i);
+        }
+        for(const item of data[name]){
+          const key=identity(item), i=known.get(key);
+          if(i===undefined){
+            known.set(key,next.length);
+            next.push(item);
+            changed=true;
+            counts.added++;
+          } else if(preferIncoming?.(next[i],item)){
+            next[i]=item;
+            changed=true;
+            counts.added++;
+          } else counts.existing++;
+        }
+        return changed?next.sort((a,b)=>(b?.date||0)-(a?.date||0)):current;
       });
     };
     addList('attempts',attemptId,attempt);
     addList('evidence',evidenceId,evidence);
-    addList('labHistory',labId,labEntry);
+    addList('labHistory',labId,labEntry,(prior,incoming)=>incoming.lab && incoming.checks>prior.checks);
     if (Object.keys(data.reviews).length) merge(keys.reviews,{},current=>{
       if (!record(current)) throw failure('local');
       const next={...current};

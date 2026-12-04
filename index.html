@@ -1021,6 +1021,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .qb-steps { display:flex; flex-wrap:wrap; gap:.6rem 2rem; padding:0 1.55rem; }
   .qb-settings { display:grid; gap:.7rem; }
   .qb-settings input { width:1.15rem; height:1.15rem; }
+  .qb-legacy-lab-learn { padding: .5rem 0; }
+  .qb-legacy-lab-learn summary { cursor:pointer; padding:.55rem 0; }
+  .qb-lab-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; margin-block:.5rem; }
+  .qb-lab-tiles button { min-width:0; display:grid; place-items:center; padding:.35rem; }
+  .qb-lab-tiles button[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-2px; }
+  .qb-lab-tiles svg { display:block; inline-size:100%; block-size:auto; }
   .qb-state { display:grid; justify-items:center; max-width:19rem; margin:.7rem auto; padding:.75rem;
     border:1px solid #8cb8b3; border-radius:1rem; background:#e5f1f2; }
   .qb-state span { font-size:3.5rem; line-height:1.3; }
@@ -1673,8 +1679,9 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
 <script src="./qabas-privacy-data.js?v=mastery"></script>
 <script src="./qabas-science-games.js?v=ux"></script>
-<script src="./qabas-progress-data.js?v=cognitive-performance"></script>
-<script src="./qabas-family.js?v=table-colors"></script>
+<script src="./labs/identity.js"></script>
+<script src="./qabas-progress-data.js?v=interactive-labs"></script>
+<script src="./qabas-family.js?v=interactive-labs"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
 <script src="./qabas-privacy.js?v=simple-privacy"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
@@ -11437,12 +11444,56 @@ function renderQbRoute(route,path,query='') {
   if (route==='qb-parent') return renderFamilyProgress(path);
   qbWrite('last-subject',path);
   const renderers={'qb-desk':renderQbDashboard,'qb-map':renderQbMap,'qb-mistakes':renderQbMistakes,
-    'qb-lessons':renderQbLessons,'qb-labs':renderQbLabs,'qb-sim':renderQbSimulation,
+    'qb-lessons':renderQbLessons,'qb-sim':renderQbSimulation,
     'qb-daily':renderQbDaily,'qb-games':renderQbGames};
   if (route==='qb-diagnostic' && query!=='legacy=1') QabasDiagnostics.show(path,query);
   else if (route==='qb-full' || route==='qb-diagnostic') renderActivity('simulation',path,0,route==='qb-full'?'full':'diagnostic');
   else if (route.startsWith('qb-skills-')) QabasDiagnostics.run(path,route.slice(10),query);
+  else if (route==='qb-labs') {
+    if (query==='classic' && qbLabs[path]) renderQbLabs(path);
+    else renderQbLabReview(path,/^review=[a-z0-9-]+$/.test(query)?query.slice(7):'s1');
+  }
   else renderers[route](path);
+}
+function qbLabReviewHistory(path) {
+  const history=qbRead('lab-history',[]);
+  return Array.isArray(history)?history.filter(row=>row.path===path && QabasLabIdentity[row.lab]?.path===path):[];
+}
+function renderQbLabReview(path,token) {
+  const role=QabasRoles.role;
+  qbPage(path,'مختبرات قَبَس','<div id="qabasLabReview"><p role="status">جارٍ تحميل المختبرات…</p></div>');
+  const container=document.getElementById('qabasLabReview');
+  if (!document.getElementById('qabasLabReviewStyle')) {
+    const style=document.createElement('link');
+    style.id='qabasLabReviewStyle';
+    style.rel='stylesheet';
+    style.href='./labs/review.css';
+    document.head.append(style);
+  }
+  import('./labs/review.mjs').then(({show})=>{
+    if (!container.isConnected || QabasRoles.role!==role) return;
+    show(container,path,token,{
+      teacher:QabasRoles.advanced,
+      icon:QabasIcons.tile,
+      document:(mode,source,title)=>{
+        if (QabasRoles.advanced) qbExport(mode,source,{title:'ورقة استقصاء · '+title,identity:false,remember:false,
+          subject:subjectTitle(path),filename:{type:'ورقة استقصاء',...pdfPathParts(path),scope:title}});
+      },
+      history:()=>qbLabReviewHistory(path),
+      save:row=>{
+        if (!container.isConnected || QabasRoles.role!==role) return false;
+        const history=qbRead('lab-history',[]);
+        if (!Array.isArray(history) || QabasLabIdentity[row.lab]?.path!==path) return false;
+        const prior=history.find(saved=>saved?.path===path&&saved.lab===row.lab&&saved.date===row.date&&saved.sessionOrdinal===row.sessionOrdinal);
+        if(prior?.checks>=row.checks) return true;
+        const entry={...row,path,durationMs:Math.min(row.durationMs,86400000)};
+        const next=prior?history.map(saved=>saved===prior?entry:saved):[entry,...history];
+        return qbWrite('lab-history',next.slice(0,25000));
+      }
+    });
+  }).catch(()=>{
+    if (container.isConnected) container.textContent='تعذّر تحميل المختبرات. تحقّق من اتصالك ثم أعد المحاولة.';
+  });
 }
 function qbPage(path,title,body) {
   const printable=['لوحة التعلّم','خريطة أدائي','مختبرات قَبَس'].includes(title);
@@ -11477,7 +11528,7 @@ function renderQbDashboard(path) {
     : lesson?.path===path && qbLearningPath(path,lesson.skill) ? qbRouteLink('lessons',path,'تابع درسَك مع '+QabasRoles.learningCompanion.title) : qbRouteLink('diagnostic',path,'ابدأ التشخيص');
   const priority=qbMapData(path).find(skill=>skill.status==='support');
   const heading=QabasRoles.role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
-  const cards=qbDescriptions.filter(([slug])=>slug!=='labs'||path.startsWith('timss4'));
+  const cards=qbDescriptions;
   qbPage(path,heading,`${qbJourneyCard(priority ? 'مجال الدعم الحالي: '+qbEscape(priority.label)
     : due ? 'لديك '+arNum(due)+' مراجعات حلّ موعدها.' : 'لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.',
     resume+(due?qbRouteLink('mistakes',path,'مراجعات اليوم'):''))}
@@ -11512,7 +11563,7 @@ function scienceGameOptions(path) {
 function renderQbGames(path) {
   qbPage(path,'عالم ألعاب قَبَس',`<div class="qb-cards">
     ${path==='timss4math'?gameCard('#fourth-math-games','games','مغامرات قَبَس','مغامرة كنوز الأعداد')+
-      gameCard('#qb-labs-'+path,'lab','تحدّي مساحة المستطيل','ابنِ مستطيلات لها المحيط نفسه.'):''}
+      gameCard('#qb-labs-'+path+'~classic','lab','تحدّي مساحة المستطيل','ابنِ مستطيلات لها المحيط نفسه.'):''}
     ${path.endsWith('science')?scienceGameOptions(path):''}
     ${gameCard('#games-'+path,'games','جولة النجوم','أجب وراجع شرح الإجابة.')}
     ${gameCard('#qb-daily-'+path,'daily','التحدي المدرسي','تحديات يومية وأسبوعية.')}</div>`);
@@ -11872,40 +11923,114 @@ const qbLabs={
   timss4science:{title:'الماء يتغيّر',objective:'أربط حالة الماء بالتسخين والتبريد.',lesson:'3-2',question:'ما أثر تغيير درجة الحرارة في حالة الماء؟',
     options:['قد تتغيّر حالة الماء','يبقى الماء في الحالة نفسها'],control:'درجة الحرارة',correct:0},
 };
-function qbLabTrial(path,index) {
+function qbLabTrial(path,index,zoom=true) {
   if (!Number.isInteger(index) || index<0 || index>2) return null;
   if (path==='timss4math') {
     const [rows,columns]=[[2,6],[3,5],[4,4]][index];
     return {label:arNum(rows)+' × '+arNum(columns),observation:'المحيط '+arNum(2*(rows+columns))+' وحدة، والمساحة '+arNum(rows*columns)+' وحدة مربعة',
-      visual:renderMath4Visual(['array',rows,columns])};
+      visual:renderMath4Visual(['array',rows,columns],zoom)};
   }
   const temperatures=['−١٠','٢٠','١١٠'], states=['صلب | ثلج','سائل | ماء','غاز | بخار ماء'];
   return {label:temperatures[index]+' °س',observation:states[index],visual:`<div class="qb-state qb-state-${index}">
     <span aria-hidden="true">${['❄','◒','≈'][index]}</span><strong>${states[index]}</strong></div>`};
 }
-function renderQbLabs(path) {
-  const lab=qbLabs[path];
-  if (!lab) {
-    qbPage(path,'مختبرات قَبَس','<p>لا تتوفر تجربة لهذا المسار حاليًا.</p>');
+const qbLegacyLabLearn={
+  timss4math:{
+    observed:'للمستطيلات الثلاثة محيط ١٦ وحدة، لكن عدد المربعات في الداخل يختلف.',
+    reason:'المحيط هو مجموع الأضلاع. المساحة تعدّ مربعات الوحدة داخل الشكل.',
+    rule:'المساحة = الطول × العرض. في مستطيل ٢ × ٦ المساحة ١٢ وحدة مربعة.',
+    apply:'إذا كانت لديك ١٦ وحدة من إطار، فإن الشكل ٣ × ٥ يغطي ١٥ وحدة مربعة.',
+    check:'ما مساحة مربع ضلعه ٤ وحدات؟',
+    answers:['٨ وحدات مربعة','١٦ وحدة مربعة'],correct:1,
+    explain:'في المربع أربعة صفوف من أربعة مربعات؛ ٤ × ٤ = ١٦ وحدة مربعة.'
+  },
+  timss4science:{
+    observed:'كان الماء النقي في العيّنات صلبًا عند −١٠ °س، وسائلًا عند ٢٠ °س، وغازًا عند ١١٠ °س.',
+    reason:'عند الضغط الجوي الاعتيادي يتغيّر ترتيب وحركة جزيئات الماء عند الانتقال من حالة إلى أخرى.',
+    rule:'حالة الماء تعتمد على درجة الحرارة والضغط. في هذه التجربة الضغط ثابت والعينة عند الاتزان.',
+    apply:'مكعّب ثلج يذوب في غرفة دافئة ويبقى ماءً بعد الذوبان.',
+    check:'بعد اتزان الماء النقي عند ١١٠ °س والضغط الجوي الاعتيادي، ما حالته؟',
+    answers:['غاز','سائل'],correct:0,
+    explain:'هذه الحرارة أعلى من درجة الغليان التقريبية عند الضغط الجوي الاعتيادي.'
+  }
+};
+const qbLegacyLabStages=['توقّع','جرّب','لاحظ','استنتج','تعلّم','تحقّق من فهمك'];
+function qbLegacyLabStage(step) {
+  document.getElementById('qbLegacyLabStage').textContent=qbLegacyLabStages[step]+' · '+arNum(step+1)+' من ٦';
+}
+function qbFinishLegacyLab() {
+  const panel=document.getElementById('qbLegacyLabLearn');
+  panel.hidden=false;
+  document.getElementById('qbLegacyEquivalent').hidden=false;
+  const conclusion=document.getElementById('qbConclusion').parentElement;
+  for(const button of conclusion.querySelectorAll('.qb-choice-card')) button.disabled=true;
+  document.getElementById('qbLabVerify').querySelector('button').disabled=true;
+  panel.tabIndex=-1;
+  panel.focus();
+  qbLegacyLabStage(4);
+}
+function qbCheckLegacyEquivalent() {
+  const output=document.getElementById('qbLegacyEquivalentResult');
+  if(output.dataset.checked) return;
+  qbLegacyLabStage(5);
+  const selected=document.getElementById('qbLegacyEquivalentChoice').value;
+  if(!/^[01]$/.test(selected)) {
+    output.textContent='اختر إجابة ثم تحقّق منها.';
     return;
   }
+  const example=qbLegacyLabLearn[qbCurrentPath()];
+  output.dataset.checked='true';
+  output.textContent=(Number(selected)===example.correct?'أحسنت. ':'راجع طريقة الحل. ')+example.explain;
+  document.getElementById('qbLegacyEquivalentSubmit').disabled=true;
+}
+function renderQbLabs(path) {
+  const lab=qbLabs[path];
+  const learn=qbLegacyLabLearn[path];
   const log=qbRead('lab-log',{});
   qbPage(path,'مختبرات قَبَس',`<section class="learning-box"><h3>${lab.title}</h3>
     <p>${lab.objective}</p><p>${lab.question}</p>
+    <a class="btn secondary" href="#qb-labs-${path}">مختبرات الفصلين</a>
+    <p id="qbLegacyLabStage" role="status">توقّع · ١ من ٦</p>
     ${path==='timss4science'?'<p>نموذج مبسّط للماء النقي عند الضغط الجوي الاعتيادي، بعد استقرار العينة عند درجة الحرارة المختارة.</p>':''}
     ${!QabasRoles.advanced?`<button class="btn secondary" type="button" onclick="this.hidden=true; document.getElementById('qbLabExperiment').hidden=false; document.getElementById('qbLabInference').hidden=false">عرض كل الخطوات</button>`:''}
-    ${qbLabChoices('qbPrediction','توقّعي',lab.options)}
+    ${qbLabChoices('qbPrediction','توقّع',lab.options)}
     <section id="qbLabExperiment"${QabasRoles.advanced?'':' hidden'}><h4>جرّب وسجّل</h4>
-    <div class="qb-toolbar"><label>${path==='timss4math'?'أبعاد المستطيل':lab.control}<select id="qbTrial">
+    ${path==='timss4math'?`<div class="qb-lab-tiles" role="group" aria-label="اختر مستطيلًا">
+      ${[0,1,2].map(i=>`<button type="button" class="btn secondary" data-lab-tile="${i}" aria-pressed="${i===0}"
+        onclick="qbSelectLabTile(${i})"><span aria-hidden="true">${qbLabTrial(path,i,false).visual}</span><strong>${qbLabTrial(path,i).label}</strong></button>`).join('')}
+      </div>`:''}
+    <div class="qb-toolbar"><label>${path==='timss4math'?'أبعاد المستطيل':lab.control}<select id="qbTrial"${path==='timss4math'?' onchange="qbSelectLabTile(Number(this.value))"':''}>
       ${[0,1,2].map(i=>`<option value="${i}">${qbLabTrial(path,i).label}</option>`).join('')}</select></label>
     <button class="btn primary" type="button" onclick="qbRunLab()">جرّب وسجّل</button></div>
     <p id="qbLabStatus" role="status"></p><div id="qbLabResult"></div>
-    <div id="qbLabLog"></div></section>
+    <h4>لاحظ</h4><div id="qbLabLog"></div></section>
     <section id="qbLabInference"${QabasRoles.advanced?'':' hidden'}>
-    ${qbLabChoices('qbConclusion','استنتاجي',lab.options)}
-    ${QabasQuestionView.confirmAnswerButton({onClick:'qbCheckLab()'})}
-    <p id="qbLabFeedback" role="status"></p></section></section>`);
+    <p>قارن القراءتين. ما الذي تغيّر؟ وما الذي بقي ثابتًا؟</p>
+    ${qbLabChoices('qbConclusion','استنتج',lab.options)}
+    <div id="qbLabVerify"><button type="button" class="btn primary" onclick="qbCheckLab()">تعلّم من التجربة</button></div>
+    <p id="qbLabFeedback" role="status"></p></section>
+    <section id="qbLegacyLabLearn" class="qb-legacy-lab-learn" hidden>
+      <h4>تعلّم وافهم</h4>
+      <p><strong>ماذا لاحظنا؟</strong> ${learn.observed}</p>
+      <p><strong>لماذا؟</strong> ${learn.reason}</p>
+      <p><strong>المفهوم.</strong> ${learn.rule}</p>
+      <p><strong>مثال آخر.</strong> ${learn.apply}</p>
+      <details id="qbLegacyEquivalent" hidden><summary>تحقّق من فهمك</summary>
+        ${qbLabChoices('qbLegacyEquivalentChoice',learn.check,learn.answers)}
+        <button class="btn primary" id="qbLegacyEquivalentSubmit" type="button" onclick="qbCheckLegacyEquivalent()">تحقّق من السؤال الإضافي</button>
+        <p id="qbLegacyEquivalentResult" role="status"></p>
+      </details>
+      <button type="button" class="btn secondary" onclick="renderQbLabs(qbCurrentPath()); document.getElementById('qbPrediction').parentElement.querySelector('button')?.focus()">أعد التجربة</button>
+    </section>
+  </section>`);
   qbRenderLabLog(path,log[path]);
+}
+function qbSelectLabTile(index) {
+  const select=document.getElementById('qbTrial');
+  select.value=String(index);
+  for(const tile of select.closest('section').querySelectorAll('[data-lab-tile]')) {
+    tile.setAttribute('aria-pressed',Number(tile.dataset.labTile)===index);
+  }
 }
 function qbLabChoices(id,label,options) {
   return `<section class="qb-lab-options"><h4>${label}</h4><input type="hidden" id="${id}" value="">
@@ -11919,10 +12044,12 @@ function qbChooseLab(button,id,index) {
     card.setAttribute('aria-pressed',card===button);
   }
   if (id==='qbPrediction') {
+    qbLegacyLabStage(1);
     document.getElementById('qbLabExperiment').hidden=false;
     if(qbRead('lab-log',{})[qbCurrentPath()]?.length>=2) document.getElementById('qbLabInference').hidden=false;
   }
   if (id==='qbConclusion') {
+    qbLegacyLabStage(3);
     const feedback=document.getElementById('qbLabFeedback');
     feedback.textContent='';
     feedback.removeAttribute('data-complete');
@@ -11931,7 +12058,7 @@ function qbChooseLab(button,id,index) {
 function qbRenderLabLog(path,rows) {
   const entries=Array.isArray(rows)?[...new Set(rows)].filter(i=>qbLabTrial(path,i)):[];
   const history=qbRead('lab-history',[]);
-  const latest=Array.isArray(history)?history.find(row=>row.path===path):null;
+  const latest=Array.isArray(history)?history.find(row=>row.path===path&&Number.isInteger(row.trial)):null;
   document.getElementById('qbLabLog').innerHTML=entries.length?QabasPrint.table('سجل الملاحظات',
     ['قيمة المتغيّر','الملاحظة'],entries.map(i=>{
       const trial=qbLabTrial(path,i); return [qbEscape(trial.label),qbEscape(trial.observation)];
@@ -11958,23 +12085,24 @@ function qbRunLab() {
   result.dataset.trial=String(input);
   document.getElementById('qbLabStatus').textContent=trial.observation;
   qbRenderLabLog(path,log[path]);
+  qbLegacyLabStage(2);
   if(log[path].length>=2) document.getElementById('qbLabInference').hidden=false;
 }
 function qbCheckLab() {
   const path=qbCurrentPath(), lab=qbLabs[path];
   const rows=qbRead('lab-log',{})[path];
   const selected=document.getElementById('qbConclusion').value;
-  if (Array.isArray(rows) && rows.length>=2 && /^[01]$/.test(selected)) {
-    const feedback=document.getElementById('qbLabFeedback');
-    if (!feedback.dataset.evaluated) {
-      const question=qbAssessmentQuestion(path,'lab-conclusion-'+path);
-      qbRecord(path,question,Number(selected),'lab');
-      feedback.dataset.evaluated='true';
-    }
+  const feedback=document.getElementById('qbLabFeedback');
+  if(feedback.dataset.evaluated) return;
+  qbLegacyLabStage(3);
+  const canCheck=Array.isArray(rows)&&rows.length>=2&&/^[01]$/.test(selected);
+  if(canCheck) {
+    const question=qbAssessmentQuestion(path,'lab-conclusion-'+path);
+    qbRecord(path,question,Number(selected),'lab');
+    feedback.dataset.evaluated='true';
     const container=document.getElementById('qbConclusion').parentElement;
     qabasRevealChoices(container,{options:lab.options,answer:lab.correct},Number(selected));
   }
-  const feedback=document.getElementById('qbLabFeedback');
   feedback.toggleAttribute('data-complete',Array.isArray(rows) && rows.length>=2 && selected!=='' && Number(selected)===lab.correct);
   feedback.textContent=!Array.isArray(rows) || rows.length<2
     ? 'جرّب قيمتين مختلفتين لتقارن الملاحظات.' : selected===''
@@ -11983,6 +12111,7 @@ function qbCheckLab() {
       : 'قارن سجل الملاحظات: عند التسخين أو التبريد تتغيّر حالة الماء، لكنه يبقى المادة نفسها.'
     : path==='timss4math'?'أحسنت. المحيط واحد في التجارب؛ عدد مربعات المساحة يتغيّر.'
       : 'أحسنت. تغيّرت حالة الماء، وبقيت المادة ماءً.';
+  if(canCheck) qbFinishLegacyLab();
 }
 
 const qbTeacherStatus={unassessed:'○ لم يُقوّم',correct:'✓ إجابة صحيحة',wrong:'✕ إجابة غير صحيحة',absent:'— غائب'};
@@ -17165,8 +17294,8 @@ function renderProgress(diagnosticPath='') {
       </ul></details>${actionButton(id,'مراجعة المسار')}`;
     return learningBox(subjectTitle(id), summary);
   }).join('');
-  let games={};
-  try { ({games}=QabasProgress.collect().data); } catch { /* Keep saved attempts visible if game storage is unavailable. */ }
+  let games={},labHistory=[];
+  try { ({games,labHistory}=QabasProgress.collect().data); } catch { /* Keep saved attempts visible if game storage is unavailable. */ }
   const latestGames=Object.entries(games).flatMap(([id,data])=>{
     const path=qbGameEvidenceIdentity(id)?.path;
     const recent=data.history?.reduce((latest,round)=>round.date>(latest?.date||0)?round:latest,null);
@@ -17179,11 +17308,15 @@ function renderProgress(diagnosticPath='') {
   const gameStats=Object.entries(games).filter(([id])=>id==='treasures'||id==='drive').map(([id,data])=>learningBox(
     id==='treasures'?'مغامرة كنوز الأعداد':'سباق المعرفة – طرق البحرين',
     '<p>المراحل المكتملة: '+arNum(Object.values(data.stages).filter(stage=>stage.done).length)+' من ٦.</p>'));
+  const labs=(labHistory||[]).filter(row=>row.lab&&(!diagnosticPath||row.path===diagnosticPath));
+  const labSummary=labs.length?learningBox('إنجازات المختبرات',`<ul>${labs.slice(0,20).map(row=>`<li>
+    ${qbEscape(QabasLabIdentity[row.lab].title)} · ${formatDate.format(row.date)} · ${QabasPrint.duration(row.durationMs)} ·
+    ${row.correct?(row.firstCorrect?'تحقّق صحيح من المحاولة الأولى':'تحقّق صحيح بعد المراجعة'):'أُكمل النشاط مع عرض التفسير'}</li>`).join('')}</ul>`):'';
   showLearningPage('progress', `<div class="learning-grid">
     ${learningBox('نتائجي على هذا المتصفح', `<p>${policy}</p>${attempts?.length ? '' : empty}
       <a class="btn secondary qb-no-print" href="#privacy~data">إدارة البيانات ومسح السجل</a>
       ${actionButton('privacy','خصوصيتك')}${actionButton('training','اختر مسارك')}${actionButton('daily','تحدي اليوم')}`)}
-    ${studentProgressPlan(planPath)}${summaries}${gameStats.join('')}${scienceProgressMarkup(games)}
+    ${studentProgressPlan(planPath)}${summaries}${labSummary}${gameStats.join('')}${scienceProgressMarkup(games)}
     ${diagnosticPath?`<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
       QabasDiagnostics.subjects.map(QabasDiagnostics.progress).join('')}

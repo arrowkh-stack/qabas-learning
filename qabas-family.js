@@ -14,7 +14,7 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const pct=(score,total)=>total>0?100*score/total:null;
   const percent=value=>value===null?'لم يُقيّم بعد':number.format(Math.floor(value*10)/10)+'٪';
-  const scoreText=row=>row.total>0?number.format(row.score)+' من '+number.format(row.total)+' · '+percent(pct(row.score,row.total)):'لم تُسجّل درجة';
+  const scoreText=row=>row.labCheck??(row.total>0?number.format(row.score)+' من '+number.format(row.total)+' · '+percent(pct(row.score,row.total)):'لم تُسجّل درجة');
   const dateText=date=>date===null?'التاريخ غير محفوظ':QabasPrint.date(date);
   const day=date=>{const parts=Object.fromEntries(civil.formatToParts(date).map(({type,value})=>[type,value]));return parts.year+'-'+parts.month+'-'+parts.day;};
   const dedup=(rows,key)=>[...new Map(rows.map(row=>[key(row),row])).values()];
@@ -66,13 +66,20 @@
         kind:'exercise',title:'تدريب تفاعلي · '+skill.label,skills:[skill],...evidenceScore(row)});
     }
     if(path.startsWith('timss4')) {
-      const trials=data.labHistory?.filter(row=>row.path===path)||[];
+      const trials=data.labHistory?.filter(row=>row.path===path&&!row.lab)||[];
       for(const row of trials) {
         activities.push({id:'lab:'+row.date+':'+row.trial,type:'lab',date:row.date,title:adapter.lab(path,row.trial),skills:[]});
       }
       for(const trial of data.labs[path]||[]) {
         if(!trials.some(row=>row.trial===trial)) activities.push({id:'lab:previous:'+trial,type:'lab',date:null,title:adapter.lab(path,trial),skills:[]});
       }
+    }
+    for(const row of data.labHistory?.filter(row=>row.path===path&&row.lab)||[]) {
+      const reference=globalThis.QabasLabIdentity?.[row.lab];
+      if (!reference) continue;
+      const result=row.correct?(row.firstCorrect?'إجابة صحيحة من المحاولة الأولى':'إجابة صحيحة بعد المراجعة'):'أُكملت التجربة مع عرض التفسير';
+      activities.push({id:'lab-review:'+row.date+':'+row.lab+':'+row.sessionOrdinal,type:'lab',date:row.date,durationMs:row.durationMs,
+        title:'مختبر قَبَس · '+reference.title,labCheck:result,skills:[]});
     }
     const gameSummary=[];
     for(const [key,game] of Object.entries(data.games)) {

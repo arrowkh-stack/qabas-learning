@@ -98,7 +98,7 @@
     ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
       Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
       family==='qb-lessons'?'companion':'training',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
-    if(path.startsWith('timss4')) rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'lab','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
+    rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'lab','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
   }
   for(const path of ['timss4science','timss8science']) for(const term of [1,2]) {
     const subject=path==='timss4science'?'علوم الرابع':'علوم الثامن';
