@@ -77,6 +77,68 @@ async function main(){
       fs.writeFileSync(path.join(process.env.QABAS_MASTERY_OUT,'question-structural-audit.json'),JSON.stringify(catalog,null,2));
       await page.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'student-diagnostic-desktop.png'),fullPage:true});
     }
+    for(const [path,bank] of [
+      ['timss4math','grade4-math-bank'],['timss4science','grade4-science-bank'],
+      ['timss8math','grade8-math-bank'],['timss8science','grade8-science-bank']
+    ]) {
+      const setup=async()=>{
+        await go(page,bank+'~intent=simulation');
+        const fields=page.locator('.assessment-customization');
+        await fields.waitFor();
+        if(await fields.getAttribute('open')===null) await fields.locator('summary').first().click();
+        const kind=fields.getByLabel('نوع السؤال',{exact:true});
+        await kind.waitFor();
+        return kind;
+      };
+      let filter=await setup();
+      assert.deepEqual(await filter.locator('option').allTextContents(),['جميع الأسئلة','أسئلة TIMSS الأصلية','أسئلة تدريبية']);
+      assert.equal(await filter.inputValue(),'');
+      const counts=await page.evaluate(path=>Object.fromEntries(['','original','practice'].map(origin=>{
+        const scope={...assessmentScopeFromFields(path),origin};
+        return [origin,assessmentAvailable(assessmentScopedPool(scope,'worksheet'))];
+      })),path);
+      for(const origin of ['original','practice','']){
+        await filter.selectOption(origin);
+        const expected=await page.evaluate(count=>arNum(count),counts[origin]);
+        assert.match(await page.locator('[data-assessment-selection-count]').innerText(),new RegExp('المتاحة: '+expected+' ·'));
+        assert.equal(await page.locator('#grade4QuestionLimit').isDisabled(),counts[origin]===0);
+      }
+      await filter.selectOption('practice');
+      await page.locator('.assessment-question-fields select[id$=Cognitive]').selectOption('المعرفة');
+      const searched=page.locator('.assessment-bank input[type=search]');
+      await searched.fill('qabas-no-match-012345');
+      assert(await page.locator('#grade4QuestionLimit').isDisabled());
+      await searched.fill('');
+      assert.equal(await filter.inputValue(),'practice');
+      assert(counts.practice>0);
+      for(const mode of ['simulation','worksheet','practice']) {
+        filter=await setup();
+        await filter.selectOption('practice');
+        assert(await page.locator('#grade4QuestionLimit option[value="2"]').count());
+        await page.locator('#grade4QuestionLimit').selectOption('2');
+        await page.evaluate(({path,mode})=>openAssessmentSelection(path,mode),{path,mode});
+        await page.waitForFunction(mode=>mode==='simulation'?document.querySelector('#challengeBody .challenge-counter'):document.querySelector('.worksheet'),mode);
+        const output=await page.evaluate(mode=>{
+          const questions=mode==='simulation'?challengeState.questions:reportPaperQuestions;
+          return {origin:assessmentScopeForRoute().origin,types:questions.map(QabasQuestionSources.classify),
+            printed:document.querySelector('.worksheet')?.dataset.document};
+        },mode);
+        assert.equal(output.origin,'practice');
+        assert.deepEqual(output.types,['practice','practice']);
+        if(mode!=='simulation') {
+          assert.equal(output.printed,mode==='practice'?'practice':'test');
+          assert.equal(await page.locator('.worksheet-page .worksheet-question [data-origin=practice]').count(),2);
+        }
+        if(path==='timss4math'&&mode==='practice') {
+          const hasFonts=await page.evaluate(async()=>{
+            const file=await worksheetPdf(document.querySelector('.worksheet'),paperPdfOptions(),false);
+            return new TextDecoder('iso-8859-1').decode(await file.arrayBuffer()).includes('/FontFile2');
+          });
+          assert(hasFonts);
+        }
+      }
+    }
+    await go(page,'qb-diagnostic-timss4math');
     const inspected=await page.evaluate(()=>{
       const audit={};
       for(const subject of QabasDiagnostics.subjects) {
@@ -340,6 +402,14 @@ async function main(){
     if(process.env.QABAS_MASTERY_OUT) await routeResults.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'fourth-grade-exam-tablet.png')});
     await learner.context.close();
 
+    await go(phone.page,'qb-teacher-worksheet');
+    const worksheet=phone.page.locator('#qbWorksheetSetup');
+    await worksheet.getByLabel('نوع السؤال',{exact:true}).selectOption('original');
+    const documented=await worksheet.evaluate(form=>qbWorksheetCandidates(Object.fromEntries(new FormData(form))).length);
+    assert.equal(await worksheet.locator('[type=submit]').isDisabled(),documented===0);
+    await worksheet.getByLabel('نوع السؤال',{exact:true}).selectOption('practice');
+    assert.equal(await worksheet.locator('[type=submit]').isEnabled(),true);
+    assert.equal(await phone.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(errors,[]);
     assert.deepEqual(external,[]);
     console.log('Four banks, 10×3 allocation, shortage, pause/resume, real grading, statistics filters, printable agreement, cancelled activity, duplicate import, pathway/role separation and offline passed.');

@@ -1,32 +1,36 @@
 /* Shared TIMSS question-source vocabulary and provenance. */
 (() => {
-  const title='مصدر الأسئلة';
+  const title='نوع السؤال';
   const all='جميع الأسئلة';
   const categories={
-    original:{plural:'أسئلة أصلية',singular:'سؤال أصلي',definition:'أسئلة من المراجع المعتمدة في بنك قَبَس، وتشمل البنود المنشورة من اختبارات TIMSS السابقة عند توثيقها.'},
-    practice:{plural:'أسئلة تدريبية',singular:'سؤال تدريبي',definition:'أسئلة أُعدّت وفق مهارات اختبارات TIMSS وأنماطها لتنمية المعرفة والتطبيق والاستدلال.'},
+    original:{plural:'أسئلة TIMSS الأصلية',singular:'سؤال TIMSS أصلي'},
+    practice:{plural:'أسئلة تدريبية',singular:'سؤال تدريبي'},
     review:{plural:'أسئلة قيد مراجعة المصدر',singular:'مصدر قيد المراجعة'}
   };
   const legacy=['official','training','mock'];
   const escape=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const legacyCategory=q=>q.questionOrigin==='official' || q.sourceType==='official'?'official':q.sourceType==='training'?'training':'mock';
+  const officialHosts=new Set(['timssandpirls.bc.edu','timss.bc.edu','pirls.bc.edu','isc.bc.edu','nces.ed.gov','surveys.nces.ed.gov','www.iea.nl','iea.nl']);
+  const practiceTypes=['training','mock','adapted','existing','original-aligned','original-enrichment'];
+  const provenance=q=>[q.questionOrigin,q.source].filter(value=>typeof value==='string').join(' ');
+  const authored=q=>practiceTypes.includes(q.sourceType)||/تأليف|تدريب\s*مدرسي|معاد\s*(?:صياغته|التأليف)|مستلهم/.test(provenance(q));
   function verifiedPublication(q) {
     const publication=q.timssPublication;
-    if (publication?.verified===true && publication.itemId && publication.year && /^https:\/\//i.test(publication.url) &&
-      (publication.relationship==='published' || publication.relationship==='translation' && publication.translationReference)) return publication;
-    return null;
+    if (authored(q)||publication?.verified!==true||!String(publication.itemId||'').trim()||
+        !Number.isInteger(publication.year)||publication.year<1995||
+        (publication.relationship!=='published'&&
+          !(publication.relationship==='translation'&&String(publication.translationReference||'').trim()))) return null;
+    try {
+      const url=new URL(publication.url);
+      return url.protocol==='https:'&&!url.username&&!url.password&&officialHosts.has(url.hostname)?publication:null;
+    } catch {return null;}
   }
-  const classify=q=>{
-    if (legacyCategory(q)==='official' || verifiedPublication(q)) return 'original';
-    if (['training','mock','adapted','existing','original-aligned','original-enrichment'].includes(q.sourceType)) return 'practice';
-    const provenance=[q.questionOrigin,q.source].filter(value=>typeof value==='string').join(' ');
-    return /ق[َ]?ب[َ]?س|تأليف|معاد\s*التأليف|تدريب\s*مدرسي/.test(provenance)?'practice':'review';
-  };
+  const classify=q=>verifiedPublication(q)?'original':authored(q)||/ق[َ]?ب[َ]?س/.test(provenance(q))?'practice':'review';
   function validFilter(value) {
     return ['original','practice',...legacy].includes(value)?value:'';
   }
   function label(value) {
-    return categories[value]?.plural || (value==='official'?categories.original.plural:legacy.includes(value)?categories.practice.plural:'');
+    return categories[value]?.plural || (value==='official'?'مراجع تعليمية محفوظة':legacy.includes(value)?categories.practice.plural:'');
   }
   function matches(q,value) {
     if (!value) return true;
@@ -43,14 +47,10 @@
   }
   function field(id,selected='',attributes='') {
     const choices=[['',all],['original',categories.original.plural],['practice',categories.practice.plural]];
-    if (legacy.includes(selected)) choices.push([selected,label(selected)+' (اختيار محفوظ)']);
-    const help='<details class="question-source-help"><summary aria-label="توضيح مصادر الأسئلة">ⓘ</summary><dl>'+
-      '<dt>الأسئلة الأصلية</dt><dd>'+categories.original.definition+'</dd>'+
-      '<dt>الأسئلة التدريبية</dt><dd>'+categories.practice.definition+'</dd>'+
-      '<dt>'+all+'</dt><dd>مجموعة متنوعة تجمع بين الأسئلة الأصلية والتدريبية.</dd></dl></details>';
-    return '<div class="question-source-field"><div class="question-source-heading"><label for="'+escape(id)+'">'+title+'</label>'+help+
-      '</div><select id="'+escape(id)+'" '+attributes+'>'+choices.map(([key,text])=>
-      '<option value="'+key+'"'+(selected===key?' selected':'')+'>'+text+'</option>').join('')+'</select></div>';
+    const saved=legacy.includes(selected)
+      ?'<option value="'+selected+'" selected hidden>'+label(selected)+' (اختيار محفوظ)</option>':'';
+    return '<div class="question-source-field"><label for="'+escape(id)+'">'+title+'</label><select id="'+escape(id)+'" '+attributes+'>'+choices.map(([key,text])=>
+      '<option value="'+key+'"'+(selected===key?' selected':'')+'>'+text+'</option>').join('')+saved+'</select></div>';
   }
   globalThis.QabasQuestionSources=Object.freeze({title,all,categories,classify,validFilter,label,matches,badge,field,verifiedPublication});
 })();

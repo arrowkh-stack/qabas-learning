@@ -1101,6 +1101,9 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .assessment-bank :is(.assessment-bank-primary,.assessment-advanced-filters[open] > .science4-filter-controls) {
     display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
   }
+  .assessment-question-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:.65rem;}
+  @media (max-width:900px) {.assessment-question-fields {grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:540px) {.assessment-question-fields {grid-template-columns:minmax(0,1fr);}}
   .assessment-bank :is(select,input[type="search"]) {
     box-sizing: border-box; block-size: 2.9rem; border-color: #78a99b;
   }
@@ -12220,17 +12223,18 @@ function renderQbTeacherWorksheet() {
         ${Object.keys(banks).map(path=>`<option value="${path}">${subjectTitle(path)}</option>`).join('')}</select></label>
         <label>الفصل الدراسي <select name="term" onchange="qbWorksheetFields(true)"><option value="">جميع الأسئلة</option>
           <option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option></select></label>
-        <label>الفصل في الكتاب <select name="chapter" onchange="qbWorksheetFields(false)"></select></label>
         ${lessonPickerField('الدرس أو المهارة','qbWorksheetSkill','','name="skill"')}
+      </div><div class="qb-toolbar assessment-question-fields">
+        <label>الفصل في الكتاب <select name="chapter" onchange="qbWorksheetFields(false)"></select></label>
+        <label>المجال المعرفي <select name="cognition"><option value="">الكل</option>${cognitiveOrder.map(c=>`<option>${c}</option>`).join('')}</select></label>
+        ${QabasQuestionSources.field('qbWorksheetOrigin','','name="origin"')}
+        <label>عدد الأسئلة <select name="count">${assessmentCountOptions(10,assessmentMaxQuestions)}</select></label>
       </div><div class="qb-toolbar">
-        <label>الحمل المعرفي <select name="cognition"><option value="">الكل</option>${cognitiveOrder.map(c=>`<option>${c}</option>`).join('')}</select></label>
         <label>الصعوبة <select name="level"><option value="">الكل</option>${levelNames.map(l=>`<option>${l}</option>`).join('')}</select></label>
         <label>نوع الإجابة <select name="type"><option value="">الكل</option><option value="choice">اختيار</option>
           <option value="written">مكتوبة</option><option value="match">مطابقة وتصنيف</option></select></label>
-        ${QabasQuestionSources.field('qbWorksheetOrigin','','name="origin"')}
         <label>الغرض <select name="purpose"><option value="">مزيج متوازن</option><option value="support">دعم علاجي</option>
           <option value="practice">تعزيز</option><option value="extension">إثراء التفكير</option></select></label>
-        <label>عدد الأسئلة <input name="count" type="number" min="1" max="20" value="10" required></label>
         ${assessmentAction('worksheet',{submit:true,label:'أنشئ الاختبار'})}
       </div>
     </form><p id="qbWorksheetStatus" role="status"></p>${actionButton('qb-teacher','مركز أدوات المعلم')}</div>`,'إعداد '+assessmentDisplay.worksheet.title);
@@ -12244,6 +12248,20 @@ function renderQbTeacherWorksheet() {
     form.elements.skill.value=qbTeacherWorksheetForm.skill;
     syncLessonPicker(form.elements.skill,form.elements.path.value);
   }
+  form.elements.count.dataset.preferred=form.elements.count.value;
+  form.addEventListener('change',event=>{
+    const field=form.elements.count;
+    if(event.target===field) field.dataset.preferred=field.value;
+    qbWorksheetAvailability(form);
+  });
+  qbWorksheetAvailability(form);
+}
+function qbWorksheetAvailability(form) {
+  const settings=Object.fromEntries(new FormData(form));
+  const pool=qbWorksheetCandidates(settings);
+  const count=assessmentSyncCount(pool,form.elements.count);
+  form.querySelector('[type=submit]').disabled=!count;
+  document.getElementById('qbWorksheetStatus').textContent=assessmentSelectionText(count,pool);
 }
 function qbWorksheetFields(reset) {
   const f=document.getElementById('qbWorksheetSetup').elements;
@@ -12907,7 +12925,8 @@ function assessmentSourceLinks(q) {
       ${publication || q.sourceUrl?`<a href="${math4Safe(publication?.url || q.sourceUrl)}" target="_blank" rel="noopener">فتح المرجع</a>`:''}
       ${q.keyUrl?`<a href="${math4Safe(q.keyUrl)}" target="_blank" rel="noopener">${q.keyBasis==='parallel'?'دليل إجابة السؤال المناظر':'دليل الإجابة'}${q.keyPage?'، ص '+arNum(q.keyPage):''}</a>`:''}</p>`:''}</div>`;
 }
-const assessmentScopeCount=(items,count)=>Math.min(assessmentQuestionCount(count),new Set(items.map(q=>q.family || q.id)).size);
+const assessmentAvailable=items=>new Set(items.map(q=>q.family || q.id)).size;
+const assessmentScopeCount=(items,count)=>Math.min(assessmentQuestionCount(count),assessmentAvailable(items));
 function assessmentScopedForm(scope,mode) {
   const pool=assessmentScopedPool(scope,mode), key=scope.path+'-'+mode+'-'+scope.semester+'-'+assessmentScopeKey(scope);
   const count=assessmentScopeCount(pool,scope.count);
@@ -12951,8 +12970,7 @@ function assessmentCountPicker(count,update,pool) {
   return `<label>عدد الأسئلة<select id="grade4QuestionLimit" data-preferred="${count}"${!max?' disabled':''}
     onchange="this.dataset.preferred=this.value;${update}">${assessmentCountOptions(Math.min(count,max),max)}</select></label>`;
 }
-function assessmentSyncCount(pool) {
-  const field=document.getElementById('grade4QuestionLimit');
+function assessmentSyncCount(pool,field=document.getElementById('grade4QuestionLimit')) {
   const max=assessmentScopeCount(pool,assessmentMaxQuestions);
   const count=Math.min(assessmentQuestionCount(field.dataset.preferred),max);
   if (field.options.length!==Math.max(1,max) || field.disabled!==!max) {
@@ -12965,7 +12983,7 @@ function assessmentSyncCount(pool) {
 function assessmentScopedActions(scope,pool) {
   const count=assessmentScopeCount(pool,scope.count);
   const electronic=assessmentScopeCount(pool.filter(assessmentCanGrade),scope.count);
-  const emptyMessage=scope.origin?`لا توجد أسئلة من هذا المصدر تطابق المرشّحات الحالية. اختر «${QabasQuestionSources.all}» لتوسيع البحث.`:'لا توجد أسئلة تطابق المرشّحات الحالية.';
+  const emptyMessage=scope.origin==='original'?'لا توجد أسئلة TIMSS موثّقة تطابق الاختيار.':scope.origin?'لا توجد أسئلة من النوع المحدد تطابق الاختيار.':'لا توجد أسئلة تطابق المرشّحات الحالية.';
   const hint=!count?emptyMessage : electronic<count
     ? `المتاح للاختبار الإلكتروني ${arNum(electronic)} من الأسئلة المحددة. يتوفر الاختيار كاملًا في الاختبار الورقي.`:'';
   const intent=assessmentBankIntent();
@@ -12978,7 +12996,7 @@ function assessmentScopedActions(scope,pool) {
     <button type="button" class="btn secondary assessment-reset" onclick="goPage('${assessmentBankEntry(assessmentScopeBankRoute({path:scope.path,semester:0}),intent)}')">إعادة ضبط البحث</button>
     ${hint?`<p role="status">${hint}</p>`:''}`;
 }
-const assessmentSelectionText=count=>`الأسئلة المحددة: ${arNum(count)}`;
+const assessmentSelectionText=(count,pool)=>`الأسئلة المتاحة: ${arNum(assessmentAvailable(pool))} · الأسئلة المحددة: ${arNum(count)}`;
 
 const assessmentTypeLabels={
   choice:'اختيار من متعدد','multiple-select':'اختيار متعدد الإجابات',match:'توصيل أو ترتيب',
@@ -13003,7 +13021,7 @@ function matchesAssessmentAdvanced(q,scope) {
     && QabasQuestionSources.matches(q,scope.origin);
 }
 function assessmentAdvancedFields() {
-  return Object.fromEntries([...document.querySelectorAll('.assessment-advanced-filters [data-assessment-filter]')]
+  return Object.fromEntries([...document.querySelectorAll('.assessment-bank [data-assessment-filter]')]
     .map(field=>[field.dataset.assessmentFilter,field.value]));
 }
 function assessmentAdvancedPanel(prefix,scope,items,update) {
@@ -13011,27 +13029,26 @@ function assessmentAdvancedPanel(prefix,scope,items,update) {
   const types=new Set(items.map(assessmentQuestionType));
   const fields=[
     {key:'level',label:'الصعوبة',all:'كل المستويات',values:levels},
-    {key:'type',label:'نوع السؤال',all:'كل الأنواع',values:Object.keys(assessmentTypeLabels).filter(type=>types.has(type)),labels:assessmentTypeLabels},
+    {key:'type',label:'نوع الإجابة',all:'كل الأنواع',values:Object.keys(assessmentTypeLabels).filter(type=>types.has(type)),labels:assessmentTypeLabels},
   ];
-  return `<details ${QabasRoles.advanced?'':'hidden'} id="${prefix}Advanced" class="assessment-advanced-filters"${scope.level || scope.type || scope.origin?' open':''}>
+  return `<details ${QabasRoles.advanced?'':'hidden'} id="${prefix}Advanced" class="assessment-advanced-filters"${scope.level || scope.type?' open':''}>
     <summary>مرشحات إضافية <small id="${prefix}AdvancedStatus" data-assessment-filter-status hidden></small></summary>
     <div class="science4-filter-controls">${fields.map(({key,label,all,values,labels})=>
       `<label>${label}<select id="${prefix+key[0].toUpperCase()+key.slice(1)}" data-assessment-filter="${key}" onchange="${update}">
         <option value="">${all}</option>${values.map(value=>
           `<option value="${math4Safe(value)}"${value===scope[key]?' selected':''}>${math4Safe(labels?.[value] || value)}</option>`).join('')}
-      </select></label>`).join('')}
-      ${QabasQuestionSources.field(prefix+'Origin',scope.origin,`data-assessment-filter="origin" onchange="${update}"`)}</div>
+      </select></label>`).join('')}</div>
   </details>`;
 }
 function updateAssessmentBankActions(actions,scope,pool) {
   scope.count=assessmentSyncCount(pool);
   const count=document.querySelector('[data-assessment-selection-count]');
-  const text=assessmentSelectionText(scope.count);
+  const text=assessmentSelectionText(scope.count,pool);
   if (count.textContent!==text) count.textContent=text;
   document.getElementById(actions).innerHTML=assessmentScopedActions(scope,pool);
   const status=document.querySelector('[data-assessment-filter-status]');
   if (!status) return;
-  const active=Object.values(assessmentAdvancedFields()).filter(Boolean).length;
+  const active=[scope.level,scope.type].filter(Boolean).length;
   status.hidden=!active;
   status.textContent=active?arNum(active)+' مفعّلة':'';
 }
@@ -13046,17 +13063,18 @@ function assessmentBankHeader(scope,pool,config) {
       <label>الدرس<select id="${prefix}Lesson" onchange="${lessonUpdate}">${lessonOptions}</select></label>
       <label>بحث في الأسئلة<input id="${prefix}Search" type="search" maxlength="70" value="${math4Safe(scope.search)}" oninput="${update}"></label>
     </div>
-    <details class="assessment-customization"${QabasRoles.advanced||scope.chapter||scope.cognitive||scope.count!==formLength?' open':''}>
+    <details class="assessment-customization"${QabasRoles.advanced||scope.chapter||scope.cognitive||scope.origin||scope.count!==formLength?' open':''}>
       <summary>تخصيص الأسئلة</summary>
-      <div class="science4-filter-controls">
+      <div class="science4-filter-controls assessment-question-fields">
         <label>${groupLabel}<select id="${prefix}Chapter" onchange="${changeGroup || update}">${groupOptions}</select></label>
         <label>المجال المعرفي<select id="${prefix}Cognitive" onchange="${update}">
           <option value="">الكل</option>${cognitiveOrder.map(title=>`<option${title===scope.cognitive?' selected':''}>${title}</option>`).join('')}
         </select></label>
+        ${QabasQuestionSources.field(prefix+'Origin',scope.origin,`data-assessment-filter="origin" onchange="${update}"`)}
         ${assessmentCountPicker(scope.count,refreshCount || update,pool)}
       </div>
       ${assessmentAdvancedPanel(advancedPrefix,scope,advancedItems,update)}
-    </details><p class="assessment-selection-count" data-assessment-selection-count role="status">${assessmentSelectionText(assessmentScopeCount(pool,scope.count))}</p>
+    </details><p class="assessment-selection-count" data-assessment-selection-count role="status">${assessmentSelectionText(assessmentScopeCount(pool,scope.count),pool)}</p>
     <div id="${actions}" class="grade4-scope-actions">${assessmentScopedActions(scope,pool)}</div>
     ${actionButton('qb-diagnostic-'+scope.path,'تشخيص مهارة أو عدة مهارات')}
   </section>`;
