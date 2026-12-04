@@ -318,10 +318,10 @@
           <strong>${row.label}</strong><bdi>${rateText(row)}</bdi>
           ${row.rate===null?'':'<small>'+scoreText(row)+'</small>'}<span aria-hidden="true">⌄</span></summary>
           <div>${facts(row)}</div></details>`).join('')}</div>
+      ${data.unclassified.observed?`<p class="qperf-scope" data-cognitive-unclassified>إجابات بلا تصنيف معرفي موثّق: ${arNum(data.unclassified.count)}. تُحتسب درجاتها في نتيجة النشاط.</p>`:''}
       <details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>تفاصيل أدائي</strong> <span aria-hidden="true">⌄</span></summary>
         <div><h4>مجالات المحتوى</h4><dl class="qperf-content">${data.content.map(row=>
           `<div><dt>${row.label}</dt><dd>${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
-        ${data.unclassified.observed?'<p>بنود بلا تصنيف معرفي موثّق: '+arNum(data.unclassified.count)+'. درجاتها محفوظة في نتائج الأنشطة.</p>':''}
         ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+detailSkills(skills,path,settings):''}
         ${link(path,[],'setup','اختر مهارات لتقييمها',{per:minimum})}</div></details>
     </section>`;

@@ -325,14 +325,17 @@ async function main(){
     await learner.page.locator('#challengeBody .challenge-counter').waitFor();
     await learner.page.evaluate(()=>{
       const state=challengeState;
-      const index=state.questions.findIndex(q=>Number.isInteger(q.answer)&&q.options?.length);
-      if(index<0) throw Error('Expected a scored question on the fourth-grade assessment route');
-      state.answers[index]=state.questions[index].answer;
+      for(const [index,q] of state.questions.entries()) {
+        if(q.answerRule) state.answers[index]=math4Key(q.answerRule);
+        else if(Number.isInteger(q.answer)&&q.options?.length) state.answers[index]=q.answer;
+      }
       qbFinishChallenge(state);
       drawChallenge(true);
     });
     const routeResults=learner.page.locator('#challengeBody [data-performance]');
     assert.equal(await routeResults.locator('.qperf-domain').count(),3);
+    assert(await routeResults.locator('[data-cognitive-unclassified]').isVisible());
+    assert.match(await routeResults.getByText('التطبيق',{exact:true}).locator('..').innerText(),/١٠٠٪/);
     assert.doesNotMatch(await learner.page.locator('#challengeBody').innerText(),/معايير التقويم المدرسي|حد النجاح|حد الإتقان|يحتاج إلى تدخل علاجي/);
     if(process.env.QABAS_MASTERY_OUT) await routeResults.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'fourth-grade-exam-tablet.png')});
     await learner.context.close();
