@@ -5,7 +5,7 @@
   const masteryLine=row=>row.name+' · '+digits(row.correct)+' إجابات صحيحة مستقلة من '+digits(row.n)+
     ' · '+digits(row.assisted)+' بمساعدة';
   const metricTones={'الإجابات الصحيحة':'correct','إجابات صحيحة مستقلة':'correct','الإجابات غير الصحيحة':'wrong',
-    'إجابات صحيحة بمساعدة':'partial','تلميحات مستخدمة':'partial','الجواهر':'goal','نقاط المغامرة':'goal'};
+    'إجابات صحيحة بمساعدة':'correct','تلميحات مستخدمة':'info','الجواهر':'info','نقاط المغامرة':'info'};
   const gamePdf=report=>QabasReportPdf.documentPdf(gamePrintContent(report),{
     title,subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name
   });
@@ -21,7 +21,8 @@
       ${QabasPrint.metrics(report.metrics.map(([value,label])=>({label,value:digits(value),tone:metricTones[label]})))}
       <p>${escape(report.coverage)}</p>
       ${QabasPrint.table('الأداء في المجالات المعرفية · الجولة الأولى',['المجال','الأداء','الإجابات الصحيحة'],
-        report.cognition.map(row=>[row.label,row.rate===null?'لم أتدرّب بعد':QabasPrint.percent(row.rate),row.rate===null?'—':digits(row.correct)+' من '+digits(row.count)]))}
+        report.cognition.map(row=>[row.label,row.rate===null?{html:'لم أتدرّب بعد',appearance:'empty'}:QabasPrint.percent(row.rate),
+          row.rate===null?'—':digits(row.correct)+' من '+digits(row.count)]),'',[null,'info','correct'])}
       ${report.detailed&&report.masterySkills?.length?`<h2 class="qprint-section">نتائج المهارات في هذه الجولة</h2>
       <ul>${report.masterySkills.map(row=>'<li>'+escape(masteryLine(row))+'</li>').join('')}</ul>`:''}
       <h2 class="qprint-section">التوصية التعليمية</h2><p>${escape(report.recommendation)}</p><p><b>تحدي نهاية اللعبة</b> ${digits(report.mastery)}</p>

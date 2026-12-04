@@ -138,7 +138,8 @@
       return result.observed?[[content(skill.label),number.format(result.correct),number.format(result.wrong),
         number.format(result.partial),number.format(result.independent),number.format(result.assisted)]]:[];
     });
-    return rows.length?QabasPrint.table('تفاصيل المهارات',['المهارة','صحيحة','خاطئة','جزئية','مستقلة','بمساعدة'],rows):'';
+    return rows.length?QabasPrint.table('تفاصيل المهارات',['المهارة','صحيحة','خاطئة','جزئية','مستقلة','بمساعدة'],rows,'',
+      [null,'correct','wrong','partial','info','info']):'';
   }
 
   const unitIconIndex={
@@ -171,7 +172,7 @@
     const change=model.trend;
     const recent=model.activities.filter(row=>row.date!==null&&row.total>0).slice(0,8);
     const chart=change?'<ol class="family-trend">'+[['نقطة البداية',change.initial],['الأداء الحالي',change.current]].map(([label,value])=>
-      '<li><span>'+label+'</span><meter min="0" max="100" value="'+value+'" aria-label="'+label+'"></meter><strong>'+percent(value)+'</strong></li>').join('')+'</ol>'+
+      '<li><span>'+label+'</span><meter data-report-tone="info" min="0" max="100" value="'+value+'" aria-label="'+label+'"></meter><strong>'+percent(value)+'</strong></li>').join('')+'</ol>'+
       '<p>'+ (change.change===0?'لا تغيّر مرصود':change.change>0?'تحسّن مرصود':'انخفاض مرصود')+
       ' · '+number.format(Math.abs(change.change))+' نقطة مئوية.</p>':
       '<p>يمكن استعراض كل نتيجة على حدة. يظهر التغير عند توفر محاولتين مستقلتين متقاربتين وأسئلة مختلفة.</p>';
@@ -255,11 +256,8 @@
       (row.items?.length?'<p>صحيحة مستقلة: '+number.format(row.items.filter(item=>item.ok&&!item.hints).length)+
         ' · صحيحة بمساعدة: '+number.format(row.items.filter(item=>item.ok&&item.hints).length)+
         ' · التلميحات: '+number.format(row.items.reduce((sum,item)=>sum+item.hints,0))+'</p>':'')+
-      (skills.length?'<ul class="family-scores">'+skills.map(skill=>{
-        const ratio=pct(skill.score,skill.total);
-        const checked=ratio===100?'correct':ratio===0?'wrong':'partial';
-        return '<li class="qprint-state-line '+checked+'">'+content(skill.label)+' · '+scoreText(skill)+'</li>';
-      }).join('')+'</ul>':row.legacy?.length?'<p>نطاق المهارات: '+badges(row.legacy)+'</p>':'')+
+      (skills.length?'<ul class="family-scores">'+skills.map(skill=>
+        '<li class="qreport-callout" data-report-tone="'+QabasPrint.performance(pct(skill.score,skill.total))+'">'+content(skill.label)+' · '+scoreText(skill)+'</li>').join('')+'</ul>':row.legacy?.length?'<p>نطاق المهارات: '+badges(row.legacy)+'</p>':'')+
       (row.legacyMissed?.length?'<p>مهارات للمراجعة في هذه المحاولة: '+badges(row.legacyMissed)+'</p>':'')+'</section>';
   }
   function refreshLog(page,limit=12) {

@@ -13,6 +13,20 @@ for(const file of ['qabas-text.js','qabas-print.js']) {
 }
 const report=page.QabasPrint;
 
+test('semantic report table columns color both headers and data and distinguish zero from missing',()=>{
+  const table=report.table('نتائج',['المهارة','عدد البنود','صحيحة','خاطئة','جزئية','بلا إجابة','النقاط'],
+    [['المهارة أ','٤',0,'١','١','٢',null],['المهارة ب','٢','٠','٠','٠','٠',{html:'غير متاح',appearance:'empty'}]],
+    '',[null,'info','correct','wrong','partial','empty','info']);
+  for(const tone of ['info','correct','wrong','partial','empty']){
+    assert.match(table,new RegExp('<th scope="col" data-report-tone="'+tone+'">'));
+    assert.match(table,new RegExp('<td data-report-tone="'+tone+'">'));
+  }
+  assert.match(table,/<td data-report-tone="correct">0<\/td>/);
+  assert.match(table,/<td data-report-tone="empty">—<\/td>/);
+  assert.match(table,/<td data-report-tone="empty">غير متاح<\/td>/);
+  assert.doesNotMatch(report.table('سجل',['اسم'],[['قيمة']]),/data-report-tone/);
+});
+
 test('formats and isolates elapsed times, including the transition at one hour',()=>{
   const examples=[[2,'٠٠:٠٢'],[9,'٠٠:٠٩'],[59,'٠٠:٥٩'],[60,'٠١:٠٠'],[64,'٠١:٠٤'],
     [635,'١٠:٣٥'],[3599,'٥٩:٥٩'],[3600,'٠١:٠٠:٠٠'],[3903,'٠١:٠٥:٠٣']];

@@ -141,7 +141,7 @@
   --state-ink: var(--qprint-partial); --state-bg: var(--qprint-partial-bg);
 }
 :is(.qprint-status,.qprint-state-line,.qd-strip li,.qd-question,.qreport-legend li):is(.empty,.unverified) {
-  --state-ink: #4d5b63; --state-bg: var(--qprint-empty-bg);
+  --state-ink: var(--qprint-empty); --state-bg: var(--qprint-empty-bg);
 }
 .qprint-state-line { background: var(--state-bg); padding: .65mm 1.7mm; }
 .qprint-section {
@@ -156,7 +156,7 @@
 [data-report-tone=correct] { --report-tone:var(--qprint-correct); --report-bg:var(--qprint-correct-bg); }
 [data-report-tone=partial] { --report-tone:var(--qprint-partial); --report-bg:var(--qprint-partial-bg); }
 [data-report-tone=wrong] { --report-tone:var(--qprint-wrong); --report-bg:var(--qprint-wrong-bg); }
-[data-report-tone=empty] { --report-tone:#56616a; --report-bg:var(--qprint-empty-bg); }
+[data-report-tone=empty] { --report-tone:var(--qprint-empty); --report-bg:var(--qprint-empty-bg); }
 [data-report-tone=reasoning] { --report-tone:var(--qprint-reasoning); --report-bg:var(--qprint-reasoning-bg); }
 [data-report-tone=goal] { --report-tone:var(--qprint-goal); --report-bg:var(--qprint-goal-bg); }
 .qreport-number { direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -185,7 +185,22 @@
 .qreport-callout { border-inline-start:2px solid var(--report-tone); padding:.4em .65em;
   background:var(--report-bg); color:var(--report-tone); border-radius:.3rem; }
 .qreport-keep, .qreport-answer, .qprint-table tr { break-inside:avoid; }
-.qprint-table thead { display:table-header-group; }
+.qprint-table { width:100%; border-collapse:collapse; overflow-wrap:anywhere; }
+.qprint-table :is(th,td) { padding:.35em .48em; border:1px solid #cbdadc; vertical-align:top; }
+.qprint-table thead { display:table-header-group; color:var(--qprint-ink); background:var(--qprint-academic); }
+.qprint-table tbody tr:nth-child(even) { background:#f4f7f8; }
+.qprint-table tbody tr:nth-child(odd) { background:#fff; }
+.qprint-table tbody { color:var(--qprint-ink); }
+@media screen and (max-width:36rem) {
+  .qd-print-table { overflow-x:auto; }
+  .qreport-skills { min-inline-size:31rem; }
+}
+.qprint-table :is(th,td)[data-report-tone], .qreport-data[data-report-tone] {
+  background:var(--report-bg);
+  color:var(--report-tone);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
 .qreport-selected { box-shadow:inset 0 0 0 1px var(--qprint-info); }
 .qreport-choice-note { font-size:.78em; color:var(--qprint-info); }
 .qprint-choice-correct .qreport-choice-note { color:var(--qprint-correct); }
@@ -214,7 +229,7 @@
 .qreport-family-skills :is(td,th) { padding:.3em .4em; border-block-end:1px solid var(--qprint-empty-bg); }
 .qreport-family-skills tbody tr:nth-child(even) { background:#f5f7f9; }
 @media print {
-  .qreport-metrics, .qreport-ring, .qreport-callout { print-color-adjust:exact; }
+  .qreport-metrics, .qreport-ring, .qreport-callout { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .qprint-generic .qreport-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 .qd-page.qd-page { --ink: var(--qprint-ink); --muted: var(--qprint-muted); padding: 13mm 14mm 12mm; gap: 1.6mm; }
@@ -267,7 +282,7 @@
   .qprint-generic table { border-collapse:collapse; max-width:100%; }
   .qprint-generic thead { display:table-header-group; background:var(--qprint-academic); }
   .qprint-generic tr { break-inside:avoid; }
-  .qprint-generic th { background:var(--qprint-academic) !important; color:var(--qprint-ink) !important; }
+  .qprint-generic th { background:var(--report-bg,var(--qprint-academic)) !important; color:var(--report-tone,var(--qprint-ink)) !important; }
   .qprint-game-content p { margin-block:1mm; }
   .qprint-game-content .qprint-section { margin-block:1.6mm 1mm; }
   .qprint-game-meta { background:var(--qprint-academic); padding:1mm 2mm; }

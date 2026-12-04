@@ -5,7 +5,7 @@
   const fonts = {body:'IBM Plex Sans Arabic', heading:'Noto Kufi Arabic'};
   const palette = {
     ink:'#153D50', gold:'#C99C48', muted:'#526671', academic:'#EAF2F5',
-    correct:'#23776E', wrong:'#B52C3B', partial:'#A37A28', empty:'#89939B',
+    correct:'#23776E', wrong:'#B52C3B', partial:'#795825', empty:'#56616A',
     correctBg:'#EDF6F2', wrongBg:'#FDF0F0', partialBg:'#F8F1DF', emptyBg:'#F0F2F4',
     info:'#265E87', infoBg:'#EEF5FA', reasoning:'#684A93', reasoningBg:'#F5F0FA',
     goal:'#795825', goalBg:'#FBF6E7'
@@ -64,10 +64,18 @@
       (amount>0?'<circle cx="24" cy="24" r="20" fill="none" stroke="var(--report-tone)" stroke-width="3.5" pathLength="100" transform="rotate(-90 24 24)" stroke-dasharray="'+amount+' '+(100-amount)+'"/>':'')+
       '</svg><span class="qreport-sr">'+escape(label)+' </span>'+direction(valueText,true)+'</div>';
   }
-  function table(title,head,rows,classes='') {
+  function table(title,head,rows,classes='',columnTones=[]) {
+    const toneAttr=value=>tones.includes(value)?' data-report-tone="'+value+'"':'';
+    const cellMarkup=(cell,index)=>{
+      const {html,appearance}=cell&&typeof cell==='object'?cell:{html:cell};
+      const missing=html==null||html==='—';
+      const color=appearance??(missing&&columnTones[index]?'empty':columnTones[index]);
+      return '<td'+toneAttr(color)+'>'+(html??'—')+'</td>';
+    };
     return '<section class="qd-print-table"><h2 class="qprint-section">'+escape(title)+'</h2>'+
-      '<table class="qprint-table '+escape(classes)+'"><thead><tr>'+head.map(label=>'<th scope="col">'+escape(label)+'</th>').join('')+
-      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></section>';
+      '<table class="qprint-table '+escape(classes)+'"><thead><tr>'+head.map((label,index)=>
+        '<th scope="col"'+toneAttr(columnTones[index])+'>'+escape(label)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cellMarkup).join('')+'</tr>').join('')+'</tbody></table></section>';
   }
   const logo = new URL('icons/qabas-print-mark.svg',base).href;
   const timssLogo = new URL('icons/timss-2027.webp',base).href;

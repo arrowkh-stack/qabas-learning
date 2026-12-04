@@ -125,8 +125,11 @@
         else blocks.push(rows.length?{table:rows.map(row=>[...row.children].map(cell=>composedText(cell).trim()))}
           :{text:[...node.children].map(composedText).join(' | ')});
       } else if (tag==='table') {
-        flush();blocks.push({table:[...node.rows].map(row=>[...row.cells].map(cell=>composedText(cell).trim())),
-          skills:node.classList.contains('qreport-skills'),familySkills:node.classList.contains('qreport-family-skills')});
+        flush();
+        const rows=[...node.rows];
+        blocks.push({table:rows.map(row=>[...row.cells].map(cell=>composedText(cell).trim())),
+          cellTones:rows.map(row=>[...row.cells].map(cell=>cell.dataset.reportTone)),
+          skills:node.classList.contains('qreport-skills')});
       } else if (tag==='img'||tag==='svg') {
         flush();blocks.push({node});
       } else if (node.matches?.('.qd-strip,.qd-steps,.qreport-legend')) {
@@ -322,10 +325,9 @@
       }
       return rows;
     }
-    function tableLayout({table:rows,matching,skills,familySkills}) {
+    function tableLayout({table:rows,matching,skills}) {
       const columns=Math.max(...rows.map(row=>row.length)),gap=matching?140:0;
-      const widths=skills?[.24,.08,.09,.11,.07,.10,.21,.10].map(part=>body*part):
-        familySkills?[.42,.26,.16,.16].map(part=>body*part):
+      const widths=skills&&columns===8?[.24,.08,.09,.11,.07,.10,.21,.10].map(part=>body*part):
         Array(columns).fill((body-gap)/columns);
       const measured=rows.map((row,index)=>row.map((value,c)=>lines(value,22,widths[c]-20,index===0)));
       const heights=measured.map(row=>Math.max(1,...row.map(item=>item.length))*30+14);
@@ -340,9 +342,11 @@
         for (const [c,cell] of widths.entries()) {
           x-=cell;
           rect(x,y,cell,h,'#9fbab2');
-          rect(x+1,y+1,cell-2,h-2,index===0?palette.academic:index%2===0?'#f6f8f9':'#fff');
+          const tone=block.cellTones?.[index]?.[c];
+          const background=tone?palette[QabasPrint.tone(tone)+'Bg']:index===0?palette.academic:index%2===0?'#f6f8f9':'#fff';
+          rect(x+1,y+1,cell-2,h-2,background);
           measured[index][c]?.forEach((value,i)=>text(value,x+cell/2,y+7+i*30,{size:22,align:'center',
-            bold:index===0,color:palette.ink}));
+            bold:index===0,color:tone?palette[QabasPrint.tone(tone)]:palette.ink}));
           if(block.matching && index && rows[index][c]){
             ctx.beginPath();ctx.arc(c?x+cell+6:x-6,y+h/2,4,0,2*Math.PI);
             ctx.fillStyle=palette.ink;ctx.fill();
@@ -426,7 +430,7 @@
       ctx.strokeStyle=correct?palette.correct:palette.gold;ctx.stroke();
       text(letter,x,top+3,{size:23,color:correct?palette.correct:palette.ink,bold:true,align:'center'});
     }
-    const color=key=>key==='empty'?'#56616a':palette[QabasPrint.tone(key)];
+    const color=key=>palette[QabasPrint.tone(key)];
     function metricCells(block) {
       const gap=9, cell=(body-gap*(block.columns-1))/block.columns;
       for(const [index,row] of block.metrics.entries()) {

@@ -321,14 +321,15 @@
       ${data.unclassified.observed?`<p class="qperf-scope" data-cognitive-unclassified>إجابات بلا تصنيف معرفي موثّق: ${arNum(data.unclassified.count)}. تُحتسب درجاتها في نتيجة النشاط.</p>`:''}
       <details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>تفاصيل أدائي</strong> <span aria-hidden="true">⌄</span></summary>
         <div><h4>مجالات المحتوى</h4><dl class="qperf-content">${data.content.map(row=>
-          `<div><dt>${row.label}</dt><dd>${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
+          `<div><dt>${row.label}</dt><dd class="qreport-data" data-report-tone="${QabasPrint.performance(row.rate)}">${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
         ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+detailSkills(skills,path,settings):''}
         ${link(path,[],'setup','اختر مهارات لتقييمها',{per:minimum})}</div></details>
     </section>`;
   }
   function reportDomains(data) {
     return QabasPrint.table('الأداء في المجالات المعرفية',['المجال','الأداء','الإجابات أو النقاط'],
-      data.cognition.map(row=>[row.label,row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate),scoreText(row)||'—']));
+      data.cognition.map(row=>[row.label,row.rate===null?{html:'لا توجد إجابات مقوّمة مسجّلة',appearance:'empty'}:diagPercent(row.rate),scoreText(row)||'—']),
+      '',[null,'info','info']);
   }
   function cards(rows,path,settings={}) {
     const book=settings.book||qbMasteryBook(path);

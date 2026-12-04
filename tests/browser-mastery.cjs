@@ -346,10 +346,31 @@ async function main(){
   } finally {await browser.close();}
 }
 async function reportSamples(page,output) {
-  const names=['metrics','zero','mixed','long'];
+  const names=['metrics','zero','mixed','long','colored'];
   for(const name of names) {
     const data=await page.evaluate(async name=>{
-      const subject='timss8science', completedAt=Date.UTC(2026,11,3,13,54);
+      const completedAt=Date.UTC(2026,11,3,13,54);
+      let subject='timss8science',partialExample;
+      if(name==='colored') {
+        for(const path of QabasDiagnostics.subjects) {
+          const bank=assessmentScopedPool({path,semester:0},'simulation');
+          for(const q of bank) {
+            const parts=assessmentCompound(q)?.parts;
+            for(const [index,part] of (parts||[]).entries()) {
+              const value=Array(parts.length).fill('');
+              value[index]=part.answerRule?math4Key(part.answerRule):assessmentPartAnswer(part);
+              if(diagItem(q,value,0)?.status==='partial') {partialExample={q,value};break;}
+            }
+            if(!partialExample&&q.partialCredit&&q.options) {
+              const index=q.options.findIndex((_,i)=>diagItem(q,i,0)?.status==='partial');
+              if(index>=0) partialExample={q,value:index};
+            }
+            if(partialExample){subject=path;break;}
+          }
+          if(partialExample) break;
+        }
+        if(!partialExample)throw Error('The report fixture needs a real partially gradable question');
+      }
       const pool=assessmentScopedPool({path:subject,semester:0},'simulation');
       const choice=pool.filter(q=>q.options?.length===4&&!q.answerRule);
       const source=document.createElement('article');
@@ -371,8 +392,10 @@ async function reportSamples(page,output) {
         const groups=Map.groupBy(choice,QabasMastery.skill);
         const skill=[...groups.values()].find(rows=>rows.length>=5).slice(0,5);
         const visuals=choice.filter(q=>q.sourceGraph||q.diagram||q.table||q.mathVisual);
-        const questions=name==='long'?[...new Set([...visuals.slice(0,5),...choice.slice(0,18)])]:skill;
-        const answers=questions.map((q,i)=>name==='zero'?(q.answer+1)%4:i%5===4?undefined:i%5<3?q.answer:(q.answer+1)%4);
+        const questions=name==='colored'?[choice[0],choice[1],partialExample.q,choice.find(q=>QabasMastery.skill(q)!==QabasMastery.skill(choice[0]))]:
+          name==='long'?[...new Set([...visuals.slice(0,5),...choice.slice(0,18)])]:skill;
+        const answers=name==='colored'?[questions[0].answer,(questions[1].answer+1)%4,partialExample.value,undefined]:
+          questions.map((q,i)=>name==='zero'?(q.answer+1)%4:i%5===4?undefined:i%5<3?q.answer:(q.answer+1)%4);
         const state={id:subject,completedAt,startedAt:name==='zero'?undefined:completedAt-(name==='long'?3903000:64000),
           semester:0,kind:'skills',mode:'simulation',questions,answers};
         const brief=buildResultReport(state);
@@ -384,8 +407,30 @@ async function reportSamples(page,output) {
         if(name==='zero'&&(result.diagnostic.overall.percent!==0||!source.textContent.includes('غير متاح')))throw Error('Zero case');
         if(name==='mixed'&&(!source.querySelector('.qreport-selected')||!source.querySelector('.qd-question.empty')))throw Error('Mixed case');
         if(name==='long'&&!source.querySelector('.qd-qbody :is(img,svg,table)'))throw Error('Missing report visual');
+        if(name==='colored') {
+          const overview=result.diagnostic.overall;
+          if(!['correct','wrong','partial','empty'].every(key=>overview[key]===1)) throw Error('Mixed grading fixture');
+          const table=source.querySelector('.qreport-skills');
+          const wrapper=document.createElement('section');
+          wrapper.id='reportTablePreview';wrapper.className='learning-box';wrapper.dir='rtl';
+          wrapper.style.cssText='display:block;max-width:65rem;margin:1rem auto;padding:1rem';
+          wrapper.append(table.parentElement.cloneNode(true));
+          document.body.append(wrapper);
+          window.qabasColorSample=async()=>{
+            const sheet=await readyResultSheet(result);
+            const styles=[...document.head.querySelectorAll('style,link[rel=stylesheet]')].map(node=>{
+              if(node.localName==='style') return node.outerHTML;
+              return '<link rel="stylesheet" href="'+node.href+'">';
+            }).join('');
+            const documentStyle=document.documentElement.getAttribute('style')||'';
+            const markup='<!doctype html><html lang="ar" dir="rtl" style="'+documentStyle+'"><head><meta charset="utf-8">'+
+              '<base href="'+location.href.split('#')[0]+'">'+styles+'</head><body class="print-result-report">'+sheet.outerHTML+'</body></html>';
+            sheet.remove();
+            return markup;
+          };
+        }
       }
-      const file=await QabasReportPdf.documentPdf(source,{title,subject:'العلوم – الصف الثامن'});
+      const file=await QabasReportPdf.documentPdf(source,{title,subject:subjectTitle(subject)});
       return new Promise((resolve,reject)=>{
         const reader=new FileReader();
         reader.onerror=()=>reject(reader.error);
@@ -393,6 +438,32 @@ async function reportSamples(page,output) {
       });
     },name);
     fs.writeFileSync(path.join(output,name+'.pdf'),Buffer.from(data,'base64'));
+    if(name==='colored'){
+      const cases=await page.locator('#reportTablePreview table').evaluate(table=>{
+        const colors=element=>[getComputedStyle(element).color,getComputedStyle(element).backgroundColor];
+        return ['info','correct','wrong','partial','empty'].map(tone=>{
+          const cells=[...table.querySelectorAll('[data-report-tone='+tone+']')];
+          return {tone,types:[...new Set(cells.map(cell=>cell.tagName))],styles:[...new Set(cells.map(cell=>JSON.stringify(colors(cell))))]};
+        });
+      });
+      assert(cases.every(item=>item.types.includes('TH')&&item.types.includes('TD')&&item.styles.length===1));
+      assert.equal(new Set(cases.map(item=>item.styles[0])).size,5);
+      await page.locator('#reportTablePreview').screenshot({path:path.join(output,'skills-table-screen.png')});
+      const printMarkup=await page.evaluate(async()=>{
+        document.getElementById('reportTablePreview').remove();
+        const markup=await window.qabasColorSample();
+        delete window.qabasColorSample;
+        return markup;
+      });
+      const printPage=await page.context().newPage();
+      try {
+        await printPage.setContent(printMarkup);
+        await printPage.emulateMedia({media:'print'});
+        assert(await printPage.locator('#resultPrintSheet .qreport-skills').first().isVisible());
+        await printPage.evaluate(()=>document.fonts.ready);
+        await printPage.pdf({path:path.join(output,'colored-browser-print.pdf'),preferCSSPageSize:true,printBackground:false});
+      } finally {await printPage.close();}
+    }
   }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());
