@@ -14,8 +14,10 @@
     token=>token.length>1?token:'٠١٢٣٤٥٦٧٨٩'[token.charCodeAt(0)-(token>='۰'?0x6f0:48)]));
   const gradeNames=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع'];
   function section(value) {
-    return digits(spaces(value)).replace(/\s*[/\\–—-]\s*/gu,' ').replace(/^الصف\s+/u,'')
-      .replace(/^([١-٩])(?=\s|$)/u,(_,n)=>gradeNames[n.charCodeAt(0)-0x660])
+    return digits(spaces(value)).replace(/\s*[/\\–—-]\s*/gu,' ')
+      .replace(/^الصف\s+([١-٩])(?=\s|$)/u,(_,n)=>gradeNames[n.charCodeAt(0)-0x660])
+      .replace(/^(?:الصف|صف)\s+/u,'')
+      .replace(/^([١-٩])(?=\s)/u,(_,n)=>gradeNames[n.charCodeAt(0)-0x660])
       .replace(/^(?:الرابع|رابع)(?:\s+(?:الابتدائي|ابتدائي))?(?=\s|$)/u,'رابع')
       .replace(/^(?:الثامن|ثامن|الثاني الإعدادي|ثاني إعدادي)(?:\s+(?:الإعدادي|إعدادي))?(?=\s|$)/u,'ثامن')
       .replace(/\s+(?:الشعبة|شعبة)\s+/gu,' ').replace(/\s+/gu,' ').trim();
@@ -23,9 +25,14 @@
   const normalize=({name='',section:group=''}={})=>({
     name:[...spaces(name)].slice(0,60).join(''),section:[...section(group)].slice(0,32).join('')
   });
-  function profile() {
-    try { return normalize(JSON.parse(dataStorage().getItem(profileKey)) || {}); }
-    catch { return inPageProfile || normalize(); }
+  function profile(source) {
+    const storage=globalThis.QabasRoles?.familyStores?.[source] || dataStorage();
+    const fallback=source===undefined?inPageProfile:undefined;
+    try { return normalize(JSON.parse(storage.getItem(profileKey)) || fallback || {}); }
+    catch { return fallback || normalize(); }
+  }
+  function documentStudent() {
+    return globalThis.QabasRoles?.role==='teacher'?normalize():profile();
   }
   function syncFields() {
     const current=profile();
@@ -44,31 +51,40 @@
     const current=normalize(data);
     try {
       if (globalThis.QabasPrivacyData && !QabasPrivacyData.canWrite(profileKey)) return;
-      inPageProfile=current;
       if (current.name || current.section) dataStorage().setItem(profileKey,JSON.stringify(current));
       else dataStorage().removeItem(profileKey);
-    } catch { /* Editable fields remain available if browser storage is disabled. */ }
+      inPageProfile=undefined;
+    } catch { inPageProfile=current; }
   }
   const clean=value=>digits(spaces(value)).replace(/[\x00-\x1f\x7f-\x9f<>:"/\\|?*]/gu,' ')
     .replace(/(?:\s*\.pdf)+\s*$/gi,'').replace(/\s+/gu,' ').replace(/^[.\s-]+|[.\s-]+$/gu,'');
-  const signature=value=>value.replace(/\p{M}|\s+/gu,'').replace(/[أإآ]/gu,'ا').replace(/^ال/u,'').toLowerCase();
+  const signature=value=>value.replace(/\p{M}|\s+/gu,'').replace(/[أإآ]/gu,'ا').replace(/^(?:مادة)?ال/u,'').toLowerCase();
   function dateLabel(value) {
-    const parts=Object.fromEntries(issueDate.formatToParts(value).map(({type,value})=>[type,value]));
+    const date=new Date(value);
+    const parts=Object.fromEntries(issueDate.formatToParts(Number.isNaN(date.getTime())?Date.now():date)
+      .map(({type,value})=>[type,value]));
     return digits([parts.year,parts.month,parts.day].join('-'));
   }
   function filename({type='مستند تعليمي',subject='',grade='',scope='',student,dated=false,date=Date.now()}={}) {
     const identity=normalize(student || {});
-    const name=clean(identity.name), group=clean(identity.section);
-    const order=name||group?[name,group||grade,type,subject,scope]:[type,subject,grade,scope];
-    const parts=[],seen=new Set();
-    const gradeSignature=signature(section(grade));
+    const name=clean(identity.name), normalizedGrade=clean(section(grade));
+    const classOnly=/^(?:(?:الشعبة|شعبة)\s+)?(?:[٠-٩]+|[أبجدهـ])$/u.test(identity.section);
+    const group=clean(classOnly&&normalizedGrade?
+      normalizedGrade+' '+identity.section.replace(/^(?:الشعبة|شعبة)\s+/u,''):identity.section);
+    const personal=Boolean(name||group);
+    const parts=(personal?[name,group||normalizedGrade]:[]).filter(Boolean);
+    const scopeParts=String(scope??'').split(/\s+(?:[|•·–—]|-)\s+/u);
+    const documentType=clean(type);
+    const genericType=!documentType||/^قبس(?:للتعلم)?$/u.test(signature(documentType))?'مستند تعليمي':documentType;
+    const order=personal?[genericType,subject,...scopeParts]:[genericType,subject,grade,...scopeParts];
+    const gradeSignature=signature(normalizedGrade);
+    const seen=new Set(personal&&gradeSignature?[gradeSignature]:[]);
     for (const value of order) {
-      const part=clean(value), key=signature(part);
-      const gradePart=part!==name && gradeSignature && signature(section(part))===gradeSignature;
-      if (!key || seen.has(key) || (gradePart && seen.has(gradeSignature))) continue;
+      const part=clean(value);
+      const key=gradeSignature&&signature(section(part))===gradeSignature?gradeSignature:signature(part);
+      if (!key || seen.has(key)) continue;
       parts.push(part);
       seen.add(key);
-      if (gradePart || (part===group && signature(group.split(' ')[0])===gradeSignature)) seen.add(gradeSignature);
     }
     const suffix=dated?' - '+dateLabel(date):'';
     const body=(parts.join(' - ')||'مستند تعليمي')
@@ -89,6 +105,7 @@
     const media=target.matchMedia('print');
     let timer;
     const restore=()=>{
+      if (titles.get(target)?.restore!==restore) return;
       clearTimeout(timer);
       doc.title=previous;
       titles.delete(target);
@@ -158,8 +175,11 @@
       }
     });
     addEventListener('storage',event=>{
-      if (event.key===(dataStorage().eventKey?.(profileKey) ?? profileKey) || event.key===null) syncFields();
+      if (event.key===(dataStorage().eventKey?.(profileKey) ?? profileKey) || event.key===null) {
+        inPageProfile=undefined;
+        syncFields();
+      }
     });
   }
-  globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});
+  globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,documentStudent,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});
 })();

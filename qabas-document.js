@@ -21,13 +21,12 @@
       card('download',downloadLabel,'onclick="'+action.replace('MODE','download')+'"');
   }
   function options(metadata,student) {
-    if (!student?.name && !student?.section) return {...metadata,student};
-    return {...metadata,student,subject:'',scope:'',dated:false};
+    return {...metadata,student};
   }
   let dialog;
   function open(mode,{documentName='التقرير',identity=true,student,remember=true,action,preview}) {
     if(dialog?.open) return;
-    if (identity && student===undefined) student=QabasPdfName.profile();
+    if (identity && student===undefined) student=QabasPdfName.documentStudent();
     const opener=document.activeElement;
     const isPrint=mode==='print';
     const title=(isPrint?'طباعة ':'تنزيل ')+documentName+(isPrint?'':' PDF');
@@ -38,8 +37,8 @@
     el.innerHTML='<form><header><h2 id="qdoc-title">'+icon(mode)+title+'</h2>'+
       '<button type="button" class="qdoc-close" aria-label="إغلاق">'+icon('close')+'</button></header>'+
       (identity?'<p>أضف بيانات الطالب إلى نسخة '+documentName+' (اختياري)</p>'+
-        '<label>'+icon('person')+'<span>اسم الطالب الثلاثي</span><input name="name" maxlength="60" autocomplete="off" placeholder="اكتب اسمك هنا"></label>'+
-        '<label>'+icon('section')+'<span>الصف والشعبة</span><input name="section" maxlength="32" autocomplete="off" placeholder="الصف / الشعبة"></label>'+
+        '<label>'+icon('person')+'<span>اسم الطالب الثلاثي (اختياري)</span><input name="name" maxlength="60" autocomplete="off" placeholder="محمد أحمد علي"></label>'+
+        '<label>'+icon('section')+'<span>الصف والشعبة (اختياري)</span><input name="section" maxlength="32" autocomplete="off" placeholder="رابع ١"></label>'+
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
       (preview?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
@@ -115,7 +114,7 @@
       busy=true;
       const values=new FormData(form);
       const selected=selectedFrom(values);
-      if(identity && remember) {
+      if(identity && remember && globalThis.QabasRoles?.role!=='teacher') {
         QabasPdfName.saveProfile(selected);
         QabasPdfName.syncFields();
       }

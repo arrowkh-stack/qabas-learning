@@ -375,6 +375,8 @@ async function main(){
     await page.locator('.result-report').getByRole('button',{name:'تنزيل PDF',exact:true}).click();
     const documentDialog=page.locator('.qdoc-dialog[open]');
     assert.deepEqual(await documentDialog.locator('input').evaluateAll(fields=>fields.map(field=>field.name)),['name','section']);
+    assert.equal(await documentDialog.getByLabel('اسم الطالب الثلاثي (اختياري)').getAttribute('placeholder'),'محمد أحمد علي');
+    assert.equal(await documentDialog.getByLabel('الصف والشعبة (اختياري)').getAttribute('placeholder'),'رابع ١');
     assert(await documentDialog.getByText('تُحفظ البيانات على جهازك فقط',{exact:true}).isVisible());
     assert.equal(await documentDialog.getByText('اسم المدرسة',{exact:false}).count(),0);
     await documentDialog.locator('[name=name]').fill('طالب تجريبي');
@@ -397,6 +399,7 @@ async function main(){
     const downloading=page.waitForEvent('download');
     await documentDialog.locator('[type=submit]').click();
     const pdf=await downloading;
+    assert.match(pdf.suggestedFilename(),/^طالب تجريبي - ثامن ٢ - تقرير تشخيصي - العلوم(?: - .+)? - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}\.pdf$/u);
     const exported=fs.readFileSync(await pdf.path()).toString('latin1');
     assert.equal(exported.slice(0,5),'%PDF-');
     assert.match(exported,/\/FontFile2\b/);
@@ -409,8 +412,10 @@ async function main(){
     assert.equal(await documentDialog.locator('input').count(),2);
     assert.equal(await documentDialog.locator('[name=name]').inputValue(),'طالب تجريبي');
     assert.equal(await documentDialog.locator('[name=section]').inputValue(),'ثامن ٢');
+    const previousTitle=await page.title();
     await documentDialog.locator('[type=submit]').click();
     await page.waitForFunction(()=>window.printCalls===1);
+    assert.equal(await page.title(),pdf.suggestedFilename().slice(0,-4));
     const printed=await page.locator('#resultPrintSheet').textContent();
     assert(printed.includes('١٠٠٪')&&printed.includes('الأداء في المجالات المعرفية'));
     assert.match(printed,/طالب تجريبي/);
@@ -431,6 +436,7 @@ async function main(){
     if(process.env.QABAS_MASTERY_OUT)
       await page.pdf({path:path.join(process.env.QABAS_MASTERY_OUT,'diagnostic-native.pdf'),preferCSSPageSize:true,printBackground:true});
     await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
+    assert.equal(await page.title(),previousTitle);
     if(process.env.QABAS_REPORT_SAMPLES) await reportSamples(page,process.env.QABAS_REPORT_SAMPLES);
 
     const before=await page.evaluate(()=>qbStoredEvidence('timss8science').length);

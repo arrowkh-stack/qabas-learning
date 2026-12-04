@@ -54,7 +54,7 @@ async function main(){
     const waiting=page.waitForEvent('download');
     await dialog.locator('[type=submit]').click();
     const pdf=await waiting;
-    assert.match(pdf.suggestedFilename(),/تقرير/);
+    assert.match(pdf.suggestedFilename(),/تقرير.+علوم.+ - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}\.pdf$/u);
     assert.equal(fs.readFileSync(await pdf.path()).subarray(0,5).toString(),'%PDF-');
     if(target&&process.env.QABAS_SCIENCE_PDF_DIR) await pdf.saveAs(path.join(process.env.QABAS_SCIENCE_PDF_DIR,target+'.pdf'));
     await dialog.waitFor({state:'hidden'});

@@ -8,10 +8,10 @@ vm.runInNewContext(read('../qabas-text.js')+read('../qabas-pdf-name.js')+read('.
 const {filename,normalize,title,gameKey}=context.QabasPdfName;
 const date=Date.parse('2026-12-01T21:30:00Z');
 
-test('uses the short personalized export name and the full general name',()=>{
+test('keeps the content and issue date after the student prefix',()=>{
   const metadata={type:'تقرير تشخيصي',subject:'العلوم',grade:'الصف الرابع',scope:'دورة الماء',dated:true,date};
   const name=student=>filename(context.QabasDocument.options(metadata,student));
-  assert.equal(name({name:'متعلّم',section:'رابع 1'}),'متعلّم - رابع ١ - تقرير تشخيصي.pdf');
+  assert.equal(name({name:'متعلّم',section:'رابع 1'}),'متعلّم - رابع ١ - تقرير تشخيصي - العلوم - دورة الماء - ٢٠٢٦-١٢-٠٢.pdf');
   assert.equal(name({name:'',section:''}),'تقرير تشخيصي - العلوم - الصف الرابع - دورة الماء - ٢٠٢٦-١٢-٠٢.pdf');
 });
 
@@ -28,17 +28,34 @@ test('uses the same learner prefix across worksheets, reports and games',()=>{
 
 test('handles incomplete, anonymous and general documents without repeating components',()=>{
   const details={type:'اختبار ورقي',subject:'الرياضيات',grade:'الصف الرابع',scope:'رياضيات'};
-  assert.equal(filename({...details,student:{name:'رحّال'}}),'رحّال - الصف الرابع - اختبار ورقي - الرياضيات.pdf');
+  assert.equal(filename({...details,student:{name:'رحّال'}}),'رحّال - رابع - اختبار ورقي - الرياضيات.pdf');
   assert.equal(filename({...details,student:{section:'رابع/2'}}),'رابع ٢ - اختبار ورقي - الرياضيات.pdf');
   assert.equal(filename(details),'اختبار ورقي - الرياضيات - الصف الرابع.pdf');
   assert.equal(filename({...details,scope:'رابع'}),'اختبار ورقي - الرياضيات - الصف الرابع.pdf');
+  assert.equal(filename({...details,scope:'الرياضيات | الصف الرابع الابتدائي | الكسور العشرية',student:{section:'شعبة ٢'}}),
+    'رابع ٢ - اختبار ورقي - الرياضيات - الكسور العشرية.pdf');
+  assert.equal(filename({...details,student:{section:'٢'}}),'رابع ٢ - اختبار ورقي - الرياضيات.pdf');
+  assert.equal(filename({type:'قَبَس للتعلّم'}),'مستند تعليمي.pdf');
   assert.equal(filename({type:'نموذج إجابة',subject:'علوم',grade:'الصف الثامن'}),
     'نموذج إجابة - علوم - الصف الثامن.pdf');
 });
 
+test('uses the selected family identity and opens general teacher documents without a student',()=>{
+  const learner={name:'اسم الطالب',section:'رابع ١'};
+  const parent={name:'اسم الابن',section:'ثامن ٢'};
+  const store=value=>({getItem:()=>JSON.stringify(value)});
+  context.QabasRoles={role:'teacher',storage:store({name:'طالب في سجل المعلم'}),
+    familyStores:{learner:store(learner),parent:store(parent)}};
+  try {
+    assert.equal(context.QabasPdfName.documentStudent().name,'');
+    assert.deepEqual({...context.QabasPdfName.profile('learner')},learner);
+    assert.deepEqual({...context.QabasPdfName.profile('parent')},parent);
+  } finally {delete context.QabasRoles;}
+});
+
 test('cleans path separators, control characters and repeated extensions, keeping TIMSS 2027 intact',()=>{
   assert.equal(filename({type:'  تقرير:  TIMSS ۲۰۲۷.pdf.PDF  ',scope:'  فرضية / تجربة | 9?\u2069  '}),
-    'تقرير TIMSS 2027 - فرضية تجربة ٩.pdf');
+    'تقرير TIMSS 2027 - فرضية تجربة - ٩.pdf');
   assert.equal(filename({type:'بلاغ قَبَس',scope:'QB-2AF5B6C1DEAD07B3'}),'بلاغ قَبَس - QB-2AF5B6C1DEAD07B3.pdf');
   const bounded=filename({type:'تقرير',student:{name:'ع'.repeat(60),section:'رابع ١'},scope:'ب'.repeat(300),dated:true,date});
   assert.ok(Buffer.byteLength(bounded)<=240);
