@@ -82,8 +82,29 @@ async function main(){
      assert.equal(await page.locator('#qabasSearchResults a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
      await page.locator('#qabasSearchInput').fill('زاد المعرفة');
      assert.equal(await page.locator('#qabasSearchResults a[href="#library"]').count(),0);
-     await page.keyboard.press('Escape');
+     await page.locator('#qabasSearchDialog button[type="submit"]').click();
      const detail=page.locator('#detailView');
+     const serviceRoutes=['training','simulation','paper-assessment','games'];
+     const home=page.locator('#homeView .home-card-grid');
+     assert.deepEqual(await home.locator('a').evaluateAll(links=>links.map(link=>link.hash).filter(hash=>
+       ['#learning-hub','#training','#simulation','#paper-assessment','#games'].includes(hash))),['#learning-hub']);
+     await page.locator('#qabasSearchDialog').waitFor({state:'hidden'});
+     await home.locator('a[href="#learning-hub"]').click();
+     const hub=detail.locator('.qabas-route-cards');
+     await hub.waitFor();
+     assert.deepEqual(await hub.locator('a').evaluateAll(links=>links.map(link=>link.hash.slice(1))),serviceRoutes);
+     assert.equal(await hub.locator('a > .qabas-icon-tile > [data-qabas-art]').count(),4);
+     assert(await hub.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+     for(const route of serviceRoutes) {
+       const link=hub.locator('a[href="#'+route+'"]');
+       if(width<850) await link.click();
+       else await link.press('Enter');
+       await page.waitForURL(new RegExp('#'+route+'$'));
+       await detail.locator('.training-choice').first().waitFor();
+       assert.equal(await detail.locator('.training-choice').count(),4);
+       await page.goBack();
+       await hub.waitFor();
+     }
      if(role==='parent') {
        await page.goto(base+'index.html#guide');
        const guide=detail.locator('#familyGuide');

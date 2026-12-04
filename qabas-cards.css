@@ -157,19 +157,21 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     max-inline-size: 62rem;
     margin-inline: auto;
   }
-  .family-guide-cards {
+  .qabas-route-cards {
     display: grid;
+    max-inline-size: 62rem;
+    margin-inline: auto;
     container-type: inline-size;
     grid-template-columns: repeat(auto-fit,minmax(min(100%,11.5rem),1fr));
     gap: var(--q-ui-gap);
   }
-  #familyGuide .home-card { padding: var(--q-ui-space) .65rem 1.65rem; }
-  #familyGuide .home-card .icon {
+  .qabas-route-cards .home-card { padding: var(--q-ui-space) .65rem 1.65rem; }
+  .qabas-route-cards .home-card .icon {
     inline-size: clamp(2.85rem,8.2cqi,4.25rem);
     block-size: clamp(2.85rem,8.2cqi,4.25rem);
     font-size: clamp(1.55rem,4.5cqi,2.3rem);
   }
-  #familyGuide .home-card p {
+  .qabas-route-cards .home-card p {
     margin: 0;
     color: var(--q-ui-muted);
     font-size: var(--q-ui-copy);
@@ -198,7 +200,7 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   .family-guide-details > details .learning-box { box-shadow: none; }
   .family-guide-details .quiz-feedback:empty { display: none; }
   @media (max-width: 38rem) {
-    .family-guide-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .qabas-route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
 
   #detailView .detail-head h2 {
