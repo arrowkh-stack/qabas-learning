@@ -1,14 +1,80 @@
 /* One evidence policy for session results, longitudinal mastery and printed reports. */
 (() => {
   const minimum=3;
-  const goals=Object.freeze({pass:60,master:80});
-  const labels=Object.freeze({
-    master:['متقن','✓'],reinforce:['يحتاج إلى تعزيز','◐'],support:['يحتاج إلى تدخل علاجي','!'],
-    thin:['يحتاج إلى مزيد من التقييم','…'],neutral:['لم تُقيّم بعد','—']
+  const framework=Object.freeze({
+    timss4math:{content:[['الأعداد',50],['الهندسة والقياس',30],['البيانات',20]],cognitive:[40,40,20]},
+    timss8math:{content:[['الأعداد',30],['الجبر',30],['الهندسة والقياس',20],['البيانات والاحتمال',20]],cognitive:[35,40,25]},
+    timss4science:{content:[['علوم الحياة',45],['العلوم الفيزيائية',35],['علوم الأرض',20]],cognitive:[35,40,25]},
+    timss8science:{content:[['الأحياء',35],['الكيمياء',20],['الفيزياء',25],['علوم الأرض',20]],cognitive:[35,35,30]}
   });
+  function weighted(rows) {
+    let points=0,possible=0;
+    for(const row of rows) {
+      if(Number.isFinite(row.max)&&row.max>0&&Number.isFinite(row.points)&&row.points>=0&&row.points<=row.max) {
+        possible+=row.max; points+=row.points;
+      } else if(typeof row.correct==='boolean') {
+        possible++; points+=Number(row.correct);
+      }
+    }
+    return {points,possible,rate:possible?100*points/possible:null};
+  }
+  function comparison(first,last) {
+    if(!first?.signature||first.signature!==last?.signature||first.date>=last.date
+        ||!Number.isFinite(first.date)||!Number.isFinite(last.date)||first.source!==last.source
+        ||!Array.isArray(first.keys)||!Array.isArray(last.keys)||!first.keys.length||!last.keys.length||!(first.possible>0)||!(last.possible>0)
+        ||!Number.isFinite(first.points)||!Number.isFinite(last.points)||first.points<0||last.points<0
+        ||first.points>first.possible||last.points>last.possible||first.keys.some(key=>last.keys.includes(key))) return null;
+    const initial=100*first.points/first.possible,current=100*last.points/last.possible;
+    const breakdown=(last.profile||[]).flatMap(row=>{
+      const baseline=first.profile?.find(earlier=>earlier.axis===row.axis&&earlier.label===row.label&&earlier.possible===row.possible);
+      if(!baseline||!(row.possible>0)) return [];
+      const from=100*baseline.points/baseline.possible,to=100*row.points/row.possible;
+      return [{axis:row.axis,label:row.label,from,to}];
+    });
+    return {initial,current,change:current-initial,source:first.source,date:first.date,currentDate:last.date,breakdown};
+  }
+  const canonicalDomain=value=>['الهندسة','القياس والهندسة'].includes(value)?'الهندسة والقياس':value;
+  function session(rows,{path,term=0,source,date}={}) {
+    if(!framework[path]||!Number.isFinite(date)||!['skills','diagnostic','short','full','filtered','practice'].includes(source)) return null;
+    if(rows.length<minimum||rows.some(row=>!qualified(row)||!row.skill||!framework[path].content.some(([domain])=>domain===canonicalDomain(row.domain))||!levels.includes(row.cognitive)||
+        !row.difficulty||!row.type||!(row.max>0)||!Number.isFinite(row.points)||row.points<0||row.points>row.max)) return null;
+    if(distinct(rows).length!==rows.length) return null;
+    const {points,possible}=weighted(rows);
+    const distribution=rows.map(row=>[row.skill,canonicalDomain(row.domain),row.cognitive,row.difficulty,row.type,row.max].join('|')).sort();
+    const signature=promptKey({prompt:JSON.stringify([path,term,source,distribution])});
+    const keys=[...new Set(rows.flatMap(row=>['id:'+row.item,...(row.aliases||[])]).map(key=>promptKey({prompt:key})))].sort();
+    const scopes={content:framework[path].content.map(([domain])=>domain),cognition:levels,skill:[...new Set(rows.map(row=>row.skill))]};
+    const profile=Object.entries(scopes).flatMap(([axis,labels])=>labels.flatMap(label=>{
+      const selected=rows.filter(row=>(axis==='content'?canonicalDomain(row.domain):axis==='skill'?row.skill:row.cognitive)===label);
+      if(!selected.length) return [];
+      const {points,possible}=weighted(selected);
+      return [{axis,label,points,possible}];
+    }));
+    return {signature,keys,date,points,possible,source,profile};
+  }
+  function trend(records) {
+    const usable=records.filter(Boolean).slice().sort((a,b)=>a.date-b.date);
+    const last=usable.at(-1);
+    if(!last) return null;
+    const baseline=usable.find(row=>comparison(row,last));
+    return baseline?comparison(baseline,last):null;
+  }
+  function matrix(rows) {
+    const cells=new Map();
+    for(const row of rows) {
+      if(!row.domain||!levels.includes(row.cognitive)||!Number.isFinite(row.max)||row.max<=0||
+        !Number.isFinite(row.points)) continue;
+      const id=row.domain+'|'+row.cognitive;
+      if(!cells.has(id)) cells.set(id,{domain:row.domain,cognitive:row.cognitive,n:0,points:0,possible:0});
+      const cell=cells.get(id);
+      cell.n++;cell.points+=row.points;cell.possible+=row.max;
+    }
+    return [...cells.values()];
+  }
   const taxonomy=Object.freeze({knowing:'المعرفة',applying:'التطبيق',reasoning:'الاستدلال'});
   const levels=['المعرفة','التطبيق','الاستدلال'];
-  const cognitive=q=>taxonomy[q?.cognitiveDomain]||q?.cognitive||'';
+  const cognitiveNames=Object.freeze({معرفة:'المعرفة',تطبيق:'التطبيق',استدلال:'الاستدلال'});
+  const cognitive=q=>taxonomy[q?.cognitiveDomain]||cognitiveNames[q?.cognitive]||q?.cognitive||'';
   const skill=q=>q?.lessonId||q?.primarySkillId||(q?.skill?'skill:'+q.skill:null);
   const semantic=q=>String(q?.prompt||'').normalize('NFC').replace(/<[^>]+>|\p{Bidi_Control}/gu,' ')
     .replace(/[٠-٩۰-۹]/g,digit=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)%10)).replace(/\s+/g,' ').trim();
@@ -35,29 +101,58 @@
     const eligible=responses.filter(qualified);
     const unique=distinct(eligible);
     const answeredCount=responses.length===eligible.length?unique.length:distinct(responses).length;
-    // When real higher-domain evidence shows difficulty, count a comparable sample of easier items.
-    const advanced=unique.filter(row=>levels.slice(1).includes(row.cognitive));
-    const easy=row=>row.cognitive===levels[0]||row.difficulty==='سهل';
-    let remainingEasy=Math.max(2,advanced.length);
-    const balanced=advanced.length>=2&&advanced.filter(row=>row.correct).length*100<advanced.length*goals.pass;
-    const counted=balanced?unique.filter(row=>!easy(row)||levels.slice(1).includes(row.cognitive)||remainingEasy-->0):unique;
+    const counted=unique;
     const n=counted.length,correct=counted.filter(row=>row.correct).length;
-    const percentage=n>=minimum?100*correct/n:null;
-    const status=answeredCount===0?'neutral':n<minimum?'thin':percentage>=goals.master?'master':percentage>=goals.pass?'reinforce':'support';
+    const score=weighted(counted);
+    const percentage=score.rate;
     const domains=Object.fromEntries(levels.map(label=>{
       const items=counted.filter(row=>row.cognitive===label);
       return [label,{n:items.length,correct:items.filter(row=>row.correct).length}];
     }));
-    return {status,n,correct,wrong:n-correct,answered:answeredCount,percentage,remaining:Math.max(0,minimum-n),preliminary:n>=minimum&&
-      (n<5||Object.values(domains).filter(domain=>domain.n>0).length<2),domains,
+    return {n,correct,wrong:n-correct,answered:answeredCount,percentage,points:score.points,possible:score.possible,domains,
       independent:unique.length,assisted:rows.filter(row=>row.hint||row.hints||row.solution).length,
-      duplicates:eligible.length-unique.length,excludedEasy:unique.length-n};
+      duplicates:eligible.length-unique.length};
+  }
+  function describe(rows,{history=false}={}) {
+    const usable=rows.filter(row=>!row.invalid&&!row.unverified&&!row.cancelled&&
+      (answered(row)||!history&&row.empty&&Number.isFinite(row.max)&&row.max>0));
+    const independent=history?distinct(usable.filter(qualified)):usable.filter(qualified);
+    const assisted=usable.filter(row=>answered(row)&&(row.hint||row.hints||row.solution));
+    const assistedUnique=history?distinct(assisted):assisted;
+    const counted=history?distinct([...independent,...assistedUnique]):usable;
+    const attempted=counted.filter(answered);
+    const score=weighted(counted);
+    const partial=attempted.filter(row=>!row.correct&&row.points>0).length;
+    const correct=attempted.filter(row=>row.correct).length;
+    return {...score,rate:attempted.length?score.rate:null,count:attempted.length,correct,partial,
+      wrong:attempted.length-correct-partial,empty:counted.length-attempted.length,
+      independent:independent.length,assisted:assistedUnique.length,
+      independentScore:weighted(independent),assistedScore:weighted(assistedUnique),
+      sharedScale:counted.every(row=>(row.max??1)===(counted[0]?.max??1))&&!partial,
+      observed:attempted.length||assistedUnique.length,
+      errors:attempted.filter(row=>!row.correct&&typeof row.error==='string'&&row.error).map(row=>row.error)};
+  }
+  function performance(rows,path,settings) {
+    const group=(labels,key,normalize=value=>value)=>labels.map(label=>({label,
+      ...describe(rows.filter(row=>normalize(row[key])===label),settings)}));
+    return {cognition:group(levels,'cognitive'),
+      content:group(framework[path]?.content.map(([label])=>label)||[],'domain',canonicalDomain),
+      unclassified:describe(rows.filter(row=>!levels.includes(row.cognitive)),settings)};
+  }
+  function suggest(rows) {
+    const evidence=describe(rows,{history:true});
+    const confirmed=distinct(rows.filter(qualified)).filter(row=>!row.correct);
+    if(confirmed.length>=2) return {kind:'examples',priority:0};
+    if(evidence.independent<minimum) return {kind:'explore',priority:2};
+    if(confirmed.length) return {kind:'review',priority:1};
+    return {kind:'extend',priority:3};
   }
   function response(question,row,date=0,hint=false) {
     return {item:question?.id||'',aliases:aliases(question),correct:row?.status==='correct',
-      empty:!row||row.empty||row.status==='empty',invalid:!row?.max||['unverified','incomplete'].includes(row.status)||
-        row.parts?.some(part=>part.status==='unverified'||part.status==='incomplete'),
-      cognitive:cognitive(question),difficulty:question?.level,date,hint};
+      empty:!row||row.empty||row.status==='empty',invalid:!row?.max||row.status==='unverified'||
+        row.parts?.some(part=>part.status==='unverified'),
+      cognitive:cognitive(question),domain:canonicalDomain(question?.contentDomain||question?.domain),
+      error:row?.misconception,difficulty:question?.level,points:row?.points,max:row?.max,date,hint};
   }
   function collect({path,evidence=[],games={},question,gameIdentity}) {
     const fromRow=row=>{
@@ -65,7 +160,9 @@
       const q=question(path,row.item);
       const key=skill(q);
       if(!key) return null;
-      return {...row,key,aliases:aliases(q),cognitive:cognitive(q),difficulty:q.level};
+      const error=row.response&&q.possibleMisconceptions&&Object.hasOwn(q.possibleMisconceptions,row.response)
+        ?q.possibleMisconceptions[row.response]:undefined;
+      return {...row,key,aliases:aliases(q),cognitive:cognitive(q),domain:canonicalDomain(q.contentDomain||q.domain),difficulty:q.level,error};
     };
     const rows=evidence.map(fromRow).filter(Boolean);
     for(const [id,game] of Object.entries(games)) {
@@ -109,13 +206,5 @@
     }
     return [...groups.values()].map(({name,rows})=>({name,...assessment(rows)}));
   }
-  function summary(rows) {
-    const counts=Object.fromEntries(Object.keys(labels).map(key=>[key,0]));
-    for(const row of rows) counts[row.status]++;
-    const measured=rows.filter(row=>row.percentage!==null);
-    return {counts,total:rows.length,measured:measured.length,
-      coverage:rows.length?100*measured.length/rows.length:null,
-      average:measured.length?measured.reduce((sum,row)=>sum+row.percentage,0)/measured.length:null};
-  }
-  globalThis.QabasMastery=Object.freeze({minimum,goals,labels,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary,summary});
+  globalThis.QabasMastery=Object.freeze({minimum,framework,canonicalDomain,weighted,describe,performance,suggest,session,comparison,trend,matrix,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary});
 })();

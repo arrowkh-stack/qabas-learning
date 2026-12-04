@@ -340,13 +340,9 @@
         for (const [c,cell] of widths.entries()) {
           x-=cell;
           rect(x,y,cell,h,'#9fbab2');
-          const state=index>0&&(block.skills&&c===6||block.familySkills&&c===1)
-            ?['متقن','يحتاج إلى تعزيز','يحتاج إلى تدخل علاجي','يحتاج إلى مزيد','لم تُقيّم']
-              .findIndex(label=>rows[index][c]?.startsWith(label)):-1;
-          const tone=['correct','partial','wrong','empty','empty'][state];
-          rect(x+1,y+1,cell-2,h-2,index===0?palette.academic:tone?palette[tone+'Bg']:index%2===0?'#f6f8f9':'#fff');
+          rect(x+1,y+1,cell-2,h-2,index===0?palette.academic:index%2===0?'#f6f8f9':'#fff');
           measured[index][c]?.forEach((value,i)=>text(value,x+cell/2,y+7+i*30,{size:22,align:'center',
-            bold:index===0,color:tone?color(tone):palette.ink}));
+            bold:index===0,color:palette.ink}));
           if(block.matching && index && rows[index][c]){
             ctx.beginPath();ctx.arc(c?x+cell+6:x-6,y+h/2,4,0,2*Math.PI);
             ctx.fillStyle=palette.ink;ctx.fill();

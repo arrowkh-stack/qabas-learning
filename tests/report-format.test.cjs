@@ -42,8 +42,6 @@ test('score rings keep the localized text outside SVG and use the exact fill',()
     if(value>0) assert.match(markup,new RegExp('stroke-dasharray="'+value+' '+(100-value)+'"'));
     else assert.doesNotMatch(markup,/stroke-dasharray/);
   });
-  assert.equal(report.performance(59.9),'wrong');
-  assert.equal(report.performance(60),'partial');
-  assert.equal(report.performance(80),'correct');
+  for(const score of [0,59.9,60,79.9,80,100]) assert.equal(report.performance(score),'info');
   assert.equal(report.percent(null),'—');
 });

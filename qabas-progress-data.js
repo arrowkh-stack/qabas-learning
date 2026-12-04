@@ -63,10 +63,11 @@
     if (list(row.selectedSkills,3000)) item.selectedSkills=union(row.selectedSkills.filter(k=>knownSkill(row.id,k)));
     if (list(row.skillResults,3000)) item.skillResults=row.skillResults.flatMap(skill=>{
       const label=knownSkill(row.id,skill?.key);
-      if (!label || !['master','reinforce','support','thin','neutral'].includes(skill.level) ||
+      if (!label ||
         !integer(skill.total,1,3000)||!numeric(skill.max)||!numeric(skill.points,0,skill.max)) return [];
       const result={key:skill.key,label,total:skill.total,points:skill.points,max:skill.max,
-        evidence:integer(skill.evidence,0,3000)?skill.evidence:0,level:skill.level};
+        evidence:integer(skill.evidence,0,3000)?skill.evidence:0};
+      if(['master','reinforce','support','thin','neutral'].includes(skill.level)) result.level=skill.level;
       if (integer(skill.masteryCorrect,0,result.evidence)) result.masteryCorrect=skill.masteryCorrect;
       if (typeof skill.profile==='string'&&skill.profile.length<=12000&&
         catalog?.diagnosticProfile?.(row.id,skill.profile)) result.profile=skill.profile;
@@ -76,6 +77,21 @@
     if (integer(row.durationMs,0,Number.MAX_SAFE_INTEGER)) item.durationMs=row.durationMs;
     if (numeric(row.pointsPossible) && numeric(row.pointsEarned,0,row.pointsPossible)) {
       item.pointsPossible=row.pointsPossible; item.pointsEarned=row.pointsEarned;
+    }
+    const session=row.comparisonSession, mastery=globalThis.QabasMastery;
+    if (mastery && record(session) && session.date===item.date &&
+        ['skills','diagnostic','short','full','filtered','practice'].includes(session.source) &&
+        typeof session.signature==='string' && /^[a-f0-9]{8}$/.test(session.signature) &&
+        list(session.keys,9000) && new Set(session.keys).size>=mastery.minimum &&
+        session.keys.every(key=>typeof key==='string'&&/^[a-f0-9]{8}$/.test(key)) &&
+        numeric(session.possible,1,1000000) && numeric(session.points,0,session.possible)) {
+      item.comparisonSession={signature:session.signature,keys:union(session.keys),date:session.date,
+        points:session.points,possible:session.possible,source:session.source};
+      const validLabels={content:mastery.framework[item.id].content.map(([label])=>label),cognition:mastery.levels};
+      if(list(session.profile,120)) item.comparisonSession.profile=session.profile.flatMap(entry=>
+        record(entry)&&(entry.axis==='skill'?knownSkill(item.id,entry.label):Object.hasOwn(validLabels,entry.axis)&&validLabels[entry.axis].includes(entry.label))&&
+        numeric(entry.possible,1,session.possible)&&numeric(entry.points,0,entry.possible)?
+          [{axis:entry.axis,label:entry.label,points:entry.points,possible:entry.possible}]:[]);
     }
     item.transferId=attemptId(item);
     return item;

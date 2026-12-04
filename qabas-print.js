@@ -40,7 +40,7 @@
   const isolated=value=>'\u2066'+value+'\u2069';
   const rate=value=>Number.isFinite(value)?Math.min(100,Math.max(0,value)):null;
   const percent=value=>rate(value)===null?'—':digits(String(Math.floor(rate(value)*10+1e-8)/10).replace('.','٫'))+'٪';
-  const performance=(value,pass=60,master=80)=>rate(value)===null?'empty':value>=master?'correct':value>=pass?'partial':'wrong';
+  const performance=value=>rate(value)===null?'empty':'info';
   const tones=['info','correct','partial','wrong','empty','reasoning','goal'];
   const tone=value=>tones.includes(value)?value:'info';
   const glyphs={date:'▦',time:'◷',duration:'◴',score:'◉',correct:'✓',partial:'◐',incomplete:'○',wrong:'✕',empty:'—',

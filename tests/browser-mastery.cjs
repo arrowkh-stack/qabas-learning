@@ -26,10 +26,11 @@ async function main(){
       if(/^https?:/.test(url)&&!url.startsWith(base)){external.push(url);return route.abort();}
       return route.continue();
     });
-    await context.addInitScript(role=>{
+    await context.addInitScript(({role,appearance})=>{
+      localStorage.setItem('qabas-appearance',appearance);
       if(!localStorage.getItem('qabas-roles-v1')) localStorage.setItem('qabas-roles-v1',JSON.stringify({role}));
       window.print=()=>{window.printCalls=(window.printCalls||0)+1;};
-    },role);
+    },{role,appearance});
     const page=await context.newPage();
     page.on('dialog',item=>item.accept());
     page.on('pageerror',error=>errors.push(error.stack||error.message));
@@ -40,6 +41,42 @@ async function main(){
     const {context,page}=await open('student',1366,'light');
     await go(page,'qb-diagnostic-timss4math');
     await page.locator('#qmdPlanner').waitFor();
+    const catalog=await page.evaluate(()=>Object.fromEntries(QabasDiagnostics.subjects.map(path=>{
+      const scope={path,semester:0};
+      const items=assessmentScopedPool(scope,'paper');
+      const gradable=new Set(assessmentScopedPool(scope,'simulation').map(q=>q.id));
+      const seen=new Set(), repeated=new Set(), review={};
+      for(const q of items){
+        if(seen.has(q.id)) repeated.add(q.id);
+        seen.add(q.id);
+        const fields=[];
+        if(!q.id) fields.push('id');
+        if(![1,2].includes(q.semester)) fields.push('semester');
+        if(!q.chapterId&&!q.chapter) fields.push('unit');
+        if(!q.lessonId) fields.push('lesson');
+        if(!QabasMastery.skill(q)) fields.push('skill');
+        if(!QabasMastery.framework[path].content.some(([key])=>key===QabasMastery.canonicalDomain(q.contentDomain||q.domain))) fields.push('contentDomain');
+        if(!QabasMastery.levels.includes(QabasMastery.cognitive(q))) fields.push('cognitiveDomain');
+        if(!q.level) fields.push('estimatedDifficulty');
+        if(!q.family) fields.push('itemFamily');
+        if(!q.source&&!q.sourceLabel&&!q.sourceFile&&!q.sourceUrl&&!q.timss2027) fields.push('source');
+        if(!q.explanation&&!q.feedback&&!q.correctAnswerExplanation&&!assessmentCompound(q)&&!openRubrics[q.id]) fields.push('explanation');
+        if(!gradable.has(q.id)) fields.push('autoGradingUnavailable');
+        for(const field of fields) (review[field]??=[]).push(q.id??null);
+      }
+      const form=qbFullForm(path,assessmentScopedPool(scope,'simulation'));
+      return [path,{items:items.length,gradable:gradable.size,repeated:[...repeated],review,
+        formSize:form.length,uniqueFormFamilies:new Set(form.map(q=>q.family||q.id)).size}];
+    })));
+    for(const bank of Object.values(catalog)) {
+      assert(bank.items>=bank.gradable);
+      assert.equal(bank.formSize,20);
+      assert.equal(bank.uniqueFormFamilies,20);
+    }
+    if(process.env.QABAS_MASTERY_OUT) {
+      fs.writeFileSync(path.join(process.env.QABAS_MASTERY_OUT,'question-structural-audit.json'),JSON.stringify(catalog,null,2));
+      await page.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'student-diagnostic-desktop.png'),fullPage:true});
+    }
     const inspected=await page.evaluate(()=>{
       const audit={};
       for(const subject of QabasDiagnostics.subjects) {
@@ -52,7 +89,7 @@ async function main(){
         const one=questions.filter(q=>QabasMastery.skill(q)===selected[0]);
         const empty=analyzeDiagnostic({id:subject,kind:'skills',questions:one,answers:[]}).skills[0].mastery;
         audit[subject]={size:questions.length,counts:[...counts.values()],
-          result:result.skills.map(s=>[s.level[0],s.percent,s.mastery.preliminary]),empty:[empty.status,empty.percent??empty.percentage],
+          result:result.skills.map(s=>[s.mastery.n,s.percent]),empty:[empty.answered,empty.percentage],
           selected};
       }
       const small=QabasDiagnostics.prepare({...QabasDiagnostics.read('timss8science'),skills:[]});
@@ -68,8 +105,8 @@ async function main(){
       const row=inspected[key];
       assert.equal(row.size,30);
       assert.deepEqual(row.counts,Array(10).fill(3));
-      assert.deepEqual(row.result,Array(10).fill(['master',100,true]));
-      assert.deepEqual(row.empty,['neutral',null]);
+      assert.deepEqual(row.result,Array(10).fill([3,100]));
+      assert.deepEqual(row.empty,[0,null]);
     }
     const presentation=await page.evaluate(()=>{
       const question=assessmentScopedPool({path:'timss4math',semester:1},'simulation').find(item=>Number.isInteger(item.answer)&&item.options.length>1);
@@ -86,11 +123,11 @@ async function main(){
       const questions=[...Map.groupBy(assessmentScopedPool({path,semester:0},'simulation'),QabasMastery.skill).values()]
         .map(items=>items.find(item=>item.options?.length && !item.answerRule)).filter(Boolean).slice(0,2);
       const outcome=analyzeDiagnostic({id:path,mode:'simulation',kind:'short',questions,answers:[questions[0].answer]});
-      return {scope:outcome.skills.map(row=>[row.id,row.mastery.status]),overall:outcome.overall.empty,
+      return {scope:outcome.skills.map(row=>[row.id,row.mastery.answered]),overall:outcome.overall.empty,
         overlap:outcome.unmeasured.some(row=>outcome.skills.some(skill=>skill.id===row.id))};
     });
     assert.equal(targeted.scope.length,2);
-    assert.deepEqual(targeted.scope.map(row=>row[1]).sort(),['neutral','thin']);
+    assert.deepEqual(targeted.scope.map(row=>row[1]).sort(),[0,1]);
     assert.equal(targeted.overall,1);
     assert.equal(targeted.overlap,false);
     assert(inspected.shortage?.ready);
@@ -129,23 +166,20 @@ async function main(){
       await page.locator('#challengeBody .qb-choice-card').nth(right).click();
       await page.locator('#nextChallenge').click();
     }
-    await page.locator('.qmaster-card.master').waitFor();
-    assert.match(await page.locator('.qmaster-card.master').innerText(),/١٠٠٪/);
-    assert.match(await page.locator('.qmaster-card.master').innerText(),/تقييم أولي/);
-    assert.match(await page.locator('.qmaster-scope').innerText(),/نتائج هذا التقييم/);
-    assert.equal(await page.locator('.qmaster-stats button [data-qabas-art]').count(),6);
-    const guide=page.getByRole('button',{name:'معاني تصنيفات نتائج المهارات'});
-    await guide.click();
-    assert(await page.locator('.qmaster-info-body').isVisible());
-    assert.match(await page.locator('.qmaster-info-body').innerText(),/٣ أسئلة مختلفة/);
-    await page.keyboard.press('Escape');
-    assert.equal(await guide.getAttribute('aria-expanded'),'false');
-    assert.match(await page.locator('.qmaster-card.master .qmaster-evidence').innerText(),/أسئلة مجابة[\s\S]*٣/);
-    assert(await page.locator('.qmaster-card.master .qmaster-advice').isVisible());
-    await page.locator('.qmaster [data-mastery-filter=thin]').click();
-    assert.equal(await page.locator('.qmaster-card:visible').count(),0);
-    await page.locator('.qmaster [data-mastery-filter=all]').click();
-    assert.equal(await page.locator('.qmaster-card:visible').count(),1);
+    const board=page.locator('[data-performance]');
+    await board.waitFor();
+    const domainCards=board.locator('.qperf-domain');
+    assert.equal(await domainCards.count(),3);
+    assert.deepEqual(await domainCards.locator('strong').allTextContents(),['المعرفة','التطبيق','الاستدلال']);
+    assert.match(await board.innerText(),/١٠٠٪/);
+    assert.equal(await board.locator('.qperf-details').getAttribute('open'),null);
+    await domainCards.first().locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await domainCards.first().getAttribute('open'),'');
+    await domainCards.first().locator('summary').click();
+    await domainCards.first().locator('summary').blur();
+    assert(await page.getByRole('heading',{name:'خطوتي القادمة'}).isVisible());
+    if(process.env.QABAS_MASTERY_OUT) await board.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'student-result-desktop.png')});
     await page.locator('.result-report').getByRole('button',{name:'تنزيل PDF',exact:true}).click();
     const documentDialog=page.locator('.qdoc-dialog[open]');
     assert.deepEqual(await documentDialog.locator('input').evaluateAll(fields=>fields.map(field=>field.name)),['name','section']);
@@ -186,7 +220,7 @@ async function main(){
     await documentDialog.locator('[type=submit]').click();
     await page.waitForFunction(()=>window.printCalls===1);
     const printed=await page.locator('#resultPrintSheet').textContent();
-    assert(printed.includes('١٠٠٪')&&printed.includes('تقييم أولي'));
+    assert(printed.includes('١٠٠٪')&&printed.includes('الأداء في المجالات المعرفية'));
     assert.match(printed,/طالب تجريبي/);
     assert.match(printed,/ثامن ٢/);
     assert.doesNotMatch(printed,/اسم المدرسة|المدرسة:/);
@@ -198,7 +232,7 @@ async function main(){
     assert.equal(await reportKey.locator('li.correct').count(),1);
     assert.equal(await reportKey.locator('li.wrong').count(),1);
     assert.equal(await reportKey.locator('li.empty').count(),1);
-    assert.deepEqual(await page.locator('#resultPrintSheet .qreport-criteria bdi[dir=ltr]').allTextContents(),['٦٠٪','٨٠٪']);
+    assert.equal(await page.locator('#resultPrintSheet .qreport-criteria').count(),0);
     assert.equal(await page.locator('#resultPrintSheet .qreport-scale-note [data-qabas-study-name]').textContent(),'TIMSS 2027');
     assert.equal(await page.locator('#resultPrintSheet .qd-block').evaluateAll(blocks=>
       blocks.some(block=>block.firstElementChild?.textContent==='معًا نحو الإتقان'&&!block.querySelector('p'))),false);
@@ -212,10 +246,10 @@ async function main(){
     await page.locator('#challengeBody .challenge-counter').waitFor();
     await page.evaluate(()=>{challengeState.answers[0]=challengeState.questions[0].answer;qbSaveDraft(challengeState);});
     await go(page,'qb-map-timss8science');
-    await page.locator('[data-mastery-board]').waitFor();
+    await page.locator('[data-performance]').waitFor();
     assert.equal(await page.evaluate(()=>qbStoredEvidence('timss8science').length),before);
-    const ready=await page.evaluate(key=>qbMapData('timss8science').find(row=>row.key===key).status,realistic);
-    assert.equal(ready,'master');
+    const ready=await page.evaluate(key=>qbMapData('timss8science').find(row=>row.key===key).n,realistic);
+    assert.equal(ready,3);
 
     const backup=await page.evaluate(()=>QabasProgress.createBackup());
     const tablet=await open('parent',768,'dark');
@@ -230,25 +264,27 @@ async function main(){
     }
     await go(tablet.page,'progress~family-timss8science');
     assert.equal(await tablet.page.evaluate(()=>QabasProgress.family().collect().data.evidence.length),3);
-    const familyBoard=tablet.page.locator('[data-mastery-layout="units"]');
-    assert.equal(await familyBoard.locator('.qmaster-card').count(),0);
-    assert.match(await familyBoard.locator('.qmaster-scope').innerText(),/الإتقان التراكمي/);
-    await familyBoard.locator('[data-mastery-filter=master]').click();
-    await familyBoard.locator('[data-family-unit]:visible').first().click();
-    await tablet.page.locator('.qmaster-card.master').waitFor();
-    assert.equal(await tablet.page.locator('.qmaster-card.master').count(),1);
+    const familyBoard=tablet.page.locator('[data-performance]');
+    assert.equal(await familyBoard.locator('.qperf-domain').count(),3);
+    assert.match(await familyBoard.innerText(),/أداء ابني في المجالات المعرفية/);
+    await familyBoard.getByText('تفاصيل أدائي',{exact:true}).click();
+    await familyBoard.locator('.qperf-unit summary').first().click();
+    assert(await familyBoard.locator('.qperf-unit[open] article').first().isVisible());
+    await familyBoard.getByText('تفاصيل أدائي',{exact:true}).click();
     assert.equal(await tablet.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    if(process.env.QABAS_MASTERY_OUT) await familyBoard.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'parent-skills-tablet.png')});
 
     const phone=await open('teacher',360,'dark');
     await go(phone.page,'qb-map-timss8science');
-    await phone.page.locator('.qmaster-card.neutral').first().waitFor();
-    assert.equal(await phone.page.locator('.qmaster-card progress').count(),0);
+    await phone.page.locator('.qperf-domain').first().waitFor();
+    assert.equal(await phone.page.getByText('لم أتدرّب بعد',{exact:true}).count(),3);
     assert.equal(await phone.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    if(process.env.QABAS_MASTERY_OUT) await phone.page.locator('[data-performance]').first().screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'teacher-skills-mobile.png')});
     await phone.page.evaluate(()=>navigator.serviceWorker.ready);
     await phone.page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
     await phone.context.setOffline(true);
     await phone.page.reload();
-    await phone.page.locator('.qmaster-card.neutral').first().waitFor();
+    await phone.page.locator('.qperf-domain').first().waitFor();
     const offlinePdf=await phone.page.evaluate(async()=>{
       const section=document.createElement('section');
       section.innerHTML='<p>تقرير المهارات بدون اتصال</p>';
@@ -256,6 +292,50 @@ async function main(){
       return new TextDecoder('iso-8859-1').decode(await file.arrayBuffer()).includes('/FontFile2');
     });
     assert(offlinePdf);
+    await phone.context.setOffline(false);
+    await go(phone.page,'qb-teacher');
+    await phone.page.locator('#qbTeachContent').waitFor();
+    await phone.page.evaluate(()=>{
+      qbWrite('classes',[{id:'sample-class',name:'صف تجريبي',current:null,
+        students:[{id:'sample-student',name:'طالب تجريبي'}],
+        archives:[{date:Date.now(),phase:'تقويم صفي',skills:['قراءة الجدول'],students:[{name:'طالب تجريبي',values:['wrong']}]}]}]);
+      qbTeacherDraw();
+    });
+    await phone.page.locator('.qb-class-report summary').click();
+    const draft=phone.page.getByRole('textbox',{name:'مسودة دعم قابلة للتعديل'});
+    await draft.fill('حلّ مثالًا جديدًا لقراءة الجدول.');
+    await draft.press('Tab');
+    await phone.page.reload();
+    await phone.page.locator('.qb-class-report summary').click();
+    assert.equal(await draft.inputValue(),'حلّ مثالًا جديدًا لقراءة الجدول.');
+    if(process.env.QABAS_MASTERY_OUT) await phone.page.locator('.qb-class-report').screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'teacher-plan-mobile.png')});
+
+    const learner=await open('student',768,'light');
+    await go(learner.page,'progress');
+    assert(await learner.page.getByText('ابدأ التعلّم بالطريقة التي تحبها، وسنساعدك على اختيار خطواتك القادمة.').isVisible());
+    await learner.page.evaluate(()=>{
+      const path='timss4math',pool=assessmentScopedPool({path,semester:1},'simulation');
+      const question=pool.find(q=>q.options?.length&&q.lessonId&&!q.answerRule);
+      qbRecord(path,question,question.answer,'practice');
+    });
+    await learner.page.reload();
+    await learner.page.getByRole('heading',{name:'خطوتي القادمة'}).waitFor();
+    assert.equal(await learner.page.evaluate(()=>(readAttempts()||[]).length),0);
+    await go(learner.page,'simulation-timss4math-s1~lesson=1-4');
+    await learner.page.locator('#challengeBody .challenge-counter').waitFor();
+    await learner.page.evaluate(()=>{
+      const state=challengeState;
+      const index=state.questions.findIndex(q=>Number.isInteger(q.answer)&&q.options?.length);
+      if(index<0) throw Error('Expected a scored question on the fourth-grade assessment route');
+      state.answers[index]=state.questions[index].answer;
+      qbFinishChallenge(state);
+      drawChallenge(true);
+    });
+    const routeResults=learner.page.locator('#challengeBody [data-performance]');
+    assert.equal(await routeResults.locator('.qperf-domain').count(),3);
+    assert.doesNotMatch(await learner.page.locator('#challengeBody').innerText(),/معايير التقويم المدرسي|حد النجاح|حد الإتقان|يحتاج إلى تدخل علاجي/);
+    if(process.env.QABAS_MASTERY_OUT) await routeResults.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'fourth-grade-exam-tablet.png')});
+    await learner.context.close();
 
     assert.deepEqual(errors,[]);
     assert.deepEqual(external,[]);
@@ -292,7 +372,10 @@ async function reportSamples(page,output) {
         const answers=questions.map((q,i)=>name==='zero'?(q.answer+1)%4:i%5===4?undefined:i%5<3?q.answer:(q.answer+1)%4);
         const state={id:subject,completedAt,startedAt:name==='zero'?undefined:completedAt-(name==='long'?3903000:64000),
           semester:0,kind:'skills',mode:'simulation',questions,answers};
-        const result=buildResultReport(state);
+        const brief=buildResultReport(state);
+        source.innerHTML=diagBlocks(brief).join('');
+        if(brief.variant!=='مختصر'||source.querySelector('.qd-question')) throw Error('Detailed questions should stay hidden in the brief report');
+        const result=buildResultReport(state,'','',{variant:'full'});
         source.innerHTML=diagBlocks(result).join('');
         title=result.title;
         if(name==='zero'&&(result.diagnostic.overall.percent!==0||!source.textContent.includes('غير متاح')))throw Error('Zero case');

@@ -20,7 +20,7 @@
   const number=new Intl.NumberFormat('ar-BH-u-nu-arab');
   const date=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
   const labels={lessons:'دروس ظهر إتقانها في الأدلة',practice:'تدريبات وتحديات مكتملة',exams:'اختبارات مكتملة',
-    mastery:'مهارات متقنة وفق الأدلة',evidence:'أدلة تعلّم محفوظة',reviews:'مهارات للمراجعة',labs:'تجارب مختبرية',
+    mastery:'مهارات تدربت عليها وفق الأدلة',evidence:'أدلة تعلّم محفوظة',reviews:'مهارات للمراجعة',labs:'تجارب مختبرية',
     stages:'مراحل ألعاب مكتملة',games:'ألعاب لها تقدّم',resumed:'مواضع استئناف محفوظة'};
   const messages={
     empty:'لا يوجد تقدّم محفوظ بعد.',
