@@ -25,3 +25,14 @@ test('requires a documented TIMSS publication and excludes repurposed material',
   assert.equal(source.matches({sourceType:'official'},'original'),false);
   assert.equal(source.matches({sourceType:'official'},''),true);
 });
+
+test('labels existing questions from approved files independently of TIMSS publication',()=>{
+  for(const id of ['m4-5-8','timss4science-source-g4s-paper-01-01',
+    'timss8math-source-g8-digital-002-01','timss8science-source-paper-2-1']) {
+    const question={id,sourceType:'official'};
+    assert.equal(source.matches(question,'original'),true);
+    assert.equal(source.verifiedPublication(question),null);
+    assert.match(source.badge(question),/مصدر معتمد.*\.pdf/);
+  }
+  assert.equal(source.matches({id:'toString',sourceType:'official'},'original'),false);
+});

@@ -216,7 +216,7 @@ async function main(){
         return kind;
       };
       let filter=await setup();
-      assert.deepEqual(await filter.locator('option').allTextContents(),['جميع الأسئلة','أسئلة TIMSS الأصلية','أسئلة تدريبية']);
+      assert.deepEqual(await filter.locator('option').allTextContents(),['جميع الأسئلة','أسئلة من مصادر معتمدة','أسئلة تدريبية']);
       assert.equal(await filter.inputValue(),'');
       const counts=await page.evaluate(path=>Object.fromEntries(['','original','practice'].map(origin=>{
         const scope={...assessmentScopeFromFields(path),origin};
