@@ -1,4 +1,26 @@
 :root {
+  --q-ui-body: "IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --q-ui-heading: "Noto Kufi Arabic",Tahoma,sans-serif;
+  --q-ui-ink: #153f45;
+  --q-ui-muted: #50766c;
+  --q-ui-accent: #23776e;
+  --q-ui-action: #17665d;
+  --q-ui-gold-ink: #82652f;
+  --q-ui-ivory: #fff8e7;
+  --q-ui-paper: #fffdf5;
+  --q-ui-line: #c6ac70a0;
+  --q-ui-hover: #ffffff80;
+  --q-ui-backdrop: #102730a8;
+  --q-ui-icon-surface: linear-gradient(145deg,#fff,#fff0be);
+  --q-ui-shadow: 0 12px 20px #153f4512;
+  --q-ui-icon-shadow: 0 7px 0 #eddfbc,var(--q-ui-shadow);
+  --q-ui-panel-radius: 22px;
+  --q-ui-control-radius: .85rem;
+  --q-ui-gap: clamp(.6rem,1.5vw,1rem);
+  --q-ui-space: clamp(.9rem,2.2vw,1.5rem);
+  --q-ui-copy: clamp(.88rem,1.65vw,1rem);
+  --q-ui-section-title: clamp(1rem,1.75vw,1.25rem);
+  --q-ui-page-title: clamp(1.25rem,3.7vw,2.25rem);
   --q-card-navy: #153d50;
   --q-card-teal: #23776e;
   --q-card-gold: #c99c48;
@@ -11,6 +33,17 @@
   --q-card-gap: clamp(.45rem, 1.2vw, .8rem);
 }
 :root[data-theme="dark"] {
+  --q-ui-ink: var(--q-night-ink);
+  --q-ui-muted: var(--q-night-muted);
+  --q-ui-accent: var(--q-night-green);
+  --q-ui-gold-ink: var(--q-night-gold);
+  --q-ui-ivory: var(--q-night-field);
+  --q-ui-paper: var(--q-night-panel);
+  --q-ui-line: var(--q-night-border);
+  --q-ui-hover: var(--q-night-raised);
+  --q-ui-shadow: 0 12px 20px #0004;
+  --q-ui-icon-surface: linear-gradient(145deg,var(--q-night-raised),var(--q-night-field));
+  --q-ui-icon-shadow: 0 7px 0 var(--q-night-warning-bg),var(--q-ui-shadow);
   --q-card-hover: #27454d;
   --q-card-outline: #b3945a;
   --q-card-shadow: 0 8px 18px #0005, 0 2px 6px #0003;
@@ -113,4 +146,129 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   :is(.training-choice,.qabas-game-card,.qdoc-card,.qi-choice,.island):hover > :is(.training-choice-icon,.qabas-game-card-icon,svg),
   body:not(.entry-mode) .interior-compact-nav > button:hover,
   body:not(.entry-mode) .interior-compact-nav > button:hover .compact-nav-icon { transform: none; }
+}
+
+/* Shared screen components use the palette and geometry of the home cards.
+   Printed reports retain their own A4 layout and semantic colors. */
+@media screen {
+  #familyGuide {
+    display: grid;
+    gap: var(--q-ui-gap);
+    max-inline-size: 62rem;
+    margin-inline: auto;
+  }
+  .family-guide-cards {
+    display: grid;
+    container-type: inline-size;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,11.5rem),1fr));
+    gap: var(--q-ui-gap);
+  }
+  #familyGuide .home-card { padding: var(--q-ui-space) .65rem 1.65rem; }
+  #familyGuide .home-card .icon {
+    inline-size: clamp(2.85rem,8.2cqi,4.25rem);
+    block-size: clamp(2.85rem,8.2cqi,4.25rem);
+    font-size: clamp(1.55rem,4.5cqi,2.3rem);
+  }
+  #familyGuide .home-card p {
+    margin: 0;
+    color: var(--q-ui-muted);
+    font-size: var(--q-ui-copy);
+    line-height: 1.5;
+  }
+  .family-guide-details {
+    display: grid;
+    gap: var(--q-card-gap);
+    min-inline-size: 0;
+  }
+  .family-guide-details > details {
+    padding: 0 var(--q-ui-space);
+    border: 1px solid var(--q-ui-line);
+    border-radius: var(--q-ui-control-radius);
+    background: var(--q-ui-paper);
+  }
+  .family-guide-details > details[open] { padding-block-end: var(--q-ui-space); }
+  .family-guide-details > details > summary {
+    min-block-size: 2.75rem;
+    padding-block: .55rem;
+    color: var(--q-ui-ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .family-guide-details > details > summary::marker { color: var(--q-ui-gold-ink); }
+  .family-guide-details > details .learning-box { box-shadow: none; }
+  .family-guide-details .quiz-feedback:empty { display: none; }
+  @media (max-width: 38rem) {
+    .family-guide-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+
+  #detailView .detail-head h2 {
+    font-family: var(--q-ui-heading);
+    font-size: var(--q-ui-page-title);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  #detailView :is(.learning-box,.training-banner,.challenge,.info-panel,.qb-skill,.qabas-game-card) {
+    border-radius: var(--q-ui-panel-radius);
+    border-color: var(--q-ui-line);
+  }
+  #detailView :is(.learning-grid,.training-choices,.qb-dashboard-grid) {
+    gap: var(--q-ui-gap);
+  }
+  #detailView :is(.learning-box,.challenge,.training-banner,.info-panel) {
+    padding: var(--q-ui-space);
+    min-inline-size: 0;
+  }
+  #detailView :is(.learning-box,.challenge,.training-banner,.info-panel) > h3 {
+    font-family: var(--q-ui-heading);
+    font-size: var(--q-ui-section-title);
+    line-height: 1.55;
+  }
+  #detailView :is(.math4-filters,.family-filters,.qb-teacher,.qb-settings,.assessment-part)
+    :is(select,input:not([type]),input[type="text"],input[type="number"],input[type="search"],textarea),
+  #detailView :is(.math4-answer input,.assessment-written-answer textarea),
+  .qdoc-dialog input {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    border-radius: var(--q-ui-control-radius);
+    font-family: var(--q-ui-body);
+  }
+  #detailView :is(.btn,.resource-link,.challenge-footer button,.assessment-action),
+  :is(.qdoc-card,.qdoc-dialog button,.role-dialog .btn) {
+    border-radius: var(--q-ui-control-radius);
+  }
+  #detailView :is(button,a,summary,input,select,textarea):focus-visible,
+  :is(.qdoc-dialog,.role-dialog,.qprivacy-dialog,.qabas-install-guide) :focus-visible {
+    outline: 2px solid var(--q-ui-accent);
+    outline-offset: 3px;
+  }
+  :is(.qdoc-dialog,.role-dialog,.qprivacy-dialog,.qr-dialog,.qabas-install-guide,.qabas-science-guide) {
+    border-radius: var(--q-ui-panel-radius);
+    border-color: var(--q-ui-line);
+    box-shadow: var(--q-ui-shadow);
+  }
+  :is(.qdoc-dialog,.role-dialog,.qprivacy-dialog,.qr-dialog,.qabas-install-guide,.qabas-science-guide)::backdrop {
+    background: var(--q-ui-backdrop);
+  }
+  .role-dialog .btn.primary,.qdoc-dialog .qdoc-primary {
+    background: var(--q-ui-action);
+    color: #fff;
+    border-color: var(--q-ui-action);
+    box-shadow: none;
+  }
+  :root .qabas-install-guide.qabas-install-guide {
+    --qi-paper: var(--q-ui-paper);
+    --qi-card: var(--q-ui-ivory);
+    --qi-line: var(--q-ui-line);
+    --qi-ink: var(--q-ui-ink);
+    --qi-muted: var(--q-ui-muted);
+  }
+  :root[data-qabas-standalone="game"] :is(#menu,#result) :is(button,select) {
+    border-radius: var(--q-ui-control-radius);
+    font-family: var(--q-ui-body);
+  }
+  :root[data-qabas-standalone="utility"] main > section {
+    border-radius: var(--q-ui-panel-radius);
+    border-color: var(--q-ui-line);
+  }
 }

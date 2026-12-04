@@ -535,12 +535,12 @@ bdi,[lang=en]{font-family:var(--font-latin);unicode-bidi:isolate}
 <style id="qabas-interior-theme">
 /* Interior tokens derived from the Qabas home page. */
 body:not(.entry-mode) {
-  --interior-ivory: #fff8e7;
-  --interior-paper: #fffdf5;
-  --interior-line: #c6ac70a0;
-  --interior-gold-detail: #82652f;
-  --interior-radius: 22px;
-  --interior-shadow: 0 12px 20px #153f4512;
+  --interior-ivory: var(--q-ui-ivory);
+  --interior-paper: var(--q-ui-paper);
+  --interior-line: var(--q-ui-line);
+  --interior-gold-detail: var(--q-ui-gold-ink);
+  --interior-radius: var(--q-ui-panel-radius);
+  --interior-shadow: var(--q-ui-shadow);
   --interior-icon-shadow: 0 7px 0 #eddfbc, var(--interior-shadow);
   --bg: var(--interior-paper);
   --text: var(--q-ink);
@@ -694,7 +694,7 @@ body:not(.entry-mode) :is(.detail, .afaq-nav) :is(a, button):focus-visible {
 <style id="qabas-card-backdrop">
 body:not(.entry-mode) .detail .grid > .card { background: transparent; }
 @media (hover: hover) {
-  body:not(.entry-mode) .detail .grid > .card:hover { background: #ffffff80; }
+  body:not(.entry-mode) .detail .grid > .card:hover { background: var(--q-ui-hover); }
 }
 </style>
 
@@ -1653,7 +1653,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-print.css?v=table-colors"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=20261203-navigation"></script><script src="./qabas-role-ui.js?v=ux"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=ux">
+<link rel="stylesheet" href="./qabas-roles.css?v=visual-system">
 <script src="./qabas-pdf-name.js?v=role-home"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=educational-output"><script src="./qabas-document.js?v=identity"></script>
 <script src="./qabas-practice-cycle.js"></script>
@@ -1667,7 +1667,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-instructions.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
+<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=visual-system"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -12723,13 +12723,12 @@ function renderConcepts(id) {
 
 function renderTraining() {
   showLearningPage('training', `
-    <section class="training-banner"><h3>اختر الصف والمادة</h3>
-      <p>تعلّم وتدرّب في قَبَس مباشرة من أي مدرسة في البحرين.</p>${subjectChoices('')}</section>
-    <div class="learning-grid">
-      ${learningBox('تدريب مفتوح', assessmentLink('simulation','simulation')+assessmentLink('worksheet','paper-assessment'))}
-      ${learningBox('مصادر خارجية', `<p>قد تتطلّب بعض خدمات البوابة التعليمية حسابًا توفره المدرسة.</p>
-        ${resource(nationalResources.edunet,'البوابة التعليمية eduNET')}`)}
-    </div>`);
+    <section class="training-banner"><h3>اختر الصف والمادة</h3>${subjectChoices('')}</section>
+    <details class="learning-box"><summary>الاختبارات والبوابة التعليمية</summary>
+      ${assessmentLink('simulation','simulation')}${assessmentLink('worksheet','paper-assessment')}
+      ${resource(nationalResources.edunet,'البوابة التعليمية eduNET')}
+      <p>قد تتطلّب بعض خدمات البوابة حساب المدرسة.</p>
+    </details>`);
 }
 
 function renderAbout() {
@@ -12742,14 +12741,38 @@ function renderAbout() {
 }
 
 function renderParents() {
-  showLearningPage('guide', `<div class="learning-grid">
-    ${learningBox('عن قَبَس للتعلّم', `<p>${platformIntroduction} وتقدّم المنصة أنشطة في الرياضيات والعلوم.</p>${actionButton('timss-about','تعرّف إلى '+QabasStudyName.name)}`)}
-    ${learningBox('التدريب في المنزل', `<ul class="guide-list"><li>اتفقا على هدف صغير وجلسة قصيرة منتظمة في مكان هادئ.</li><li>استخدما رفيق التعلّم لاختيار مهارة. اطلب من ابنك أن يشرح فكرته، ثم امنحه وقتًا للمراجعة والمحاولة بنفسه.</li><li>امدح الاستراتيجية والمثابرة، واتفقا على المهارة التالية عندما يطمئن إلى فهمه.</li><li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li></ul>${actionButton('mastery','خطواتي نحو الإتقان')}`)}
-    ${learningBox(assessmentDisplay.worksheet.title, `<p>اختر الصف والمادة، ثم اطبع الاختبار. راجع نموذج الإجابة مع ابنك بعد الحل.</p>${assessmentLink('worksheet','paper-assessment','اختيار المادة')}`)}
-    ${learningBox('متابعة الإنجاز', `<p>راجعا نتيجة المحاولة الأولى معًا، واختارا مهارة واحدة لإعادة التدريب ثم قارنا المحاولة التالية بالسابقة. نتائج الأنشطة المدمجة تُحفظ على المتصفح والجهاز المستخدمين فقط.</p>${actionButton('progress','رحلة تقدمي')}`)}
-    ${learningBox('أمثلة سريعة للأسرة', `<p>جرّب مع ابنك سؤالًا، واطلب منه شرح طريقة التفكير قبل الاختيار.</p>${actionButton('daily','تحدي اليوم')}`)}
-    <details class="learning-box"><summary>جرّب مثالًا مع ابنك</summary><div class="learning-grid">${quiz('math')}${quiz('science')}</div></details>
-  </div>`);
+  const services = [
+    ['progress', QabasRoles.role==='parent'?'رحلة تقدّم ابني':'رحلة تقدمي', 'راجع النتائج واختر المهارة التالية.'],
+    ['training', 'التدريب في المنزل', 'اختر الصف والمادة وابدأ التدريب.'],
+    ['paper-assessment', assessmentDisplay.worksheet.title, 'اطبع اختبارًا وراجعا نموذج الإجابة بعد الحل.'],
+    ['daily', 'تحدي اليوم', 'حلّا سؤالًا قصيرًا وناقشا طريقة الحل.']
+  ];
+  showLearningPage('guide', `<section id="familyGuide" aria-label="خدمات الأسرة">
+    <div class="family-guide-cards">${services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,description])=>
+      `<a class="card home-card" href="#${route}">
+        <span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(QabasIcons.forRoute(route,QabasRoles.role))}</span>
+        <h3>${title}</h3><p>${description}</p><span class="arrow" aria-hidden="true">←</span>
+      </a>`).join('')}</div>
+    <div class="family-guide-details">
+      <details><summary>نصائح للتدريب في المنزل</summary>
+        <ul class="guide-list">
+          <li>اتفقا على هدف صغير وجلسة قصيرة ومنتظمة في مكان هادئ.</li>
+          <li>اختارا مهارة في رفيق التعلّم. اطلب من ابنك شرح فكرته، وأعطه وقتًا للمحاولة والمراجعة.</li>
+          <li>شجّع طريقة التفكير والمثابرة، وراجعا النتائج بعد إعادة تدريب مهارة واحدة.</li>
+          <li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li>
+        </ul>${actionButton('mastery','خطواتي نحو الإتقان')}
+      </details>
+      <details><summary>جرّب مثالًا مع ابنك</summary>
+        <p>اطلب منه أن يشرح طريقة تفكيره قبل الاختيار.</p>
+        <div class="learning-grid">${quiz('math')}${quiz('science')}</div>
+      </details>
+      <details><summary>عن قَبَس و${QabasStudyName.markup()}</summary>
+        <p>${platformIntroduction}</p>
+        <p>تُحفظ نتائج الأنشطة المدمجة على المتصفح والجهاز المستخدمين.</p>
+        ${actionButton('timss-about','تعرّف إلى '+QabasStudyName.name)}
+      </details>
+    </div>
+  </section>`);
 }
 
 function renderMastery() {

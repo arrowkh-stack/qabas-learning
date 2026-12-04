@@ -22,7 +22,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 }
 
 /* The homepage and both route dialogs share the same card treatment. */
-#homeView .home-card,
+:is(#homeView,#familyGuide) .home-card,
 .role-dialog .role-card {
   display: flex;
   flex-direction: column;
@@ -31,7 +31,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   min-width: 0;
   padding: 17px 12px 29px;
   border: 1px solid transparent;
-  border-radius: 22px;
+  border-radius: var(--q-ui-panel-radius,22px);
   background: transparent;
   box-shadow: none;
   text-align: center;
@@ -45,7 +45,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   color: inherit;
   font: inherit;
 }
-#homeView .home-card:nth-child(n) .icon,
+:is(#homeView,#familyGuide) .home-card:nth-child(n) .icon,
 .role-dialog .role-card .icon {
   display: grid;
   place-items: center;
@@ -55,8 +55,8 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   margin: 0 auto 10px;
   border: 2px solid #fff;
   border-radius: .35em;
-  background: linear-gradient(145deg,#fff,#fff0be);
-  box-shadow: 0 7px 0 #eddfbc, 0 12px 20px #153f4512;
+  background: var(--q-ui-icon-surface,linear-gradient(145deg,#fff,#fff0be));
+  box-shadow: var(--q-ui-icon-shadow,0 7px 0 #eddfbc, 0 12px 20px #153f4512);
   color: #2687c2;
   font-size: 36px;
   line-height: 1;
@@ -70,7 +70,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 }
 .role-card .role-artwork, .qb-dashboard-grid .role-artwork { display: block; inline-size: 87%; block-size: 87%; object-fit: contain; }
 .role-dialog-header .role-artwork { inline-size: 2em; block-size: 2em; vertical-align: middle; margin-inline-end: .2em; }
-#homeView .home-card h2,
+:is(#homeView,#familyGuide) .home-card :is(h2,h3),
 .role-dialog .role-card-title {
   margin: 4px 0;
   color: var(--q-ink,#153d50);
@@ -82,10 +82,10 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   font-size: clamp(.92rem, 2.35cqi, 1.15rem);
   font-weight: 700;
 }
-#homeView .home-card p,
+:is(#homeView,#familyGuide) .home-card p,
 .role-dialog .role-card-copy { color: #50766c; }
 .role-dialog .role-card-copy { font-size: clamp(.82rem, 1.65cqi, .99rem); line-height: 1.5; }
-#homeView .home-card .arrow,
+:is(#homeView,#familyGuide) .home-card .arrow,
 .role-dialog .role-card .arrow {
   position: absolute;
   left: 50%;
@@ -96,22 +96,22 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   font-weight: 700;
   transition: transform .22s ease;
 }
-#homeView .home-card .icon > svg { width: 1em; height: 1em; }
-#homeView .home-card:focus-visible,
+:is(#homeView,#familyGuide) .home-card .icon > svg { width: 1em; height: 1em; }
+:is(#homeView,#familyGuide) .home-card:focus-visible,
 .role-dialog .role-card:focus-visible { outline: 2px solid var(--q-green,#23776e); outline-offset: 3px; }
-#homeView .home-card:active,
+:is(#homeView,#familyGuide) .home-card:active,
 .role-dialog .role-card:active { border-color: #c9ab6a; }
 @media (hover: hover) {
-  #homeView .home-card:hover,
+  :is(#homeView,#familyGuide) .home-card:hover,
   .role-dialog .role-card:hover {
-    background: #ffffff80;
+    background: var(--q-ui-hover,#ffffff80);
     border-color: #eddfbc;
     transform: translateY(-3px);
     box-shadow: var(--shadow);
   }
-  #homeView .home-card:hover .icon,
+  :is(#homeView,#familyGuide) .home-card:hover .icon,
   .role-dialog .role-card:hover .icon { transform: translateY(-2px) rotate(0) scale(1.06); }
-  #homeView .home-card:hover .arrow,
+  :is(#homeView,#familyGuide) .home-card:hover .arrow,
   .role-dialog .role-card:hover .arrow { transform: translateX(calc(-50% - 4px)); }
 }
 :root[data-theme="dark"] .role-dialog .role-card-copy { color: var(--q-night-muted); }
@@ -129,11 +129,11 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #homeView .home-card, #homeView .home-card :is(.icon,.arrow),
+  :is(#homeView,#familyGuide) .home-card, :is(#homeView,#familyGuide) .home-card :is(.icon,.arrow),
   .role-dialog .role-card, .role-dialog .role-card :is(.icon,.arrow) { transition: none; }
-  #homeView .home-card:hover, .role-dialog .role-card:hover { transform: none; }
-  #homeView .home-card:hover .icon, .role-dialog .role-card:hover .icon { transform: rotate(-5deg); }
-  #homeView .home-card:hover .arrow, .role-dialog .role-card:hover .arrow { transform: translateX(-50%); }
+  :is(#homeView,#familyGuide) .home-card:hover, .role-dialog .role-card:hover { transform: none; }
+  :is(#homeView,#familyGuide) .home-card:hover .icon, .role-dialog .role-card:hover .icon { transform: rotate(-5deg); }
+  :is(#homeView,#familyGuide) .home-card:hover .arrow, .role-dialog .role-card:hover .arrow { transform: translateX(-50%); }
 }
 .role-map-group { margin: .45rem 0; }
 .role-map-group summary { cursor: pointer; font-weight: 700; }
@@ -145,7 +145,7 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 @media print { .role-switch,.role-dialog { display: none !important; } }
 [data-qabas-standalone="game"] body:has(#menu.hidden) .role-switch [data-role-map] { display: none; }
 
-#homeView .home-card .role-artwork { display: block; inline-size: 87%; block-size: 87%; object-fit: contain; }
+:is(#homeView,#familyGuide) .home-card .role-artwork { display: block; inline-size: 87%; block-size: 87%; object-fit: contain; }
 .role-map-dialog { inline-size: min(56rem, calc(100% - 1rem)); }
 .role-map-grid {
   --map-surface: #ffffffb8;

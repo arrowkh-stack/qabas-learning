@@ -84,6 +84,26 @@ async function main(){
      assert.equal(await page.locator('#qabasSearchResults a[href="#library"]').count(),0);
      await page.keyboard.press('Escape');
      const detail=page.locator('#detailView');
+     if(role==='parent') {
+       await page.goto(base+'index.html#guide');
+       const guide=detail.locator('#familyGuide');
+       const cards=guide.locator('a.home-card');
+       assert.deepEqual(await cards.evaluateAll(links=>links.map(a=>a.hash)),['#progress','#training','#paper-assessment','#daily']);
+       assert.equal(await cards.locator('.qabas-icon-tile > [data-qabas-art]').count(),4);
+       assert.equal(await guide.locator('details[open]').count(),0);
+       assert(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+       await cards.nth(1).focus();
+       await page.keyboard.press('Enter');
+       await page.waitForURL(/#training$/);
+       assert.equal(await detail.locator('.training-choice').count(),4);
+       await page.goto(base+'index.html#guide');
+       await guide.getByText('جرّب مثالًا مع ابنك',{exact:true}).click();
+       await guide.locator('details[open] .qb-choice-card').nth(1).click();
+       assert.match(await guide.locator('details[open] .quiz-feedback').first().innerText(),/أحسنت/);
+       await cards.first().click();
+       await page.waitForURL(/#progress$/);
+       await detail.locator('.family-progress').waitFor();
+     }
      const remotePrivacyRequests=[];
      const watchPrivacy=request=>{if(/^https?:/.test(request.url())&&!request.url().startsWith(base))remotePrivacyRequests.push(request.url());};
      page.on('request',watchPrivacy);
