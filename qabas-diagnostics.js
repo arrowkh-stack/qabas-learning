@@ -350,13 +350,6 @@
       if(unit.hidden) unit.open=false;
     }
   });
-  function end() {
-    const state=challengeState;
-    if(!state||state.kind!=='skills'||state.finished)return;
-    const remaining=state.questions.length-state.answers.filter(x=>Array.isArray(x)?x.some(Boolean):x!==undefined&&x!==null&&x!=='').length;
-    if(!confirm(remaining?'إنهاء التشخيص؟ أسئلة لم تُجب عنها: '+arNum(remaining)+'.':'إنهاء التشخيص وتسليم الإجابات؟'))return;
-    qbFinishChallenge(state);drawChallenge(true);
-  }
   function record(state,rows) {
     return analyzeDiagnostic({...state,evaluations:rows}).skills.map(s=>({key:s.id,label:s.label,total:s.total,
       points:s.points,max:s.max,evidence:s.mastery.n,masteryCorrect:s.mastery.correct,
@@ -379,5 +372,5 @@
       ${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
       ${attempt.selectedSkills.map(key=>esc(known.get(key)?.label || key)).join('، ')} | ${arNum(attempt.total)} سؤال</li>`).join('')}</ul>`:''}</section>`;
   }
-  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,nextStep,nextActivity,cards,summary,performance,reportDomains,end,record,profile,progress});
+  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,nextStep,nextActivity,cards,summary,performance,reportDomains,record,profile,progress});
 })();

@@ -14,6 +14,130 @@ const server=http.createServer((request,response)=>{
   response.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
   fs.createReadStream(file).pipe(response);
 });
+async function verifyExamFinish(open,go) {
+  const paths=['timss4science','timss4math','timss8math','timss8science'];
+  for (const [index,subject] of paths.entries()) {
+    const {context,page}=await open(index===2?'teacher':'student',[390,768,1366,1024][index],index%2?'light':'dark');
+    try {
+      await go(page,index===3?'qb-full-'+subject:'simulation-'+subject+'~term=0&count=5');
+      const trigger=page.locator('.exam-finish-trigger');
+      const dialog=page.locator('.exam-finish-dialog');
+      const resume=dialog.getByRole('button',{name:'متابعة الاختبار'});
+      const confirm=dialog.getByRole('button',{name:'إنهاء الاختبار',exact:true});
+      await trigger.waitFor();
+      assert.equal(await trigger.count(),1);
+      const total=await page.evaluate(()=>challengeState.questions.length);
+      assert.equal(total,index===3?20:5);
+      if (index===1 || index===2) {
+        // Use reviewed questions from the bank to make the current item and controls deterministic.
+        await page.evaluate(all=>{
+          const st=challengeState;
+          const bank=assessmentScopedPool({path:st.id,semester:0},'simulation');
+          const choices=bank.filter(q=>q.options && !q.answerRule && !assessmentCompound(q) && Number.isInteger(q.answer));
+          if(all) st.questions=choices.slice(0,st.questions.length);
+          else {
+            const compound=bank.find(q=>assessmentCompound(q)?.parts.some((part,index,parts)=>{
+              if(part.number===undefined || part.comparison || part.chartIndex!==undefined) return false;
+              const values=parts.map((_,i)=>i===index?String(part.number):'');
+              return diagItem(q,values,0)?.status==='partial';
+            }));
+            if (!compound) throw Error('Missing numeric multipart fixture');
+            const other=choices.filter(q=>q.skill!==compound.skill).slice(0,st.questions.length-1);
+            st.questions=[other[0],other[1],compound,...other.slice(2)];
+          }
+          drawChallenge();
+        },index===2);
+      }
+      if (index===1) {
+        const right=await page.evaluate(()=>challengeState.questions[0].answer);
+        await page.locator('#challengeBody button.qb-choice-card').nth(right).click();
+        await page.locator('#nextChallenge').click();
+        const wrong=await page.evaluate(()=>{
+          const q=challengeState.questions[1];
+          return (q.answer+1)%q.options.length;
+        });
+        await page.locator('#challengeBody button.qb-choice-card').nth(wrong).click();
+        await page.locator('#nextChallenge').click();
+        const [partIndex,value]=await page.evaluate(()=>{
+          const q=challengeState.questions[2];
+          const parts=assessmentCompound(q).parts;
+          const index=parts.findIndex((part,i)=>part.number!==undefined && !part.comparison && part.chartIndex===undefined &&
+            diagItem(q,parts.map((_,j)=>i===j?String(part.number):''),0)?.status==='partial');
+          return [index,String(parts[index].number)];
+        });
+        const part=page.locator('[data-assessment-part]').nth(partIndex).locator('input[type=text]');
+        await part.fill(value);
+        await trigger.click();
+        assert.match(await dialog.innerText(),/المجاب عنها\s+٣[\s\S]*غير المجاب عنها\s+٢/);
+        assert.match(await dialog.innerText(),/١ غير مكتملة/);
+        assert.equal(await dialog.locator('progress').getAttribute('value'),'3');
+        assert.equal(await resume.evaluate(button=>document.activeElement===button),true);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({state:'detached'});
+        assert.equal(await part.inputValue(),value);
+        assert.equal(await page.evaluate(()=>readAttempts().length),0);
+        await trigger.click();
+        await resume.click();
+        await dialog.waitFor({state:'detached'});
+        assert.equal(await part.inputValue(),value);
+        await trigger.click();
+        // Activate twice within the same event loop to exercise the submission guard.
+        await confirm.evaluate(button=>{button.click();button.click();});
+      } else if (index===2) {
+        for(let i=0;i<total;i++) {
+          const right=await page.evaluate(()=>challengeState.questions[challengeState.i].answer);
+          await page.locator('#challengeBody button.qb-choice-card').nth(right).click();
+          await page.locator('#nextChallenge').click();
+        }
+        assert.equal(await confirm.evaluate(button=>document.activeElement===button),true);
+        await confirm.click();
+      } else {
+        await trigger.click();
+        assert.match(await dialog.innerText(),new RegExp('المجاب عنها\\s+٠[\\s\\S]*غير المجاب عنها\\s+'+(index===3?'٢٠':'٥')));
+        assert.equal(await resume.evaluate(button=>document.activeElement===button),true);
+        assert.equal(await dialog.evaluate(el=>el.getBoundingClientRect().width<=window.innerWidth),true);
+        if (index===3) {
+          // Simulate the timed exam reaching zero with its confirmation open.
+          await page.evaluate(()=>{
+            challengeState.startedAt=Date.now()-challengeState.limit;
+            qbTick();
+          });
+        } else await confirm.click();
+      }
+      await dialog.waitFor({state:'detached'});
+      const saved=await page.evaluate(()=>{
+        const st=challengeState, attempts=readAttempts();
+        return {finished:st.finished,score:st.score,statuses:st.evaluations.map(row=>row.status),
+          recordCount:attempts.length,missed:attempts[0].missed,assessed:attempts[0].assessed,
+          total:attempts[0].total,points:attempts[0].pointsEarned,duration:attempts[0].durationMs,
+          evidence:qbStoredEvidence(st.id).length,
+          draft:qbRead(qbDraftName(st.id,st.mode,st.semester,st.kind),null)};
+      });
+      assert.equal(saved.finished,true);
+      assert.equal(saved.recordCount,1);
+      assert.equal(saved.total,total);
+      assert.equal(saved.draft,null);
+      assert(saved.duration>=0);
+      assert.equal(await page.locator('#qbTime').count(),0);
+      assert(await page.getByText('درجة المحاولة وتوزيع الإجابات',{exact:true}).isVisible());
+      if (index===1) {
+        assert.deepEqual(saved.statuses,['correct','wrong','partial','empty','empty']);
+        assert(saved.points>1);
+        assert.equal(saved.evidence,3);
+        assert.equal(saved.missed.length,1);
+      } else if (index===2) {
+        assert.equal(saved.score,total);
+        assert(saved.statuses.every(status=>status==='correct'));
+      } else {
+        assert(saved.statuses.every(status=>status==='empty'));
+        assert.deepEqual(saved.assessed,[]);
+        assert.equal(saved.evidence,0);
+      }
+      if (index!==1) assert.deepEqual(saved.missed,[]);
+    } finally {await context.close();}
+  }
+}
+
 async function main(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base=process.env.QABAS_RELEASE_URL||'http://127.0.0.1:'+server.address().port+scope;
@@ -38,6 +162,7 @@ async function main(){
   };
   const go=async(page,route)=>page.goto(base+'index.html#'+route);
   try{
+    await verifyExamFinish(open,go);
     const {context,page}=await open('student',1366,'light');
     await go(page,'qb-diagnostic-timss4math');
     await page.locator('#qmdPlanner').waitFor();
@@ -228,6 +353,7 @@ async function main(){
       await page.locator('#challengeBody .qb-choice-card').nth(right).click();
       await page.locator('#nextChallenge').click();
     }
+    await page.locator('.exam-finish-dialog').getByRole('button',{name:'إنهاء الاختبار',exact:true}).click();
     const board=page.locator('[data-performance]');
     await board.waitFor();
     const domainCards=board.locator('.qperf-domain');

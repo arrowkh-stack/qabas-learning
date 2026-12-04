@@ -149,7 +149,7 @@
   }
   function response(question,row,date=0,hint=false) {
     return {item:question?.id||'',aliases:aliases(question),correct:row?.status==='correct',
-      empty:!row||row.empty||row.status==='empty',invalid:!row?.max||row.status==='unverified'||
+      empty:!row||row.empty||row.status==='empty',invalid:!row?.max||['unverified','incomplete'].includes(row.status)||
         row.parts?.some(part=>part.status==='unverified'),
       cognitive:cognitive(question),domain:canonicalDomain(question?.contentDomain||question?.domain),
       error:row?.misconception,difficulty:question?.level,points:row?.points,max:row?.max,date,hint};
