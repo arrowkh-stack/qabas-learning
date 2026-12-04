@@ -170,7 +170,7 @@ async function main(){
        await compactToggle.click();
        assert.equal(await compactToggle.getAttribute('aria-expanded'),'true');
        await page.locator('#interiorCompactNav').getByRole('button').first().click();
-       await page.waitForFunction(()=>!location.hash);
+       await page.waitForFunction(()=>!location.hash&&document.getElementById('compactNavToggle').getAttribute('aria-expanded')==='false');
        assert.equal(await compactToggle.getAttribute('aria-expanded'),'false');
      }
      await page.goto(base+'index.html#timss4science');
@@ -415,7 +415,7 @@ async function main(){
    const downloading=page.waitForEvent('download');
    await page.locator('.qdoc-dialog [type=submit]').click();
    const download=await downloading;
-   assert(download.suggestedFilename().includes('تقرير محاولة'));
+   assert(download.suggestedFilename().includes('تقرير تحدي اليوم'));
    assert.equal(fs.readFileSync(await download.path()).subarray(0,5).toString(),'%PDF-');
    if(process.env.QABAS_ATTEMPT_PDF) await download.saveAs(process.env.QABAS_ATTEMPT_PDF);
    await page.evaluate(()=>QabasRoles.storage.setItem('qabas-pdf-student-v1','learner profile test'));

@@ -23,7 +23,7 @@ async function verifyExamFinish(open,go) {
       const trigger=page.locator('.exam-finish-trigger');
       const dialog=page.locator('.exam-finish-dialog');
       const resume=dialog.getByRole('button',{name:'متابعة الاختبار'});
-      const confirm=dialog.getByRole('button',{name:'إنهاء الاختبار',exact:true});
+      const confirm=dialog.getByRole('button',{name:'تسليم الاختبار',exact:true});
       await trigger.waitFor();
       assert.equal(await trigger.count(),1);
       const total=await page.evaluate(()=>challengeState.questions.length);
@@ -138,6 +138,97 @@ async function verifyExamFinish(open,go) {
   }
 }
 
+async function verifyExamCancellation(open,go) {
+  const fixtures=[['timss4math',360,'student'],['timss4science',800,'parent'],
+    ['timss8math',1366,'teacher'],['timss8science',1024,'student']];
+  for(const [index,[subject,width,role]] of fixtures.entries()) {
+    const {context,page}=await open(role,width,index%2?'light':'dark');
+    try {
+      await go(page,'simulation-'+subject+'~term=0&count=3');
+      await page.locator('.exam-cancel-trigger').waitFor();
+      await page.evaluate(()=>{qbFinishChallenge(challengeState);drawChallenge();});
+      const origin='qb-sim-'+subject;
+      await go(page,origin);
+      const baseline=await page.evaluate(()=>({attempts:readAttempts(),evidence:qbRead('evidence',[]),reviews:qbRead('reviews',[])}));
+      assert.equal(baseline.attempts.length,1);
+      const target=await page.evaluate(({subject,index})=>{
+        if(index===2)return 'qb-full-'+subject;
+        if(index!==3)return 'simulation-'+subject+'~term=0&count=3';
+        const pool=assessmentScopedPool({path:subject,semester:0},'simulation');
+        const groups=Object.groupBy(pool,q=>QabasDiagnostics.skill(q).primary);
+        const skill=Object.keys(groups).find(key=>new Set(groups[key].map(q=>q.family||q.id)).size>=3);
+        return QabasDiagnostics.route(subject,[skill],'run',{per:3});
+      },{subject,index});
+      await page.evaluate(target=>goPage(target),target);
+      const cancel=page.locator('.exam-cancel-trigger');
+      const dialog=page.locator('.exam-cancel-dialog');
+      await cancel.waitFor();
+      const retained=await page.evaluate(()=>{
+        const st=challengeState;
+        const name=qbDraftName('timss4math','simulation',2,'full');
+        qbWrite(name,{startedAt:1,identity:'other draft'});
+        return {name,key:qbKey(examDraftNames(st)[0]),attemptId:st.attemptId};
+      });
+      assert.equal(await page.evaluate(key=>!!QabasRoles.storage.getItem(key),retained.key),true);
+      if(index!==0)await page.evaluate(()=>{
+        const st=challengeState;
+        st.answers[0]=st.questions[0].options?0:'١';
+        st.i=st.questions.length-1;
+        qbSaveDraft(st);
+        drawChallenge();
+      });
+      const snapshot=await page.evaluate(()=>({i:challengeState.i,answers:challengeState.answers.slice(),id:challengeState.attemptId}));
+      let mirrored;
+      if(index===0){
+        mirrored=await context.newPage();
+        await mirrored.goto(page.url());
+        await mirrored.getByRole('button',{name:'استئناف',exact:true}).click();
+        assert.equal(await mirrored.evaluate(()=>challengeState.attemptId),retained.attemptId);
+      }
+      await cancel.click();
+      await dialog.getByRole('heading',{name:'هل تريد إلغاء الاختبار؟'}).waitFor();
+      assert.match(await dialog.innerText(),/لن تُحتسب نتيجتك أو تُسجَّل هذه المحاولة ضمن تقدّمك/);
+      assert(await dialog.getByRole('button',{name:'متابعة الاختبار'}).evaluate(el=>el===document.activeElement));
+      assert.equal(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+      if(process.env.QABAS_MASTERY_OUT && (index===1||index===2))
+        await dialog.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'exam-cancel-'+width+'.png')});
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({state:'detached'});
+      assert.deepEqual(await page.evaluate(()=>({i:challengeState.i,answers:challengeState.answers.slice(),id:challengeState.attemptId})),snapshot);
+      if(index===1){
+        const actions=page.locator('.challenge-session-options');
+        await actions.locator('summary').click();
+        await actions.getByRole('button',{name:'ابدأ من جديد'}).click();
+        await dialog.getByRole('button',{name:'نعم، ابدأ من جديد'}).click();
+        assert(await page.evaluate(id=>challengeState.attemptId!==id&&challengeState.i===0&&challengeState.answers.length===0,retained.attemptId));
+      }
+      if(index===3){
+        await page.reload();
+        await page.getByRole('button',{name:'استئناف',exact:true}).click();
+        assert.equal(await page.evaluate(()=>challengeState.attemptId),retained.attemptId);
+      }
+      await cancel.click();
+      if(index===2) await page.evaluate(()=>{
+        challengeState.startedAt=Date.now()-challengeState.limit-100;
+        qbTick();
+        if(challengeState.finished)throw Error('The exam submitted while its cancellation was being confirmed');
+      });
+      await dialog.getByRole('button',{name:'نعم، إلغاء الاختبار'}).click();
+      await page.getByText('تم إلغاء الاختبار دون احتساب النتيجة.',{exact:true}).waitFor();
+      assert.equal(new URL(page.url()).hash,'#'+origin);
+      assert.equal(await page.locator('#qbTime,.result-report').count(),0);
+      assert.deepEqual(await page.evaluate(({key,name})=>({attempts:readAttempts(),evidence:qbRead('evidence',[]),reviews:qbRead('reviews',[]),
+        removed:QabasRoles.storage.getItem(key)===null,other:qbRead(name,null)?.identity,state:challengeState}),retained),
+      {...baseline,removed:true,other:'other draft',state:null});
+      if(mirrored){
+        await mirrored.getByText('لم تعد هذه المحاولة متاحة للاستئناف.',{exact:true}).waitFor();
+        assert.deepEqual(await mirrored.evaluate(()=>readAttempts()),baseline.attempts);
+        await mirrored.close();
+      }
+    } finally {await context.close();}
+  }
+}
+
 async function main(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base=process.env.QABAS_RELEASE_URL||'http://127.0.0.1:'+server.address().port+scope;
@@ -163,6 +254,7 @@ async function main(){
   const go=async(page,route)=>page.goto(base+'index.html#'+route);
   try{
     await verifyExamFinish(open,go);
+    await verifyExamCancellation(open,go);
     const {context,page}=await open('student',1366,'light');
     await go(page,'qb-diagnostic-timss4math');
     await page.locator('#qmdPlanner').waitFor();
@@ -357,7 +449,7 @@ async function main(){
       await page.locator('#challengeBody .qb-choice-card').nth(right).click();
       await page.locator('#nextChallenge').click();
     }
-    await page.locator('.exam-finish-dialog').getByRole('button',{name:'إنهاء الاختبار',exact:true}).click();
+    await page.locator('.exam-finish-dialog').getByRole('button',{name:'تسليم الاختبار',exact:true}).click();
     const board=page.locator('[data-performance]');
     await board.waitFor();
     const domainCards=board.locator('.qperf-domain');

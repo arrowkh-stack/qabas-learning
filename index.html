@@ -109,6 +109,15 @@ body{background:#effaff;color:#123e64}body::before{background:radial-gradient(el
 .pathway{--a:#1768b1;--p:#e6f5ff;--b:#ffce64;color:#183b5d}.pathway.s4{--a:#087e67;--p:#e4faf0;--b:#f9db7b}.pathway.m8{--a:#5145a6;--p:#f1efff;--b:#a7c9ff}.pathway.s8{--a:#096e76;--p:#e6f7f7;--b:#9ce1d1}.pathhero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:18px;background:linear-gradient(135deg,#fff,var(--p));border:1px solid #d9e7ed;border-radius:32px;padding:28px;overflow:hidden;position:relative}.pathhero h2{font-size:clamp(30px,5vw,55px);line-height:1.2;color:var(--a);margin:8px 0}.pathhero p{font-size:18px}.pathhero .btn.primary{background:var(--a)}.pathart{height:300px;position:relative;display:grid;place-items:center;isolation:isolate}.pathart:before{content:'';position:absolute;inset:12px 20%;border-radius:48% 48% 15% 15%;background:var(--b);opacity:.43;z-index:-1}.pathart img{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 9px 12px #163c5920)}.float-symbol{position:absolute;display:grid;place-items:center;width:65px;height:65px;border-radius:20px;background:white;color:var(--a);box-shadow:0 8px 25px #173b5820;font-size:30px;font-weight:bold;animation:floaty 4s ease-in-out infinite}.float-symbol:nth-of-type(1){right:3%;top:10%}.float-symbol:nth-of-type(2){left:2%;top:28%;animation-delay:-1s}.float-symbol:nth-of-type(3){right:8%;bottom:8%;animation-delay:-2s}@keyframes floaty{50%{transform:translateY(-8px)}}.pathnav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.pathnav button{padding:12px 18px;background:white;border:1px solid #cbdce6;border-radius:14px;color:var(--a);font-weight:bold}.pathnav button:hover{background:var(--p)}.pathway .meter i{background:var(--a)}.pathway .learning-box{border-top:4px solid var(--a)}.pathway.m8 .pathhero,.pathway.s8 .pathhero{border-radius:18px}.pathway.m8 .pathart:before,.pathway.s8 .pathart:before{border-radius:20px;transform:rotate(-8deg)}.pathway.m8 .float-symbol,.pathway.s8 .float-symbol{border-radius:12px}.challenge{background:#fff;border:1px solid #d8e5ed;border-radius:25px;padding:24px;margin:22px 0;box-shadow:0 12px 25px #163c590b}.challenge h3{color:var(--a);font-size:25px;margin:0}.challenge-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.challenge .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.challenge .quiz-option{width:100%;margin:0;padding:14px;border:1px solid #c9dce9;border-radius:13px;text-align:right;font-weight:bold}.challenge .quiz-option:hover:not(:disabled){background:var(--p)}.challenge .quiz-option:disabled{cursor:default;opacity:.85}.challenge .correct{background:#d5f6df!important;border-color:#44a76a!important}.challenge .wrong{background:#fff0e8!important;border-color:#e59d82!important}.progress-track{height:9px;background:#e3edf3;border-radius:99px;overflow:hidden;margin:14px 0}.progress-track i{display:block;height:100%;background:var(--a);transition:width .3s}.challenge-footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.challenge-footer button{border:1px solid #b7d0df;border-radius:12px;padding:10px 16px;color:var(--a);font-weight:bold}.challenge-footer button:disabled{opacity:.35;cursor:default}
 .challenge-footer .exam-finish-trigger{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--interior-paper,var(--panel));border-color:var(--line)}
 .exam-finish-trigger .qabas-art,.exam-finish-dialog .qabas-art{inline-size:1.45rem;block-size:1.45rem;flex:none}
+.exam-cancel-row{display:flex;justify-content:flex-start;border-block-start:1px solid var(--line);margin-block-start:1rem;padding-block-start:.85rem}
+.exam-cancel-trigger,.qdoc-dialog .exam-cancel-confirm{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-block-size:44px;padding:.6rem .95rem;border:1px solid #c88c87;border-radius:14px;background:#fff0ed;color:#8b3935;font-weight:700}
+.exam-cancel-trigger:hover,.qdoc-dialog .exam-cancel-confirm:hover{background:#f5d9d5}
+.exam-cancel-trigger svg,.exam-cancel-dialog h2 svg{inline-size:1.25rem;block-size:1.25rem;flex:none}
+.exam-cancel-dialog .qdoc-actions{gap:.65rem}
+.exam-cancel-notice{padding:.7rem 1rem;margin-block:0 1rem;border:1px solid var(--line);border-radius:14px;background:var(--interior-paper,var(--panel));color:var(--text,var(--navy))}
+[data-theme="dark"] .exam-cancel-trigger,[data-theme="dark"] .qdoc-dialog .exam-cancel-confirm{background:#402829;border-color:#ad7774;color:#ffd3cd}
+[data-theme="dark"] .exam-cancel-trigger:hover,[data-theme="dark"] .qdoc-dialog .exam-cancel-confirm:hover{background:#593433}
+@media(max-width:430px){.exam-cancel-row>button,.exam-cancel-dialog .qdoc-actions>button{inline-size:100%}}
 .exam-finish-dialog #examFinishCounts{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
 .exam-finish-dialog #examFinishCounts small{flex-basis:100%}
 .exam-finish-dialog progress{display:block;inline-size:100%;block-size:.55rem;appearance:none;border:0;border-radius:99px;background:#e6d3a9;color:#23776e;accent-color:#23776e;overflow:hidden;margin-block:.25rem .45rem}
@@ -11252,8 +11261,53 @@ function qbLearningPath(path,skill) {
   return {...d,dependencies:dependencies || []};
 }
 const qbDraftName=(path,mode,term,kind)=>'draft-'+[path,mode,term,kind].join('-');
+const examSourceKey='qabasExamSource';
+const examRoute=/^(?:simulation|qb-full|qb-skills-run)-(?:timss[48](?:math|science))(?:-s[12])?(?:~.*)?$|^qb-diagnostic-timss[48](?:math|science)~legacy=1$/u;
+function validExamSource(hash) {
+  return typeof hash==='string' && hash.length<=15001 && (hash===''||hash.startsWith('#')) &&
+    !examRoute.test(hash.slice(1)) && QabasRoles.allowed(hash.slice(1));
+}
+function examReturnRoute(st) {
+  if (validExamSource(st.returnRoute)) return st.returnRoute;
+  if (st.kind==='skills') return '#'+QabasDiagnostics.route(st.id,st.scope.skills,'setup',st.scope);
+  if (st.kind==='full' || st.kind==='diagnostic') return '#qb-sim-'+st.id;
+  return '#'+assessmentBankEntry(assessmentScopeBankRoute(st.scope||{path:st.id,semester:st.semester}),'simulation');
+}
+function examSourceForEntry() {
+  const entry=history.state?.[examSourceKey];
+  return entry?.exam===location.hash && entry.role===QabasRoles.role && validExamSource(entry.origin)?entry.origin:null;
+}
+function examDraftNames(st) {
+  const names=[qbDraftName(st.id,st.mode,st.semester,st.kind||'short')];
+  if (st.id.startsWith('timss8') && st.semester===0 && st.kind==='short') names.push(qbDraftName(st.id,st.mode,1,st.kind));
+  return names;
+}
+function sameExamDraft(st,draft) {
+  if (!draft) return false;
+  if (draft.attemptId) return draft.attemptId===st.attemptId;
+  return draft.startedAt===st.startedAt && draft.scopeKey===(st.scope?assessmentScopeKey(st.scope):undefined);
+}
+function readExamDraftRecord(key) {
+  const raw=QabasRoles.storage.getItem(key);
+  try {return raw?JSON.parse(raw):null;} catch {return null;}
+}
+function examDraftIsCurrent(st) {
+  if (st.mode!=='simulation' || !st.hasStoredDraft) return true;
+  try {return examDraftNames(st).some(name=>sameExamDraft(st,readExamDraftRecord(qbKey(name))));}
+  catch {return true;}
+}
+function clearExamDraft(st) {
+  try {
+    for (const name of examDraftNames(st)) {
+      const key=qbKey(name);
+      if (sameExamDraft(st,readExamDraftRecord(key))) QabasRoles.storage.removeItem(key);
+    }
+    return true;
+  } catch {return !st.hasStoredDraft;}
+}
 function qbSaveDraft(st) {
-  if (st.finished || st.mode!=='simulation' && st.kind!=='skills-games') return;
+  if (st.finished || st.cancelled || st.mode!=='simulation' && st.kind!=='skills-games') return;
+  if (!examDraftIsCurrent(st)) {exitUnavailableExam(st);return;}
   const variants=st.questions.map(q=>{
     const base=qbQuestion(st.id,q.id);
     return base ? {id:base.id,version:base.version || 1,
@@ -11262,15 +11316,15 @@ function qbSaveDraft(st) {
         : base.options.indexOf(option))} : null;
   });
   if (variants.includes(null)) return;
-  if (st.id.startsWith('timss8') && st.semester===0 && st.kind==='short')
-    qbWrite(qbDraftName(st.id,st.mode,1,st.kind),null);
-  qbWrite(qbDraftName(st.id,st.mode,st.semester,st.kind || 'short'),{variants,i:st.i,
+  const written=qbWrite(qbDraftName(st.id,st.mode,st.semester,st.kind || 'short'),{variants,i:st.i,
     answers:st.answers,hints:st.hints,startedAt:st.startedAt,limit:st.limit,updated:Date.now(),
+    ...(st.mode==='simulation'?{attemptId:st.attemptId,returnRoute:st.returnRoute}:{}),
     ...(st.scope?{scopeKey:assessmentScopeKey(st.scope)}:{}),
     ...(['skills','skills-games'].includes(st.kind)?{
       skillsRoute:QabasDiagnostics.route(st.id,st.scope.skills,st.kind==='skills'?'run':'games',st.scope),
       ...(st.kind==='skills-games'?{stars:st.stars,streak:st.streak,bestStreak:st.bestStreak}:{})
     }:{})});
+  if (written && st.mode==='simulation') st.hasStoredDraft=true;
 }
 function qbRestoreDraft(path,mode,term,kind,scope=null) {
   const draft=qbRead(qbDraftName(path,mode,term,kind),null) ||
@@ -11308,13 +11362,13 @@ function qbRestoreDraft(path,mode,term,kind,scope=null) {
   });
   return {questions,answers,hints:questions.map((_,i)=>Number.isInteger(draft.hints?.[i])&&draft.hints[i]>=1&&draft.hints[i]<=4?draft.hints[i]:0),
     i:draft.i,startedAt:draft.startedAt,limit:kind==='full'?30*60000:0,
+    ...(mode==='simulation'?{hasStoredDraft:true,attemptId:typeof draft.attemptId==='string'?draft.attemptId:undefined,
+      returnRoute:validExamSource(draft.returnRoute)?draft.returnRoute:null}:{}),
     ...(kind==='skills-games'?{stars:draft.stars||0,streak:draft.streak||0,bestStreak:draft.bestStreak||0}:{})};
 }
 function qbComplete(st) {
-  const name=qbDraftName(st.id,st.mode,st.semester,st.kind || 'short');
-  if(st.mode==='simulation'||st.kind==='skills-games') qbWrite(name,null);
-  if (st.mode==='simulation' && st.id.startsWith('timss8') && st.semester===0 && st.kind==='short')
-    qbWrite(qbDraftName(st.id,st.mode,1,st.kind),null);
+  if(st.mode==='simulation') clearExamDraft(st);
+  if(st.kind==='skills-games') qbWrite(qbDraftName(st.id,st.mode,st.semester,st.kind||'short'),null);
   for (const [i,q] of st.questions.entries()) qbRecord(st.id,q,st.answers[i],st.kind || st.mode,st.completedAt,st.hints?.[i]||0,st.evaluations[i]);
 }
 function qbFillInput(container,q,value,buttonId) {
@@ -11357,7 +11411,8 @@ function qbFillInput(container,q,value,buttonId) {
   document.getElementById(buttonId).disabled=Boolean(isStructured && !math4Entered(container));
 }
 function qbFinishChallenge(st) {
-  if (st.finished) return;
+  if (st.finished || st.cancelled) return;
+  if (!examDraftIsCurrent(st)) {exitUnavailableExam(st);return;}
   st.finished=true;
   st.completedAt=Date.now();
   st.evaluations=st.questions.map((q,i)=>diagItem(q,st.answers[i],i,st.itemScores?.[i]));
@@ -11374,7 +11429,7 @@ function examAnswers(st,body,skipCurrent=false) {
 }
 
 function submitElectronicExam(st,answers) {
-  if (st!==challengeState || st.finished) return;
+  if (st!==challengeState || st.finished || st.cancelled) return;
   st.answers=answers;
   qbFinishChallenge(st);
   drawChallenge(true);
@@ -11383,7 +11438,7 @@ function submitElectronicExam(st,answers) {
 function requestFinishExam(trigger,skipCurrent=false) {
   const st=challengeState;
   const body=document.getElementById('challengeBody');
-  if (!st || st.mode!=='simulation' || st.finished || !body || body.querySelector('.exam-finish-dialog')) return;
+  if (!st || st.mode!=='simulation' || st.finished || !body || body.querySelector('dialog[open]')) return;
   const answers=examAnswers(st,body,skipCurrent);
   let answered=0, incomplete=0;
   for (const [i,q] of st.questions.entries()) {
@@ -11402,7 +11457,7 @@ function requestFinishExam(trigger,skipCurrent=false) {
   dialog.setAttribute('aria-labelledby','examFinishTitle');
   dialog.setAttribute('aria-describedby','examFinishCounts');
   dialog.innerHTML=
-    '<form method="dialog"><h2 id="examFinishTitle">'+QabasIcons.html('flag')+'هل تريد إنهاء الاختبار؟</h2>'+
+    '<form method="dialog"><h2 id="examFinishTitle">'+QabasIcons.html('flag')+'هل تريد تسليم الاختبار؟</h2>'+
     '<p id="examFinishCounts"><span>المجاب عنها <strong>'+arNum(answered)+'</strong></span>'+
     '<span>غير المجاب عنها <strong>'+arNum(remaining)+'</strong></span>'+
     (incomplete?'<small>من الإجابات المسجّلة، '+arNum(incomplete)+' غير مكتملة.</small>':'')+'</p>'+
@@ -11410,7 +11465,7 @@ function requestFinishExam(trigger,skipCurrent=false) {
     arNum(answered)+' من '+arNum(st.questions.length)+'"></progress>'+
     '<div class="qdoc-actions"><button type="submit"'+(needsReview?' class="qdoc-primary" autofocus':'')+
     '>متابعة الاختبار</button><button type="button" data-confirm-exam'+(!needsReview?' class="qdoc-primary" autofocus':'')+
-    '>إنهاء الاختبار</button></div></form>';
+    '>تسليم الاختبار</button></div></form>';
   dialog.addEventListener('close',()=>{
     dialog.remove();
     if (trigger?.isConnected) trigger.focus();
@@ -11420,12 +11475,79 @@ function requestFinishExam(trigger,skipCurrent=false) {
   dialog.showModal();
 }
 
+const examCancelIcon='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>';
+function leaveDiscardedExam(st,notice) {
+  const destination=examReturnRoute(st);
+  const {[examSourceKey]:discarded,...entry}=history.state||{};
+  history.replaceState(entry,'',location.pathname+location.search+destination);
+  route();
+  const current=destination?document.getElementById('detailView'):document.getElementById('homeView');
+  const status=document.createElement('p');
+  status.className='exam-cancel-notice qb-no-print';
+  status.setAttribute('role','status');
+  current.prepend(status);
+  requestAnimationFrame(()=>{status.textContent=notice;});
+  setTimeout(()=>status.remove(),6000);
+}
+function discardElectronicExam(st) {
+  st.cancelled=true;
+  st.answers.length=0;
+  if (st.hints) st.hints.length=0;
+  st.limit=0;
+  activeSimulationRoute=null;
+  window.removeEventListener('beforeunload',warnUnfinishedSimulation);
+  challengeState=null;
+}
+function exitUnavailableExam(st) {
+  if (st!==challengeState) return;
+  discardElectronicExam(st);
+  leaveDiscardedExam(st,'لم تعد هذه المحاولة متاحة للاستئناف.');
+}
+function requestExamDiscard(trigger,restart=false) {
+  const st=challengeState;
+  const body=document.getElementById('challengeBody');
+  if (!st || st.mode!=='simulation' || st.finished || !body || body.querySelector('dialog[open]')) return;
+  const dialog=document.createElement('dialog');
+  dialog.className='qdoc-dialog exam-cancel-dialog';
+  dialog.setAttribute('aria-labelledby','examCancelTitle');
+  dialog.setAttribute('aria-describedby','examCancelExplanation');
+  dialog.innerHTML=`<form method="dialog"><h2 id="examCancelTitle">${examCancelIcon}${restart?'هل تريد بدء الاختبار من جديد؟':'هل تريد إلغاء الاختبار؟'}</h2>
+    <div id="examCancelExplanation"><p>ستفقد جميع إجاباتك في هذا الاختبار، ولن تُحتسب نتيجتك أو تُسجَّل هذه المحاولة ضمن تقدّمك.</p>
+    <p>${restart?'ستبدأ محاولة جديدة من السؤال الأول.':'يمكنك بدء اختبار جديد في أي وقت.'}</p></div>
+    <p data-exam-discard-error role="alert" hidden></p>
+    <div class="qdoc-actions"><button type="submit" class="qdoc-primary" autofocus>متابعة الاختبار</button>
+    <button type="button" class="exam-cancel-confirm">${restart?'نعم، ابدأ من جديد':'نعم، إلغاء الاختبار'}</button></div></form>`;
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if (st!==challengeState) return;
+    if (trigger?.isConnected) trigger.focus();
+    qbTick();
+  },{once:true});
+  dialog.querySelector('.exam-cancel-confirm').addEventListener('click',()=>{
+    if (st!==challengeState || st.finished) return;
+    if (!clearExamDraft(st)) {
+      const error=dialog.querySelector('[data-exam-discard-error]');
+      error.textContent='تعذّر حذف المسودة المحفوظة. حاول مجددًا.';
+      error.hidden=false;
+      return;
+    }
+    discardElectronicExam(st);
+    dialog.close();
+    if (restart) startChallenge(st.id,st.mode,st.semester,st.kind,st.scope,st.returnRoute);
+    else leaveDiscardedExam(st,'تم إلغاء الاختبار دون احتساب النتيجة.');
+  });
+  body.append(dialog);
+  dialog.showModal();
+}
+
 function qbTick() {
   const label=document.getElementById('qbTime');
-  if (!label || challengeState.finished) return;
   const st=challengeState;
+  if (!label || !st || st.finished || st.cancelled) return;
   const remaining=Math.max(0,Math.ceil((st.startedAt+st.limit-Date.now())/1000));
-  if (!remaining) { submitElectronicExam(st,examAnswers(st,label.closest('#challengeBody'))); return; }
+  if (!remaining && !document.querySelector('.exam-cancel-dialog[open]')) {
+    submitElectronicExam(st,examAnswers(st,label.closest('#challengeBody'))); return;
+  }
   label.innerHTML='الوقت المتبقي <bdi class="qreport-number" dir="ltr">'+QabasPrint.duration(remaining*1000)+'</bdi>';
 }
 
@@ -13676,7 +13798,8 @@ function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, 
   const saved=mode==='simulation'||kind==='skills-games'?qbRestoreDraft(id,mode,semester,kind,scope):null;
   const draft=resume?saved:null;
   if (draft) {
-    challengeState = {id,mode,semester,kind,scope,...draft,wrong:0,recovering:false,solved:false,score:0,finished:false};
+    challengeState = {id,mode,semester,kind,scope,...draft,returnRoute:draft.returnRoute??examSourceForEntry(),
+      wrong:0,recovering:false,solved:false,score:0,finished:false};
     drawChallenge();
   } else if (saved) {
     const scopeArg=scope?',assessmentScopeForRoute()':'';
@@ -13686,7 +13809,7 @@ function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, 
   } else startChallenge(id,mode,semester,kind,scope);
 }
 
-function startChallenge(id, mode = 'practice', semester = 1, kind = 'short', scope = null) {
+function startChallenge(id, mode = 'practice', semester = 1, kind = 'short', scope = null, returnRoute = examSourceForEntry()) {
   const practice = id === 'timss4science' ? grade4SciencePractice : banks[id];
   const mathPractice=(mode==='practice'||mode==='games') && id==='timss4math'
     ? qbBalance(math4Core.filter(q=>q.options),formLength).map(q=>({
@@ -13701,6 +13824,7 @@ function startChallenge(id, mode = 'practice', semester = 1, kind = 'short', sco
     : mode === 'simulation' ? assessmentScopedForm({path:id,semester},'simulation') : practice.map(q => q.equivalent));
   challengeState = {id, mode, semester, kind, scope, questions, i:0, answers:[], wrong:0, recovering:false, solved:false,
     startedAt:Date.now(),limit:kind==='full'?30*60000:0,
+    ...(mode==='simulation'?{attemptId:globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+Math.random(),returnRoute}:{}),
     score:0, stars:0, streak:0, bestStreak:0, finished:false, saveResult:null};
   if (!questions.length) {
     document.getElementById('challengeBody').innerHTML='<p role="status">لا يتوفر عدد كافٍ من الأسئلة المعتمدة لهذا النشاط.</p>';
@@ -17030,9 +17154,9 @@ function drawChallenge(moveFocus = false) {
           ? QabasQuestionView.confirmAnswerButton({id:'nextChallenge',onClick:'advanceChallenge()',disabled:true})
           : `<button type="button" id="nextChallenge" disabled onclick="advanceChallenge()">${st.i + 1 === st.questions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>`}
         ${submit ? `<button type="button" onclick="advanceChallenge(true)">تخطَّ السؤال</button>
-          <button type="button" class="exam-finish-trigger" onclick="requestFinishExam(this)">${QabasIcons.html('flag')}إنهاء الاختبار</button>` : ''}
-        <details class="challenge-session-options"><summary>إجراءات الجلسة</summary><button class="btn secondary" type="button" onclick="if(window.confirm('تبدأ محاولة جديدة من السؤال الأول. هل تتابع؟')) startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})">ابدأ من جديد</button></details>
-      </div>`;
+          <button type="button" class="exam-finish-trigger" onclick="requestFinishExam(this)">${QabasIcons.html('flag')}تسليم الاختبار</button>` : ''}
+        <details class="challenge-session-options"><summary>إجراءات الجلسة</summary><button class="btn secondary" type="button" onclick="${submit?'requestExamDiscard(this,true)':`if(window.confirm('تبدأ محاولة جديدة من السؤال الأول. هل تتابع؟')) startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})`}">ابدأ من جديد</button></details>
+      </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${examCancelIcon}إلغاء الاختبار</button></div>`:''}`;
     if (submit) qbFillInput(el,q,st.answers[st.i], 'nextChallenge');
   }
   qbTick();
@@ -17044,6 +17168,7 @@ function pauseSkillDiagnostic() {
   if(st.kind!=='skills'||st.finished) return;
   qbSaveDraft(st);
   activeSimulationRoute=null;
+  window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   const target=QabasDiagnostics.route(st.id,st.scope.skills,'setup',st.scope);
   history.replaceState(history.state,'','#'+target);
   route();
@@ -17058,7 +17183,7 @@ function previousChallengeQuestion() {
 
 function chooseChallenge(button, index) {
   const st = challengeState;
-  if (st.solved || st.finished) return;
+  if (!st || st.solved || st.finished) return;
   const primary = st.questions[st.i];
   const q = st.recovering ? primary.equivalent : primary;
   const options = [...document.querySelectorAll('#challengeBody button.qb-choice-card')];
@@ -17103,8 +17228,9 @@ function chooseChallenge(button, index) {
 
 function advanceChallenge(skip = false) {
   const st = challengeState;
+  if (!st || st.finished) return;
   const q = st.questions[st.i];
-  if (st.finished || !q || (!skip && document.getElementById('nextChallenge').disabled)) return;
+  if (!q || (!skip && document.getElementById('nextChallenge').disabled)) return;
   if (q.equivalent && st.mode !== 'simulation' && st.mode !== 'games' && !st.recovering && st.answers[st.i] !== q.answer) {
     st.recovering = true;
     st.recoveryAnswer = undefined;
@@ -17717,9 +17843,24 @@ window.addEventListener('hashchange', event => {
   const entry=history.state?.[roleHistoryKey];
   if(entry&&!sameRoleRoute(entry)) markRoleRoute(location.pathname+location.search);
   else markRoleRoute();
+  if (examRoute.test(location.hash.slice(1))) {
+    const previous=new URL(event.oldURL);
+    if (previous.origin===location.origin && previous.pathname===location.pathname && validExamSource(previous.hash)) {
+      history.replaceState({...history.state,[examSourceKey]:{exam:location.hash,role:QabasRoles.role,origin:previous.hash}},'');
+    }
+  }
   window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   route();
   handleRoleServiceRoute();
+});
+window.addEventListener('storage',event=>{
+  const st=challengeState;
+  if (!st || st.mode!=='simulation' || st.finished || !unfinishedSimulation() || event.newValue!==null || !event.oldValue ||
+      !examDraftNames(st).some(name=>QabasRoles.storage.eventKey(qbKey(name))===event.key)) return;
+  let draft;
+  try {draft=JSON.parse(event.oldValue);} catch {return;}
+  if (!sameExamDraft(st,draft)) return;
+  exitUnavailableExam(st);
 });
 function handleRoleServiceRoute() {
   if (!QabasRoles.initial) return;
