@@ -459,8 +459,15 @@ async function reportSamples(page,output) {
       try {
         await printPage.setContent(printMarkup);
         await printPage.emulateMedia({media:'print'});
-        assert(await printPage.locator('#resultPrintSheet .qreport-skills').first().isVisible());
+        const printTable=printPage.locator('#resultPrintSheet .qreport-skills').first();
+        assert(await printTable.isVisible());
         await printPage.evaluate(()=>document.fonts.ready);
+        const headerLines=await printTable.locator('thead th:nth-child(n+2):nth-child(-n+5)').evaluateAll(cells=>cells.map(cell=>{
+          const text=document.createRange();
+          text.selectNodeContents(cell);
+          return new Set([...text.getClientRects()].map(rect=>rect.y)).size;
+        }));
+        assert.deepEqual(headerLines,[1,1,1,1]);
         await printPage.pdf({path:path.join(output,'colored-browser-print.pdf'),preferCSSPageSize:true,printBackground:false});
       } finally {await printPage.close();}
     }
