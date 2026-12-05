@@ -3,6 +3,16 @@ const assert=require('node:assert/strict');
 require('../qabas-mastery.js');
 const mastery=globalThis.QabasMastery;
 const responses=(...values)=>values.map((correct,i)=>({item:String(i+1),correct,date:i}));
+test('uses distinct independent evidence for the training baseline and preserves a measured zero',()=>{
+  const baseline=rows=>mastery.trainingBaseline(mastery.assessment(rows));
+  const wrong=responses(false,false,false);
+  assert.equal(baseline([]),null);
+  assert.equal(baseline([wrong[0],{...wrong[1],hint:true},{...wrong[2],empty:true}]),null);
+  assert.equal(baseline([...wrong.slice(0,2),{...wrong[0],date:10},{item:'4',correct:true,invalid:true}]),null);
+  assert.equal(baseline(wrong),0);
+  assert.equal(baseline([{...wrong[0],correct:true,points:2,max:2},
+    {...wrong[1],points:1,max:2},{...wrong[2],points:0,max:2}]),50);
+});
 test('describes independent points at any sample size without assigning a level',()=>{
   for(const [values,n,rate] of [[[],0,null],[[true],1,100],[[false],1,0],[[true,true,true,false,false],5,60],
     [[true,true,true,true,false],5,80]]) {

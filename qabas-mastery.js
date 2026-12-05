@@ -147,6 +147,7 @@
     if(confirmed.length) return {kind:'review',priority:1};
     return {kind:'extend',priority:3};
   }
+  const trainingBaseline=evidence=>evidence.independent>=minimum?evidence.percentage:null;
   function response(question,row,date=0,hint=false) {
     return {item:question?.id||'',aliases:aliases(question),correct:row?.status==='correct',
       empty:!row||row.empty||row.status==='empty',invalid:!row?.max||['unverified','incomplete'].includes(row.status)||
@@ -206,5 +207,5 @@
     }
     return [...groups.values()].map(({name,rows})=>({name,...assessment(rows)}));
   }
-  globalThis.QabasMastery=Object.freeze({minimum,framework,canonicalDomain,weighted,describe,performance,suggest,session,comparison,trend,matrix,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary});
+  globalThis.QabasMastery=Object.freeze({minimum,framework,canonicalDomain,weighted,describe,performance,suggest,trainingBaseline,session,comparison,trend,matrix,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary});
 })();

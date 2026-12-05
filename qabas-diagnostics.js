@@ -257,9 +257,19 @@
   const actionCopy={
     examples:'ابدأ بمثال مشروح ثم جرّب سؤالًا مختلفًا.',
     review:'راجع إجابتك ثم جرّب سؤالًا جديدًا في المهارة نفسها.',
-    explore:'جرّب تدريبًا قصيرًا بأسئلة مختلفة.',
+    explore:'جرّب أسئلة قصيرة ومتنوّعة في هذه المهارة.',
     extend:'جرّب تطبيق الفكرة في سياق جديد واشرح طريقتك.'
   };
+  const parentActionCopy={
+    examples:'راجع مثالًا مع ابنك، ثم دعه يحلّ سؤالًا مختلفًا.',
+    review:'راجع الإجابة مع ابنك، ثم دعه يجرّب سؤالًا جديدًا في المهارة نفسها.',
+    explore:'دع ابنك يجرّب أسئلة قصيرة ومتنوّعة في هذه المهارة.',
+    extend:'اطلب من ابنك تطبيق الفكرة في موقف جديد وشرح طريقته.'
+  };
+  function trainingInstruction(kind,hasSkill=true,parent=false) {
+    if(!hasSkill) return parent?'دع ابنك يختار درسًا ويجرّب تدريبًا قصيرًا.':'اختر درسًا وجرّب تدريبًا قصيرًا.';
+    return (parent?parentActionCopy:actionCopy)[kind];
+  }
   function suggestion(path,rows) {
     return rows.filter(row=>row.evidence?.length).map(row=>({...row,...QabasMastery.suggest(row.evidence)}))
       .sort((a,b)=>a.priority-b.priority)[0]||{kind:'explore',key:'',label:''};
@@ -274,11 +284,12 @@
     if(!id||qbLearningPath(path,id)?.items.length) return actionButton('qb-lessons-'+path+(id?'~'+encodeURIComponent(id):''),'ابدأ النشاط');
     return link(path,[id],'setup','ابدأ النشاط',{per:minimum,mode:'practice'});
   }
-  function nextActivity(path,rows,parent=false) {
+  function nextActivity(path,rows,parent=false,forReport=false) {
     const selected=suggestion(path,rows);
-    return `<section class="learning-box qperf-next"><h3>${parent?'خطوة مقترحة لابني':'خطوتي القادمة'}</h3>
-      ${selected.label?'<strong>'+esc(selected.label)+'</strong>':''}<p>${actionCopy[selected.kind]}</p>
-      ${nextStep(path,selected.key,selected.kind)}</section>`;
+    return `<section class="${forReport?'qreport-keep':'learning-box'} qperf-next"><h3${forReport?' class="qprint-section"':''}>${parent?'خطوة مقترحة لابني':'خطوتي القادمة'}</h3>
+      ${selected.label?`<p><strong>المهارة</strong><br>${esc(selected.label)}</p>`:''}
+      <p><strong>النشاط التدريبي</strong><br>${trainingInstruction(selected.kind,Boolean(selected.label),parent)}</p>
+      ${forReport?'':nextStep(path,selected.key,selected.kind)}</section>`;
   }
   function facts(row) {
     return row.observed?`<p>${arNum(row.count)} مجابة · ${arNum(row.correct)} صحيحة · ${arNum(row.wrong)} خاطئة · ${arNum(row.partial)} جزئية
@@ -372,5 +383,5 @@
       ${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
       ${attempt.selectedSkills.map(key=>esc(known.get(key)?.label || key)).join('، ')} | ${arNum(attempt.total)} سؤال</li>`).join('')}</ul>`:''}</section>`;
   }
-  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,nextStep,nextActivity,cards,summary,performance,reportDomains,record,profile,progress});
+  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,trainingInstruction,nextStep,nextActivity,cards,summary,performance,reportDomains,record,profile,progress});
 })();

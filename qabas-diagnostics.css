@@ -52,6 +52,7 @@
 .qperf-unit > summary small { color:var(--muted); }
 .qperf-unit-content { padding:.45rem; display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
 .qperf-unit-content h5 { margin:0; font-size:1rem; font-weight:700; }
+.qperf-next p { margin:.35em 0; }
 .qperf-unit .family-unit-art { inline-size:83%; block-size:83%;
   background:url('./icons/qabas-curriculum-units.webp') var(--family-unit-x) var(--family-unit-y)/800% 500% no-repeat; }
 @media (prefers-reduced-motion:no-preference) {

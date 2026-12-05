@@ -291,7 +291,8 @@
     if(key==='all' && models.length) {
       const source=document.createElement('article');
       source.innerHTML=models.map(([subject,report])=>'<section><h3 class="qprint-section">'+content(adapter.label(subject))+
-        '</h3>'+QabasDiagnostics.reportDomains(report.performance)+(detailed?skillReport(report)+report.activities.map(activity).join(''):'')+'</section>').join('');
+        '</h3>'+QabasDiagnostics.reportDomains(report.performance)+QabasDiagnostics.nextActivity(subject,report.all,true,true)+
+        (detailed?skillReport(report)+report.activities.map(activity).join(''):'')+'</section>').join('');
       adapter.export(mode,source,'رحلة تقدّم ابني | التقرير الكامل','','تقرير رحلة تقدّم ابني','');
       return;
     }
@@ -305,7 +306,8 @@
     if(!rows.length&&(single||filtered||!model.gameSummary.length)) return;
     const reportTitle=single?'تقرير نشاط | '+(chosen.shortTitle||chosen.title):filtered?'تقرير التقدّم حسب عوامل التصفية':'رحلة تقدّم ابني | تقرير التقدّم الكامل';
     const source=document.createElement('article');
-    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':QabasDiagnostics.reportDomains(model.performance)+(detailed?skillReport(model):'')):'')+
+    source.innerHTML=(!single?(filtered?'<p>الأنشطة المطابقة: '+number.format(rows.length)+'</p>':QabasDiagnostics.reportDomains(model.performance)+
+      QabasDiagnostics.nextActivity(path,model.all,true,true)+(detailed?skillReport(model):'')):'')+
       (single||detailed?rows.map(activity).join(''):filtered?'<ul>'+rows.map(row=>'<li>'+content(row.title)+' · '+scoreText(row)+'</li>').join('')+'</ul>':'');
     const scope=filters.from||filters.to?[filters.from&&dateText(Date.parse(filters.from)),filters.to&&dateText(Date.parse(filters.to))].filter(Boolean).join(' إلى '):'';
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope);

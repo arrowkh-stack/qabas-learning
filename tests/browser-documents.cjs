@@ -27,6 +27,8 @@ const scenarios=[
   {route:'#simulation-timss8science~term=0&count=5',id:'result-full',width:1366,theme:'dark',fields:[name,'رابع 1'],finish:true,full:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#progress',id:'progress',width:768,fields:[name,''],print:'طباعة جميع التقارير',save:'تنزيل جميع التقارير PDF'},
   {route:'#progress~family-timss4math',id:'family',width:768,theme:'dark',fields:[name,'رابع 1'],print:'طباعة تقرير التقدّم',save:'تنزيل تقرير التقدّم PDF'},
+  ...[1,3].map(answers=>({route:'#timss4science',id:'plan-'+answers,width:answers===1?390:1366,
+    answers,fields:['',''],noViewer:true,print:'طباعة التقرير',save:'تنزيل PDF'})),
   {route:'#qb-labs-timss4science~review=cells',id:'lab',role:'teacher',width:768,print:'طباعة ورقة الاستقصاء',save:'تنزيل ورقة الاستقصاء PDF'},
   {route:'#qb-teacher',id:'class-individual',role:'teacher',width:1366,fields:[name,'رابع 1'],print:'طباعة تقرير الطالب',save:'تنزيل PDF'},
   {route:'#qb-teacher',id:'class-aggregate',role:'teacher',width:768,print:'طباعة تقرير الجلسة',save:'تنزيل PDF'},
@@ -46,11 +48,29 @@ async function main(){
   async function open(settings){
     const context=await browser.newContext({viewport:{width:settings.width,height:900},
       hasTouch:settings.width<800,acceptDownloads:true,serviceWorkers:settings.noViewer?'block':'allow'});
-    await context.addInitScript(({role='student',theme='light',noViewer})=>{
+    await context.addInitScript(({role='student',theme='light',noViewer,capturePlan})=>{
       if(window!==top) return;
       localStorage.setItem('qabas-roles-v1',JSON.stringify({role}));
       localStorage.setItem('qabas-appearance',theme);
       if(noViewer) Object.defineProperty(navigator,'pdfViewerEnabled',{value:false});
+      if(capturePlan){
+        window.planPdfText=[];
+        Object.defineProperty(window,'QabasVectorPdf',{set(engine){
+          const wrapper={...engine,async create(...args){
+            const pdf=await engine.create(...args);
+            return {...pdf,page(...size){
+              const canvas=pdf.page(...size);
+              if(!canvas.capturesPlan){
+                const fill=canvas.fillText.bind(canvas);
+                canvas.fillText=(text,...position)=>{window.planPdfText.push(text);return fill(text,...position);};
+                canvas.capturesPlan=true;
+              }
+              return canvas;
+            }};
+          }};
+          Object.defineProperty(window,'QabasVectorPdf',{value:wrapper,configurable:true});
+        },configurable:true});
+      }
       const makeUrl=URL.createObjectURL;
       URL.createObjectURL=function(blob){
         if(blob.type==='application/pdf') window.testPdf=blob.arrayBuffer();
@@ -62,7 +82,7 @@ async function main(){
         window.printed={title:document.title,text:sheet?.textContent,open:!!document.querySelector('.qdoc-dialog[open]')};
         if(!window.keepPrintLayout) dispatchEvent(new Event('afterprint'));
       };
-    },{role:settings.role,theme:settings.theme,noViewer:settings.noViewer});
+    },{role:settings.role,theme:settings.theme,noViewer:settings.noViewer,capturePlan:settings.answers||settings.id==='family'});
     const page=await context.newPage();
     page.setDefaultTimeout(20000);
     const errors=[], requests=[];
@@ -77,7 +97,13 @@ async function main(){
       await page.goto(base+(seed?'#simulation-timss4math~term=0&count=5':settings.route));
       if(seed){
         await page.locator('.exam-finish-trigger').waitFor();
-        if(await page.locator('.qb-choice-card:visible').count()) await page.locator('.qb-choice-card:visible').first().click();
+        await page.evaluate(()=>{
+          const question=assessmentScopedPool({path:'timss4math',semester:0},'simulation').find(q=>q.options&&
+            Number.isInteger(q.answer)&&!q.answerRule&&!assessmentCompound(q));
+          challengeState.questions[0]=question;
+          drawChallenge();
+        });
+        await page.locator('.qb-choice-card').first().click();
         await page.locator('.exam-finish-trigger').click();
         await page.locator('.exam-finish-dialog').getByRole('button',{name:'تسليم الاختبار',exact:true}).click();
         await page.locator('.result-report').waitFor();
@@ -120,6 +146,39 @@ async function main(){
         if(settings.full) await page.locator('#resultReportFormat').selectOption('full');
         if(settings.domains===false) await page.locator('#resultReportDomains').uncheck();
       }
+      if(settings.answers){
+        const route=await page.evaluate(()=>{
+          const subject='timss4science';
+          const groups=Map.groupBy(assessmentScopedPool({path:subject,semester:0},'simulation'),q=>QabasDiagnostics.skill(q).primary);
+          const [skill,questions]=[...groups].map(([key,items])=>{
+            const chosen=[],evidence=[];
+            for(const q of items){
+              if(!q.options||!Number.isInteger(q.answer)||q.answerRule||assessmentCompound(q)) continue;
+              const response=QabasMastery.response(q,diagItem(q,(q.answer+1)%q.options.length,chosen.length));
+              if(QabasMastery.assessment([...evidence,response]).independent<=chosen.length) continue;
+              chosen.push(q);evidence.push(response);
+              if(chosen.length===3) break;
+            }
+            return [key,chosen];
+          }).find(([,items])=>items.length===3);
+          window.trainingTestQuestions=questions;
+          return QabasDiagnostics.route(subject,[skill],'run',{per:3});
+        });
+        await page.evaluate(hash=>{location.hash=hash;},route);
+        await page.locator('.exam-finish-trigger').waitFor();
+        await page.evaluate(()=>{challengeState.questions=window.trainingTestQuestions;drawChallenge();});
+        for(let i=0;i<settings.answers;i++){
+          const wrong=await page.evaluate(()=>{const q=challengeState.questions[challengeState.i];return (q.answer+1)%q.options.length;});
+          await page.locator('.qb-choice-card').nth(wrong).click();
+          await page.locator('#nextChallenge').click();
+        }
+        const dialog=page.locator('.exam-finish-dialog');
+        if(!await dialog.isVisible()) await page.locator('.exam-finish-trigger').click();
+        await dialog.getByRole('button',{name:'تسليم الاختبار',exact:true}).click();
+        if(settings.answers===3) await page.locator('#resultReportFormat').selectOption('full');
+        const next=page.locator('.qperf-next');
+        assert.match(await next.textContent(),/المهارة[\s\S]+النشاط التدريبي/u);
+      }
       if(settings.game) {
         await page.locator('#all').click();
         await page.evaluate(()=>{audio=false;challenge(false);answer(queue[i].a);result(false);});
@@ -159,6 +218,23 @@ async function main(){
         await dialog.locator('iframe').waitFor();
       }
       if(out) fs.writeFileSync(path.join(out,settings.id+'-preview.pdf'),preview);
+      if(settings.answers){
+        const plan=dialog.locator('.qd-plan-table');
+        assert.deepEqual(await plan.locator('th').allTextContents(),['اليوم والمدة','المهارة','النشاط التدريبي','الهدف']);
+        const content=await plan.textContent();
+        assert.doesNotMatch(content,/امسح رمز التدريب|المهارة والنشاط/u);
+        assert.equal(content.includes('الإجابات المستقلة لا تكفي لتحديد خط الأساس.'),settings.answers===1);
+        assert.equal(content.includes('خط الأساس من الإجابات المستقلة: ٠٪'),settings.answers===3);
+        const lines=(await page.evaluate(()=>window.planPdfText)).join('\n');
+        assert.match(lines,/عدد التدريبات: [٢٣]/u);
+        assert.doesNotMatch(lines,/\.عدد التدريبات|امسح رمز التدريب/u);
+        if(out) await dialog.screenshot({path:path.join(out,settings.id+'-html.png')});
+      }
+      if(settings.id==='family'){
+        const lines=(await page.evaluate(()=>window.planPdfText)).join('\n');
+        assert.match(lines,/خطوة مقترحة لابني[\s\S]+المهارة[\s\S]+النشاط التدريبي/u);
+        assert.doesNotMatch(lines,/امسح رمز التدريب/u);
+      }
       await page.evaluate(value=>{window.keepPrintLayout=value;},Boolean(out));
       await dialog.locator('[type=submit]').click();
       await page.waitForFunction(()=>window.printed?.text);
@@ -244,7 +320,7 @@ async function main(){
       const {context,page,dialog}=await open({route:'',role:'teacher',width:768});
       await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
       assert.equal(await page.evaluate(async()=>{
-        const key=(await caches.keys()).find(name=>name.endsWith('-qabas-documents'));
+        const key=(await caches.keys()).find(name=>name.startsWith('qabas:'+navigator.serviceWorker.controller.scriptURL.replace(/service-worker\.js$/,'')));
         if(!key) return false;
         const cache=await caches.open(key);
         return !!await cache.match(new URL('./vendor/educational-pdf/harfbuzz-module.js?defer=1',location.href));

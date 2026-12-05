@@ -61,15 +61,19 @@
     qabasLocalizeNumbers(page);
     return page;
   }
-  function composedText(node) {
+  const cellBlocks=new Set(['p','div','section','ul','ol','li','dl','dt','dd','figure','figcaption','h2','h3','h4']);
+  function compose(node,cell=false) {
     if(node.nodeType===Node.TEXT_NODE) return node.textContent;
     if(node.localName==='br') return '\n';
     if(node.classList?.contains('qabas-comparison-slot') && !node.textContent.trim()) return ' ◯ ';
     if(node.localName==='mfrac'||node.classList?.contains('math4-fraction'))
       return ltr(Array.from(node.children,composedText).join('/'));
-    const text=Array.from(node.childNodes,composedText).join('');
+    const text=Array.from(node.childNodes,child=>compose(child,cell)).join('');
+    if(cell&&cellBlocks.has(node.localName)&&text.trim()) return '\n'+text.trim()+'\n';
     return node.getAttribute?.('dir')==='ltr'?ltr(text):text;
   }
+  const composedText=node=>compose(node);
+  const tableCellText=node=>compose(node,true).split('\n').map(line=>line.trim()).filter(Boolean).join('\n');
   function contentBlocks(fragment) {
     const blocks=[];
     let pending='';
@@ -127,9 +131,9 @@
       } else if (tag==='table') {
         flush();
         const rows=[...node.rows];
-        blocks.push({table:rows.map(row=>[...row.cells].map(cell=>composedText(cell).trim())),
+        blocks.push({table:rows.map(row=>[...row.cells].map(tableCellText)),
           cellTones:rows.map(row=>[...row.cells].map(cell=>cell.dataset.reportTone)),
-          skills:node.classList.contains('qreport-skills')});
+          skills:node.classList.contains('qreport-skills'),plan:node.classList.contains('qd-plan-table')});
       } else if (tag==='img'||tag==='svg') {
         flush();blocks.push({node});
       } else if (node.matches?.('.qd-strip,.qd-steps,.qreport-legend')) {
@@ -344,9 +348,10 @@
       }
       return rows;
     }
-    function tableLayout({table:rows,matching,skills}) {
+    function tableLayout({table:rows,matching,skills,plan}) {
       const columns=Math.max(...rows.map(row=>row.length)),gap=matching?140:0;
       const widths=skills&&columns===8?[.24,.08,.09,.11,.07,.10,.21,.10].map(part=>body*part):
+        plan&&columns===4?[.15,.22,.35,.28].map(part=>body*part):
         Array(columns).fill((body-gap)/columns);
       const measured=rows.map((row,index)=>row.map((value,c)=>lines(value,22,widths[c]-20,index===0)));
       const heights=measured.map(row=>Math.max(1,...row.map(item=>item.length))*30+14);

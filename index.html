@@ -1532,9 +1532,9 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./assessment-official-sources.js?v=verified-items"></script>
 <link rel="stylesheet" href="./qabas-question-source.css">
 <script src="./qabas-question-source.js?v=verified-items"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=cognitive-performance">
-<script src="./qabas-mastery.js?v=exam-finish"></script><script src="./qabas-diagnostics.js?v=exam-finish"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=table-colors"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
+<script src="./qabas-mastery.js?v=training-plan"></script><script src="./qabas-diagnostics.js?v=training-plan"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=learning-hub"></script><script src="./qabas-role-ui.js?v=ux"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
@@ -1559,12 +1559,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-science-games.js?v=ux"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=interactive-labs"></script>
-<script src="./qabas-family.js?v=interactive-labs"></script>
+<script src="./qabas-family.js?v=training-plan"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
 <script src="./qabas-privacy.js?v=simple-privacy"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=documents"></script>
-<script src="./qabas-report-pdf.js?v=documents"></script>
+<script src="./qabas-report-pdf.js?v=training-plan"></script>
 <style>
 .grade-select {
   display: grid;
@@ -16147,12 +16147,10 @@ function diagPlan(state,skills) {
     .sort((a,b)=>a.priority-b.priority).slice(0,3);
   return selected.map((group,i)=>{
     const support=group.kind==='examples', enrichment=group.kind==='extend';
-    const instruction=group.items.find(row=>row.misconception)?.misconception;
     const curriculum=group.items.find(row=>row.textbookPageRange);
-    return {label:group.label,day:i+1,baseline:diagPercent(group.performancePercent),duration:support?12:10,count:support?3:2,
-      goal:group.kind==='explore'?'جمع شواهد مستقلة من أسئلة متنوّعة.':enrichment?'تبرير الحل عند تغيّر المعطيات.':support?'تطبيق الفكرة الأساسية في مثال جديد.':'اختيار طريقة الحل والتحقق منها باستقلالية.',
-      activity:group.kind==='explore'?'جرّب أسئلة مختلفة عن المهارة لتوضيح خطوتك التالية.':enrichment?'حلّ مسألة استدلال واشرح كيف عرفت الإجابة.'
-        :instruction || (support?'راجع مثالًا مشروحًا، ثم حلّ بنودًا مماثلة تدريجيًا.':'حلّ أمثلة متنوعة وفسّر الخطوة التي راجعتها.'),
+    return {label:group.label,day:i+1,baseline:QabasMastery.trainingBaseline(group.mastery),duration:support?12:10,count:support?3:2,
+      goal:group.kind==='explore'?'الحلّ دون مساعدة.':enrichment?'شرح سبب اختيار طريقة الحل.':support?'تطبيق الفكرة في سؤال جديد.':'التحقّق من الحلّ.',
+      activity:QabasDiagnostics.trainingInstruction(group.kind),
       link:diagActivity(state.id,group),curriculum,support,enrichment};
   });
 }
@@ -16260,8 +16258,7 @@ function diagQr(link) {
   try {
     const code=qrcode(0,'M');
     code.addData(url,'Byte');code.make();
-    return `<figure class="qd-qr" aria-label="رمز QR لمسار التدريب">${code.createSvgTag(2,8)}
-      <figcaption>امسح رمز التدريب</figcaption></figure>`;
+    return `<figure class="qd-qr" aria-label="رمز QR لمسار التدريب">${code.createSvgTag(2,8)}</figure>`;
   } catch { return ''; }
 }
 function diagField(label,value) {
@@ -16290,7 +16287,7 @@ function diagOverview(report) {
     ...(g.unverified?[{label:'تعذّر التحقق منها آليًا',value:arNum(g.unverified),tone:'empty'}]:[])
   ];
   const performance={info:'درجة وصفية لهذه المحاولة',empty:'لم تُحتسب درجة آليًا'};
-  const evidence=d.mastery.n?arNum(d.mastery.n)+' إجابات مستقلة محتسبة':'';
+  const evidence=d.mastery.n?'عدد الإجابات المستقلة المحتسبة: '+arNum(d.mastery.n):'';
   return `<section class="qd-overview"><div class="qd-meta">${diagField('اسم الطالب',report.name)}
     ${diagField('الصف / الشعبة',report.section)}${diagField('المحاولة',report.attempt)}</div>
     ${QabasPrint.metrics(QabasPrint.timing(report.completed,report.durationMs),'timing')}
@@ -16399,10 +16396,14 @@ function printDiagnosticSkills(groups) {
     }),'qreport-skills',[null,'info','correct','wrong','partial','empty','info','info']);
 }
 function printDiagnosticPlan(plan) {
-  return QabasPrint.table('خطوتي القادمة',['اليوم والأولوية','المهارة والنشاط','المدة والتدريبات','الهدف وخط الأساس'],
-    plan.map((entry,index)=>[arNum(entry.day)+' | '+(entry.enrichment?'إثراء':index===0?'دعم أولي':'دعم'),`<b>${diagText(entry.label)}</b><p>${diagText(entry.activity)} ${diagLink(entry.link,'ابدأ التدريب')}</p>
-      ${entry.curriculum?`<p>كتاب الطالب | ${diagText(diagTextbookReview(entry.curriculum))}</p>`:''}${entry.day===1?diagQr(entry.link):''}`,
-      `${arNum(entry.duration)} دقيقة | ${arNum(entry.count)} تدريبات`,`${entry.goal} | ${entry.baseline}`]),'qd-plan-table',[null,null,'info']);
+  return QabasPrint.table('خطوتي القادمة',['اليوم والمدة','المهارة','النشاط التدريبي','الهدف'],
+    plan.map(entry=>[
+      `<p>اليوم ${arNum(entry.day)}</p><p>${arNum(entry.duration)} دقيقة</p>`,
+      `<b>${diagText(entry.label)}</b>`,
+      `<p>${diagText(entry.activity)}</p><p>عدد التدريبات: ${arNum(entry.count)}</p><p>${diagLink(entry.link,'ابدأ التدريب')}</p>
+      ${entry.curriculum?`<p>كتاب الطالب: ${diagText(diagTextbookReview(entry.curriculum))}</p>`:''}${entry.day===1?diagQr(entry.link):''}`,
+      `<p>${diagText(entry.goal)}</p><p>${entry.baseline===null?'الإجابات المستقلة لا تكفي لتحديد خط الأساس.':'خط الأساس من الإجابات المستقلة: '+diagPercent(entry.baseline)}</p>`
+    ]),'qd-plan-table',[null,null,'info']);
 }
 function diagBlocks(report) {
   const d=report.diagnostic, detail=report.variant==='مفصّل';
@@ -16437,8 +16438,8 @@ function diagBlocks(report) {
   const first=d.plan[0];
   if (detail) section('خطواتي نحو الإتقان',[`<ol class="qd-steps">${diagSteps.map(x=>'<li>'+x+'</li>').join('')}</ol>`],'goal');
   if (detail) section('ماذا تخبرنا نتائج الاختبار؟',[`<p>${d.strengths.length?
-    'ظهرت إجابات صحيحة في '+d.strengths.map(s=>diagText(s.label)).join('، ')+'. ':'توفّر المحاولة نقطة بداية للتدريب. '}
-    ${first?(first.enrichment?'الخطوة التالية نشاط استدلال في ':'تبدأ الأولوية التعليمية بمهارة ')+diagText(first.label)+'.':''}</p>
+    'أجبت إجابة صحيحة في '+d.strengths.map(s=>diagText(s.label)).join('، ')+'. ':'ابدأ بتدريب قصير على إحدى مهارات الدرس. '}
+    ${first?'المهارة المقترحة للتدريب: '+diagText(first.label)+'.':''}</p>
     ${d.signs.length?`<p>مؤشرات تستحق التحقق | ${d.signs.map(diagText).join('، ')}.</p>`:''}`]);
   if (detail) {
     section('نقاط القوة',[`<p>${d.strengths.length?d.strengths.map(g=>diagText(g.label)+' ('+arNum(g.correct)+' من '+arNum(g.total)+')').join('، '):'لم تظهر إجابات صحيحة تكفي لتحديد نقطة قوة في هذه المحاولة.'}</p>`],'correct');
@@ -16446,12 +16447,10 @@ function diagBlocks(report) {
   }
   if (first) {
     blocks.push(printDiagnosticPlan(detail?d.plan:[first]));
-    if (detail) blocks.push(`<p>أعد التقويم بنموذج جديد وأسئلة مكافئة عند توفرها.
-      ${diagLink(report.reassessment,'افتح التشخيص')}
-      استخدم أسئلة مختلفة في المتابعة للمقارنة بين أدلة الأداء.</p>`);
+    if (detail) blocks.push(`<p>بعد التدريب، جرّب أسئلة جديدة في المهارة نفسها. ${diagLink(report.reassessment,'افتح التشخيص')}</p>`);
   }
   if (detail && report.options.parent) section('كيف نتابع التعلّم في البيت؟',[`<p>${first?
-    'خصصوا '+arNum(first.duration)+' دقيقة للتدرّب على '+diagText(first.label)+'. اطلبوا من الطالب شرح خطوته الأولى واحتفوا بتحسّن طريقته. '+diagLink(first.link,'افتحوا تدريب قَبَس')
+    'خصّص لابنك '+arNum(first.duration)+' دقيقة للتدرّب. اطلب منه أن يشرح كيف بدأ الحل. '+diagLink(first.link,'افتح تدريب قَبَس')
     :'ابدؤوا بمراجعة مثال من الدرس، ثم اطلبوا من الطالب أن يذكر ما فهمه وكيف تحقّق من الحل.'}</p>`],'info');
   if (detail && report.options.history) section('تطوّر أدائي',[diagHistoryView(d.history)]);
   if (detail && d.rows.length) section('تفاصيل الأسئلة والإجابات',d.rows.map(diagQuestion));

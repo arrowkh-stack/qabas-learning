@@ -265,6 +265,11 @@
 .qd-page .qprint-table tr:nth-child(even), .qd-page .qprint-table.qprint-striped tbody { background:#f4f7f8; }
 .qd-page .qprint-table a { overflow-wrap:anywhere; }
 .qd-page .qd-plan-table .qd-qr { display:inline-block; vertical-align:middle; width:17mm; }
+.qd-plan-table { table-layout:fixed; width:100%; }
+.qd-plan-table th:nth-child(1) { width:15%; }
+.qd-plan-table th:nth-child(2) { width:22%; }
+.qd-plan-table th:nth-child(3) { width:35%; }
+.qd-plan-table td p { margin:.15em 0 .35em; }
 
 @media print {
   body.qprint-active > :not(.qprint-generic), body.qprint-active::before, body.qprint-active::after { display:none !important; }
