@@ -153,7 +153,8 @@ async function main(){
       await page.waitForTimeout(110);
       assert.equal((await gameState(page,engine)).pos,position);
       await page.setViewportSize({width:844,height:390});
-      await pause.tap();
+      if(engine==='drive') await page.locator('#drivePause [data-drive-resume]').tap();
+      else await pause.tap();
       assert(await page.evaluate(()=>document.scrollingElement.scrollWidth<=document.documentElement.clientWidth));
       for(let item=1;item<=3;item++) await answerCycle(page,engine,item!==2,item);
       if(process.env.QABAS_GAME_SCREEN_DIR) {

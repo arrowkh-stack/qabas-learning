@@ -208,12 +208,15 @@
     if(integer(q.hintsUsed,1,3)) ref.hintsUsed=q.hintsUsed;
     const order=Array.isArray(q.choiceOrder)&&q.choiceOrder.every(value=>typeof value==='string')&&Array.isArray(q.opts)?
       q.choiceOrder.map(value=>[q.a,...q.opts].indexOf(value)):q.order;
-    if(list(order,4)&&order.length===4&&new Set(order).size===4&&order.every(value=>integer(value,0,3))) ref.order=order;
+    if(list(order,4)&&order.length>=2&&new Set(order).size===order.length&&order.every(value=>integer(value,0,order.length-1))) ref.order=order;
     return ref;
   };
   function gameRun(row,legacy=false) {
+    const drive=row?.schema===2&&/^(?:timss4math-drive|science-timss[48]science-[12]-drive)$/.test(row.scope)&&
+      ['drive','question','feedback'].includes(row.phase);
+    const feedback=drive&&row.phase==='feedback';
     if (!record(row)||!list(row.queue,800)||!row.queue.length||!integer(row.i,0,row.queue.length-1)
-      ||!integer(row.energy,1,3)||!stamp(row.started)||!list(row.selection,6)
+      ||!integer(row.energy,feedback||row.remedial===true?0:1,3)||!stamp(row.started)||!list(row.selection,6)
       ||!row.selection.every(i=>integer(i,0,5))) return null;
     const queue=row.queue.map(questionRef);
     if (queue.includes(null)||queue.some(q=>!row.selection.includes(q.j))) return null;
@@ -224,10 +227,25 @@
       choice:legacy?(Array.isArray(item.q.opts)?item.q.opts.indexOf(item.value):-1):integer(item.choice,-1,40)?item.choice:-1,
       ...((typeof item.value==='string'||typeof item.value==='number')&&/^[0-9٠-٩۰-۹\s+−.٫/%()-]{1,60}$/.test(String(item.value))?{value:String(item.value)}:{})}));
     const log=logs(row.log);
-    if (log.length!==row.i) return null;
+    if (log.length!==row.i+Number(feedback)) return null;
     const safe={selection:row.selection,queue,log,i:row.i,energy:row.energy,started:row.started,
       hits:0,totalCrystals:0,batchCollected:0,
       attempts:logs(row.attempts),mode:'learn'};
+    if(drive){
+      const current=row.queue[row.i];
+      const choice=legacy?[current.a,...(current.opts||[])].indexOf(row.choice):row.draftChoice;
+      Object.assign(safe,{schema:2,scope:row.scope,phase:row.phase,fallQuestion:row.fallQuestion===true,
+        mode:row.mode==='test'?'test':'learn'});
+      if(integer(row.playedMs,0,Number.MAX_SAFE_INTEGER)) safe.playedMs=row.playedMs;
+      if(numeric(row.speed,0,100/.42)) safe.speed=row.speed;
+      if(numeric(row.inv,0,10)) safe.inv=row.inv;
+      if(row.phase==='question'&&integer(choice,0,3)) safe.draftChoice=choice;
+      if(row.phase==='question'&&typeof row.input==='string'&&/^[0-9٠-٩۰-۹\s+−.٫/%()-]{1,60}$/.test(row.input)) safe.input=row.input;
+    } else {
+      if(row.pendingQuestion===true) safe.pendingQuestion=true;
+      if(row.fallQuestion===true) safe.fallQuestion=true;
+      if(numeric(row.speed,0,100/.42)) safe.speed=row.speed;
+    }
     if(row.remedial===true) {
       const baseQueue=values(row.baseQueue,ref=>questionRef(ref),800).map(questionRef);
       if (!baseQueue.length||!queue.every(q=>baseQueue.some(base=>base.j===q.j&&base.k===q.k))) return null;
@@ -252,6 +270,7 @@
       integer(item.hints,0,3),800).map(({id,stage,ok,hints,promptKey})=>({id,stage,ok,hints,
       ...(typeof promptKey==='string'&&/^[0-9a-f]{8}$/.test(promptKey)?{promptKey}:{})}));
     return {started:row.started,date:row.date,score:row.score,total:row.total,skills,
+      ...(integer(row.durationMs,0,Number.MAX_SAFE_INTEGER)?{durationMs:row.durationMs}:{}),
       ...(items.length===row.total&&new Set(items.map(item=>item.id)).size===items.length?{items}:{})};
   };
   function gameHistory(input) {
@@ -274,7 +293,14 @@
       results[i]={done:row.done||prior?.done===true,best:Math.max(row.best,prior?.best||0)};
     }
     const first=a?.run, second=b?.run;
-    const run=!first||second&&(second.started>first.started || second.started===first.started&&second.i>first.i)?second:first;
+    const newerProgress=()=>{
+      if(first.schema===2&&second.schema===2){
+        return second.attempts.length!==first.attempts.length?second.attempts.length>first.attempts.length:
+          (second.playedMs||0)>(first.playedMs||0);
+      }
+      return second.i>first.i;
+    };
+    const run=!first||second&&(second.started>first.started || second.started===first.started&&newerProgress())?second:first;
     const history=gameHistory([...(a?.history||[]),...(b?.history||[])].sort((x,y)=>y.date-x.date).slice(0,3000));
     return {stages:results,...(history.length?{history}:{}),...(run?{run,version:(run===second?b:a).version}:{})};
   }
@@ -282,7 +308,9 @@
     if (!record(row)) return null;
     const result={stages:stages(row.stages)};
     const run=row.version===gameTypes[id][1]?gameRun(row.run):null;
-    if (run) { result.run=run; result.version=row.version; }
+    if (run&&(run.schema!==2||run.scope===(id==='drive'?'timss4math-drive':id))) {
+      result.run=run; result.version=row.version;
+    }
     const history=gameHistory(row.history);
     if (history.length) result.history=history;
     return Object.keys(result.stages).length||run||history.length?result:null;
@@ -606,7 +634,7 @@
               const q=questions(ref.j,ref.k);
               if(!q) return null;
               if(ref.hintsUsed) q.hintsUsed=ref.hintsUsed;
-              if(ref.order&&q.opts?.length===3) q.choiceOrder=ref.order.map(index=>[q.a,...q.opts][index]);
+              if(ref.order&&q.opts&&ref.order.length===q.opts.length+1) q.choiceOrder=ref.order.map(index=>[q.a,...q.opts][index]);
               return q;
             };
             const queue=result.run.queue.map(get);
@@ -618,11 +646,15 @@
                   value:row.correctChoice?q.a:row.choice>=0?q.opts?.[row.choice]??'':row.value??''}]:[];
               });
               const ready={...result.run,queue,log:logs(result.run.log),attempts:logs(result.run.attempts)};
+              if(ready.phase==='question'&&integer(ready.draftChoice,0,3)){
+                const current=queue[ready.i];
+                ready.choice=current.opts?[current.a,...current.opts][ready.draftChoice]??'':'';
+              }
               if (result.run.remedial) {
                 ready.baseQueue=result.run.baseQueue.map(get);
                 ready.first=logs(result.run.first);
               }
-              if (ready.log.length===ready.i&&!ready.baseQueue?.includes(null)) changes.push({key:runKey,before:localRun,after:JSON.stringify(ready)});
+              if (ready.log.length===ready.i+Number(ready.phase==='feedback')&&!ready.baseQueue?.includes(null)) changes.push({key:runKey,before:localRun,after:JSON.stringify(ready)});
               else skipped=true;
             }
           }

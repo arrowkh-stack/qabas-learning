@@ -160,9 +160,9 @@
     return next;
   }
   const independent=entry=>entry.ok&&!entry.hints;
-  function completed(config,profile,started,log,selection) {
+  function completed(config,profile,started,log,selection,durationMs) {
     if(!config||config.invalid) return;
-    QabasProgress.recordGame(config.id,profile,{started,date:Date.now(),total:log.length,score:log.filter(row=>row.ok).length,
+    QabasProgress.recordGame(config.id,profile,{started,date:Date.now(),total:log.length,score:log.filter(row=>row.ok).length,durationMs,
       skills:selection.map(stage=>{
         const rows=log.filter(row=>row.q.j===stage);
         return {stage,total:rows.length,score:rows.filter(row=>row.ok).length};

@@ -1,4 +1,4 @@
-const version='2026-12-05-qabas-live-labs-r1';
+const version='2026-12-05-qabas-drive-resume-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -7,7 +7,7 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './icons/role-teacher.svg','./icons/role-parent.svg','./icons/role-student.svg','./icons/learning-companion.svg',
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
-  './games/bahrain-knowledge-drive.html','./qabas-install.js?v=actions','./qabas-install.css',
+  './games/bahrain-knowledge-drive.html','./qabas-icons.js?v=drive-resume','./games/drive-audio.js?v=drive-resume','./games/drive-session.js?v=drive-resume','./qabas-science-games.js?v=drive-resume','./qabas-progress-data.js?v=drive-resume','./qabas-install.js?v=actions','./qabas-install.css',
   './labs/identity.js','./labs/models.mjs','./labs/catalog.mjs','./labs/review.mjs?v=live-labs','./labs/report.mjs?v=axes','./labs/report-model.mjs','./labs/report.css?v=live-labs','./labs/visuals.mjs','./labs/prism.mjs','./labs/learn.mjs','./labs/expansion-content.mjs','./labs/expansion-lessons.mjs','./labs/expansion-models.mjs','./labs/expansion-visuals.mjs','./labs/review.css','./labs/spatial-models.mjs','./labs/spatial-view.mjs','./labs/spatial-renderer.mjs','./labs/spatial-turtle.mjs','./labs/oxygen-route.mjs',
   './labs/science-photos/marsh.webp','./labs/science-photos/turtle.webp','./labs/science-photos/seastar.webp','./labs/science-photos/mushroom.webp','./labs/science-photos/fossil.webp','./labs/anatomy/digestive.webp','./labs/cell-photos/leaf.webp','./labs/cell-photos/cheek.webp',
   './labs/science-photos/meniscus.webp','./labs/science-photos/indicator.webp','./labs/science-photos/convex.webp',
