@@ -488,6 +488,27 @@ async function main(){
     assert.equal(await documentDialog.getByRole('link',{name:'فتح معاينة PDF'}).getAttribute('href'),preview.url);
     assert.match(preview.text,/^%PDF-/);
     assert.match(preview.text,/\/ToUnicode\b/);
+    const missingArtwork='./images/report-preview-missing-test.png';
+    const artworkRoute='**/report-preview-missing-test.png';
+    await page.route(artworkRoute,route=>route.abort());
+    try {
+      const tested=await page.evaluate(async image=>{
+        const source=document.createElement('article');
+        const figure=document.createElement('img');
+        figure.src=image;
+        figure.alt='شكل السؤال التجريبي';
+        source.append(figure);
+        const options={title:'تقرير تجريبي'};
+        const strict=await QabasReportPdf.documentPdf(source,options).then(()=>false,()=>true);
+        const file=await QabasReportPdf.documentPdf(source,{...options,allowMissingArtwork:true});
+        return {strict,text:new TextDecoder('iso-8859-1').decode(await file.arrayBuffer())};
+      },missingArtwork);
+      assert.equal(tested.strict,true);
+      assert.match(tested.text,/^%PDF-/);
+      assert.match(tested.text,/\/ToUnicode\b/);
+    } finally {
+      await page.unroute(artworkRoute);
+    }
     const downloading=page.waitForEvent('download');
     await documentDialog.locator('[type=submit]').click();
     const pdf=await downloading;

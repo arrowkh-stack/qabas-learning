@@ -219,8 +219,7 @@
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
-  async function blockImage(node) {
-    const vector=await vectorEngine();
+  async function blockImage(node,vector) {
     if(node.localName==='img') {
       const masks=[...(node.closest('.qview-source-frame')?.querySelectorAll('.qview-image-mask') || [])];
       if(!masks.length && /\.svg(?:[?#]|$)/i.test(node.src)) return vector.svgAsset(node.src);
@@ -231,14 +230,25 @@
     if (!graphic.hasAttribute('font-size')) graphic.setAttribute('font-size','14');
     return vector.svg(graphic);
   }
-  const prepareBlocks=blocks=>Promise.all(blocks.map(async block=>block.node?{...block,image:await blockImage(block.node)}:block));
+  const prepareBlocks=(blocks,allowMissingArtwork=false)=>Promise.all(blocks.map(async block=>{
+    const {node}=block;
+    if (!node) return block;
+    const vector=await vectorEngine();
+    try {
+      return {...block,image:await blockImage(node,vector)};
+    } catch(error) {
+      if (!allowMissingArtwork || node.localName!=='img') throw error;
+      const description=node.alt.trim();
+      return {...block,text:description?'تعذّر تحميل الشكل المرفق: '+description:'تعذّر تحميل الشكل المرفق.',note:true};
+    }
+  }));
   async function create(report) {
     const groups=await Promise.all(sections(report).slice(1).map(async ([label,markup])=>
       [label,await prepareBlocks(contentBlocks(cleanMarkup(markup)))]));
     return renderPdf({heading:title,details:'الرقم المرجعي '+ltr(report.reference)+'  |  '+report.created,
       groups,report,notes:footer});
   }
-  async function documentPdf(source,{title:heading,subject='',context='',student,timss=true}={}) {
+  async function documentPdf(source,{title:heading,subject='',context='',student,timss=true,allowMissingArtwork=false}={}) {
     const copy=source.cloneNode(true);
     const originals=source.querySelectorAll('textarea');
     copy.querySelectorAll('textarea').forEach((field,index)=>{
@@ -248,7 +258,7 @@
       field.replaceWith(paragraph);
     });
     copy.querySelectorAll('button,form,input,textarea,select,dialog,nav,.qb-no-print,.qdoc-grid,.qprint-header,.qprint-footer,.qprint-credit-fallback,.detail-head,.qd-running,.qprint-legacy-title,.result-report-fallback,[hidden]').forEach(node=>node.remove());
-    const blocks=await prepareBlocks(contentBlocks(copy));
+    const blocks=await prepareBlocks(contentBlocks(copy),allowMissingArtwork);
     const details=[subject,context,student?.name && 'اسم الطالب: '+student.name,
       student?.section && 'الصف والشعبة: '+student.section].filter(Boolean).join(' | ');
     return renderPdf({heading,details,groups:[['',blocks]],timss});

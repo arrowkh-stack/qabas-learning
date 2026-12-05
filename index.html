@@ -1695,7 +1695,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy.js?v=simple-privacy"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=ux"></script>
-<script src="./qabas-report-pdf.js?v=table-colors"></script>
+<script src="./qabas-report-pdf.js?v=report-artwork"></script>
 <style>
 .grade-select {
   display: grid;
@@ -17059,7 +17059,7 @@ function openResultDocument(mode,anonymous=false) {
     const current=getResultReport(anonymous,student);
     const source=document.createElement('article');
     source.innerHTML=diagBlocks(current.report).join('');
-    return QabasReportPdf.documentPdf(source,{title:current.report.title,subject:current.report.subject});
+    return QabasReportPdf.documentPdf(source,{title:current.report.title,subject:current.report.subject,allowMissingArtwork:true});
   };
   QabasDocument.open(mode,{identity:!anonymous,preview,
     async action(student) {
