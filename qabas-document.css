@@ -69,4 +69,13 @@
 .qdoc-preview { margin: 0 1rem 1rem; }
 .qdoc-preview[hidden] { display: none; }
 .qdoc-preview a { display: inline-block; margin-block: .25rem .45rem; color: var(--q-green,#23776e); }
+.qdoc-preview [hidden] { display: none; }
 .qdoc-preview iframe { display: block; inline-size: 100%; min-block-size: min(52dvh, 36rem); border: 1px solid var(--q-gold,#C99C48); }
+.qdoc-html-document {
+  margin-block-start: .7rem; padding: clamp(.55rem,2vw,1rem);
+  overflow-wrap: anywhere; overflow-x: auto;
+  background: #fff; color: var(--qprint-ink);
+  border: 1px solid var(--q-gold,#C99C48);
+  font-family: "IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+.qdoc-html-document img { max-inline-size: 100%; }

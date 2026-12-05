@@ -2362,6 +2362,14 @@ function otTagsToScriptAndLanguage(scriptTag, languageTag) {
 }
 //#endregion
 //#region src/index.ts
-init(await createHarfBuzz());
+let initialization;
+export function initialize(options) {
+	initialization ??= createHarfBuzz(options).then(init).catch(error => {
+		initialization = undefined;
+		throw error;
+	});
+	return initialization;
+}
+if (!new URL(import.meta.url).searchParams.has("defer")) await initialize();
 //#endregion
 export { AxisFlags, Blob, Buffer, BufferContentType, BufferFlag, BufferSerializeFlag, BufferSerializeFormat, ClusterLevel, ColorPaletteFlags, Direction, DrawFuncs, Face, Feature, Font, FontFuncs, GlyphClass, GlyphFlag, MetricsTag, PaintCompositeMode, PaintExtend, PaintFuncs, TracePhase, Variation, otTagToLanguage, otTagToScript, otTagsFromScriptAndLanguage, otTagsToScriptAndLanguage, shape, shapeWithTrace, version, versionString };

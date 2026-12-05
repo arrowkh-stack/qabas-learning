@@ -24,7 +24,7 @@
     return {...metadata,student};
   }
   let dialog;
-  function open(mode,{documentName='التقرير',identity=true,student,remember=true,action,preview}) {
+  function open(mode,{documentName='التقرير',identity=true,student,remember=true,pdf,filename,print,html,onDownload}) {
     if(dialog?.open) return;
     if (identity && student===undefined) student=QabasPdfName.documentStudent();
     const opener=document.activeElement;
@@ -41,61 +41,134 @@
         '<label>'+icon('section')+'<span>الصف والشعبة (اختياري)</span><input name="section" maxlength="32" autocomplete="off" placeholder="رابع ١"></label>'+
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
-      (preview?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
-      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>'+(preview?'<section class="qdoc-preview" hidden><a class="btn secondary" target="_blank" rel="noopener noreferrer">فتح معاينة PDF</a><details hidden><summary>العرض في النافذة</summary></details></section>':'');
+      (pdf?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
+      '<button type="button" data-qdoc-cancel>إلغاء</button></div><p role="status" class="qdoc-status"></p></form>'+
+      '<section class="qdoc-preview" hidden><a data-preview-open class="btn secondary" target="_blank" rel="noopener noreferrer" hidden>فتح معاينة PDF</a> '+
+      '<a data-preview-save class="btn secondary" hidden>حفظ PDF</a> <button type="button" data-preview-print hidden>طباعة أو حفظ من المتصفح</button>'+
+      '<div data-preview-body></div></section>';
     const form=el.querySelector('form'), status=form.querySelector('[role="status"]');
     if(identity) {
       form.elements.name.value=student?.name||'';
       form.elements.section.value=student?.section||'';
     }
     document.body.append(el);
-    let busy=false, previewUrl;
+    let busy=false, previewUrl, handedOff=false, generated;
+    const roleVersion=globalThis.QabasRoles?.version;
+    const page=location.hash;
+    const current=()=>roleVersion===globalThis.QabasRoles?.version&&page===location.hash;
     const previewSection=el.querySelector('.qdoc-preview');
     const previewButton=el.querySelector('[data-qdoc-preview]');
+    const openLink=el.querySelector('[data-preview-open]');
+    const saveLink=el.querySelector('[data-preview-save]');
+    const browserPrint=el.querySelector('[data-preview-print]');
+    const previewBody=el.querySelector('[data-preview-body]');
     const selectedFrom=values=>identity?QabasPdfName.normalize({name:values.get('name'),section:values.get('section')}):student;
-    const clearPreview=()=>{
-      if (!previewUrl) return;
-      URL.revokeObjectURL(previewUrl);
+    function clearPreview() {
+      if (previewUrl) {
+        const url=previewUrl;
+        if(handedOff) setTimeout(()=>URL.revokeObjectURL(url),60000);
+        else URL.revokeObjectURL(url);
+      }
       previewUrl=undefined;
+      handedOff=false;
       previewSection.hidden=true;
-      previewSection.querySelector('iframe')?.remove();
-      previewSection.querySelector('a').removeAttribute('href');
-    };
-    if (previewButton) {
-      form.addEventListener('input',clearPreview);
-      previewButton.onclick=async()=>{
-        if(busy) return;
-        clearPreview();
-        busy=true;
-        const fields=[...form.querySelectorAll('button,input')];
-        const values=new FormData(form);
-        fields.forEach(field=>field.disabled=true);
-        status.textContent='جارٍ إعداد المعاينة…';
-        try {
-          const file=await preview(selectedFrom(values));
-          if (!el.open) return;
-          previewUrl=URL.createObjectURL(file);
-          previewSection.querySelector('a').href=previewUrl;
-          const inlinePreview=previewSection.querySelector('details');
-          inlinePreview.open=false;
-          inlinePreview.hidden=!navigator.pdfViewerEnabled;
-          inlinePreview.ontoggle=()=>{
-            if (!inlinePreview.open || inlinePreview.querySelector('iframe') || !previewUrl) return;
+      [openLink,saveLink,browserPrint].forEach(control=>{control.hidden=true;control.removeAttribute('href');});
+      previewBody.replaceChildren();
+    }
+    openLink.onclick=saveLink.onclick=()=>{handedOff=true;};
+    function setBusy(value) {
+      busy=value;
+      el.setAttribute('aria-busy',String(value));
+      form.querySelectorAll('button,input').forEach(field=>field.disabled=value);
+    }
+    function showHtml(selected) {
+      if(!html) return false;
+      const content=html(selected);
+      if(!content) return false;
+      content.querySelectorAll('button,nav,.btn,.noprint,.no-print,.qb-no-print,.app-only,.detail-head,[hidden]').forEach(node=>node.remove());
+      content.classList.add('qdoc-html-document');
+      previewBody.replaceChildren(content);
+      previewSection.hidden=false;
+      return true;
+    }
+    async function makePdf(selected) {
+      if(generated) return generated;
+      const file=await pdf(selected);
+      if(file?.type!=='application/pdf'||await file.slice(0,5).text()!=='%PDF-') throw Error('Invalid generated PDF');
+      generated=file;
+      return file;
+    }
+    function showPdf(file,selected,saveOnly=false) {
+      clearPreview();
+      previewUrl=URL.createObjectURL(file);
+      if(filename) {
+        saveLink.href=previewUrl;
+        saveLink.download=QabasPdfName.filename(filename(selected));
+        saveLink.hidden=false;
+      }
+      if(!saveOnly) {
+        openLink.href=previewUrl;
+        openLink.hidden=false;
+        if(navigator.pdfViewerEnabled) {
+          const details=document.createElement('details');
+          const summary=document.createElement('summary');
+          summary.textContent='العرض في النافذة';
+          details.append(summary);
+          details.addEventListener('toggle',()=>{
+            if(!details.open||!details.isConnected||details.querySelector('iframe')) return;
             const frame=document.createElement('iframe');
             frame.title='معاينة المستند PDF';
             frame.src=previewUrl;
-            inlinePreview.append(frame);
-          };
-          previewSection.hidden=false;
+            details.append(frame);
+          });
+          previewBody.append(details);
+        } else showHtml(selected);
+      }
+      previewSection.hidden=false;
+      (saveOnly?saveLink:openLink).focus();
+    }
+    async function runPrint(selected) {
+      if(!current()) return;
+      if(!print||typeof window.print!=='function') {
+        clearPreview();
+        showHtml(selected);
+        status.textContent='الطباعة متاحة من قائمة المتصفح. افتح قَبَس في متصفح الجهاز إذا لم يظهر خيار الطباعة.';
+        return;
+      }
+      el.close();
+      try { await print(selected); }
+      catch(error) {
+        console.error(error);
+        if(!current()) return;
+        open(mode,{documentName,identity,student:selected,remember,pdf,filename,print,html,onDownload});
+        dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح واجهة الطباعة. يمكنك معاينة المستند وتنزيله.');
+      }
+    }
+    function recover(error,selected) {
+      console.error(error);
+      if(!el.open||!current()) return;
+      clearPreview();
+      if(showHtml(selected)) {
+        browserPrint.hidden=!print;
+        browserPrint.onclick=()=>runPrint(selected);
+        status.textContent='المستند متاح للعرض. يمكنك حفظه بصيغة PDF من خيارات الطباعة.';
+        if(!browserPrint.hidden) browserPrint.focus();
+      } else status.textContent='تعذّر تجهيز المستند. افتح المنصة في متصفح الجهاز ثم أعد المحاولة.';
+    }
+    if (previewButton) {
+      form.addEventListener('input',()=>{generated=undefined;clearPreview();status.textContent='';});
+      previewButton.onclick=async()=>{
+        if(busy) return;
+        const selected=selectedFrom(new FormData(form));
+        setBusy(true);
+        status.textContent='جارٍ إعداد المعاينة…';
+        try {
+          const file=await makePdf(selected);
+          if (!el.open||!current()) return;
+          showPdf(file,selected);
           status.textContent='المعاينة جاهزة.';
-          previewSection.querySelector('a').focus();
-        } catch(error) {
-          console.error(error);
-          if(el.open)status.textContent='تعذّرت معاينة المستند. حاول مجددًا.';
-        } finally {
-          fields.forEach(field=>field.disabled=false);
-          busy=false;
-        }
+        } catch(error) { recover(error,selected); }
+        finally { setBusy(false); }
       };
     }
     function close() { if(!busy) el.close(); }
@@ -110,8 +183,7 @@
     },{once:true});
     form.addEventListener('submit',async event=>{
       event.preventDefault();
-      if(busy) return;
-      busy=true;
+      if(busy||!current()) return;
       const values=new FormData(form);
       const selected=selectedFrom(values);
       if(identity && remember && globalThis.QabasRoles?.role!=='teacher') {
@@ -119,26 +191,24 @@
         QabasPdfName.syncFields();
       }
       if(isPrint) {
-        const roleVersion=globalThis.QabasRoles?.version;
-        el.close();
-        try { await action(selected); }
-        catch(error) {
-          console.error(error);
-          if (roleVersion!==globalThis.QabasRoles?.version) return;
-          open(mode,{documentName,identity,student:selected,remember,action,preview});
-          dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح الطباعة. حاول مجددًا.');
-        }
+        await runPrint(selected);
         return;
       }
-      const controls=form.querySelectorAll('button,input');
-      controls.forEach(control=>control.disabled=true);
+      setBusy(true);
       status.textContent='جارٍ إعداد ملف PDF…';
-      try { await action(selected); el.close(); }
-      catch(error) { console.error(error);status.textContent='تعذّر إعداد ملف PDF. حاول مجددًا.'; }
-      finally {
-        busy=false;
-        controls.forEach(control=>control.disabled=false);
-      }
+      try {
+        const file=await makePdf(selected);
+        if(!el.open||!current()) return;
+        onDownload?.(file);
+        if(navigator.userActivation?.isActive===false || !('download' in saveLink)) {
+          showPdf(file,selected,true);
+          status.textContent='الملف جاهز للحفظ.';
+          return;
+        }
+        QabasPdfName.download(file,filename(selected));
+        el.close();
+      } catch(error) { recover(error,selected); }
+      finally { setBusy(false); }
     });
     el.showModal();
     el.querySelector(identity?'input':'[type="submit"]').focus({preventScroll:true});

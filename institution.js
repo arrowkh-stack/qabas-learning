@@ -44,26 +44,21 @@ document.getElementById('clear').addEventListener('click',()=>{
   localStorage.removeItem(aggregateKey);
   draw();
 });
-function institutionPrintSheet() {
-  return QabasPrint.prepare(document.getElementById('records').closest('section'),{
-    title:'تقرير مؤشرات المبادرة',filename:institutionPdfOptions
-  });
-}
 const institutionPdfOptions={type:'تقرير مؤشرات المبادرة',dated:true};
+const institutionLayout={title:institutionPdfOptions.type,filename:institutionPdfOptions,timss:false};
+function institutionPrintSheet() {
+  return QabasPrint.prepare(document.getElementById('records').closest('section'),institutionLayout);
+}
 window.addEventListener('beforeprint',()=>{
   if (!document.body.classList.contains('qprint-active')) institutionPrintSheet();
   QabasPrint.suggestPreparedName();
 });
 function openInstitutionDocument(mode) {
-  QabasDocument.open(mode,{identity:false,preview:()=>QabasReportPdf.documentPdf(source,{title:institutionPdfOptions.type,timss:false}),async action() {
-    if (mode==='download') {
-      const source=document.getElementById('records').closest('section');
-      return QabasPdfName.download(await QabasReportPdf.documentPdf(source,{title:institutionPdfOptions.type,timss:false}),institutionPdfOptions);
-    }
-    const page=institutionPrintSheet();
-    await QabasPrint.ready(page);
-    if (page?.isConnected) QabasPdfName.print(institutionPdfOptions);
-  }});
+  const source=document.getElementById('records').closest('section');
+  QabasDocument.open(mode,{identity:false,filename:()=>institutionPdfOptions,
+    pdf:()=>QabasReportPdf.documentPdf(source,institutionLayout),
+    html:()=>QabasPrint.preview(source,institutionLayout),
+    print:()=>QabasPrint.print(source,institutionLayout)});
 }
 document.getElementById('institutionDocumentActions').innerHTML=
   QabasDocument.pair('طباعة التقرير','تنزيل PDF',"openInstitutionDocument('MODE')");

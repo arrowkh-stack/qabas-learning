@@ -5,6 +5,7 @@
   const fontSources={body:'fonts/pdf/PlexBody.ttf',strong:'fonts/pdf/PlexStrong.ttf',
     heading:'fonts/pdf/KufiHeading.ttf',symbols:'fonts/NotoSansSymbols2-PDF.ttf'};
   let fontData;
+  let shaping;
   const local=value=>{
     const url=new URL(value,base);
     if(url.protocol!=='data:'&&(url.origin!==base.origin||!url.pathname.startsWith(base.pathname))) {
@@ -17,10 +18,37 @@
     if(!response.ok) throw Error('Unable to load PDF asset');
     return response;
   }
+  async function binary(path) {
+    const url=local(path);
+    for(let attempt=0;attempt<2;attempt++) {
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try {
+        const response=await fetch(url,{signal:controller.signal,credentials:'same-origin',cache:attempt?'reload':'default'});
+        if(!response.ok) throw Error('PDF resource HTTP '+response.status);
+        return new Uint8Array(await response.arrayBuffer());
+      } catch(error) {
+        if(attempt) throw Error('Unable to load PDF resource: '+url.pathname.split('/').pop(),{cause:error});
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
   function fonts() {
     fontData??=Promise.all(Object.entries(fontSources).map(async ([name,path])=>
-      [name,new Uint8Array(await (await read(path)).arrayBuffer())])).catch(error=>{fontData=null;throw error;});
+      [name,await binary(path)])).catch(error=>{fontData=null;throw error;});
     return fontData;
+  }
+  function arabicShaping() {
+    shaping??=Promise.all([
+      import(new URL('vendor/educational-pdf/harfbuzz-module.js?defer=1',base).href),
+      binary('vendor/educational-pdf/harfbuzz.wasm')
+    ]).then(async ([engine,wasmBinary])=>{
+      if(!WebAssembly.validate(wasmBinary)) throw Error('Invalid Arabic shaping module');
+      await engine.initialize({wasmBinary});
+      return engine;
+    }).catch(error=>{shaping=null;throw error;});
+    return shaping;
   }
   function textMap(font) {
     const hex=value=>value.toString(16).padStart(4,'0');
@@ -273,6 +301,7 @@
     return {png:await blob.arrayBuffer(),naturalWidth:width,naturalHeight:height};
   }
   async function create(title) {
+    const [dataByFont,hb]=await Promise.all([fonts(),arabicShaping()]);
     const doc=new PDFDocument({autoFirstPage:false,bufferPages:true,margin:0,lang:'ar',
       info:{Title:title,Creator:'Qabas for Learning',Subject:'تقرير تعليمي'}});
     doc._root.data.ViewerPreferences=doc.ref({Direction:'R2L'});
@@ -282,7 +311,6 @@
       doc.on('end',()=>resolve(new Blob(chunks,{type:'application/pdf'})));
       doc.on('error',reject);
     });
-    const [dataByFont,hb]=await Promise.all([fonts(),import(new URL('vendor/educational-pdf/harfbuzz-module.js',base).href)]);
     const faces=new Map();
     for(const [name,data] of dataByFont) {
       doc.registerFont(name,data).font(name);

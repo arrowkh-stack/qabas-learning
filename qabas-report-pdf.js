@@ -204,18 +204,27 @@
   let vectorReady;
   function vectorEngine() {
     if(vectorReady) return vectorReady;
-    const script=path=>new Promise((resolve,reject)=>{
+    const load=path=>new Promise((resolve,reject)=>{
       const element=document.createElement('script');
       element.src=new URL(path,base).href;
-      element.onload=resolve;
-      element.onerror=()=>{element.remove();reject(Error('Unable to load PDF engine'));};
+      const finish=error=>{
+        clearTimeout(timer);
+        element.onload=element.onerror=null;
+        if(error){element.remove();reject(error);}
+        else resolve();
+      };
+      const fail=()=>finish(Error('Unable to load PDF script: '+path));
+      const timer=setTimeout(fail,12000);
+      element.onload=()=>finish();
+      element.onerror=fail;
       document.head.append(element);
     });
+    const script=path=>load(path).catch(()=>load(path));
     vectorReady=Promise.all([
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>script('qabas-vector-pdf.js')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=documents')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
@@ -587,11 +596,12 @@
     }
     return pdf.finish();
   }
-  function filename(report) {
+  function filenameOptions(report) {
     const from=label=>report.details.find(([name])=>name===label)?.[1];
-    return QabasPdfName.filename({type:'بلاغ قَبَس',subject:from('المادة'),grade:from('الصف'),
-      scope:[...new Set([report.type,from('معرّف السؤال'),report.reference].filter(Boolean))].join(' - ')});
+    return {type:'بلاغ قَبَس',subject:from('المادة'),grade:from('الصف'),
+      scope:[...new Set([report.type,from('معرّف السؤال'),report.reference].filter(Boolean))].join(' - ')};
   }
+  const filename=report=>QabasPdfName.filename(filenameOptions(report));
   function print(report) {
     if(!report) return;
     const frame=document.createElement('iframe');
@@ -611,5 +621,5 @@
     },{once:true});
     document.body.append(frame);
   }
-  globalThis.QabasReportPdf=Object.freeze({preview,create,documentPdf,filename,print});
+  globalThis.QabasReportPdf=Object.freeze({preview,create,documentPdf,filename,filenameOptions,print});
 })();

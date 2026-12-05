@@ -139,29 +139,19 @@
     query('[data-qr-document]').disabled=value;
     query('[data-qr-copy]').disabled=value;
   }
-  async function makePdf() {
-    if (busy||!previewReport) return;
-    setBusy(true);
-    state('جارٍ إعداد التقرير…');
-    try {
-      const file=await QabasReportPdf.create(previewReport);
-      const filename=QabasReportPdf.filename(previewReport);
-      if (pdf) URL.revokeObjectURL(pdf.url);
-      pdf={file,filename,url:URL.createObjectURL(file)};
-      const link=query('[data-qr-file-link]');
-      link.href=pdf.url;
-      link.download=filename;
-      query('[data-qr-file-preview]').href=pdf.url;
-      query('[data-qr-share]').hidden=!navigator.canShare?.({files:[new File([file],filename,{type:'application/pdf'})]});
-      query('[data-qr-ready]').hidden=false;
-      showLinks(previewReport,true);
-      state('تم إنشاء تقرير المشكلة. التقرير جاهز للتنزيل.');
-      link.click();
-    } catch {
-      state('تعذّر إنشاء التقرير. يمكنك إعادة المحاولة أو الإبلاغ برسالة نصية.');
-    } finally {
-      setBusy(false);
-    }
+  function publishPdf(report,file) {
+    if(report!==previewReport) return;
+    const filename=QabasReportPdf.filename(report);
+    if (pdf) URL.revokeObjectURL(pdf.url);
+    pdf={file,filename,url:URL.createObjectURL(file)};
+    const link=query('[data-qr-file-link]');
+    link.href=pdf.url;
+    link.download=filename;
+    query('[data-qr-file-preview]').href=pdf.url;
+    query('[data-qr-share]').hidden=!navigator.canShare?.({files:[new File([file],filename,{type:'application/pdf'})]});
+    query('[data-qr-ready]').hidden=false;
+    showLinks(report,true);
+    state('تم إنشاء تقرير المشكلة. التقرير جاهز للتنزيل.');
   }
   async function copy() {
     if (busy) return;
@@ -314,8 +304,9 @@
       if(action==='copy') copy();
       if(action==='download' || action==='print'){
         const report=previewReport;
-        if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,preview:()=>QabasReportPdf.create(report),
-          action:()=>action==='download'?makePdf():QabasReportPdf.print(report)});
+        if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,pdf:()=>QabasReportPdf.create(report),
+          filename:()=>QabasReportPdf.filenameOptions(report),html:()=>QabasReportPdf.preview(report),
+          onDownload:file=>publishPdf(report,file),print:()=>QabasReportPdf.print(report)});
       }
       if(action==='remove') {
         selectedImage=null;query('[data-qr-image]').removeAttribute('src');query('[data-qr-image-preview]').hidden=true;invalidate();

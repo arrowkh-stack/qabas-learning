@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="../qabas-question-source.css"><script src="../qabas-question-source.js"></script><link rel="stylesheet" href="../qabas-print.css?v=table-colors"><link rel="stylesheet" href="../qabas-footer.css"><script src="../qabas-footer.js?v=educational-output"></script><script src="../qabas-text.js?v=numeric-grading"></script>
 <script src="../qabas-roles.js?v=20261203-navigation"></script><link rel="stylesheet" href="../qabas-roles.css?v=ux"><script src="../qabas-role-ui.js?v=ux"></script>
 <script src="../qabas-pdf-name.js?v=filenames"></script>
-<link rel="stylesheet" href="../qabas-document.css?v=educational-output"><script src="../qabas-document.js?v=filenames"></script>
-<script src="../qabas-print.js?v=table-colors"></script>
+<link rel="stylesheet" href="../qabas-document.css?v=documents"><script src="../qabas-document.js?v=documents"></script>
+<script src="../qabas-print.js?v=documents"></script>
 <script src="../qabas-privacy-data.js?v=mastery"></script>
 <script src="../qabas-science-games.js?v=ux"></script>
 <link rel="stylesheet" href="./science.css?v=science-games">
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded',()=>QabasPrivacyData.onReset(scope=
 });</script>
 <link rel="stylesheet" href="../qabas-floating-navigation.css">
 <script src="../qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="../qabas-report.css?v=page-trigger"><script src="../qabas-report.js?v=ux"></script><script src="../qabas-report-pdf.js?v=table-colors"></script>
+<link rel="stylesheet" href="../qabas-report.css?v=page-trigger"><script src="../qabas-report.js?v=documents"></script><script src="../qabas-report-pdf.js?v=documents"></script>
 <script>
 QabasReport.configureGame({id:'number-treasures',title:'مغامرة كنوز الأعداد',snapshot:()=>{
   const inQuestion=!$('play').classList.contains('hidden');
@@ -386,22 +386,27 @@ function gamePdfOptions(student) {
     grade:scienceGame?.path==='timss8science'?'الصف الثامن':'الصف الرابع',
     scope:'الفصل الدراسي '+(scienceGame?.term===2?'الثاني':'الأول'),student,dated:true};
 }
+function gamePrintLayout(report) {
+  return {title:'تقرير أداء لعبة تعليمية',subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name,filename:gamePdfOptions(report)};
+}
 function gamePrintSheet(report=buildGamePrintReport()) {
-  return QabasPrint.prepare(qabasGamePrintContent(report),{title:'تقرير أداء لعبة تعليمية',subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name,filename:gamePdfOptions(report)});
+  return QabasPrint.prepare(qabasGamePrintContent(report),gamePrintLayout(report));
 }
 function openGameDocument(mode) {
   const snapshot=buildGamePrintReport();
-  QabasDocument.open(mode,{student:snapshot,preview:student=>qabasGamePdf({...snapshot,...student}),async action(student) {
-    gameReportStudent=student;
-    const report={...snapshot,...student};
-    const filename=QabasDocument.options(gamePdfOptions(report),student);
-    if(mode==='download') {
-      return QabasPdfName.download(await createPDFReport(report),filename);
+  const reportFor=student=>({...snapshot,...student});
+  QabasDocument.open(mode,{student:snapshot,filename:student=>gamePdfOptions(reportFor(student)),
+    pdf:student=>createPDFReport(reportFor(student)),
+    html(student) {
+      const report=reportFor(student);
+      return QabasPrint.preview(qabasGamePrintContent(report),gamePrintLayout(report));
+    },
+    print(student) {
+      gameReportStudent=student;
+      const report=reportFor(student);
+      return QabasPrint.print(qabasGamePrintContent(report),gamePrintLayout(report));
     }
-    const sheet=gamePrintSheet(report);
-    await QabasPrint.ready(sheet);
-    if (sheet.isConnected) QabasPdfName.print(filename);
-  }});
+  });
 }
 $('gameDocumentActions').innerHTML='<label>تنسيق التقرير <select id="gameReportFormat"><option value="brief">مختصر</option><option value="full">مفصّل</option></select></label>'+QabasDocument.pair('طباعة التقرير','تنزيل PDF',"openGameDocument('MODE')");
 window.addEventListener('beforeprint',()=>{

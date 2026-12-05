@@ -108,7 +108,7 @@
       document.fonts?.load('400 11pt "'+fonts.body+'"',QabasFooter.credit),
       document.fonts?.load('700 11pt "'+fonts.body+'"',QabasFooter.credit),
       document.fonts?.ready,
-      ...images.map(image => image.decode()),
+      ...images.map(image => image.decode?.()),
     ]);
     let timeout;
     try {
@@ -123,13 +123,10 @@
   }
   let generic;
   const printDetails=new WeakMap();
-  function prepare(source,options) {
-    clear();
+  function preview(source,options) {
     if (!source) return;
     const sheet=document.createElement('article');
-    sheet.className='qprint-generic';
     sheet.lang='ar';sheet.dir='rtl';
-    if (options.landscape) sheet.classList.add('qprint-landscape');
     sheet.innerHTML=header(options);
     const content=source.cloneNode(true);
     content.querySelectorAll('details').forEach(item=>item.open=true);
@@ -144,11 +141,24 @@
     content.querySelectorAll('.qprint-legacy-title').forEach(element=>element.remove());
     sheet.append(content);
     sheet.insertAdjacentHTML('beforeend',QabasFooter.printFallback());
+    return sheet;
+  }
+  function prepare(source,options) {
+    clear();
+    const sheet=preview(source,options);
+    if (!sheet) return;
+    sheet.className='qprint-generic';
+    if (options.landscape) sheet.classList.add('qprint-landscape');
     document.body.append(sheet);
     document.body.classList.add('qprint-active');
     generic=sheet;
     if (options.filename) printDetails.set(sheet,options.filename);
     return sheet;
+  }
+  async function print(source,options) {
+    const sheet=prepare(source,options);
+    await ready(sheet);
+    if(sheet?.isConnected) QabasPdfName.print(options.filename);
   }
   function suggestPreparedName() {
     const options=printDetails.get(generic);
@@ -163,5 +173,5 @@
   window.addEventListener('afterprint',clear);
   globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,logo,timssLogo,escape,digits,
     date,time,duration,elapsed,isolated,percent,performance,timing,metrics,ring,table,tone,glyphs,
-    header,footer,setPageNumbers,status,ready,prepare,clear,suggestPreparedName});
+    header,footer,setPageNumbers,status,ready,preview,prepare,print,clear,suggestPreparedName});
 })();
