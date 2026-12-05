@@ -2,15 +2,15 @@
   "status": "partial-draft-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 84,
+  "reviewedRecordCount": 115,
   "counts": {
     "timss4math": {
-      "total": 46,
-      "knowing": 28,
-      "applying": 11,
-      "reasoning": 7
+      "total": 77,
+      "knowing": 43,
+      "applying": 26,
+      "reasoning": 8
     },
     "timss8math": {
       "total": 17,
@@ -702,6 +702,254 @@
       "cognitive": "التطبيق",
       "cognitiveDomain": "applying",
       "reason": "تفسير تغير لون الكاشف لتحديد العملية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز كسر اعتيادي مكافئ لعدد عشري",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد العدد العشري من قيم المنازل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "كتابة تمثيلات عددية لفظية بالأرقام",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحويل وصف المنازل إلى الصيغة القياسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "مقارنة الأعداد العشرية بإجراءات مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-6",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "ترتيب ومقارنة الأعداد العشرية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توليد عدد عشري يحقق حدودًا معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توليد عدد عشري بين حدين مختلفي المنازل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة قيم نقطتين من تدريج خط الأعداد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تعيين قيمة نقطة من تدريج خط الأعداد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "جمع عددين عشريين مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء الجمع العشري المباشر",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف بيانات أسعار في جمع ومقارنة مبالغ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "جمع عدد صحيح وعدد عشري مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار عمليتي الجمع والطرح في مسألة شراء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار الطرح لتحديد الباقي في سياق شراء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف بيانات جدول لحساب الفروق وترتيب النتائج",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على تمثيل بصري للكسر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد كسر الجزء المظلل من نموذج",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج لحساب أجزاء مفردة ومجمعة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تحديد الكسر بالنسبة للكل عند تغير الوحدة المرجعية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-6",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على تكافؤ كسرين",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توليد أمثلة متعددة وفق علاقات المقارنة والتكافؤ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم منتصف المسافة على حركة متقابلة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الكسر المكمل للواحد في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحديد العدد الصحيح الكافي من الحصص وتبرير النتيجة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف جمع الكسور وطرحها لتحديد المأكول والمتبقي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار جمع الكسور لحساب كمية الماء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تمثيل الجزء المأكول واستنتاج الجزء الباقي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار جمع الكسور لحساب الإنفاق الكلي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ جمع كسرين وتبسيط الناتج",
       "visualReviewPending": false
     }
   ]
