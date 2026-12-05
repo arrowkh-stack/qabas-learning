@@ -176,6 +176,8 @@ async function main(){
             const {source,options}=createLabReport(id,{readings:[{values:initial},{values:next}]});
             for(const graphic of source.querySelectorAll('svg')){
               if(/NaN|undefined|Infinity/.test(graphic.outerHTML)) throw Error('Invalid vector coordinates for '+id);
+              if([...graphic.querySelectorAll('text')].some(label=>[...label.textContent].length!==1))
+                throw Error('Unpositioned glyph can reverse an Arabic numeral for '+id);
             }
             const pdf=await QabasReportPdf.documentPdf(source,options);
             const bytes=new Uint8Array(await pdf.arrayBuffer());

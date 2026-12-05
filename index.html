@@ -11456,7 +11456,7 @@ function renderQbSavedLabReport(path,token) {
     '<p>تقرير التجربة غير متاح في سجلّ التقدّم المحلي المحدد.</p>');
   const container=document.querySelector('[data-saved-lab-report]');
   if(!container) return;
-  import('./labs/report.mjs').then(({createLabReport})=>{
+  import('./labs/report.mjs?v=axes').then(({createLabReport})=>{
     if(!container.isConnected||QabasRoles.role!==role) return;
     const report=createLabReport(row.lab,{...row.report,date:row.date,legacyCount:row.comparisons});
     if(!report) return;
@@ -11480,7 +11480,7 @@ function renderQbLabReview(path,token) {
     style.href='./labs/review.css';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?reports=1'),import('./labs/report.mjs')]).then(([{show},{createLabReport}])=>{
+  Promise.all([import('./labs/review.mjs?reports=1'),import('./labs/report.mjs?v=axes')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     show(container,path,token,{
       teacher:QabasRoles.advanced,
@@ -12043,7 +12043,7 @@ function connectLegacyLabReport(path,lab) {
     return {readings:picks.map(index=>({values:[values[index]]})),conclusion};
   }
   const id=path==='timss4math'?'area':'water';
-  const load=()=>import('./labs/report.mjs');
+  const load=()=>import('./labs/report.mjs?v=axes');
   function refresh() {
     load().then(({createLabReport})=>{
       if(panel.isConnected) mountLabReport(panel.querySelector('[data-lab-report-preview]'),createLabReport(id,current()));

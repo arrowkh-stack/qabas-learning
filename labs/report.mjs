@@ -6,7 +6,17 @@ const n=value=>number.format(value);
 const escape=value=>QabasPrint.escape(value);
 const rect=(x,y,w,h,fill,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
 const svg=(width,height,body)=>`<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" font-family="IBM Plex Sans Arabic">${body}</svg>`;
-const text=(x,y,value)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${ink}" font-size="13">${escape(value)}</text>`;
+function text(x,y,value) {
+  const glyphs=[...String(value).replace(/\p{Bidi_Control}/gu,'')];
+  const widths=glyphs.map(glyph=>/[٫٬ ]/u.test(glyph)?4:7.4);
+  let left=x-widths.reduce((sum,width)=>sum+width,0)/2;
+  // Explicit glyph origins keep numerals in mathematical order in both SVG and vector PDF.
+  return glyphs.map((glyph,index)=>{
+    const center=left+widths[index]/2;
+    left+=widths[index];
+    return `<text x="${center}" y="${y}" text-anchor="middle" fill="${ink}" font-size="13">${escape(glyph)}</text>`;
+  }).join('');
+}
 const point=([x,y],color=green,r=3.8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="white"/>`;
 const path=(d,color,width=1.6)=>`<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none"/>`;
 const bounds=xs=>[Math.min(...xs),Math.max(...xs)];
@@ -19,17 +29,17 @@ function graph(figure) {
   const [dataMinX,dataMaxX]=bounds(all.map(p=>p[0])), [dataMinY,dataMaxY]=bounds(all.map(p=>p[1]));
   const minX=figure.line?Math.min(dataMinX,0):dataMinX, maxX=figure.line?Math.max(dataMaxX,0):dataMaxX;
   const minY=figure.line?Math.min(dataMinY,0):dataMinY, maxY=figure.line?Math.max(dataMaxY,0):dataMaxY;
-  const position=([x,y])=>[46+at(x,minX,maxX,268),120-at(y,minY,maxY,99)];
+  const position=([x,y])=>[61+at(x,minX,maxX,253),120-at(y,minY,maxY,99)];
   const xTicks=axisTicks(minX,maxX).map(x=>{
     const [atX]=position([x,minY]);return path(`M${atX} 21 V120`,line,0.75)+text(atX,139,n(x));
   });
   const yTicks=axisTicks(minY,maxY).map(y=>{
-    const [ ,atY]=position([minX,y]);return path(`M46 ${atY} H314`,line,0.75)+text(22,atY+4,n(y));
+    const [ ,atY]=position([minX,y]);return path(`M61 ${atY} H314`,line,0.75)+text(28,atY+4,n(y));
   });
   const series=(points,color)=>`<polyline points="${points.map(x=>position(x).join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="2.4"/>`;
   const mark=figure.line?series(points,green)+(second.length?series(second,gold):''):(points.map(p=>point(position(p))).join(''));
-  return svg(330,148,rect(45,20,270,101,'#f9fcfa')+xTicks.join('')+yTicks.join('')+
-    path('M46 20 V120 H315',ink)+mark+(cursor?point(position(cursor),gold,4.8):''));
+  return svg(330,148,rect(60,20,255,101,'#f9fcfa')+xTicks.join('')+yTicks.join('')+
+    path('M61 20 V120 H315',ink)+mark+(cursor?point(position(cursor),gold,4.8):''));
 }
 
 function bars({values,labels}) {
