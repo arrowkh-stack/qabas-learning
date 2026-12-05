@@ -134,7 +134,20 @@
         typeof row.correct!=='boolean'||typeof row.firstCorrect!=='boolean'||
         (row.checks===1&&row.firstCorrect!==row.correct)||(row.checks>1&&row.firstCorrect)) return null;
     const {path,date,lab,lesson,sessionOrdinal,durationMs,comparisons,checks,correct,firstCorrect}=row;
-    return {path,date,lab,lesson,sessionOrdinal,durationMs,comparisons,checks,correct,firstCorrect};
+    const result={path,date,lab,lesson,sessionOrdinal,durationMs,comparisons,checks,correct,firstCorrect};
+    const report=row.report;
+    if(record(report)&&Array.isArray(report.readings)&&report.readings.length===comparisons) {
+      const readings=report.readings.flatMap(reading=>{
+        if(!record(reading)||!Array.isArray(reading.values)||reading.values.length<1||reading.values.length>12||
+           !reading.values.every(value=>integer(value,-1000000,1000000))) return [];
+        const marks=reading.marks;
+        return [{values:reading.values.slice(),...(lab==='wave'&&Array.isArray(marks)&&marks.length===2&&
+          marks.every(value=>Number.isFinite(value)&&value>=0&&value<=24)?{marks:marks.slice()}: {})}];
+      });
+      if(readings.length===comparisons) result.report={readings,
+        conclusion:typeof report.conclusion==='string'?report.conclusion.trim().slice(0,200):''};
+    }
+    return result;
   }
   const labId=row=>row.lab?[row.path,row.lab,row.date,row.sessionOrdinal].join('|'):[row.path,row.date,row.trial].join('|');
   const resume=row=>record(row)&&safePath(row.path)&&knownSkill(row.path,row.skill)?{path:row.path,skill:row.skill}:null;
@@ -387,7 +400,7 @@
       if ((before===null && after===JSON.stringify(fallback)) || after===before) return;
       changes.push({key,before,after});
     }
-    const addList=(name,identity,portable,preferIncoming)=>{
+    const addList=(name,identity,portable,reconcile)=>{
       if (!data[name]?.length) return;
       merge(keys[name],[],current=>{
         if (!Array.isArray(current)) throw failure('local');
@@ -405,18 +418,27 @@
             next.push(item);
             changed=true;
             counts.added++;
-          } else if(preferIncoming?.(next[i],item)){
-            next[i]=item;
-            changed=true;
-            counts.added++;
-          } else counts.existing++;
+          } else {
+            const updated=reconcile?.(next[i],item);
+            if(updated){
+              next[i]=updated;
+              changed=true;
+              counts.added++;
+            } else counts.existing++;
+          }
         }
         return changed?next.sort((a,b)=>(b?.date||0)-(a?.date||0)):current;
       });
     };
     addList('attempts',attemptId,attempt);
     addList('evidence',evidenceId,evidence);
-    addList('labHistory',labId,labEntry,(prior,incoming)=>incoming.lab && incoming.checks>prior.checks);
+    addList('labHistory',labId,labEntry,(prior,incoming)=>{
+      if(!incoming.lab) return null;
+      const sameScope=incoming.comparisons===prior.comparisons;
+      if(incoming.checks>prior.checks)
+        return !incoming.report&&sameScope&&prior.report?{...incoming,report:prior.report}:incoming;
+      return sameScope&&incoming.report&&!prior.report?{...prior,report:incoming.report}:null;
+    });
     if (Object.keys(data.reviews).length) merge(keys.reviews,{},current=>{
       if (!record(current)) throw failure('local');
       const next={...current};

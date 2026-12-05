@@ -199,18 +199,23 @@ function showExperiment(container,lab,adapter) {
       <button type="button" class="btn secondary" data-full hidden>ملء الشاشة</button>
       ${adapter.teacher?`<details><summary>للمعلم</summary>
         <p>${lab.teacher}</p><p>مجال التحقق: ${lab.domain}.</p><p>${lab.feedback}</p>
-        <div class="qb-toolbar">
-          <button type="button" class="btn secondary" data-lab-document="print">طباعة ورقة الاستقصاء</button>
-          <button type="button" class="btn secondary" data-lab-document="download">تنزيل ورقة الاستقصاء PDF</button>
-        </div>
       </details>`:''}
       <button type="button" class="btn secondary q-lab-reset" data-reset>أعد التجربة</button>
       </div>
       <p class="q-lab-notice" data-save role="status"></p>
+      ${adapter.reportPanel()}
     </article>`;
   const find=selector=>container.querySelector(selector);
   const variables=[...container.querySelectorAll('input[id^="lab-control-"]')];
   const observations=new Map();
+  const rulerReadings=new Map();
+  const conclusionField=find('#lab-conclusion');
+  const reportData=()=>({date,conclusion:conclusionField.value.trim(),
+    readings:[...observations].map(([key,values])=>({values,...(rulerReadings.has(key)?{marks:rulerReadings.get(key)}:{})}))});
+  function refreshReport() {
+    adapter.preview(find('[data-lab-report-preview]'),lab.id,reportData());
+  }
+  conclusionField.addEventListener('input',refreshReport);
   const oxygenRoute=find('[data-oxygen-route]');
   const resetOxygen=oxygenRoute?wireOxygenJourney(oxygenRoute):null;
   const ruler=find('[data-wave-ruler]');
@@ -413,6 +418,7 @@ function showExperiment(container,lab,adapter) {
       return;
     }
     observations.set(key,values);
+    if(ruler?.open) rulerReadings.set(key,marks.map(mark=>Number(mark.value)));
     const row=document.createElement('li');
     const summary=document.createElement('span');
     summary.textContent=describe(lab.id,result);
@@ -429,11 +435,14 @@ function showExperiment(container,lab,adapter) {
     find('[data-log]').append(row);
     find('[data-go="2"]').disabled=observations.size<2;
     find('[data-save]').textContent=`ملاحظات مسجّلة: ${num(observations.size)}.`;
+    refreshReport();
   };
   function saveResult(correct) {
     const saved=adapter.save({lab:lab.id,lesson:lab.lesson,date,sessionOrdinal,
-      durationMs:Math.round(performance.now()-started),comparisons:observations.size,checks,correct,firstCorrect});
+      durationMs:Math.round(performance.now()-started),comparisons:observations.size,checks,correct,firstCorrect,
+      report:reportData()});
     find('[data-save]').textContent=saved?'حُفظ إنجاز المختبر على هذا الجهاز.':'تعذّر حفظ إنجاز المختبر على هذا الجهاز.';
+    refreshReport();
   }
 
   form.onsubmit=event=>{
@@ -517,6 +526,7 @@ function showExperiment(container,lab,adapter) {
   }
   find('[data-reset]').onclick=()=>{
     observations.clear();
+    rulerReadings.clear();
     if(oxygenRoute){oxygenRoute.open=false;resetOxygen();}
     find('[data-comparison]').open=false;
     compareChoices.forEach(select=>select.replaceChildren());
@@ -540,20 +550,11 @@ function showExperiment(container,lab,adapter) {
     find('[data-go="2"]').disabled=true;
     update();
     showStage(0);
+    refreshReport();
   };
   for(const button of container.querySelectorAll('[data-lab-document]')) {
     button.onclick=()=>{
-      const source=document.createElement('article');
-      source.innerHTML=`<h2>${lab.title}</h2><p>${lab.question}</p>
-        <h3>توقّع</h3><p>........................................................................................</p>
-        <h3>جرّب ولاحظ</h3><p>${lab.instructions}</p>
-        <table><thead><tr><th>قيمة المتغيّر</th><th>الملاحظة</th></tr></thead>
-        <tbody><tr><td>.............................</td><td>.............................</td></tr>
-        <tr><td>.............................</td><td>.............................</td></tr></tbody></table>
-        <h3>استنتج</h3><p>........................................................................................</p>
-        <h3>تعلّم</h3><p>افتح شرح المختبر وقارن المثال بملاحظاتك.</p>
-        <h3>تحقّق من فهمك</h3><p>${retryQuestion}</p><ol>${retryAnswers.map(answer=>`<li>${answer}</li>`).join('')}</ol>`;
-      adapter.document(button.dataset.labDocument,source,lab.title);
+      adapter.document(button.dataset.labDocument,lab.id,reportData());
     };
   }
   const full=find('[data-full]');
@@ -570,4 +571,5 @@ function showExperiment(container,lab,adapter) {
   }
   showStage(0,false);
   update();
+  refreshReport();
 }

@@ -29,7 +29,7 @@ const scenarios=[
   {route:'#progress~family-timss4math',id:'family',width:768,theme:'dark',fields:[name,'رابع 1'],print:'طباعة تقرير التقدّم',save:'تنزيل تقرير التقدّم PDF'},
   ...[1,3].map(answers=>({route:'#timss4science',id:'plan-'+answers,width:answers===1?390:1366,
     answers,fields:['',''],noViewer:true,print:'طباعة التقرير',save:'تنزيل PDF'})),
-  {route:'#qb-labs-timss4science~review=cells',id:'lab',role:'teacher',width:768,print:'طباعة ورقة الاستقصاء',save:'تنزيل ورقة الاستقصاء PDF'},
+  {route:'#qb-labs-timss4science~review=cells',id:'lab',role:'teacher',width:768,fields:['',''],print:'طباعة التقرير',save:'تنزيل التقرير PDF'},
   {route:'#qb-teacher',id:'class-individual',role:'teacher',width:1366,fields:[name,'رابع 1'],print:'طباعة تقرير الطالب',save:'تنزيل PDF'},
   {route:'#qb-teacher',id:'class-aggregate',role:'teacher',width:768,print:'طباعة تقرير الجلسة',save:'تنزيل PDF'},
   {route:'institution.html',id:'institution',role:'teacher',width:1366,print:'طباعة التقرير',save:'تنزيل PDF'},
@@ -319,12 +319,13 @@ async function main(){
     if(!process.env.QABAS_DOCUMENT_URL&&(!process.env.QABAS_KIND||process.env.QABAS_KIND==='pwa')){
       const {context,page,dialog}=await open({route:'',role:'teacher',width:768});
       await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:45000});
-      assert.equal(await page.evaluate(async()=>{
-        const key=(await caches.keys()).find(name=>name.startsWith('qabas:'+navigator.serviceWorker.controller.scriptURL.replace(/service-worker\.js$/,'')));
+      const release=fs.readFileSync(path.join(root,'service-worker.js'),'utf8').match(/const version='([^']+)'/)[1];
+      assert.equal(await page.evaluate(async release=>{
+        const key=(await caches.keys()).find(name=>name.endsWith(':'+release));
         if(!key) return false;
         const cache=await caches.open(key);
         return !!await cache.match(new URL('./vendor/educational-pdf/harfbuzz-module.js?defer=1',location.href));
-      }),true);
+      },release),true);
       await page.goto(base+'institution.html');
       assert.equal(await page.evaluate(()=>!!navigator.serviceWorker.controller),true);
       localNetworkDisabled=true;

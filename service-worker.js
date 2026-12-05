@@ -1,4 +1,4 @@
-const version='2026-12-05-qabas-training-plan';
+const version='2026-12-05-qabas-lab-reports';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=documents','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -8,11 +8,11 @@ const paths=['./','./qabas-icons.js?v=science-games','./qabas-icons.css?v=teache
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
   './games/bahrain-knowledge-drive.html','./qabas-install.js?v=app-icon','./qabas-install.css',
-  './labs/identity.js','./labs/models.mjs','./labs/catalog.mjs','./labs/review.mjs','./labs/visuals.mjs','./labs/prism.mjs','./labs/learn.mjs','./labs/expansion-content.mjs','./labs/expansion-lessons.mjs','./labs/expansion-models.mjs','./labs/expansion-visuals.mjs','./labs/review.css','./labs/spatial-models.mjs','./labs/spatial-view.mjs','./labs/spatial-renderer.mjs','./labs/spatial-turtle.mjs','./labs/oxygen-route.mjs',
+  './labs/identity.js','./labs/models.mjs','./labs/catalog.mjs','./labs/review.mjs?reports=1','./labs/report.mjs','./labs/report-model.mjs','./labs/report.css','./labs/visuals.mjs','./labs/prism.mjs','./labs/learn.mjs','./labs/expansion-content.mjs','./labs/expansion-lessons.mjs','./labs/expansion-models.mjs','./labs/expansion-visuals.mjs','./labs/review.css','./labs/spatial-models.mjs','./labs/spatial-view.mjs','./labs/spatial-renderer.mjs','./labs/spatial-turtle.mjs','./labs/oxygen-route.mjs',
   './labs/science-photos/marsh.webp','./labs/science-photos/turtle.webp','./labs/science-photos/seastar.webp','./labs/science-photos/mushroom.webp','./labs/science-photos/fossil.webp','./labs/anatomy/digestive.webp','./labs/cell-photos/leaf.webp','./labs/cell-photos/cheek.webp',
   './labs/science-photos/meniscus.webp','./labs/science-photos/indicator.webp','./labs/science-photos/convex.webp',
   './labs/planet-photos/sun.webp','./labs/planet-photos/mercury.webp','./labs/planet-photos/venus.webp','./labs/planet-photos/earth.webp','./labs/planet-photos/mars.webp','./labs/planet-photos/jupiter.webp','./labs/planet-photos/saturn.webp','./labs/planet-photos/uranus.webp','./labs/planet-photos/neptune.webp',
-  './qabas-progress-data.js?v=interactive-labs','./qabas-progress-view.js?v=cognitive-performance','./qabas-progress.css','./qabas-family.js?v=training-plan','./qabas-science-games.js?v=ux','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=table-colors','./icons/qabas-curriculum-units.webp',
+  './qabas-progress-data.js?v=lab-reports','./qabas-progress-view.js?v=cognitive-performance','./qabas-progress.css','./qabas-family.js?v=lab-reports','./qabas-science-games.js?v=ux','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=table-colors','./icons/qabas-curriculum-units.webp',
   './qabas-report.js?v=documents','./qabas-report-pdf.js?v=documents','./qabas-report-pdf.js?v=training-plan','./qabas-report.css?v=page-trigger','./qabas-print.js?v=documents',
   './qabas-question-source.js','./qabas-mastery.js?v=cognitive-performance','./qabas-progress-data.js?v=cognitive-performance',
   './qabas-vector-pdf.js?v=documents','./vendor/educational-pdf/pdfkit.js','./vendor/educational-pdf/bidi.js',

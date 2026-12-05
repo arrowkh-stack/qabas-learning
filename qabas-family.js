@@ -79,7 +79,7 @@
       if (!reference) continue;
       const result=row.correct?(row.firstCorrect?'إجابة صحيحة من المحاولة الأولى':'إجابة صحيحة بعد المراجعة'):'أُكملت التجربة مع عرض التفسير';
       activities.push({id:'lab-review:'+row.date+':'+row.lab+':'+row.sessionOrdinal,type:'lab',date:row.date,durationMs:row.durationMs,
-        title:'مختبر قَبَس · '+reference.title,labCheck:result,skills:[]});
+        title:'مختبر قَبَس · '+reference.title,labCheck:result,labReport:adapter.labReport?.(path,row),skills:[]});
     }
     const gameSummary=[];
     for(const [key,game] of Object.entries(data.games)) {
@@ -277,7 +277,9 @@
       rows.length?'أنشطة مطابقة: '+number.format(rows.length):'لا توجد أنشطة تطابق عوامل التصفية.';
     page.querySelector('[data-family-report-actions]').hidden=!(rows.length||!Object.values(filters).some(Boolean));
     target.innerHTML=rows.slice(0,limit).map(row=>'<article class="family-log-row"><details><summary>'+content(row.title)+
-      '<span>'+dateText(row.date)+'</span></summary>'+activity(row)+documentActions('activity-'+state.model.activities.indexOf(row),true)+'</details></article>').join('')+
+      '<span>'+dateText(row.date)+'</span></summary>'+activity(row)+(row.labReport?
+        '<a href="'+esc(row.labReport)+'" class="btn secondary">عرض تقرير التجربة</a>':
+        documentActions('activity-'+state.model.activities.indexOf(row),true))+'</details></article>').join('')+
       (rows.length>limit?'<button type="button" class="btn secondary" data-family-more>عرض أنشطة أخرى</button>':'');
     target.querySelector('[data-family-more]')?.addEventListener('click',()=>{
       refreshLog(page,limit+12);
