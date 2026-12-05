@@ -2,9 +2,9 @@
   "status": "partial-draft-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation. Sixth pass: grade 8 enrichment mathematics item-specific draft classification from available prompts; incomplete prompts and official metadata remain pending.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 642,
+  "reviewedRecordCount": 737,
   "counts": {
     "timss4math": {
       "total": 266,
@@ -13,10 +13,10 @@
       "reasoning": 38
     },
     "timss8math": {
-      "total": 185,
-      "knowing": 58,
-      "applying": 98,
-      "reasoning": 29
+      "total": 280,
+      "knowing": 86,
+      "applying": 145,
+      "reasoning": 49
     },
     "timss4science": {
       "total": 185,
@@ -5167,6 +5167,766 @@
       "cognitiveDomain": "reasoning",
       "reason": "تحليل علاقة أو تعميم أو تقويم نتيجة أو تركيب قيود مترابطة لاستخلاص المجهول",
       "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-002-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-19",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-009-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-009-21",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-009-22",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-010-25",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-011-30",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-011-32",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-011-33",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-011-34",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-35",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-36",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-37",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-38",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-39",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-41",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-42",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-43",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-013-46",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-48",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-51",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-52",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-53",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-54",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-018-64",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تنفيذ إجراء حسابي أو جبري مباشر أو قراءة قيمة أو التعرف على خاصية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-002-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-002-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-002-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-003-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-004-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-005-09",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-006-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-006-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-007-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-008-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-009-23",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-009-24",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-010-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-010-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-010-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-40",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-012-44",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-013-45",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-49",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-014-50",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-015-55",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-015-56",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-016-57",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-016-59",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-017-62",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-018-63",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-018-65",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-020-69",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-021-71",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-021-72",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-022-76",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-023-79",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-024-80",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-024-81",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-025-82",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-025-84",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-027-88",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-028-89",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-028-90",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-028-91",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-028-92",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-028-93",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-94",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-95",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-97",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-98",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج أو علاقة رياضية أو صياغة تعبير أو تفسير تمثيل أو حساب في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-003-05",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-003-07",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-005-10",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-011-31",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-016-58",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-017-60",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-017-61",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-019-67",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-020-68",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-021-70",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-021-73",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-021-74",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-022-75",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-023-77",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-023-78",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-026-85",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-026-86",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-026-87",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-96",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-029-99",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
     }
   ]
 }
