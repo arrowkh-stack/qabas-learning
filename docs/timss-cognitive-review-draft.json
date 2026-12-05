@@ -2,9 +2,9 @@
   "status": "partial-draft-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 304,
+  "reviewedRecordCount": 474,
   "counts": {
     "timss4math": {
       "total": 266,
@@ -19,10 +19,10 @@
       "reasoning": 3
     },
     "timss4science": {
-      "total": 15,
-      "knowing": 11,
-      "applying": 3,
-      "reasoning": 1
+      "total": 185,
+      "knowing": 82,
+      "applying": 78,
+      "reasoning": 25
     },
     "timss8science": {
       "total": 6,
@@ -2463,6 +2463,1366 @@
       "cognitiveDomain": "applying",
       "reason": "استعمال كسر من كسر لتعيين الجزء من المبلغ الكلي",
       "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-08",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظائف أجزاء النبات أو مصدر الطاقة أو حاجة صحية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم علمي أو تصنيف ومقارنة المخلوقات بحسب الخصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم علمي أو تصنيف ومقارنة المخلوقات بحسب الخصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم علمي أو تصنيف ومقارنة المخلوقات بحسب الخصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-02",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "الاستدلال من ملاحظة أو اقتراح سبب محتمل لاختلاف النمو",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-02-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "الاستدلال من ملاحظة أو اقتراح سبب محتمل لاختلاف النمو",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حالة المادة أو التغير الكيميائي أو المادة التي تصدأ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حالة المادة أو التغير الكيميائي أو المادة التي تصدأ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حالة المادة أو التغير الكيميائي أو المادة التي تصدأ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-09",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام نموذج القياس أو خصائص المواد وتفسير ظواهر التوصيل والتبخر والتمدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-04",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة مقارنة أو الاستنتاج من الطفو أو تقويم ادعاء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-06",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة مقارنة أو الاستنتاج من الطفو أو تقويم ادعاء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-07",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة مقارنة أو الاستنتاج من الطفو أو تقويم ادعاء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-10",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة مقارنة أو الاستنتاج من الطفو أو تقويم ادعاء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-03-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة مقارنة أو الاستنتاج من الطفو أو تقويم ادعاء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حركة الأرض أو الطاقة الشمسية أو مكونات سطح الأرض",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حركة الأرض أو الطاقة الشمسية أو مكونات سطح الأرض",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-09",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حركة الأرض أو الطاقة الشمسية أو مكونات سطح الأرض",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حركة الأرض أو الطاقة الشمسية أو مكونات سطح الأرض",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج الضوء والظل أو مقارنة الطقس أو تفسير التكاثف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج الضوء والظل أو مقارنة الطقس أو تفسير التكاثف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج الضوء والظل أو مقارنة الطقس أو تفسير التكاثف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج الضوء والظل أو مقارنة الطقس أو تفسير التكاثف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف نموذج الضوء والظل أو مقارنة الطقس أو تفسير التكاثف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-07",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-08",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-09",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دورة القمر والأجرام والظواهر والأجهزة والمصطلحات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق نموذج مواضع الأجرام أو تفسير أثر ضوء الشمس والتكاثف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق نموذج مواضع الأجرام أو تفسير أثر ضوء الشمس والتكاثف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-05-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق نموذج مواضع الأجرام أو تفسير أثر ضوء الشمس والتكاثف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-06",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البذور أو حاجات الجسم أو خصائص الحيوانات والأغذية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم الصحة أو تصنيف الحيوانات أو تفسير احتياج الجسم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-06-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح سبب محتمل لعدم نمو النبات في موقف غير محسوم",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-06",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-07",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-17",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-19",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-21",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-22",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-23",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-25",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-28",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوظائف والمصادر والحقائق العلمية وطرق الوقاية المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-24",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-29",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط المفاهيم في سياق أو تصنيف الحيوانات أو مقارنة خصائصها أو تطبيق الوقاية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-05",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح أسباب أو استخلاص نتيجة من تجربة أو توقع تغير متزامن أو تقويم ادعاء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-08",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح أسباب أو استخلاص نتيجة من تجربة أو توقع تغير متزامن أو تقويم ادعاء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح أسباب أو استخلاص نتيجة من تجربة أو توقع تغير متزامن أو تقويم ادعاء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-16",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح أسباب أو استخلاص نتيجة من تجربة أو توقع تغير متزامن أو تقويم ادعاء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-01-27",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح أسباب أو استخلاص نتيجة من تجربة أو توقع تغير متزامن أو تقويم ادعاء",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-02-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الاحتياجات والخصائص الحيوية الأساسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-02-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الاحتياجات والخصائص الحيوية الأساسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-02-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الاحتياجات والخصائص الحيوية الأساسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-02-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف مكونات المشهد إلى حي وغير حي",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-06",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مصدر الطاقة أو الخصائص الحيوية المشتركة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-07",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مصدر الطاقة أو الخصائص الحيوية المشتركة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط خصائص المخلوقات بموطنها أو تفسير نموذج سلسلة أو شبكة غذائية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط خصائص المخلوقات بموطنها أو تفسير نموذج سلسلة أو شبكة غذائية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-05",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط خصائص المخلوقات بموطنها أو تفسير نموذج سلسلة أو شبكة غذائية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط خصائص المخلوقات بموطنها أو تفسير نموذج سلسلة أو شبكة غذائية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-03-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "اقتراح تفسير لاختلاف النمو تحت ظروف متقاربة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-04-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط تركيب أو سلوك الحيوان بوظيفته في البيئة وتفسير فائدته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-05-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء طرائق التكاثر ومراحل دورة الحياة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-05-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء طرائق التكاثر ومراحل دورة الحياة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-05-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء طرائق التكاثر ومراحل دورة الحياة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-05-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء طرائق التكاثر ومراحل دورة الحياة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-05-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "ربط شكل البذور بآلية انتشارها",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء نسبة الماء واليابسة والموارد واستخداماتها",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء نسبة الماء واليابسة والموارد واستخداماتها",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء نسبة الماء واليابسة والموارد واستخداماتها",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف الموارد أو تطبيق المحافظة عليها أو تفسير أثر التلوث",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف الموارد أو تطبيق المحافظة عليها أو تفسير أثر التلوث",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف الموارد أو تطبيق المحافظة عليها أو تفسير أثر التلوث",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف الموارد أو تطبيق المحافظة عليها أو تفسير أثر التلوث",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف الموارد أو تطبيق المحافظة عليها أو تفسير أثر التلوث",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص تفسير للماضي من أدلة الأحافير أو تحديد دليل داعم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-06-10",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص تفسير للماضي من أدلة الأحافير أو تحديد دليل داعم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء دورة القمر أو حركة الأرض أو الطاقة الشمسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء دورة القمر أو حركة الأرض أو الطاقة الشمسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-06",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء دورة القمر أو حركة الأرض أو الطاقة الشمسية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة أو تطبيق نموذج أطوار القمر أو الضوء والظل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة أو تطبيق نموذج أطوار القمر أو الضوء والظل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة أو تطبيق نموذج أطوار القمر أو الضوء والظل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة أو تطبيق نموذج أطوار القمر أو الضوء والظل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة أو تطبيق نموذج أطوار القمر أو الضوء والظل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-08-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير أثر الرياح أو قراءة اتجاه حركة المياه في نموذج",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-08-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير أثر الرياح أو قراءة اتجاه حركة المياه في نموذج",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-09-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير التكاثف وتشكّل الغيوم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-09-05",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير التكاثف وتشكّل الغيوم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-09-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير التكاثف وتشكّل الغيوم في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء التغير الكيميائي أو الصدأ أو حالات المادة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-17",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء التغير الكيميائي أو الصدأ أو حالات المادة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء التغير الكيميائي أو الصدأ أو حالات المادة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-08",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-09",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق خصائص المواد أو تفسير التوصيل والذوبان والتمدد أو استخدام المغناطيس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-04",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-05",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-06",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-07",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-11",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-10-14",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص نتيجة من الطفو أو تقويم ادعاء أو التنبؤ بنتيجة مقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الجاذبية والكهرباء وأشكال الطاقة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الجاذبية والكهرباء وأشكال الطاقة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الجاذبية والكهرباء وأشكال الطاقة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-07",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الجاذبية والكهرباء وأشكال الطاقة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق قاعدة تجاذب وتنافر الأقطاب في نموذج",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-11-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق قاعدة تجاذب وتنافر الأقطاب في نموذج",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على مادة موصلة للحرارة أو ظروف حدوث قوس المطر",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-09",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على مادة موصلة للحرارة أو ظروف حدوث قوس المطر",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تمدد السائل وانتقال الحرارة أو تطبيق نموذج الانعكاس وتصنيف المواد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تمدد السائل وانتقال الحرارة أو تطبيق نموذج الانعكاس وتصنيف المواد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-05",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تمدد السائل وانتقال الحرارة أو تطبيق نموذج الانعكاس وتصنيف المواد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تمدد السائل وانتقال الحرارة أو تطبيق نموذج الانعكاس وتصنيف المواد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تمدد السائل وانتقال الحرارة أو تطبيق نموذج الانعكاس وتصنيف المواد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-04",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استنتاج ترتيب نتائج تجربة أو اكتشاف أخطاء نموذج وتفسيرها",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-12-08",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استنتاج ترتيب نتائج تجربة أو اكتشاف أخطاء نموذج وتفسيرها",
+      "visualReviewPending": true
     }
   ]
 }
