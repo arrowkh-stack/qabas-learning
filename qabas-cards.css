@@ -327,3 +327,60 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   .qabas-mastery-card { transition: none; }
   .qabas-mastery-card:hover { transform: none; }
 }
+
+@media screen {
+  .vision-page {
+    display: grid;
+    gap: var(--q-ui-space);
+    max-inline-size: 62rem;
+    margin-inline: auto;
+  }
+  .vision-themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+    gap: var(--q-ui-gap);
+  }
+  #detailView .vision-themes .learning-box {
+    display: grid;
+    align-content: start;
+    gap: .5rem;
+    min-inline-size: 0;
+    padding: var(--q-ui-space) clamp(.85rem,1.5vw,1.1rem);
+    text-align: start;
+  }
+  #detailView .vision-themes h3 {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+  }
+  .vision-themes .qabas-icon-tile.qabas-icon-small {
+    --q-icon-size: clamp(2.65rem,4vw,3.3rem);
+    flex: none;
+  }
+  #detailView .vision-themes p {
+    margin: 0;
+    color: var(--q-ui-muted);
+    text-align: start;
+    text-indent: 0;
+    line-height: 1.7;
+  }
+  .vision-future > h3 {
+    margin: 0;
+    text-align: center;
+    font-size: var(--q-ui-section-title);
+  }
+  .vision-future .qabas-route-cards {
+    max-inline-size: 42rem;
+  }
+  .vision-introduction {
+    margin: 0;
+    padding-block-start: var(--q-ui-gap);
+    border-block-start: 1px solid var(--q-ui-line);
+    color: var(--q-ui-muted);
+    text-align: center;
+  }
+  @media (max-width: 25rem) {
+    .vision-future .qabas-route-cards { grid-template-columns: minmax(0,1fr); }
+  }
+}

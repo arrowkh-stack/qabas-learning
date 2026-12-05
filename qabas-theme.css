@@ -240,7 +240,7 @@
     .card,.competition-card,.result-report,.result-report-fields,.qmd-box,.qb-class,
     .qb-skill,.qb-journey-card,.qb-intro,.qb-toolbar,.qb-report,.qb-attempt,
     .assessment-bank,.assessment-topic-panel,.assessment-topic-tile,.worksheet-page,.worksheet-key,.worksheet-question,
-    .pathhero,.training-banner,.challenge,.vision-intro,.story-copy,.story-art,.story-shot,.vision-student-card,
+    .pathhero,.training-banner,.challenge,
     .qabas-game-card,.panel,.dialog,.questionModal,.qabas-search-dialog,.qvisual-viewer,
     .stat,.sharebox,.guide,.guide-card,.footer-box,.modal .dialog,.session-card,.qprint-header,
     [data-qabas-standalone="utility"] section,.qmd-skill,.qabas-search-dialog li a) {
@@ -333,7 +333,7 @@
   :root[data-theme="dark"] :is(.official .official-block span,.assessment-advanced-filters summary,.assessment-source-links a) {
     color:var(--q-night-green);
   }
-  :root[data-theme="dark"] :is(.interior-brand-copy p,.vision-intro .vision-eyebrow,.vision-grade-copy span) {
+  :root[data-theme="dark"] .interior-brand-copy p {
     color:var(--q-night-gold);
   }
   :root[data-theme="dark"] :is(.interior-brand-copy small,.home-card p,#homeView .card p,.brandcopy small,
