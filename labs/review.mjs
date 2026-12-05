@@ -67,12 +67,12 @@ export function show(container,path,token,adapter) {
   for (const lab of ordered) {
     const number=chapterNumber(lab);
     if (!groups.has(number)) groups.set(number,{number,title:lab.chapter,labs:[]});
-    groups.get(number).labs.push(lab);
-    if (lab.id===legacy?.id) groups.get(number).labs.push({...lab,title:legacy.title,classic:true});
+    groups.get(number).labs.push(lab.id==='area'?{...lab,directoryTitle:legacy.title}:lab);
+    if (lab.id===legacy?.id && lab.id!=='area') groups.get(number).labs.push({...lab,title:legacy.title,classic:true});
   }
   const completed=new Set(adapter.history().map(row=>row.lab));
   const renderCards=labs=>`<div class="q-lab-cards">${labs.map(lab=>labCard({
-    title:lab.title,icon:experimentIcon(lab),
+    title:lab.directoryTitle||lab.title,icon:experimentIcon(lab),
     art:labArtwork(lab),
     href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
     done:!lab.classic && completed.has(lab.id),
@@ -134,7 +134,7 @@ export function show(container,path,token,adapter) {
     }
     const terms=query.split(/\s+/u);
     const matched=[...groups.values()].map(group=>({...group,labs:group.labs.filter(lab=>{
-      const keywords=searchText([group.title,lab.title,adapter.lessonTitle?.(lab.lesson)].filter(Boolean).join(' '));
+      const keywords=searchText([group.title,lab.title,lab.directoryTitle,adapter.lessonTitle?.(lab.lesson)].filter(Boolean).join(' '));
       return terms.every(term=>keywords.includes(term));
     })})).filter(group=>group.labs.length);
     const count=matched.reduce((total,group)=>total+group.labs.length,0);

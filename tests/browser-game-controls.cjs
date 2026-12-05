@@ -6,7 +6,7 @@ const {chromium,webkit}=require(process.env.QABAS_PLAYWRIGHT || 'playwright');
 
 const root=path.resolve(__dirname,'..');
 const mount='/qabas-learning/';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
   '.webp':'image/webp','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
 const server=http.createServer((request,response)=>{
   const {pathname}=new URL(request.url,'http://localhost');
@@ -178,8 +178,68 @@ async function main(){
     const context=await browser.newContext({viewport:{width:390,height:844}});
     const page=await context.newPage();
     await context.addInitScript(()=>localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'})));
-    for(const bank of ['timss4math','timss8math','timss4science','timss8science']){
-      await page.goto(base+'index.html#games-'+bank);
+    const paths=['timss4math','timss4science','timss8math','timss8science'];
+    const detail=page.locator('#detailView');
+    for(const width of [390,768,1366]){
+      await page.setViewportSize({width,height:844});
+      await page.goto(base+'index.html#games');
+      await detail.locator('.training-choice').first().waitFor();
+      assert.deepEqual(await detail.locator('.training-choice').evaluateAll(links=>
+        links.map(link=>link.hash)),paths.map(path=>'#qb-games-'+path));
+      assert.equal(await detail.locator('.qabas-game-card,.learning-box').count(),0);
+      for(const bank of paths){
+        await detail.locator(`a[href="#qb-games-${bank}"]`).click();
+        const cards=detail.locator('.game-card-grid > a');
+        await cards.locator('h3').first().waitFor();
+        assert.deepEqual(await cards.locator('h3').allTextContents(),
+          bank==='timss8math'?['جولة النجوم']:['جولة النجوم','مغامرات قَبَس']);
+        assert.equal(await cards.locator('.qabas-icon-tile').count(),await cards.count());
+        assert(await detail.locator('.game-card-grid').evaluate(grid=>{
+          const layout=grid.parentElement.getBoundingClientRect(), box=grid.getBoundingClientRect();
+          return Math.abs(layout.left+layout.right-box.left-box.right)<3 &&
+            document.documentElement.scrollWidth<=innerWidth;
+        }));
+        if(bank!=='timss8math'){
+          await cards.filter({hasText:'مغامرات قَبَس'}).click();
+          const games=detail.locator('.game-card-grid .qabas-game-card');
+          await games.first().waitFor();
+          assert.equal(await games.count(),2);
+          const science=bank.endsWith('science');
+          const verifyLinks=async term=>{
+            const query=science?'?science='+bank+'&term='+term:'';
+            assert.deepEqual((await games.evaluateAll(links=>links.map(link=>link.pathname+link.search))).sort(),
+              ['bahrain-knowledge-drive.html','number-treasures.html'].map(file=>mount+'games/'+file+query));
+          };
+          await verifyLinks(1);
+          if(science){
+            const secondTerm=detail.getByRole('link',{name:'الفصل الدراسي الثاني'});
+            await secondTerm.click();
+            await secondTerm.and(detail.locator('[aria-current="page"]')).waitFor();
+            await verifyLinks(2);
+          }
+          await detail.getByText('العودة إلى الألعاب التعليمية',{exact:true}).click();
+          await cards.locator('h3').first().waitFor();
+          assert.equal(await cards.count(),2);
+        }
+        await page.goto(base+'index.html#games');
+      }
+    }
+    await page.goto(base+'index.html#qb-labs-timss4math~review=s2-c10');
+    const rectangle=detail.locator('a[href="#qb-labs-timss4math~review=area"]:visible');
+    await rectangle.waitFor();
+    assert.equal(await rectangle.count(),1);
+    assert.equal(await rectangle.locator('strong').textContent(),'تحدّي مساحة المستطيل');
+    assert.equal(await detail.locator('#qLabExperiments a[href$="~classic"]').count(),0);
+    const labSearch=detail.getByRole('searchbox');
+    await labSearch.fill('مساحة تتغير ومحيط ثابت');
+    assert.equal(await detail.locator('[data-lab-search-results] a[href$="review=area"]').count(),1);
+    await rectangle.click();
+    await detail.locator('[data-experiment="area"]').waitFor();
+    await page.goto(base+'index.html#qb-labs-timss4math~classic');
+    await detail.locator('[data-experiment="area"]').waitFor();
+    for(const bank of paths){
+      await page.goto(base+'index.html#qb-games-'+bank);
+      await detail.getByRole('link',{name:'جولة النجوم'}).click();
       await page.locator('#challengeBody .qb-choice-card').first().click();
       assert.equal(await page.locator('#challengeFeedback').textContent(),'');
       await page.locator('#nextChallenge').click();
@@ -188,7 +248,7 @@ async function main(){
       assert.equal(await page.evaluate(()=>challengeState.i),1);
     }
     await context.close();
-    console.log('Standalone movement, touch release, three return cycles, HUD, and all four star-round routes passed.');
+    console.log('Standalone movement, touch release, centered game directories, adventure and lab links, and all four star-round routes passed.');
   } finally {
     await browser.close();
   }

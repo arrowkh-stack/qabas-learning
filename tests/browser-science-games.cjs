@@ -187,6 +187,13 @@ async function main(){
     assert.equal(await rows.count(),4);
     await rows.first().locator('summary').click();
     await choosePDF(tablet.page,rows.first().getByRole('button',{name:'تنزيل النشاط PDF'}),'science-family');
+    await tablet.page.goto(base+'index.html#science-games-timss8science-s2');
+    const adventure=tablet.page.locator('#detailView');
+    const familyProgress=adventure.getByRole('button',{name:'رحلة تقدّم ابني'});
+    await familyProgress.waitFor();
+    assert.equal(await adventure.locator('.qabas-game-card').count(),0);
+    await familyProgress.click();
+    await tablet.page.waitForURL(/#progress~family-timss8science$/);
     await tablet.page.goto(gameURL('drive','timss4science-2'));
     assert.equal(await tablet.page.getByRole('link',{name:'رحلة تقدّم ابني'}).count(),1);
     assert.equal(await tablet.page.locator('#map').count(),0);

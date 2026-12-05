@@ -71,14 +71,14 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
           href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt||card.querySelector('[data-lab-symbol]')?.dataset.labSymbol,
           decoration:getComputedStyle(card).textDecorationLine,
         })));
-        const legacy=rows.some(lab=>lab.id==='water'||lab.id==='area');
+        const legacy=rows.some(lab=>lab.id==='water');
         const expected=rows.map(lab=>'#qb-labs-'+course+'~review='+lab.id);
         if (legacy) expected.push('#qb-labs-'+course+'~classic');
         assert.deepEqual(found.map(x=>x.href).sort(),expected.sort());
         assert.ok(found.every(x=>x.icon&&x.icon!=='lab'&&x.decoration==='none'));
         for(const item of found) seen.add(item.href);
       }
-      assert.equal(seen.size,labs.length+Number(labs.some(lab=>lab.id==='water'||lab.id==='area')));
+      assert.equal(seen.size,labs.length+Number(labs.some(lab=>lab.id==='water')));
       const search=content.getByRole('searchbox');
       assert.ok(await search.evaluate(input=> {
         const icon=input.parentElement.querySelector('.qabas-icon-tile').getBoundingClientRect();
@@ -345,6 +345,7 @@ async function main(){
         assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'جرّب');
         assert.equal(await content.locator('[data-log] li').count(),manual?0:1);
       }
+      if(process.env.QABAS_LAB_ID){ await context.close();continue; }
       const backup=await page.evaluate(async()=>{
         const dataset=QabasProgress.collect().data;
         const packet=await QabasProgress.createBackup();
@@ -353,7 +354,6 @@ async function main(){
         const place=restored.data.labHistory.find(row=>row.lab==='place');
         return [dataset.labHistory.length,dataset.evidence.length,QabasProgress.collect().data.labHistory.length,place.checks,place.firstCorrect];
       });
-      if(process.env.QABAS_LAB_ID){ await context.close();continue; }
       assert.deepEqual(backup,[catalog.length,0,catalog.length,2,false]);
       await page.reload();
       assert.equal(await page.evaluate(()=>QabasProgress.collect().data.labHistory.length),catalog.length);

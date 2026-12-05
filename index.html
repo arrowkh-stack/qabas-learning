@@ -1574,7 +1574,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-instructions.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=subject-navigation"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=game-classification"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -11579,7 +11579,7 @@ function renderQbLabReview(path,token) {
     style.href='./labs/review.css?v=live-labs';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?v=live-labs'),import('./labs/report.mjs?v=live-labs')]).then(([{show},{createLabReport}])=>{
+  Promise.all([import('./labs/review.mjs?v=game-classification'),import('./labs/report.mjs?v=live-labs')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
@@ -11688,23 +11688,26 @@ function renderQbSimulation(path) {
 }
 function renderScienceGames(path,term) {
   const scope=QabasScienceGames.context(path,term);
-  const parent=QabasRoles.role==='parent';
-  const cards=parent?gameCard('#progress~family-'+path,'family-progress','رحلة تقدّم ابني','اطّلع على نتائج اللعب والتوصيات.') :
-    Object.entries(QabasScienceGames.flavors).map(([kind,game])=>
-      gameCard(QabasScienceGames.url(kind,path,term),game.icon,game.name,game.description)).join('');
-  showLearningPage('games','<div class="learning-grid">'+cards+'</div>'+
-    actionButton('qb-games-'+path,'اختر فصلًا دراسيًا آخر'), 'ألعاب '+scope);
+  const title='مغامرات قَبَس – '+scope;
+  const back=actionButton('qb-games-'+path,'العودة إلى الألعاب التعليمية');
+  if (QabasRoles.role==='parent') return showLearningPage('games',
+    `<div class="qb-toolbar">${actionButton('progress~family-'+path,'رحلة تقدّم ابني')}${back}</div>`,title);
+  const terms=[1,2].map(value=>
+    `<a class="btn secondary" href="#${QabasScienceGames.route(path,value)}"${value===term?' aria-current="page"':''}>
+      ${value===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'}</a>`).join('');
+  const cards=Object.entries(QabasScienceGames.flavors).map(([kind,game])=>
+    gameCard(QabasScienceGames.url(kind,path,term),game.icon,game.name,game.description)).join('');
+  showLearningPage('games',`<nav class="qb-toolbar game-terms" aria-label="الفصل الدراسي">${terms}</nav>
+    <div class="learning-grid game-card-grid">${cards}</div>
+    ${back}`,title);
 }
 function renderQbGames(path) {
-  const services=[['games-'+path,'جولة النجوم','أجب وراجع شرح الإجابة.','daily']];
+  const services=[['games-'+path,'جولة النجوم','اكسب نجمة لكل إجابة صحيحة ونجمة إضافية عند توالي الإجابات الصحيحة.','daily']];
   if (path==='timss4math') services.push(
-    ['fourth-math-games','مغامرات قَبَس','سباق المعرفة ومغامرة كنوز الأعداد.','treasure'],
-    ['qb-labs-'+path+'~classic','تحدّي مساحة المستطيل','','lab']);
-  if (path.endsWith('science')) for (const term of [1,2]) {
-    services.push([QabasScienceGames.route(path,term),term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني',
-      'سباق المعرفة ومغامرة كنوز العلوم.','science']);
-  }
-  qbPage(path,'الألعاب التعليمية',routeCards(services,'ألعاب المادة','subject-cards'));
+    ['fourth-math-games','مغامرات قَبَس','سباق المعرفة ومغامرة كنوز الأعداد.','treasure']);
+  if (path.endsWith('science')) services.push(
+    [QabasScienceGames.route(path,1),'مغامرات قَبَس','سباق المعرفة ومغامرة كنوز العلوم.','treasure']);
+  qbPage(path,'الألعاب التعليمية',routeCards(services,'ألعاب المادة','subject-cards game-card-grid'));
 }
 function qbMapData(path) {
   const book=qbMasteryBook(path);
@@ -12111,11 +12114,6 @@ function renderQbTeacher() {
     </section>
     <details class="learning-box"><summary>تشخيص مهارة</summary><div class="qb-toolbar">
       ${QabasDiagnostics.subjects.map(path=>QabasDiagnostics.link(path,[],'setup',subjectTitle(path),{role:'teacher'})).join('')}
-    </div></details>
-    <details class="learning-box qb-no-print"><summary>المراجع وخصوصية سجل الصف</summary>
-    <p>يُحفظ السجل على هذا المتصفح. استخدم جهازًا مدرسيًا موثوقًا.</p><div class="qb-toolbar">
-      <a class="btn secondary" href="#privacy~teacher">خصوصية بيانات الصف</a>
-      <a class="btn secondary" href="./institution.html">الإنجازات المؤسسية</a>
     </div></details></div>`,'مركز أدوات المعلم');
   qbTeacherDraw();
 }
@@ -12830,7 +12828,7 @@ function showLearningPage(id, body, title = sections.find(item => item.id === id
 function subjectChoices(prefix, asLinks = false) {
   return `<div class="training-choices">${Object.entries(routesData).map(([id, data]) => {
     const target = ['worksheet','simulation'].includes(prefix) ? assessmentBankEntry(assessmentScopeBankRoute({path:id}),prefix)
-      : prefix==='games'&&id.endsWith('science')?'qb-games-'+id:prefix ? `${prefix}-${id}` : id;
+      : prefix==='games'?'qb-games-'+id:prefix ? `${prefix}-${id}` : id;
     const isMath = id.endsWith('math');
     const style = `training-choice ${isMath ? 'math' : 'science'}`;
     const label = `<span class="training-choice-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(isMath?'math':'science')}</span>
@@ -13648,22 +13646,21 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
 }
 
 function renderActivityMenu(mode) {
+  if (mode==='games') return showLearningPage('games',subjectChoices('games',true));
   const intro = {
     daily: 'اختر مسارك لتجيب عن سؤال اليوم. يتغيّر السؤال يوميًا بتوقيت البحرين.',
-    games: 'في جولة النجوم تكسب نجمة لكل إجابة صحيحة. إذا أصبت مرتين متتاليتين تحصل على نجمة إضافية. العب من دون مؤقّت وحاول زيادة سلسلة إجاباتك الصحيحة.',
     simulation: 'اختر المادة ثم حدّد نطاق الأسئلة وعددها. العدد الافتراضي ١٠ بحسب المتاح، ويظهر التصحيح في نهاية الاختبار.',
   };
-  showLearningPage(mode, `${mode === 'games' ? gameCard('#fourth-math-games','games','ألعاب رياضيات الصف الرابع','اختر لعبة من المكتبة.') : ''}
-    <section class="training-banner"><p>${intro[mode]}</p>${subjectChoices(mode)}</section>
+  showLearningPage(mode, `<section class="training-banner"><p>${intro[mode]}</p>${subjectChoices(mode)}</section>
     <div class="learning-grid">${learningBox('تدرّب بطريقتك',
-      actionButton(mode === 'games' ? 'daily' : 'games',mode === 'games' ? 'تحدي اليوم' : 'العب وتعلّم') +
+      actionButton('games','العب وتعلّم') +
       actionButton('progress','رحلة تقدمي') + masteryCard())}</div>`);
 }
 
 function renderFourthMathGames() {
-  showLearningPage('fourth-math-games', `<div class="learning-grid">
+  showLearningPage('fourth-math-games', `<div class="learning-grid game-card-grid">
     ${fourthMathGames.map(game => gameCard('./games/'+game.file,game.icon,game.title,game.description)).join('')}
-    </div>${actionButton('timss4math','العودة إلى مسار الرياضيات')}`, 'ألعاب رياضيات الصف الرابع');
+    </div>${actionButton('qb-games-timss4math','العودة إلى الألعاب التعليمية')}`, 'مغامرات قَبَس – رياضيات الصف الرابع');
 }
 
 function dailyQuestions(id) {
