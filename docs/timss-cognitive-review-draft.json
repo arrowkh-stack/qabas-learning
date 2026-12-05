@@ -1,34 +1,34 @@
 {
-  "status": "partial-draft-not-deployed",
+  "status": "all-imported-records-have-provisional-or-published-domain-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation. Sixth pass: grade 8 enrichment mathematics item-specific draft classification from available prompts; incomplete prompts and official metadata remain pending. Seventh pass: grade 8 science source questions classified provisionally from transcribed prompts and known compound demands; direct visual/source checks and official metadata still required.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation. Sixth pass: grade 8 enrichment mathematics item-specific draft classification from available prompts; incomplete prompts and official metadata remain pending. Seventh pass: grade 8 science source questions classified provisionally from transcribed prompts and known compound demands; direct visual/source checks and official metadata still required. Final source-file pass: all 962 imported records have a cognitive category; 12 records correspond to 11 distinct internationally released items with documented original cognitive metadata. This is not full validation of item content or visuals. The screenshot of the original pulse chart was unavailable, so direct visual confirmation remains pending. Local draft labels need second-pass pedagogical checks, especially multi-part and visual questions. No runtime/browser tests run. Other banks outside this source file are not audited.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 925,
+  "reviewedRecordCount": 962,
   "counts": {
     "timss4math": {
-      "total": 266,
-      "knowing": 89,
-      "applying": 139,
-      "reasoning": 38
+      "total": 290,
+      "knowing": 94,
+      "applying": 156,
+      "reasoning": 40
     },
     "timss8math": {
-      "total": 280,
-      "knowing": 86,
-      "applying": 145,
-      "reasoning": 49
+      "total": 287,
+      "knowing": 87,
+      "applying": 150,
+      "reasoning": 50
     },
     "timss4science": {
-      "total": 185,
-      "knowing": 82,
-      "applying": 78,
+      "total": 188,
+      "knowing": 84,
+      "applying": 79,
       "reasoning": 25
     },
     "timss8science": {
-      "total": 194,
-      "knowing": 88,
+      "total": 197,
+      "knowing": 90,
       "applying": 82,
-      "reasoning": 24
+      "reasoning": 25
     }
   },
   "items": [
@@ -230,7 +230,9 @@
       "cognitive": "المعرفة",
       "cognitiveDomain": "knowing",
       "reason": "تحديد قيمة رقم في منزلة المئات",
-      "visualReviewPending": false
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=33",
+      "officialItemId": "M041010"
     },
     {
       "bank": "timss4math",
@@ -7431,6 +7433,331 @@
       "cognitiveDomain": "reasoning",
       "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
       "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "جمع عددين مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "جمع ثلاثة أعداد مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء الجمع الرأسي مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقة العكسية للجمع لتعيين المضاف المجهول",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار الجمع والطرح لحساب الارتفاع المتبقي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إكمال جملة عددية بمساواة مجموعين",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=25",
+      "officialItemId": "M031317"
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير باقي القسمة في سياق شراء العبوات",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=38",
+      "officialItemId": "M041098"
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-20",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "قراءة الخط البياني وتطبيق معدل القراءة لتوقع زمن آخر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف معدل القراءة المستنتج من الرسم",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-23",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "مقارنة اتجاهات سلسلتين وتبرير الاستنتاج من الرسم",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار جملة عددية تمثل موقفًا",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=41",
+      "officialItemId": "M041107"
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء مسقط علوي لنموذج ثلاثي الأبعاد",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-20",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء المسقط العلوي لمجسم مركب",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-23",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء محور تماثل وفق الشكل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء مستطيل يحقق محيطًا معطى",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء مستطيل يحقق مساحة معطاة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء مستطيل وفق بعدين محددين",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تجزئة الشكل وحساب مساحة جزأيه ثم جمعهما",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-32",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "حساب وقت الوصول بتوظيف الزمن المنقضي",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=8",
+      "officialItemId": "M031043"
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء تمثيل لكسر من مجموعات متساوية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-7",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "مقارنة كسر بالنصف مباشرة",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://curriculum.gov.mt/wp-content/uploads/2024/03/TIMSS_2011_G4_Math.pdf#page=18",
+      "officialItemId": "M031210"
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تمثيل ثلث مجموعة مكونة من اثنتي عشرة وحدة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-19",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استنتاج مساحة الكل من جزء معلوم وإنشاء شكل يحقق قيود المساحة والاحتواء",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-decimals-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف الجمع العشري لحساب المسافة الكلية",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/Timss/pdf/TIMSS2011_G4_Math.pdf#page=55",
+      "officialItemId": "M051305"
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-045-03",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إنشاء تمثيل لكسر من مجموعة مربعات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-169-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إكمال نموذج مظلل لتحقيق كسر معطى",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-180-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تحويل تمثيل الكسر من شبكة إلى قطاع دائري",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-010-29",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على التعبير الجبري الموافق للمقدار الموصوف؛ التصنيف المنشور",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/timss/pdf/TIMSS2011_G8_Math.pdf#page=34",
+      "officialItemId": "M032477"
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-013-47",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف الميل ونقطة معلومة للتحقق من نقطة على المستقيم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-018-66",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام معدل التغير لتحديد نقطة على مستقيم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-enrichment-025-83",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تقويم استنتاجات إحصائية باستخدام الوسط والوسيط",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-04-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دوران الأرض حول محورها",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/timss/pdf/TIMSS2011_G4_Science.pdf#page=103",
+      "officialItemId": "S041208"
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء مدة دوران الأرض حول محورها",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/timss/pdf/TIMSS2011_G4_Science.pdf#page=103",
+      "officialItemId": "S041208"
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-timss-07-04",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تعاقب الليل والنهار بحركة الأرض",
+      "visualReviewPending": false,
+      "officialDomainReference": "https://nces.ed.gov/timss/pdf/TIMSS2011_G4_Science.pdf#page=90",
+      "officialItemId": "S031275"
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-8-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء تعريف العنصر والتمييز عن المركب والمخلوط",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-7-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء تعريف العنصر والتمييز عن المركب والمخلوط",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-62-3",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص استنتاج مدعوم ببيانات منحنى النبض",
+      "visualReviewPending": true,
+      "officialDomainReference": "https://nces.ed.gov/timss/pdf/timss2011_g8_science.pdf#page=46",
+      "officialItemId": "S042304"
     }
-  ]
+  ],
+  "coverage": {
+    "sourceRecords": 962,
+    "classified": 962,
+    "unclassified": 0,
+    "officialDomainRecords": 12,
+    "visualReviewPending": 333
+  }
 }
