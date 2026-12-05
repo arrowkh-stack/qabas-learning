@@ -29,11 +29,13 @@ async function main(){
   const errors=[];
   let scenario;
   try {
-    for(const [width,height,role,scheme,appearance,touch] of [
+    const viewports=[
       [360,740,'student','dark','system',true],[740,360,'student','light','light',true],
       [768,1024,'parent','dark','dark',true],[1440,900,'teacher','light','light',false],
       [1920,1080,'teacher','light','light',false]
-    ]){
+    ];
+    const selected=process.env.QABAS_LABS_WIDTH;
+    for(const [width,height,role,scheme,appearance,touch] of viewports.filter(([width])=>!selected||Number(selected)===width)){
       const context=await browser.newContext({viewport:{width,height},colorScheme:scheme,hasTouch:touch,reducedMotion:'reduce'});
       await context.addInitScript(({role,appearance})=>{
         if (!localStorage.getItem('qabas-roles-v1')) localStorage.setItem('qabas-roles-v1',JSON.stringify({role}));
@@ -262,9 +264,15 @@ async function main(){
         await content.getByRole('button',{name:'ملء الشاشة'}).click();
         await page.waitForFunction(()=>document.fullscreenElement?.id==='qabasLabReview');
         await page.evaluate(()=>document.exitFullscreen());
-        await content.getByRole('button',{name:'تنزيل ورقة الاستقصاء PDF'}).click();
+        const report=content.locator('[data-lab-report]');
+        await report.locator('summary').click();
+        await report.getByRole('button',{name:'تنزيل التقرير PDF',exact:true}).click();
         const receive=page.waitForEvent('download');
-        await page.locator('.qdoc-dialog[open] button[type=submit]').click();
+        const dialog=page.locator('.qdoc-dialog[open]');
+        await dialog.locator('button[type=submit]').click();
+        const link=dialog.locator('[data-preview-save]');
+        await Promise.race([receive,link.waitFor()]);
+        if(await link.isVisible()) await link.click();
         const download=await receive;
         const buffer=fs.readFileSync(await download.path());
         assert.equal(buffer.subarray(0,5).toString(),'%PDF-');
