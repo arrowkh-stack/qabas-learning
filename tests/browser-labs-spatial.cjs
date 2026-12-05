@@ -122,10 +122,10 @@ async function main(){
       await ruler.getByText('المسافة على المسطرة ٦ م.').waitFor();
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
       const content=page.locator('#qabasLabReview');
-      await content.locator('[data-capture]').click();
+      if(await content.locator('[data-capture]').isVisible())await content.locator('[data-capture]').click();
       await content.locator('#lab-control-0').press('End');
-      await content.locator('[data-capture]').click();
-      await content.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
+      if(await content.locator('[data-capture]').isVisible())await content.locator('[data-capture]').click();
+      await content.getByRole('button',{name:'استنتج',exact:true}).click();
       const comparison=content.locator('[data-comparison]');
       await comparison.locator('summary').click();
       assert.match(await comparison.locator('[data-comparison-output]').innerText(),/التردد/);

@@ -1564,7 +1564,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=pdf-names"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=documents"></script>
-<link rel="stylesheet" href="./labs/report.css">
+<link rel="stylesheet" href="./labs/report.css?v=live-labs">
 <link rel="stylesheet" href="./qabas-question-view.css">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
@@ -1581,7 +1581,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy-data.js?v=mastery"></script>
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
-<script src="./qabas-progress-data.js?v=lab-reports"></script>
+<script src="./qabas-progress-data.js?v=live-labs"></script>
 <script src="./qabas-family.js?v=path-priorities"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
 <script src="./qabas-privacy.js?v=actions"></script>
@@ -11485,7 +11485,7 @@ const qbDescriptions=[
   ['map','map','خريطة أدائي','تقدير الإتقان وأدلة كل مهارة.'],
   ['mistakes','review','أخطائي','راجع الإجابات واختر سؤالًا مكافئًا.'],
   ['games','games','عالم الألعاب','تحديات صفية ومغامرات قَبَس.'],
-  ['labs','lab','مختبرات قَبَس','توقّع، جرّب وسجّل ملاحظاتك.'],
+  ['labs','lab','مختبرات قَبَس','جرّب وفسّر ما تلاحظه.'],
   ['sim',assessmentDisplay.simulation.icon,'التقويم والاختبارات','تشخيص المهارات واختيار الاختبار.'],
 ];
 function renderQbRoute(route,path,query='') {
@@ -11499,7 +11499,7 @@ function renderQbRoute(route,path,query='') {
   else if (route.startsWith('qb-skills-')) QabasDiagnostics.run(path,route.slice(10),query);
   else if (route==='qb-labs') {
     if (/^report=[a-z0-9-]+\.\d{1,16}\.\d{1,7}$/.test(query)) renderQbSavedLabReport(path,query.slice(7));
-    else if (query==='classic' && qbLabs[path]) renderQbLabs(path);
+    else if (query==='classic' && qbLabs[path]) renderQbLabReview(path,'classic');
     else renderQbLabReview(path,/^review=[a-z0-9-]+$/.test(query)?query.slice(7):'s1');
   }
   else renderers[route](path);
@@ -11513,9 +11513,14 @@ function labReportUrl(path,row) {
 }
 function labReportPanel() {
   return `<details class="lab-report-panel" data-lab-report><summary>تقرير التجربة التفاعلية</summary>
+    ${labReportFormat()}
     <div class="qdoc-grid qb-no-print">${QabasDocument.card('print','طباعة التقرير','data-lab-document="print"')}
     ${QabasDocument.card('download','تنزيل التقرير PDF','data-lab-document="download"')}</div>
     <div data-lab-report-preview></div></details>`;
+}
+function labReportFormat() {
+  return '<label class="lab-report-format qb-no-print">عرض التقرير <select data-lab-format>'+
+    '<option value="brief">مختصر</option><option value="full">مفصّل</option></select></label>';
 }
 const labReportSheets=new WeakMap();
 function mountLabReport(target,report,saved=false) {
@@ -11544,16 +11549,22 @@ function renderQbSavedLabReport(path,token) {
     '<p>تقرير التجربة غير متاح في سجلّ التقدّم المحلي المحدد.</p>');
   const container=document.querySelector('[data-saved-lab-report]');
   if(!container) return;
-  import('./labs/report.mjs?v=pdf-names').then(({createLabReport})=>{
+  import('./labs/report.mjs?v=live-labs').then(({createLabReport})=>{
     if(!container.isConnected||QabasRoles.role!==role) return;
-    const report=createLabReport(row.lab,{...row.report,date:row.date,legacyCount:row.comparisons});
-    if(!report) return;
-    container.innerHTML='<div class="qdoc-grid qb-no-print">'+
+    container.innerHTML=labReportFormat()+'<div class="qdoc-grid qb-no-print">'+
       QabasDocument.card('print','طباعة التقرير','data-saved-report="print"')+
       QabasDocument.card('download','تنزيل التقرير PDF','data-saved-report="download"')+'</div><div></div>';
-    mountLabReport(container.lastElementChild,report,true);
+    const select=container.querySelector('[data-lab-format]');
+    const data={...row.report,date:row.date,legacyCount:row.comparisons};
+    let report;
+    const refresh=()=>{
+      report=createLabReport(row.lab,data,select.value);
+      if(report) mountLabReport(container.lastElementChild,report,true);
+    };
+    refresh();
+    select.addEventListener('change',refresh);
     for(const action of container.querySelectorAll('[data-saved-report]')) {
-      action.onclick=()=>exportLabReport(action.dataset.savedReport,report,true);
+      action.onclick=()=>{if(report) exportLabReport(action.dataset.savedReport,report,true);};
     }
   }).catch(()=>{if(container.isConnected)container.textContent='تعذّر تحميل تقرير التجربة.';});
 }
@@ -11565,10 +11576,10 @@ function renderQbLabReview(path,token) {
     const style=document.createElement('link');
     style.id='qabasLabReviewStyle';
     style.rel='stylesheet';
-    style.href='./labs/review.css';
+    style.href='./labs/review.css?v=live-labs';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?reports=1'),import('./labs/report.mjs?v=pdf-names')]).then(([{show},{createLabReport}])=>{
+  Promise.all([import('./labs/review.mjs?v=live-labs'),import('./labs/report.mjs?v=live-labs')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
@@ -11578,8 +11589,8 @@ function renderQbLabReview(path,token) {
       teacher:QabasRoles.advanced,
       icon:QabasIcons.tile,
       reportPanel:labReportPanel,
-      preview:(target,id,data)=>mountLabReport(target,createLabReport(id,data)),
-      document:(mode,id,data)=>exportLabReport(mode,createLabReport(id,data)),
+      preview:(target,id,data,format)=>mountLabReport(target,createLabReport(id,data,format)),
+      document:(mode,id,data,format)=>exportLabReport(mode,createLabReport(id,data,format)),
       history:()=>qbLabReviewHistory(path),
       save:row=>{
         if (!container.isConnected || QabasRoles.role!==role) return false;
@@ -12066,254 +12077,6 @@ function qbLabTrial(path,index,zoom=true) {
       ${particles}
     </svg><figcaption>${states[index]}</figcaption></figure>`};
 }
-const qbLegacyLabLearn={
-  timss4math:{
-    observed:'للمستطيلات الثلاثة محيط ١٦ وحدة، لكن عدد المربعات في الداخل يختلف.',
-    reason:'المحيط هو مجموع الأضلاع. المساحة تعدّ مربعات الوحدة داخل الشكل.',
-    rule:'المساحة = الطول × العرض. في مستطيل ٢ × ٦ المساحة ١٢ وحدة مربعة.',
-    apply:'إذا كانت لديك ١٦ وحدة من إطار، فإن الشكل ٣ × ٥ يغطي ١٥ وحدة مربعة.',
-    check:'ما مساحة مربع ضلعه ٤ وحدات؟',
-    answers:['٨ وحدات مربعة','١٦ وحدة مربعة'],correct:1,
-    explain:'في المربع أربعة صفوف من أربعة مربعات؛ ٤ × ٤ = ١٦ وحدة مربعة.'
-  },
-  timss4science:{
-    observed:'كان الماء النقي في العيّنات صلبًا عند −١٠ °س، وسائلًا عند ٢٠ °س، وغازًا عند ١١٠ °س.',
-    reason:'عند الضغط الجوي الاعتيادي يتغيّر ترتيب وحركة جزيئات الماء عند الانتقال من حالة إلى أخرى.',
-    rule:'حالة الماء تعتمد على درجة الحرارة والضغط. في هذه التجربة الضغط ثابت والعينة عند الاتزان.',
-    apply:'مكعّب ثلج يذوب في غرفة دافئة ويبقى ماءً بعد الذوبان.',
-    check:'بعد اتزان الماء النقي عند ١١٠ °س والضغط الجوي الاعتيادي، ما حالته؟',
-    answers:['غاز','سائل'],correct:0,
-    explain:'هذه الحرارة أعلى من درجة الغليان التقريبية عند الضغط الجوي الاعتيادي.'
-  }
-};
-const qbLegacyLabStages=['جرّب','اكتشف','تحقّق'];
-const qbLegacyLabPhase=[0,0,0,1,1,2];
-function qbLegacyLabStage(step) {
-  const phase=qbLegacyLabPhase[step];
-  const status=document.getElementById('qbLegacyLabStage');
-  status.textContent=qbLegacyLabStages[phase]+' · '+arNum(phase+1)+' من ٣';
-  const highest=Math.max(Number(status.dataset.highest||0),phase);
-  status.dataset.highest=highest;
-  status.previousElementSibling.querySelectorAll('button').forEach((button,i)=>{
-    button.disabled=i>highest;
-    if(i===phase)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
-  });
-}
-function qbGoLegacyPhase(phase) {
-  const target=document.getElementById(['qbLabExperiment','qbLabInference','qbLegacyEquivalent'][phase]);
-  if(!target||target.hidden)return;
-  if(phase===2)target.open=true;
-  qbLegacyLabStage([1,3,5][phase]);
-  target.scrollIntoView({block:'start',behavior:'instant'});
-}
-function qbFinishLegacyLab() {
-  const panel=document.getElementById('qbLegacyLabLearn');
-  panel.hidden=false;
-  const verify=document.getElementById('qbLegacyEquivalent');
-  verify.hidden=false;
-  const conclusion=document.getElementById('qbConclusion').parentElement;
-  for(const button of conclusion.querySelectorAll('.qb-choice-card')) button.disabled=true;
-  document.getElementById('qbLabVerify').querySelector('button').disabled=true;
-  panel.tabIndex=-1;
-  panel.focus();
-  qbLegacyLabStage(4);
-  document.getElementById('qbLegacyLabStage').previousElementSibling.querySelector('button:last-child').disabled=false;
-}
-function qbCheckLegacyEquivalent() {
-  const output=document.getElementById('qbLegacyEquivalentResult');
-  if(output.dataset.checked) return;
-  qbLegacyLabStage(5);
-  const selected=document.getElementById('qbLegacyEquivalentChoice').value;
-  if(!/^[01]$/.test(selected)) {
-    output.textContent='اختر إجابة ثم تحقّق منها.';
-    return;
-  }
-  const example=qbLegacyLabLearn[qbCurrentPath()];
-  output.dataset.checked='true';
-  output.textContent=(Number(selected)===example.correct?'أحسنت. ':'راجع طريقة الحل. ')+example.explain;
-  document.getElementById('qbLegacyEquivalentSubmit').disabled=true;
-}
-function renderQbLabs(path) {
-  const lab=qbLabs[path];
-  const learn=qbLegacyLabLearn[path];
-  const log=qbRead('lab-log',{});
-  qbPage(path,'مختبرات قَبَس',`<section class="learning-box"><h3>${lab.title}</h3>
-    <p class="qb-classic-question">${lab.question}</p>
-    <a class="btn secondary" href="#qb-labs-${path}~review=${path==='timss4math'?'s2-c10':'s1-c3'}">العودة إلى ${path==='timss4math'?'القياس':'المادة وتغيراتها'}</a>
-    ${QabasRoles.advanced?`<a class="btn secondary" href="#qb-labs-${path}~review=${path==='timss4math'?'area':'water'}">النشاط ومرجعه للمعلم</a>`:''}
-    <nav class="qb-classic-steps" aria-label="مراحل المختبر">${qbLegacyLabStages.map((label,i)=>`<button class="btn secondary" type="button" onclick="qbGoLegacyPhase(${i})" ${i>0?'disabled':'aria-current="step"'}>${label}</button>`).join('')}</nav>
-    <p id="qbLegacyLabStage" role="status">جرّب · ١ من ٣</p>
-    ${path==='timss4science'?'<p>نموذج مبسّط للماء النقي عند الضغط الجوي الاعتيادي، بعد استقرار العينة عند درجة الحرارة المختارة.</p>':''}
-    ${!QabasRoles.advanced?`<button class="btn secondary" type="button" onclick="this.hidden=true; document.getElementById('qbLabExperiment').hidden=false; document.getElementById('qbLabInference').hidden=false">عرض كل الخطوات</button>`:''}
-    ${qbLabChoices('qbPrediction','توقّع',lab.options)}
-    <section id="qbLabExperiment"${QabasRoles.advanced?'':' hidden'}><h4>جرّب وسجّل</h4>
-    ${path==='timss4math'?`<div class="qb-lab-tiles" role="group" aria-label="اختر مستطيلًا">
-      ${[0,1,2].map(i=>`<button type="button" class="btn secondary" data-lab-tile="${i}" aria-pressed="${i===0}"
-        onclick="qbSelectLabTile(${i})"><span aria-hidden="true">${qbLabTrial(path,i,false).visual}</span><strong>${qbLabTrial(path,i).label}</strong></button>`).join('')}
-      </div>`:''}
-    <div class="qb-toolbar"><label>${path==='timss4math'?'أبعاد المستطيل':lab.control}<select id="qbTrial"${path==='timss4math'?' onchange="qbSelectLabTile(Number(this.value))"':' onchange="qbPreviewLegacyLab()"'}>
-      ${[0,1,2].map(i=>`<option value="${i}">${qbLabTrial(path,i).label}</option>`).join('')}</select></label>
-    <button class="btn primary" type="button" onclick="qbRunLab()">جرّب وسجّل</button></div>
-    <div id="qbLegacyLabPreview"></div>
-    <p id="qbLabStatus" role="status"></p><div id="qbLabResult" hidden></div>
-    <h4>لاحظ</h4><div id="qbLabLog"></div></section>
-    <section id="qbLabInference"${QabasRoles.advanced?'':' hidden'}>
-    <p>قارن القراءتين. ما الذي تغيّر؟ وما الذي بقي ثابتًا؟</p>
-    ${qbLabChoices('qbConclusion','استنتج',lab.options)}
-    <div id="qbLabVerify"><button type="button" class="btn primary" onclick="qbCheckLab()">تعلّم من التجربة</button></div>
-    <p id="qbLabFeedback" role="status"></p></section>
-    <section id="qbLegacyLabLearn" class="qb-legacy-lab-learn" hidden>
-      <h4>تعلّم وافهم</h4>
-      <p><strong>ماذا لاحظنا؟</strong> ${learn.observed}</p>
-      <p><strong>لماذا؟</strong> ${learn.reason}</p>
-      <p><strong>المفهوم.</strong> ${learn.rule}</p>
-      <p><strong>مثال آخر.</strong> ${learn.apply}</p>
-      <details id="qbLegacyEquivalent" hidden><summary>تحقّق من فهمك</summary>
-        ${qbLabChoices('qbLegacyEquivalentChoice',learn.check,learn.answers)}
-        <button class="btn primary" id="qbLegacyEquivalentSubmit" type="button" onclick="qbCheckLegacyEquivalent()">${QabasQuestionView.confirmAnswerLabel}</button>
-        <p id="qbLegacyEquivalentResult" role="status"></p>
-      </details>
-      <button type="button" class="btn secondary" onclick="requestLegacyLabRestart(this)">${QabasIcons.action('restart')} أعد التجربة</button>
-    </section>
-    ${labReportPanel()}
-  </section>`);
-  qbRenderLabLog(path,log[path]);
-  qbPreviewLegacyLab();
-  connectLegacyLabReport(path,lab);
-}
-function connectLegacyLabReport(path,lab) {
-  const panel=document.querySelector('[data-lab-report]');
-  function current() {
-    const values=qbLegacyLabValues[path];
-    const trials=qbRead('lab-log',{})[path];
-    const picks=Array.isArray(trials)?trials.filter(index=>Object.hasOwn(values,index)):[];
-    const choice=document.getElementById('qbConclusion').value;
-    const conclusion=document.getElementById('qbLabFeedback').dataset.evaluated?lab.options[choice]:'';
-    return {readings:picks.map(index=>({values:[values[index]]})),conclusion};
-  }
-  const id=path==='timss4math'?'area':'water';
-  const load=()=>import('./labs/report.mjs?v=pdf-names');
-  function refresh() {
-    load().then(({createLabReport})=>{
-      if(panel.isConnected) mountLabReport(panel.querySelector('[data-lab-report-preview]'),createLabReport(id,current()));
-    }).catch(()=>{if(panel.isConnected)panel.querySelector('[data-lab-report-preview]').textContent='تعذّر تحميل تقرير التجربة.';});
-  }
-  panel.addEventListener('toggle',refresh);
-  panel.addEventListener('lab-report-update',refresh);
-  for(const action of panel.querySelectorAll('[data-lab-document]')) action.onclick=()=>load().then(({createLabReport})=>{
-    if(panel.isConnected) exportLabReport(action.dataset.labDocument,createLabReport(id,current()));
-  });
-  refresh();
-}
-async function requestLegacyLabRestart(trigger) {
-  const path=qbCurrentPath();
-  const approved=await QabasActionDialog.ask({title:'إعادة التجربة',message:'ستعود إلى خطوة التوقّع لبدء جولة جديدة.',
-    safe:'متابعة التجربة',accept:'إعادة التجربة',tone:'notice',icon:'restart',trigger});
-  if(!approved||!trigger.isConnected) return;
-  renderQbLabs(path);
-  document.getElementById('qbPrediction')?.parentElement.querySelector('button')?.focus();
-}
-function qbPreviewLegacyLab() {
-  const path=qbCurrentPath(),value=Number(document.getElementById('qbTrial').value);
-  const trial=qbLabTrial(path,value);
-  if(!trial)return;
-  document.getElementById('qbLegacyLabPreview').innerHTML=trial.visual;
-  document.getElementById('qbLabStatus').textContent=trial.observation;
-}
-function qbSelectLabTile(index) {
-  const select=document.getElementById('qbTrial');
-  select.value=String(index);
-  for(const tile of select.closest('section').querySelectorAll('[data-lab-tile]')) {
-    tile.setAttribute('aria-pressed',Number(tile.dataset.labTile)===index);
-  }
-  qbPreviewLegacyLab();
-}
-function qbLabChoices(id,label,options) {
-  return `<section class="qb-lab-options"><h4>${label}</h4><input type="hidden" id="${id}" value="">
-    ${qabasChoiceGrid(options,(value,i)=>qabasChoiceButton(value,i,`onclick="qbChooseLab(this,'${id}',${i})"`),{label})}
-    </section>`;
-}
-function qbChooseLab(button,id,index) {
-  document.getElementById(id).value=String(index);
-  for (const card of button.parentElement.querySelectorAll('.qb-choice-card')) {
-    qabasClearChoice(card);
-    card.setAttribute('aria-pressed',card===button);
-  }
-  if (id==='qbPrediction') {
-    qbLegacyLabStage(1);
-    document.getElementById('qbLabExperiment').hidden=false;
-    if(qbRead('lab-log',{})[qbCurrentPath()]?.length>=2) document.getElementById('qbLabInference').hidden=false;
-  }
-  if (id==='qbConclusion') {
-    qbLegacyLabStage(3);
-    const feedback=document.getElementById('qbLabFeedback');
-    feedback.textContent='';
-    feedback.removeAttribute('data-complete');
-  }
-}
-function qbRenderLabLog(path,rows) {
-  const entries=Array.isArray(rows)?[...new Set(rows)].filter(i=>qbLabTrial(path,i)):[];
-  const history=qbRead('lab-history',[]);
-  const latest=Array.isArray(history)?history.find(row=>row.path===path&&Number.isInteger(row.trial)):null;
-  document.getElementById('qbLabLog').innerHTML=entries.length?QabasPrint.table('سجل الملاحظات',
-    ['قيمة المتغيّر','الملاحظة'],entries.map(i=>{
-      const trial=qbLabTrial(path,i); return [qbEscape(trial.label),qbEscape(trial.observation)];
-    }),'',['info',null])+QabasPrint.metrics(QabasPrint.timing(latest?.date,null),'timing'):'<p>تظهر ملاحظاتك هنا بعد إجراء التجربة.</p>';
-}
-function qbRunLab() {
-  const path=qbCurrentPath();
-  if (!['0','1'].includes(document.getElementById('qbPrediction').value)) {
-    document.getElementById('qbLabStatus').textContent='اختر توقّعًا قبل إجراء التجربة.';
-    return;
-  }
-  const input=Number(document.getElementById('qbTrial').value);
-  const trial=qbLabTrial(path,input);
-  if (!trial) return;
-  const log=qbRead('lab-log',{});
-  const previous=Array.isArray(log[path])?log[path]:[];
-  log[path]=[...new Set([...previous,input])];
-  if (qbWrite('lab-log',log)) {
-    const history=qbRead('lab-history',[]);
-    qbWrite('lab-history',[{path,trial:input,date:Date.now()},...(Array.isArray(history)?history:[])].slice(0,25000));
-  }
-  const result=document.getElementById('qbLabResult');
-  result.innerHTML=trial.visual;
-  result.dataset.trial=String(input);
-  document.getElementById('qbLabStatus').textContent=trial.observation;
-  qbRenderLabLog(path,log[path]);
-  document.querySelector('[data-lab-report]')?.dispatchEvent(new Event('lab-report-update'));
-  qbLegacyLabStage(2);
-  if(log[path].length>=2) document.getElementById('qbLabInference').hidden=false;
-}
-function qbCheckLab() {
-  const path=qbCurrentPath(), lab=qbLabs[path];
-  const rows=qbRead('lab-log',{})[path];
-  const selected=document.getElementById('qbConclusion').value;
-  const feedback=document.getElementById('qbLabFeedback');
-  if(feedback.dataset.evaluated) return;
-  qbLegacyLabStage(3);
-  const canCheck=Array.isArray(rows)&&rows.length>=2&&/^[01]$/.test(selected);
-  if(canCheck) {
-    const question=qbAssessmentQuestion(path,'lab-conclusion-'+path);
-    qbRecord(path,question,Number(selected),'lab');
-    feedback.dataset.evaluated='true';
-    const container=document.getElementById('qbConclusion').parentElement;
-    qabasRevealChoices(container,{options:lab.options,answer:lab.correct},Number(selected));
-  }
-  feedback.toggleAttribute('data-complete',Array.isArray(rows) && rows.length>=2 && selected!=='' && Number(selected)===lab.correct);
-  feedback.textContent=!Array.isArray(rows) || rows.length<2
-    ? 'جرّب قيمتين مختلفتين لتقارن الملاحظات.' : selected===''
-    ? 'اختر استنتاجًا يصف ملاحظاتك.' : Number(selected)!==lab.correct
-    ? path==='timss4math'?'قارن سجل القياسات: يتغيّر حاصل ضرب الطول في العرض، وهو المساحة. أمّا مجموع أطوال الأضلاع فيبقى ١٦ وحدة.'
-      : 'قارن سجل الملاحظات: عند التسخين أو التبريد تتغيّر حالة الماء، لكنه يبقى المادة نفسها.'
-    : path==='timss4math'?'أحسنت. المحيط واحد في التجارب؛ عدد مربعات المساحة يتغيّر.'
-      : 'أحسنت. تغيّرت حالة الماء، وبقيت المادة ماءً.';
-  if(canCheck) {
-    qbFinishLegacyLab();
-    document.querySelector('[data-lab-report]')?.dispatchEvent(new Event('lab-report-update'));
-  }
-}
-
 const qbTeacherStatus={unassessed:'○ لم يُقوّم',correct:'✓ إجابة صحيحة',wrong:'✕ إجابة غير صحيحة',absent:'— غائب'};
 const qbTeacherTone=value=>value==='correct'||value==='wrong'?value:'empty';
 let qbClassId='',qbNamePreview=[],qbDraggedStudent='',qbTeacherWorksheetForm=null;
@@ -17805,7 +17568,7 @@ function qabasReportPage() {
   const activity=challenge?.querySelector('.challenge-counter,[data-qr-review]')?challengeState:null;
   const study=detail?.querySelector('#qbStudy[data-question]')?qbStudy:null;
   const paper=detail?.querySelector('.worksheet');
-  const activeLab=detail?.querySelector('#qbTrial');
+  const activeLab=detail?.querySelector('[data-experiment]');
   const gradeBank=/^grade([48])-(math|science)-bank/.exec(route);
   const path=activity?.id || paper?.dataset.path || study?.path || detail?.querySelector('.qb-page')?.dataset.path ||
     route.match(/timss[48](?:math|science)/)?.[0] || (gradeBank?'timss'+gradeBank[1]+gradeBank[2]:'');
@@ -17867,13 +17630,12 @@ function qabasReportContext({detail,route,path,activity,paper,activeLab},{q,kind
     if (activity?.mode==='simulation'&&!activity.finished) reveal=false;
     markup='<ol class="worksheet-questions">'+printWorksheetQuestion(q,0,reveal,{report:true})+'</ol>';
     priority=['answer','grading','visual','feedback','content'];
-  } else if (activeLab&&qbLabs[path]) {
-    const lab=qbLabs[path], last=detail.querySelector('#qbLabResult')?.dataset.trial;
-    const trial=last===undefined?null:qbLabTrial(path,Number(last));
-    fields.activityId='lab-'+path;
-    fields.stage=trial?'عرض نتيجة التجربة':'اختيار المتغيّر';
-    markup=`<h3>${qbEscape(lab.title)}</h3><p><b>الهدف التعليمي</b> | ${qbEscape(lab.objective)}</p>
-      <p>${qbEscape(lab.question)}</p>${trial?`<p><b>قيمة المتغيّر</b> | ${qbEscape(trial.label)}</p>${trial.visual}`:''}`;
+  } else if (activeLab) {
+    fields.activityId=activeLab.dataset.experiment;
+    fields.stage=activeLab.querySelector('[data-stage]')?.textContent;
+    const title=activeLab.querySelector('h3')?.textContent || 'مختبر قَبَس';
+    const reading=activeLab.querySelector('[data-reading]')?.textContent;
+    markup='<h3>'+qbEscape(title)+'</h3>'+(reading?'<p>'+qbEscape(reading)+'</p>':'');
     priority=['lab','visual','function'];
   } else if (paper || activity || /report|worksheet|progress|diagnostic/.test(route)) priority=['assessment','function','visual'];
   else if (/video|media/.test(route)) priority=['links','visual','content'];
@@ -17990,8 +17752,7 @@ function unfinishedRoleActivity() {
     return ()=>qbSaveDraft(attempt);
   }
   const unfinishedStudy=document.querySelector('#qbStudy') && qbStudy && !qbStudy.done;
-  const unfinishedLab=document.getElementById('qbPrediction')?.value && !document.querySelector('#qbLabFeedback[data-complete]');
-  if (unfinishedStudy || unfinishedLab || qbClassEnd>0) return ()=>{};
+  if (unfinishedStudy || qbClassEnd>0) return ()=>{};
   return null;
 }
 
@@ -18083,6 +17844,7 @@ function handleRoleServiceRoute() {
 }
 window.addEventListener('beforeprint', () => {
   if (document.body.classList.contains('qprint-active')) return;
+  document.querySelector('#qabasLabReview [data-lab-report]')?.dispatchEvent(new Event('qabas-prepare-print'));
   const lab=labReportSheets.get(document.querySelector('#detailView .lab-report-sheet'));
   if(lab) {
     const {report,saved}=lab;

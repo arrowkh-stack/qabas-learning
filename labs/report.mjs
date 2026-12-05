@@ -1,4 +1,6 @@
 import {number,reportModel,reportTitle} from './report-model.mjs';
+import {inferenceDomain} from './inference-domain.mjs';
+import {explanations} from './learn.mjs';
 
 const ink='#153d50', green='#23776e', gold='#c99c48', line='#a6c3b7';
 const cream='#fff7e5', mint='#e4f0e9';
@@ -180,23 +182,36 @@ function figureMarkup(figure) {
 
 const section=(title,body,tone)=>`<section class="lab-report-section" data-report-tone="${tone}"><h2 class="qprint-section">${title}</h2>${body}</section>`;
 
-export function createLabReport(id,readings) {
+export function createLabReport(id,readings,format='brief') {
   const model=reportModel(id,readings);
   if(!model) return null;
   const {lab,grade,subject,term,heads,rows,conclusion,principle,figure,date,legacyCount}=model;
+  const detailed=format==='full';
+  const visibleRows=detailed?rows:rows.slice(-2);
+  const responses=Array.isArray(readings?.responses)?readings.responses:[];
+  const [,,,,retryQuestion,retryAnswers,retryCorrect]=explanations[id];
+  const [answer,retry]=responses;
+  const evidence=responses.length?section('الاستنتاج',
+    '<p>مجال السؤال: '+escape(inferenceDomain(lab))+' · '+(answer===lab.correct?'إجابة صحيحة':'إجابة تحتاج إلى مراجعة')+'</p>'+
+    (detailed?'<p>'+escape(lab.check)+'</p><p>اختيار الطالب: '+escape(lab.answers[answer])+'</p>'+
+      (Number.isInteger(retry)?'<p>تطبيق بعد الشرح: '+escape(retryQuestion)+'</p><p>اختيار الطالب: '+escape(retryAnswers[retry])+
+        ' · '+(retry===retryCorrect?'صحيح':'يحتاج إلى مراجعة')+'</p>':''):''),
+    answer===lab.correct?'correct':'partial'):'';
   const source=document.createElement('article');
   source.className='lab-report-content';
   source.dir='rtl';
   source.innerHTML='<div class="lab-report-intro"><h2 class="lab-report-name">'+escape(lab.title)+'</h2>'+
-    '<p>'+escape(lab.chapter)+(date?' · '+QabasPrint.date(date):'')+'</p></div>'+
+    '<p>'+escape(lab.chapter)+(date?' · '+QabasPrint.date(date):'')+' · '+(detailed?'مفصّل':'مختصر')+'</p></div>'+
     section('هدف التجربة','<p>'+escape(lab.question)+'</p>','info')+
-    (rows.length?QabasPrint.table('نتائج تجربتي',heads,rows.map(row=>row.map(escape)),'lab-report-table',
+    (visibleRows.length?QabasPrint.table('نتائج تجربتي',heads,visibleRows.map(row=>row.map(escape)),'lab-report-table',
       [null,...heads.slice(1,-1).map(()=>null),'info']):
       '<p class="lab-report-record-status">'+(legacyCount?'القراءات الأصلية غير متاحة في هذا السجل السابق. عدد الملاحظات المحفوظ: '+n(legacyCount)+'.':
         'لم تُسجّل قراءات لهذه التجربة.')+'</p>')+
-    figureMarkup(figure)+
-    (conclusion?section('استنتاجي','<p class="lab-report-conclusion">'+escape(conclusion)+'</p>','partial'):'')+
-    section('ماذا تعلّمت؟','<p>'+escape(principle)+'</p>','correct');
+    (visibleRows.length<rows.length?'<p>القراءات المسجّلة: '+n(rows.length)+'</p>':'')+
+    (detailed?figureMarkup(figure):'')+
+    (conclusion?section('ملاحظتي','<p class="lab-report-conclusion">'+escape(conclusion)+'</p>','partial'):'')+
+    evidence+
+    (responses.length||!Array.isArray(readings?.responses)?section('ماذا تعلّمت؟','<p>'+escape(principle)+'</p>','correct'):'');
   return {source,model,options:{title:reportTitle,subject:[subject,grade,term].join(' | '),
     filename:{type:reportTitle,subject,grade,scope:lab.title,dated:true}}};
 }

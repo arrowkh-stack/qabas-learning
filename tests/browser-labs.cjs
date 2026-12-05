@@ -68,7 +68,7 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
         assert.equal(await content.locator('#qLabExperimentsTitle').evaluate(node=>node===document.activeElement),true);
         const cards=content.locator('#qLabExperiments .q-lab-card');
         const found=await cards.evaluateAll(items=>items.map(card=>({
-          href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt,
+          href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt||card.querySelector('[data-lab-symbol]')?.dataset.labSymbol,
           decoration:getComputedStyle(card).textDecorationLine,
         })));
         const legacy=rows.some(lab=>lab.id==='water'||lab.id==='area');
@@ -96,14 +96,9 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
       assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
       await search.fill(course==='timss4science'&&term===1?'تغير حالة الماء':labs[0].title);
       await content.locator('[data-lab-search-results] .q-lab-card').first().click();
-      if (href.endsWith('~classic')) {
-        await page.locator('#qbLabExperiment').waitFor({state:'attached'});
-        assert.match(await page.locator('a[href$="~review=s1-c3"]').innerText(),/المادة وتغيراتها/);
-        await page.locator('a[href$="~review=s1-c3"]').click();
-      } else {
-        await content.locator('#lab-review-title').waitFor();
-        await content.locator('.q-lab-back').click();
-      }
+      await content.locator('#lab-review-title').waitFor();
+      if(href.endsWith('~classic')) assert.equal(await content.locator('[data-experiment]').getAttribute('data-experiment'),'water');
+      await content.locator('.q-lab-back').click();
       await content.locator('#qLabExperiments').waitFor();
       assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
       if (process.env.QABAS_LABS_SCREENSHOTS&&course==='timss4science'&&term===1) {
@@ -166,22 +161,13 @@ async function main(){
         console.log(width+' '+appearance+': all eight lab directories passed');
         continue;
       }
-      if(role!=='parent'){
-        await go('qb-labs-timss4math~classic');
-        await page.locator('#qbLabExperiment').waitFor({state:'attached'});
-        assert.equal(await content.count(),0);
-        const reveal=page.getByRole('button',{name:'عرض كل الخطوات'});
-        if(await reveal.count()) await reveal.click();
-        const tile=page.locator('[data-lab-tile="1"]');
-        await tile.press('Enter');
-        assert.equal(await page.locator('#qbTrial').inputValue(),'1');
-        assert.equal(await tile.getAttribute('aria-pressed'),'true');
-        assert.equal(await page.locator('#qbLabResult').innerHTML(),'');
-        await page.locator('#qbTrial').selectOption('2');
-        assert.equal(await page.locator('[data-lab-tile="2"]').getAttribute('aria-pressed'),'true');
+      for (const [course,id] of [['timss4math','area'],['timss4science','water']]) {
+        await go('qb-labs-'+course+'~classic');
+        await content.locator('[data-experiment="'+id+'"] [data-reading]').waitFor();
+        assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'جرّب');
       }
       if (width===360) await checkDirectory(page,content,go,catalog,width,touch,appearance);
-      for(const lab of catalog) {
+      for(const lab of catalog.filter(lab=>!process.env.QABAS_LAB_ID||lab.id===process.env.QABAS_LAB_ID)) {
         scenario=width+'×'+height+' '+role+' '+lab.id;
         await go('qb-labs-'+lab.path+'~review='+lab.id);
         await content.locator('h3').filter({hasText:lab.title}).waitFor();
@@ -290,27 +276,26 @@ async function main(){
           assert.equal(await setting.getAttribute('type'),'hidden');
         }
         if(manual)await capture.click();
-        await activate(content.getByRole('button',{name:'اكتشف من ملاحظاتك'}));
+        await activate(content.getByRole('button',{name:'استنتج',exact:true}));
         const total=await content.locator('[data-log] li').count();
         assert(manual?total===2:total>=2,lab.id);
         if(lab.id==='place'){
-          const saved=await content.locator('[data-log] li span').first().innerText();
+          const saved=await content.locator('[data-log] li span').first().textContent();
+          await content.getByText('ملاحظاتي',{exact:true}).click();
           await activate(content.getByRole('button',{name:'أعد هذه الإعدادات',exact:true}).first());
           assert.equal(await reading.innerText(),saved);
-          await activate(content.getByRole('button',{name:'اكتشف من ملاحظاتك'}));
+          await activate(content.getByRole('button',{name:'استنتج',exact:true}));
         }
         assert.equal(await content.locator('.q-lab-steps li').count(),3);
-        assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'اكتشف');
-        assert(await content.locator('#lab-conclusion').isVisible());
-        await activate(content.getByRole('button',{name:'تعلّم من التجربة'}));
-        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'اكتشف');
-        assert(await content.locator('[data-panel="4"]').isVisible());
-        assert.equal(await content.locator('[data-learn-log] li').count(),total);
-        const correct=explanations[lab.id][6];
+        assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'استنتج');
+        assert.equal(await content.locator('[data-panel="4"]').isVisible(),false);
         const choices=content.locator('[data-verify] .q-lab-choice');
-        const answer=lab.id==='place'?(correct+1)%3:correct;
-
-
+        const answer=lab.id==='place'?(lab.correct+1)%lab.answers.length:lab.correct;
+        assert.equal(await choices.first().locator('.q-lab-letter').innerText(),'أ');
+        await activate(choices.nth(answer));
+        await content.locator('[data-verify]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).click();
+        assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'تعلّم');
+        assert(await content.locator('[data-panel="4"] .q-lab-rule').isVisible());
         if(lab.id==='hundredths'){
           const example=content.locator('[data-worked-example]');
           await example.locator('summary').click();
@@ -322,20 +307,16 @@ async function main(){
           await worked.getByRole('button',{name:'ركّب الطبقات'}).press('Enter');
           assert.equal(await worked.locator('.q-lab-prism-top').count(),12);
         }
-        await activate(content.getByRole('button',{name:'تحقّق من فهمك',exact:true}));
-        assert.equal(await choices.first().locator('.q-lab-letter').innerText(),'أ');
-        await activate(choices.nth(answer));
-        await content.locator('[data-verify]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).click();
-        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'تحقّق');
         assert.match(await content.locator('[data-save]').innerText(),/حُفظ إنجاز المختبر/);
         if(lab.id==='place') {
           const beforeRetry=await page.evaluate(async()=>{const backup=await QabasProgress.createBackup(); return backup.text;});
-          assert.match(await content.locator('[data-misconception]').innerText(),/قيمة منزلته/);
-          await content.locator('[data-retry-box] summary').click();
-          await activate(content.locator('[data-retry] .q-lab-choice').nth(lab.correct));
+          assert.match(await content.locator('[data-learning-result]').innerText(),/راجع الفكرة/);
+          await content.locator('[data-retry-start]').click();
+          assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'استنتج');
+          await activate(content.locator('[data-retry] .q-lab-choice').nth(explanations[lab.id][6]));
           await content.locator('[data-retry]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).click();
-          assert.match(await content.locator('[data-retry-result]').innerText(),/سبع مئات/);
-          assert(await content.locator('[data-retry]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).isDisabled());
+          assert.match(await content.locator('[data-learning-result]').innerText(),/أحسنت/);
+          assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'تعلّم');
           const saved=await page.evaluate(async text=>{
             const packet=await QabasProgress.openBackup(new File([text],'qabas.json',{type:'application/json'}));
             const old=packet.data.labHistory.find(row=>row.lab==='place');
@@ -356,10 +337,11 @@ async function main(){
         await content.getByRole('button',{name:'أعد التجربة'}).click();
         const reset=page.locator('.qabas-action-dialog[open]');
         await reset.getByRole('button',{name:'متابعة التجربة'}).click();
-        assert.match(await content.locator('[data-stage]').innerText(),/تحقّق/);
+        assert.equal(await content.locator('[data-stage]').textContent(),'تعلّم');
         await content.getByRole('button',{name:'أعد التجربة'}).click();
         await reset.getByRole('button',{name:'إعادة التجربة',exact:true}).click();
-        assert.match(await content.locator('[data-stage]').innerText(),/١ من ٣/);
+        await content.locator('.q-lab-steps [aria-current=step]').filter({hasText:'جرّب'}).waitFor();
+        assert.equal(await content.locator('[data-stage]').textContent(),'جرّب');
         assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'جرّب');
         assert.equal(await content.locator('[data-log] li').count(),manual?0:1);
       }
@@ -371,6 +353,7 @@ async function main(){
         const place=restored.data.labHistory.find(row=>row.lab==='place');
         return [dataset.labHistory.length,dataset.evidence.length,QabasProgress.collect().data.labHistory.length,place.checks,place.firstCorrect];
       });
+      if(process.env.QABAS_LAB_ID){ await context.close();continue; }
       assert.deepEqual(backup,[catalog.length,0,catalog.length,2,false]);
       await page.reload();
       assert.equal(await page.evaluate(()=>QabasProgress.collect().data.labHistory.length),catalog.length);

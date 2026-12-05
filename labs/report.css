@@ -52,3 +52,12 @@
   .lab-report-content tr { break-inside: avoid; }
   .lab-report-figure svg { max-block-size: 46mm; width: auto; }
 }
+
+.lab-report-format {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-block: .65rem;
+}
+.lab-report-format select { min-block-size: 2.75rem; }

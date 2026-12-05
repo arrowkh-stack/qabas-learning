@@ -54,11 +54,13 @@ async function run(){
       await record.click();
       await temperature.fill('55');
       await record.click();
-      await root.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
+      await root.getByRole('button',{name:'استنتج',exact:true}).click();
       assert.equal(await root.locator('[data-log] li').count(),2);
+      await root.getByText('ملاحظاتي',{exact:true}).click();
       await root.getByRole('button',{name:'أعد هذه الإعدادات'}).first().click();
       assert.match(await reading.innerText(),/ثلج وماء/);
       await root.getByRole('button',{name:'أعد التجربة',exact:true}).click();
+      await page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'إعادة التجربة',exact:true}).click();
       await root.locator('.q-lab-workspace').waitFor();
       assert.equal(await lab.getAttribute('data-temperature'),'20');
 

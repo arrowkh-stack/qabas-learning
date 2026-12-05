@@ -16,29 +16,27 @@ async function main(){
    const open=async(course,id)=>{
     await page.goto(base+'index.html#qb-labs-'+course+'~review='+id);
     await steps.locator('li').first().waitFor();
-    assert.deepEqual(await steps.locator('li').allInnerTexts(),['جرّب','اكتشف','تحقّق']);
+    assert.deepEqual(await steps.locator('li').allInnerTexts(),['جرّب','استنتج','تعلّم']);
     await lab.locator('.q-lab-workspace').waitFor();
    };
    const snap=async(screen,id)=>{
     if(process.env.QABAS_ALIGNMENT_SHOTS)await screen.screenshot({type:'jpeg',quality:72,path:process.env.QABAS_ALIGNMENT_SHOTS+'/'+name+'-'+id+'.jpg'});
    };
    await open('timss4math','dot-plot');
-   await lab.locator('[data-capture]').click();
    await lab.locator('[data-dot-value="2"]').click();
    await lab.locator('[data-dot-value="4"]').click();
    assert.equal(await lab.locator('#lab-control-0').inputValue(),'2');
    assert.equal(await lab.locator('#lab-control-1').inputValue(),'4');
    assert.match(await lab.locator('[data-reading]').innerText(),/عدد التسجيلات ٦/);
    await snap(lab.locator('.q-lab-workspace'),'points');
-   await lab.locator('[data-capture]').click();
-   await lab.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
-   assert.equal(await steps.locator('[aria-current=step]').innerText(),'اكتشف');
-   assert.equal(await lab.locator('[data-log] li').count(),2);
+   await lab.getByRole('button',{name:'استنتج',exact:true}).click();
+   assert.equal(await steps.locator('[aria-current=step]').innerText(),'استنتج');
+   assert(await lab.locator('[data-log] li').count()>=2);
+   await lab.getByText('أضف ملاحظة إلى التقرير (اختياري)',{exact:true}).click();
    await lab.locator('#lab-conclusion').fill('أضيف علامة فوق العدد نفسه لكل كتاب.');
-   await lab.getByRole('button',{name:'تعلّم من التجربة'}).click();
-   assert.equal(await steps.locator('[aria-current=step]').innerText(),'اكتشف');
-   await lab.getByRole('button',{name:'تحقّق من فهمك'}).click();
-   assert.equal(await steps.locator('[aria-current=step]').innerText(),'تحقّق');
+   await lab.locator('[data-verify] input').first().check();
+   await lab.locator('[data-verify] button').click();
+   assert.equal(await steps.locator('[aria-current=step]').innerText(),'تعلّم');
    if(role==='teacher'){
     await lab.getByText('للمعلم',{exact:true}).click();
     await lab.locator('[data-curriculum-note] a[href$="#page=131"]').waitFor();

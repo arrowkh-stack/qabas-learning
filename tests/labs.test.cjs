@@ -30,7 +30,8 @@ test('review registry reconciles the four lesson indexes without implying instit
   assert.equal(ids.size,catalog.length+2);
   assert(catalog.every(lab=>ids.has(lab.id)));
   assert(decisions.labs.filter(lab=>lab.mergeInto).every(lab=>ids.has(lab.mergeInto)));
-  assert.equal(decisions.automatic,automaticObservations.size);
+  assert.equal(automaticObservations.size,catalog.length-3);
+  assert.deepEqual(catalog.filter(lab=>!automaticObservations.has(lab.id)).map(lab=>lab.id).sort(),['probability-bag','water','wave']);
   assert.match(labTile('dot-plot','dots'),/data-lab-symbol="plot"/);
   assert.match(labTile('two-step-balance','algebra'),/data-lab-symbol="balance"/);
   assert(coverage.every(row=>row.lab&&row.implementation.scientific==='verified_scope'));
@@ -66,6 +67,31 @@ test('mathematical and scientific readings match documented independent cases',a
   assert.equal(evaluate('linear',[2,2,1]).y,5);
   assert.equal(evaluate('linear',[-3,0,-3]).y,-3);
   assert.equal(evaluate('linear',[-3,-2,-1]).y,5);
+});
+
+test('laboratory models return finite readings for the full discrete input space',async()=>{
+  const {catalog}=await import('../labs/catalog.mjs');
+  const {controls,evaluate}=await import('../labs/models.mjs');
+  const {inferenceDomain}=await import('../labs/inference-domain.mjs');
+  const finite=value=>typeof value==='number'?Number.isFinite(value):
+    !value||typeof value!=='object'||Object.values(value).every(finite);
+  for(const lab of catalog){
+    assert(['المعرفة','التطبيق','الاستدلال'].includes(inferenceDomain(lab)),lab.id);
+    const spec=controls[lab.id], values=[];
+    let calls=0;
+    function visit(index){
+      if(index===spec.length){
+        const result=evaluate(lab.id,values);
+        if(!result||!finite(result)) assert.fail(lab.id+' · '+values.join(','));
+        calls++;
+        return;
+      }
+      const [,min,max,step]=spec[index];
+      for(let value=min;value<=max;value+=step){values[index]=value;visit(index+1);}
+    }
+    visit(0);
+    assert.equal(calls,spec.reduce((count,[,min,max,step])=>count*(Math.floor((max-min)/step)+1),1),lab.id);
+  }
 });
 
 test('every engine rejects type coercion, out of range and invalid values',async()=>{

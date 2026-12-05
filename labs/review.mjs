@@ -14,8 +14,10 @@ import {mountWave} from './wave-motion.mjs';
 import {describe,num,visual} from './visuals.mjs';
 import {wireOxygenJourney} from './oxygen-route.mjs';
 import {spatialLabs} from './spatial-models.mjs';
+import {inferenceDomain} from './inference-domain.mjs';
 
-export const automaticObservations=new Set(["place","place-millions","hundredths","powers-of-ten","scientific-notation","compare-whole","whole-add","whole-subtract","zero-borrow","multiply-no-carry","multiply-carry","partial-products","like-terms","estimate-sums","estimate-decimal","exact-or-estimate","divide-tens","division-estimate","division-zero","rational-order","represent-rational","multiply-rational","divide-rational","add-rational","monomial-product","monomial-quotient","monomial-power","expression-sentence","translate-additive","translate-multiplicative","multiply-large-one","multiply-zero","multiply-multiple-ten","estimate-product-one","estimate-product-two","multiply-three-two","multiply-large-two","division-two-digits","division-three-digits","mental-percent","estimate-percent","decimal-mixed","fraction-decimal-mixed","number-families"]);
+const deliberateReadings=new Set(['water','wave','probability-bag']);
+export const automaticObservations=new Set(catalog.filter(lab=>!deliberateReadings.has(lab.id)).map(lab=>lab.id));
 const base=path=>'#qb-labs-'+path+'~review';
 const route=(path,token)=>base(path)+(token?'='+token:'');
 const termLabel=term=>'الفصل الدراسي '+(term===1?'الأول':'الثاني');
@@ -44,18 +46,19 @@ const classicExperiments={
 const unitRoute=lab=>route(lab.path,'s'+lab.term+'-c'+chapterNumber(lab));
 const safeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-function labCard({title,icon,href,attributes='',done=false},adapter) {
+function labCard({title,icon,art,href,attributes='',done=false},adapter) {
   const tag=href?'a':'button';
   return `<${tag} class="q-lab-card" ${href?`href="${safeText(href)}"`:'type="button"'} ${attributes}>
-    ${adapter.icon(icon)}<strong>${safeText(title)}</strong>
+    ${art||adapter.icon(icon)}<strong>${safeText(title)}</strong>
     ${done?'<span class="q-lab-completed">أُنجز</span>':''}</${tag}>`;
 }
 
 export function show(container,path,token,adapter) {
   const entries=catalog.filter(lab=>lab.path===path);
-  const selected=entries.find(lab=>lab.id===token);
+  const classic=token==='classic'?classicExperiments[path]:null;
+  const selected=entries.find(lab=>lab.id===(classic?.id||token));
   container.classList.add('q-lab');
-  if (selected) return showExperiment(container,selected,adapter);
+  if (selected) return showExperiment(container,classic?{...selected,title:classic.title}:selected,adapter);
   const [,termNumber,chapter]=/^s([12])(?:-c(\d+))?$/.exec(token) || [];
   const term=Number(termNumber || 1);
   const legacy=classicExperiments[path];
@@ -70,6 +73,7 @@ export function show(container,path,token,adapter) {
   const completed=new Set(adapter.history().map(row=>row.lab));
   const renderCards=labs=>`<div class="q-lab-cards">${labs.map(lab=>labCard({
     title:lab.title,icon:experimentIcon(lab),
+    art:labArtwork(lab),
     href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
     done:!lab.classic && completed.has(lab.id),
   },adapter)).join('')}</div>`;
@@ -140,6 +144,11 @@ export function show(container,path,token,adapter) {
   });
 }
 
+function labArtwork(lab) {
+  const state=evaluate(lab.id,controls[lab.id].map(control=>control[4]));
+  const tile=labTile(lab.id,state?.kind??lab.id);
+  return tile.includes('data-lab-symbol="steps"')?'':tile;
+}
 
 
 function equipmentPhoto(id) {
@@ -177,27 +186,22 @@ function controlMarkup(id,[name,min,max,step,value,labels],i) {
 }
 function showExperiment(container,lab,adapter) {
   const spec=controls[lab.id];
-  const stages=['جرّب','اكتشف','تحقّق'];
-  const phaseByPanel=[0,0,1,1,1,2];
+  const stages=['جرّب','استنتج','تعلّم'];
+  const panels=[1,2,4];
   const automatic=automaticObservations.has(lab.id);
-  const [observed,reason,principle,transfer,retryQuestion,retryAnswers,retryCorrect,retryFeedback,misconceptions]=explanations[lab.id];
+  const [observed,reason,principle,transfer,retryQuestion,retryAnswers,retryCorrect,retryFeedback]=explanations[lab.id];
   container.innerHTML=`
-    <article class="learning-box q-lab-experiment" aria-labelledby="lab-review-title">
+    <article class="learning-box q-lab-experiment" data-experiment="${lab.id}" aria-labelledby="lab-review-title">
       <div class="q-lab-header">
         <a class="q-lab-back" href="${unitRoute(lab)}">العودة إلى ${safeText(lab.chapter)}</a>
         <h3 id="lab-review-title" tabindex="-1">${lab.title}</h3>
         <p class="q-lab-question">${labGlyph('question')}<span>${lab.question}</span></p>
-        <p class="q-lab-task">${labGlyph('hand')}<strong>ماذا أفعل؟</strong> <span>${lab.instructions}</span></p>
+        <p class="q-lab-task">${labGlyph('hand')}<span>${lab.instructions}</span></p>
       </div>
       <ol class="q-lab-steps" aria-label="مراحل المختبر">${stages.map((label,i)=>`
-        <li data-phase="${i}"><button type="button" data-phase-target="${i}" aria-label="مرحلة ${label}">${labGlyph(['hand','light','check'][i])}<span>${label}</span><span data-done aria-label="مكتملة" hidden>${labGlyph('check')}</span></button></li>`).join('')}</ol>
+        <li data-phase="${i}"><button type="button" data-phase-target="${i}" aria-label="مرحلة ${label}">${labGlyph(['hand','check','light'][i])}<span>${label}</span><span data-done aria-label="مكتملة" hidden>${labGlyph('check')}</span></button></li>`).join('')}</ol>
       <p class="q-lab-stage" aria-live="polite" data-stage></p>
       <section data-panel="1">
-        <details class="q-lab-prediction" data-prediction><summary>اكتب توقّعك (اختياري)</summary>
-          <label for="lab-prediction">ماذا تتوقّع أن يحدث؟</label>
-          <textarea id="lab-prediction" rows="2" maxlength="200" placeholder="أتوقّع أن…"></textarea>
-        </details>
-
         <div class="q-lab-workspace">
           <figure class="q-lab-surface">
             <div data-spatial-host hidden></div>
@@ -221,14 +225,14 @@ function showExperiment(container,lab,adapter) {
             ${lab.id==='work-energy'?'<p class="q-lab-tool-note">اسحب الصندوق أو غيّر الإزاحة بالمؤشر.</p>':''}
             <div class="q-lab-actions">
               <button type="button" class="btn primary" data-capture${automatic?' hidden':''}>سجّل الملاحظة</button>
-              ${automatic?'<p class="q-lab-autonote">تُسجّل القراءة تلقائيًا بعد تغيير الإعداد.</p>':''}
-              <button type="button" class="btn secondary" data-go="2" disabled>اكتشف من ملاحظاتك</button>
+              <button type="button" class="btn ${automatic?'primary':'secondary'}" data-go="2" disabled>استنتج</button>
             </div>
           </div>
         </div>
       </section>
       <section data-panel="2" hidden>
-        <h4>ملاحظاتي</h4><ol class="q-lab-log" data-log></ol>
+        <h4 class="q-lab-section-title">استنتج من تجربتك</h4>
+        <details><summary>ملاحظاتي</summary><ol class="q-lab-log" data-log></ol></details>
         <details data-comparison><summary>قارن إعدادات قراءتين</summary>
           <div class="q-lab-comparison-selects">
             <label>القراءة الأولى <select data-comparison-first></select></label>
@@ -236,15 +240,22 @@ function showExperiment(container,lab,adapter) {
           </div>
           <ul data-comparison-output aria-live="polite"></ul>
         </details>
-        <h4>ما الذي تستنتجه؟</h4>
-        <label for="lab-conclusion">ما العلاقة التي تدعمها ملاحظاتك؟</label>
-        <textarea id="lab-conclusion" rows="2" maxlength="200" placeholder="لاحظت أن…"></textarea>
-        <details><summary>تلميح للاستنتاج</summary><p>اختر قراءتين تغيّرت فيهما قيمة واحدة. اذكر ما تغيّر في النتيجة وما بقي ثابتًا.</p></details>
-        <div class="q-lab-actions"><button type="button" class="btn secondary" data-go="1">جرّب قيمة أخرى</button>
-        <button type="button" class="btn primary" data-go="4">تعلّم من التجربة</button></div>
+        <form data-verify>
+          <fieldset><legend>${lab.check}</legend>${choiceCards(lab.answers,'answer')}</fieldset>
+          <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
+        </form>
+        <form data-retry hidden>
+          <fieldset><legend>${retryQuestion}</legend>${choiceCards(retryAnswers,'retry-answer')}</fieldset>
+          <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
+        </form>
+        <details><summary>أضف ملاحظة إلى التقرير (اختياري)</summary>
+          <label for="lab-conclusion">ملاحظتي</label>
+          <textarea id="lab-conclusion" rows="2" maxlength="200"></textarea>
+        </details>
       </section>
       <section data-panel="4" class="q-lab-learn" hidden>
         <h4 class="q-lab-section-title">${labGlyph('light')} ماذا تعلّمت؟</h4>
+        <p data-learning-result role="status"></p>
         <div class="q-lab-explanation">
           <p><strong>ماذا لاحظنا؟</strong> ${observed}</p>
           <p><strong>لماذا؟</strong> ${reason}</p>
@@ -252,35 +263,14 @@ function showExperiment(container,lab,adapter) {
           ${lab.id==='volume'?'<div data-worked-prism></div>':'<details data-worked-example><summary>شاهد المثال</summary></details>'}
           ${equipmentPhoto(lab.id)}
           <p><strong>طبّق الفكرة.</strong> ${transfer}</p>
-          <details data-learning-observations><summary>ملاحظات تجربتي</summary><ol data-learn-log></ol></details>
         </div>
-        <button type="button" class="btn primary" data-go="5">تحقّق من فهمك</button>
-      </section>
-      <section data-panel="5" hidden>
-        <h4 class="q-lab-section-title q-lab-check-title">${labGlyph('check')} تحقّق من فهمك</h4>
-        <form data-verify>
-          <fieldset><legend>${retryQuestion}</legend>
-          ${choiceCards(retryAnswers,'answer')}
-          </fieldset>
-          <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
-        </form>
-        <button type="button" class="btn secondary" data-go="2">راجع الملاحظات</button>
-        <p data-learning-result role="status"></p>
-        <p data-misconception hidden></p>
-        <details data-retry-box hidden>
-          <summary>جرّب سؤالًا مكافئًا</summary>
-          <form data-retry>
-            <fieldset><legend>${lab.check}</legend>${choiceCards(lab.answers,'retry-answer')}</fieldset>
-            <button type="submit" class="btn primary">${QabasQuestionView.confirmAnswerLabel}</button>
-          </form>
-          <p data-retry-result role="status"></p>
-        </details>
+        <button type="button" class="btn secondary" data-retry-start hidden>جرّب سؤالًا مكافئًا</button>
       </section>
       <div class="q-lab-tools">
-      <details data-help><summary>طريقة الاستخدام</summary><p>غيّر قيمة وسجّل النتيجة. كرّر بقيمة أخرى وقارن القراءتين. استخدم مفاتيح الأسهم لتحريك المؤشر.</p><button type="button" class="btn secondary" data-lab-sound aria-pressed="false" hidden>فعّل صوت تسجيل الملاحظة</button></details>
+      <details data-help><summary>طريقة الاستخدام</summary><p>غيّر الإعداد وقارن قراءتين. يمكنك تغيير الإعداد بمفاتيح الأسهم.</p><button type="button" class="btn secondary" data-lab-sound aria-pressed="false" hidden>فعّل صوت تسجيل الملاحظة</button></details>
       <button type="button" class="btn secondary" data-full hidden>ملء الشاشة</button>
       ${adapter.teacher?`<details data-teacher-guide><summary>للمعلم</summary>
-        <div data-curriculum-note></div><p>${lab.teacher}</p><p>مجال التحقق: ${lab.domain}.</p><p>${lab.feedback}</p>
+        <div data-curriculum-note></div><p>${lab.teacher}</p><p>مجال سؤال الاستنتاج: ${inferenceDomain(lab)}.</p>
       </details>`:''}
       <button type="button" class="btn secondary q-lab-reset" data-reset>${QabasIcons.action('restart')} أعد التجربة</button>
       </div>
@@ -292,12 +282,18 @@ function showExperiment(container,lab,adapter) {
   const observations=new Map();
   const rulerReadings=new Map();
   const conclusionField=find('#lab-conclusion');
-  const reportData=()=>({date,conclusion:conclusionField.value.trim(),
+  const reportPanel=find('[data-lab-report]');
+  const responses=[];
+  const reportData=()=>({date,conclusion:conclusionField.value.trim(),responses:[...responses],
     readings:[...observations].map(([key,values])=>({values,...(rulerReadings.has(key)?{marks:rulerReadings.get(key)}:{})}))});
-  function refreshReport() {
-    adapter.preview(find('[data-lab-report-preview]'),lab.id,reportData());
+  function refreshReport(force=false) {
+    if(force||reportPanel.open)
+      adapter.preview(find('[data-lab-report-preview]'),lab.id,reportData(),find('[data-lab-format]').value);
   }
-  conclusionField.addEventListener('input',refreshReport);
+  conclusionField.addEventListener('input',()=>refreshReport());
+  reportPanel.addEventListener('toggle',()=>refreshReport());
+  reportPanel.addEventListener('qabas-prepare-print',()=>refreshReport(true));
+  find('[data-lab-format]').addEventListener('change',()=>refreshReport());
   const teacherGuide=find('[data-teacher-guide]');
   if(teacherGuide)teacherGuide.addEventListener('toggle',async()=>{
     if(!teacherGuide.open||teacherGuide.dataset.loaded)return;
@@ -364,17 +360,14 @@ function showExperiment(container,lab,adapter) {
   const prismView={rotation:2,separated:false};
   const form=find('[data-verify]');
   const retryForm=find('[data-retry]');
-  const retryBox=find('[data-retry-box]');
+  const retryStart=find('[data-retry-start]');
   const steps=[...container.querySelectorAll('.q-lab-steps li')];
-  let spatial,mountPending=false,panelNumber=1,discoverPanel=2,hasLearned=false,visit=0,autoPending;
+  let spatial,mountPending=false,panelNumber=1,autoPending;
   let started=performance.now(),date=null,checks=0,firstCorrect=null,sessionOrdinal=0;
   function showStage(step,focus=true) {
     panelNumber=step;
-    if(step===4){discoverPanel=4;hasLearned=true;}
     const activePanel=find(`[data-panel="${step}"]`);
     for(const panel of container.querySelectorAll('[data-panel]')) panel.hidden=panel!==activePanel;
-    const phase=phaseByPanel[step];
-    visit=Math.max(visit,phase);
     refreshPhases();
     find('.q-lab-task').hidden=step!==1;
     find('.q-lab-question').hidden=step!==1;
@@ -382,44 +375,28 @@ function showExperiment(container,lab,adapter) {
     motion?.setActive(step===1);
     waveform?.setActive(step===1);
     if(step!==1)spatial?.pause();
-    if(step===1) {
-      ensureSpatial();
-      try {
-        const key='qabas-lab-guide-seen';
-        if(!sessionStorage.getItem(key)){
-          find('[data-help]').open=true;
-          sessionStorage.setItem(key,'yes');
-        }
-      } catch { /* The guide remains available from its summary. */ }
-    }
+    if(step===1)ensureSpatial();
     if(step===2) populateComparison();
-    if(step===4) {
-      const list=find('[data-learn-log]');
-      list.replaceChildren(...[...find('[data-log]').children].map(row=>{
-        const reading=document.createElement('li');
-        reading.textContent=row.querySelector('span').textContent;
-        return reading;
-      }));
-    }
-    find('[data-stage]').textContent=`المرحلة ${num(phase+1)} من ${num(stages.length)}`;
+    find('[data-stage]').textContent=stages[panels.indexOf(step)];
     if(focus) {
       activePanel.tabIndex=-1;
       activePanel.focus({preventScroll:true});
-      find('.q-lab-steps').scrollIntoView({block:'nearest',behavior:'instant'});
+      find('.q-lab-steps').scrollIntoView({block:'start',behavior:'instant'});
     }
   }
   function refreshPhases(){
-    const phase=phaseByPanel[panelNumber];
+    const phase=panels.indexOf(panelNumber);
     steps.forEach((item,index)=>{
       const button=item.querySelector('button');
-      item.dataset.state=index===phase?'current':index<visit||index===2&&checks?'done':'upcoming';
+      const complete=index===0?observations.size>=2:checks>0;
+      item.dataset.state=index===phase?'current':complete?'done':'upcoming';
       item.querySelector('[data-done]').hidden=item.dataset.state!=='done';
-      button.disabled=index===1?observations.size<2:index===2&&!hasLearned;
+      button.disabled=index===1?observations.size<2:index===2&&!checks;
       if(index===phase)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
     });
   }
   steps.forEach((item,i)=>item.querySelector('button').onclick=()=>{
-    const target=[1,discoverPanel,5][i];
+    const target=panels[i];
     if(target!==panelNumber)showStage(target);
   });
   const read=()=>variables.map(input=>Number(input.value));
@@ -518,12 +495,13 @@ function showExperiment(container,lab,adapter) {
   }
   find('[data-visual]').addEventListener('click',event=>{
     const part=event.target.closest('[data-part]')?.dataset.part;
-    if(part!==undefined){variables[0].value=part;update();return;}
+    if(part!==undefined){variables[0].value=part;update();finishReading();return;}
     const dotValue=event.target.closest('[data-dot-value]')?.dataset.dotValue;
     if(dotValue){
       const index=read()[0]===0?0:1;
       variables[index].value=dotValue;
       update();
+      finishReading();
       return;
     }
     const prismAction=event.target.closest('button[data-prism]');
@@ -543,6 +521,7 @@ function showExperiment(container,lab,adapter) {
     const previous=focus?[...container.querySelectorAll(selector)].indexOf(button):-1;
     input.value=value;
     update();
+    finishReading();
     if(focus) {
       const matches=[...container.querySelectorAll(selector)];
       const replacement=matches[previous];
@@ -647,7 +626,13 @@ function showExperiment(container,lab,adapter) {
     });
     panel.addEventListener('lostpointercapture',()=>{start=null;});
   }
-  for(const input of variables) input.addEventListener('input',update);
+  function finishReading(){
+    if(automatic&&panelNumber===1) recordObservation(true);
+  }
+  for(const input of variables) {
+    input.addEventListener('input',update);
+    input.addEventListener('change',finishReading);
+  }
   for(const button of container.querySelectorAll('[data-go]')) button.onclick=()=>showStage(Number(button.dataset.go));
   function recordObservation(manual){
     clearTimeout(autoPending);
@@ -658,7 +643,7 @@ function showExperiment(container,lab,adapter) {
     const key=(lab.id==='cells'?values.slice(0,1):values).join(',');
     if(!result || observations.has(key)) return;
     if(observations.size>=12) {
-      QabasActionDialog.notify(find('[data-save]'),'سجل المقارنات ممتلئ. يمكنك متابعة التحقق أو إعادة التجربة.');
+      QabasActionDialog.notify(find('[data-save]'),'سجل الملاحظات ممتلئ. يمكنك الاستنتاج أو إعادة التجربة.');
       return;
     }
     observations.set(key,values);
@@ -698,33 +683,37 @@ function showExperiment(container,lab,adapter) {
     if(checks) return;
     const answer=new FormData(form).get('answer');
     if(answer===null || observations.size<2) return;
-    firstCorrect=Number(answer)===retryCorrect;
+    const selected=Number(answer);
+    firstCorrect=selected===lab.correct;
+    responses.push(selected);
     checks=1;
-    refreshPhases();
     date=Date.now();
     sessionOrdinal++;
-    const result=find('[data-learning-result]');
-    result.textContent=(firstCorrect?'أحسنت. ':'قارن إجابتك بالطريقة التالية. ')+retryFeedback;
-    const hint=find('[data-misconception]');
-    hint.textContent=firstCorrect?'':principle;
-    hint.hidden=firstCorrect;
-    retryBox.hidden=firstCorrect;
+    find('[data-learning-result]').textContent=(firstCorrect?'أحسنت. ':'راجع الفكرة. ')+lab.feedback;
+    retryStart.hidden=firstCorrect;
     for(const control of form.querySelectorAll('input,button')) control.disabled=true;
+    showStage(4);
     saveResult(firstCorrect);
   };
 
+  retryStart.onclick=()=>{
+    form.hidden=true;
+    retryForm.hidden=false;
+    retryStart.hidden=true;
+    showStage(2);
+  };
   retryForm.onsubmit=event=>{
     event.preventDefault();
     if(checks!==1 || firstCorrect) return;
     const answer=new FormData(retryForm).get('retry-answer');
     if(answer===null) return;
+    const selected=Number(answer);
     checks=2;
-    const correct=Number(answer)===lab.correct;
-    const feedback=correct?lab.feedback:[misconceptions[Number(answer)],lab.feedback].filter(Boolean).join(' ');
-    find('[data-retry-result]').textContent=(correct?'أحسنت. ':'راجع الشرح ثم قارن المثال بملاحظاتك. ')+feedback;
+    const correct=selected===retryCorrect;
+    responses.push(selected);
+    find('[data-learning-result]').textContent=(correct?'أحسنت. ':'راجع الفكرة. ')+retryFeedback;
     for(const control of retryForm.querySelectorAll('button,input')) control.disabled=true;
-    find('[data-retry-result]').tabIndex=-1;
-    find('[data-retry-result]').focus();
+    showStage(4);
     saveResult(correct);
   };
 
@@ -774,7 +763,7 @@ function showExperiment(container,lab,adapter) {
     };
   }
   find('[data-reset]').onclick=async event=>{
-    const hasWork=observations.size||checks||find('#lab-prediction').value.trim()||
+    const hasWork=observations.size>Number(automatic)||checks||
       find('#lab-conclusion').value.trim()||variables.some(input=>input.value!==input.defaultValue);
     if(hasWork&&!await QabasActionDialog.ask({title:'إعادة التجربة',message:'ستبدأ التجربة من خطوتها الأولى وتُمسح مدخلات هذه الجولة.',
       safe:'متابعة التجربة',accept:'إعادة التجربة',tone:'danger',icon:'restart',trigger:event.currentTarget})) return;
@@ -782,7 +771,7 @@ function showExperiment(container,lab,adapter) {
     observations.clear();
     rulerReadings.clear();
     clearTimeout(autoPending);
-    discoverPanel=2;hasLearned=false;visit=0;
+    responses.length=0;
     clearDraws();
     living?.reset();
     motion?.reset();
@@ -801,13 +790,12 @@ function showExperiment(container,lab,adapter) {
     water?.reset(spec[0][4]);
     form.reset();
     retryForm.reset();
-    retryBox.open=false;
+    form.hidden=false;
+    retryForm.hidden=true;
     workedExample?.removeAttribute('open');
-    retryBox.hidden=true;
+    retryStart.hidden=true;
     for(const control of container.querySelectorAll('[data-verify] input,[data-verify] button,[data-retry] input,[data-retry] button')) control.disabled=false;
-    for(const selector of ['[data-log]','[data-learn-log]','[data-learning-result]','[data-misconception]','[data-retry-result]','[data-save]']) find(selector).textContent='';
-    find('#lab-prediction').value='';
-    find('[data-prediction]').open=false;
+    for(const selector of ['[data-log]','[data-learning-result]','[data-save]']) find(selector).textContent='';
     find('#lab-conclusion').value='';
     find('[data-go="2"]').disabled=true;
     update();
@@ -817,7 +805,7 @@ function showExperiment(container,lab,adapter) {
   };
   for(const button of container.querySelectorAll('[data-lab-document]')) {
     button.onclick=()=>{
-      adapter.document(button.dataset.labDocument,lab.id,reportData());
+      adapter.document(button.dataset.labDocument,lab.id,reportData(),find('[data-lab-format]').value);
     };
   }
   const full=find('[data-full]');

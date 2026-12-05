@@ -144,8 +144,12 @@
         return [{values:reading.values.slice(),...(lab==='wave'&&Array.isArray(marks)&&marks.length===2&&
           marks.every(value=>Number.isFinite(value)&&value>=0&&value<=24)?{marks:marks.slice()}: {})}];
       });
+      const responses=report.responses;
+      const hasResponses=Array.isArray(responses)&&responses.length===checks&&checks<=2&&
+        responses.every(answer=>integer(answer,0,3));
       if(readings.length===comparisons) result.report={readings,
-        conclusion:typeof report.conclusion==='string'?report.conclusion.trim().slice(0,200):''};
+        conclusion:typeof report.conclusion==='string'?report.conclusion.trim().slice(0,200):'',
+        ...(hasResponses?{responses:responses.slice()}: {})};
     }
     return result;
   }

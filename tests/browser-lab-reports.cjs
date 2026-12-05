@@ -81,15 +81,18 @@ async function main(){
         assert.match(await report.innerText(),/نتائج تجربتي/);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
         assert.equal(await page.getByText('ورقة الاستقصاء',{exact:false}).count(),0);
-        await lab.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
+        await lab.getByRole('button',{name:'استنتج',exact:true}).click();
+        await lab.getByText('أضف ملاحظة إلى التقرير (اختياري)',{exact:true}).click();
         await lab.locator('#lab-conclusion').fill('استنتاج الطالب <نص تجريبي>');
         assert.equal(await report.locator('.lab-report-conclusion').textContent(),'استنتاج الطالب <نص تجريبي>');
-        await lab.getByRole('button',{name:'تعلّم من التجربة'}).click();
-        await lab.getByRole('button',{name:'تحقّق من فهمك',exact:true}).click();
         const answers=lab.locator('[data-verify] input');
         await answers.first().check();
         await lab.locator('[data-verify] button[type=submit]').click();
         await lab.getByText('حُفظ إنجاز المختبر على هذا الجهاز.').waitFor();
+        assert.equal(await lab.locator('[data-lab-format]').inputValue(),'brief');
+        assert.equal(await report.locator('.lab-report-figure').count(),0);
+        await lab.locator('[data-lab-format]').selectOption('full');
+        assert.match(await report.innerText(),/مفصّل/);
         const saved=await page.evaluate(({pathId,labId})=>{
           const row=QabasProgress.collect().data.labHistory.find(row=>row.lab===labId);
           return {row,url:labReportUrl(pathId,row),backupHasReport:QabasProgress.collect().data.labHistory.some(item=>
@@ -142,10 +145,14 @@ async function main(){
       const {context,page}=await setup('student',390,'light');
       for(const pathId of ['timss4math','timss4science']){
         await page.goto(base+'#qb-labs-'+pathId+'~classic');
-        await page.locator('#qbPrediction').locator('..').locator('.qb-choice-card').first().click();
-        await page.getByRole('button',{name:'جرّب وسجّل',exact:true}).click();
-        const panel=page.locator('[data-lab-report]');
+        const lab=page.locator('#qabasLabReview');
+        const reading=lab.locator('[data-reading]');
+        await reading.waitFor();
+        const panel=lab.locator('[data-lab-report]');
+        const capture=lab.locator('[data-capture]');
+        if(await capture.isVisible())await capture.click();
         await panel.locator('summary').click();
+        await panel.locator('tbody tr').first().waitFor();
         assert.equal(await panel.locator('tbody tr').count(),1);
         await page.evaluate(()=>dispatchEvent(new Event('beforeprint')));
         assert.equal(await page.locator('.qprint-generic .lab-report-content').count(),1);

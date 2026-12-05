@@ -801,3 +801,28 @@ html[data-theme="dark"] .q-lab {
 
 .q-lab-cards a.card { color:var(--q-ink); text-decoration:none; border:1px solid var(--line); }
 .q-lab-cards a.card:is(:hover,:focus-visible) { border-color:var(--lab-observe-edge); }
+.q-lab-experiment > .q-lab-steps {
+  scroll-margin-block-start: 1rem;
+}
+.q-lab-experiment > [data-panel]:focus {
+  outline: none;
+}
+.q-lab-experiment > [data-panel="2"] > :is(form,details),
+.q-lab-experiment > [data-panel="4"] > [data-learning-result] {
+  margin-block: .6rem;
+}
+.q-lab-experiment :is(.q-lab-choice,button:not([type="submit"]),[data-lab-tile]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.q-lab-experiment [data-learning-result] {
+  padding: .6rem .8rem;
+  border-inline-start: .2rem solid var(--lab-observe-edge);
+  background: var(--lab-observe-bg);
+  color: var(--lab-observe-ink);
+}
+.q-lab-cards .q-lab-tile {
+  inline-size: clamp(2.45rem,7cqi,3.15rem);
+  block-size: clamp(2.45rem,7cqi,3.15rem);
+  flex-shrink: 0;
+}
