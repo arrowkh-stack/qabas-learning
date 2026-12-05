@@ -324,12 +324,10 @@ async function main(){
      assert.equal(await choose().isVisible(),true);
      const closeWarning=async accept=>{
        await choose().click();
-       const warning=page.waitForEvent('dialog');
-       const pickRole=page.locator('[data-role-pick="parent"]').click();
-       const confirmation=await warning;
-       assert.match(confirmation.message(),/اختبار أو نشاط غير مكتمل/);
-       if(accept) await confirmation.accept(); else await confirmation.dismiss();
-       await pickRole;
+       await page.locator('[data-role-pick="parent"]').click();
+       const confirmation=page.locator('.qabas-action-dialog[open]');
+       assert.match(await confirmation.innerText(),/اختبار أو نشاط غير مكتمل/);
+       await confirmation.locator(accept?'[data-accept]':'[data-cancel]').click();
      };
      await closeWarning(false);
      assert.equal(await page.evaluate(()=>QabasRoles.role),'student');
@@ -374,8 +372,8 @@ async function main(){
    await standalone.goto(base+'institution.html');
    await standalone.locator('#aggregate [name=eligible]').fill('24');
    await standalone.locator('.role-switch [data-role-choose]').click();
-   standalone.once('dialog',prompt=>prompt.accept());
-   await pick(standalone,'parent');
+   await standalone.locator('[data-role-pick="parent"]').click();
+   await standalone.locator('.qabas-action-dialog[open] [data-accept]').click();
    await standalone.locator('[data-role-welcome="skip"]').click();
    assert.equal(new URL(standalone.url()).pathname,new URL('index.html',base).pathname);
    for(const [game,source] of [['number-treasures','pearls-v1:'],['bahrain-knowledge-drive','bahrain-drive-v1:']]){
@@ -384,8 +382,8 @@ async function main(){
      await standalone.locator('.island').first().click();
      await standalone.locator('#dive [data-role-choose]').click();
      const role=prior==='parent'?'student':'teacher';
-     standalone.once('dialog',prompt=>prompt.accept());
-     await pick(standalone,role);
+     await standalone.locator('[data-role-pick="'+role+'"]').click();
+     await standalone.locator('.qabas-action-dialog[open] [data-accept]').click();
      await standalone.locator('[data-role-welcome="skip"]').click();
      assert.equal(new URL(standalone.url()).pathname,new URL('index.html',base).pathname);
      assert.equal(await standalone.evaluate(()=>QabasRoles.role),role);

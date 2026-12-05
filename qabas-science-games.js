@@ -93,14 +93,14 @@
     close.type='button';close.onclick=()=>dialog.close();
     menu.append(dialog);
     const trigger=append('button','كيف ألعب؟',menu.querySelector('.stage-heading'));
-    trigger.type='button';trigger.className='secondary';trigger.onclick=()=>dialog.showModal();
+    trigger.type='button';trigger.className='secondary';trigger.onclick=()=>QabasActionDialog.present(dialog);
     try {
       const key='qabas-science-help-'+config.kind;
       if(QabasRoles.initial&&!localStorage.getItem(key)) {
         dialog.addEventListener('close',()=>localStorage.setItem(key,'1'),{once:true});
-        dialog.showModal();
+        QabasActionDialog.present(dialog);
       }
-    } catch {if(QabasRoles.initial) dialog.showModal();}
+    } catch {if(QabasRoles.initial) QabasActionDialog.present(dialog);}
   }
   function hintText(q,step) {
     if(step===0) return 'ركّز على هذه المهارة: '+q.competency+'.';

@@ -67,7 +67,8 @@
       withPdf?'أُنشئ تقرير PDF تفصيلي لهذا البلاغ.':''].filter(Boolean).join('\n'));
   }
   const query=selector=>dialog.querySelector(selector);
-  const state=text=>query('[data-qr-status]').textContent=text;
+  const state=text=>QabasActionDialog.notify(query('[data-qr-status]'),text,
+    /^(?:تعذّر|لم يُ)/u.test(text)?'danger':/^تم /u.test(text)?'positive':'notice');
   function invalidate() {
     if (pdf) URL.revokeObjectURL(pdf.url);
     pdf=null;previewReport=null;
@@ -206,7 +207,7 @@
     query('[data-qr-image-preview]').hidden=true;
     query('[data-qr-message]').value='';
     changeMethod();
-    dialog.showModal();
+    QabasActionDialog.present(dialog);
     scope.pause?.();
   }
   function chooseContext() {

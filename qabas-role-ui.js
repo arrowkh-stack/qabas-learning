@@ -39,12 +39,12 @@
     },{once:true});
     element.addEventListener('cancel',event=>{if(!closable) event.preventDefault();});
     document.body.append(element);dialog=element;
-    element.showModal();
+    QabasActionDialog.present(element);
     element.querySelector('h2').focus({preventScroll:true});
     return element;
   }
   function notice(element,text) {
-    element.querySelector('[role="status"]').textContent=text;
+    QabasActionDialog.notify(element.querySelector('[role="status"]'),text,'notice');
   }
   function choose() {
     const first=!R.initial;
@@ -59,9 +59,9 @@
       switchTo(selected,page);
     });
   }
-  function switchTo(selected,element=dialog) {
+  async function switchTo(selected,element=dialog) {
     const pending=activity();
-    if(pending && !window.confirm('لديك اختبار أو نشاط غير مكتمل. سيبقى التقدّم المحفوظ في مسارك الحالي. هل تريد تغيير الدور؟')) return;
+    if(pending && !await QabasActionDialog.ask({title:'تغيير المسار أثناء النشاط',message:'لديك اختبار أو نشاط غير مكتمل. سيبقى التقدّم المحفوظ في مسارك الحالي.',safe:'متابعة النشاط',accept:'تغيير المسار',tone:'notice',icon:'back'})) return;
     pending?.();
     const saved=showHome?R.activate(selected):R.select(selected);
     if(!saved){

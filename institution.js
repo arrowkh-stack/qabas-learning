@@ -39,8 +39,8 @@ form.addEventListener('submit',event=>{
   try {localStorage.setItem(aggregateKey,JSON.stringify([row,...readRows()].slice(0,100)));form.removeAttribute('data-role-dirty');notice.textContent='حُفظ المؤشر.';draw();}
   catch {notice.textContent='تعذّر حفظ المؤشر على هذا المتصفح.';}
 });
-document.getElementById('clear').addEventListener('click',()=>{
-  if (!confirm('حذف مؤشرات هذه الصفحة من المتصفح؟')) return;
+document.getElementById('clear').addEventListener('click',async ()=>{
+  if (!await QabasActionDialog.ask({title:'حذف مؤشرات المبادرة',message:'ستُحذف المؤشرات المحفوظة لهذه الصفحة من المتصفح.',safe:'الاحتفاظ بالمؤشرات',accept:'حذف المؤشرات',tone:'danger',icon:'delete'})) return;
   localStorage.removeItem(aggregateKey);
   draw();
 });

@@ -358,7 +358,7 @@
     const body=viewer.querySelector('.qvisual-viewer-body');
     body.replaceChildren(copy);
     viewer.addEventListener('close',()=>{body.replaceChildren();button.focus();},{once:true});
-    viewer.showModal();
+    QabasActionDialog.present(viewer);
   });
 
   globalThis.QabasQuestionVisuals=Object.freeze({frame,axis,sourceAxis,sourceChart,isNumberLine,game,zoomButton,audit});

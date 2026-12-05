@@ -42,10 +42,17 @@ async function main(){
     page.on('dialog',dialog=>dialog.accept());
     return {context,page};
   }
-  const go=(page,route)=>page.goto(base+'index.html#'+route);
+  const go=async(page,route)=>{
+    const target=base+'index.html#'+route;
+    const pending=page.url()!==target&&await page.locator('#challengeBody[data-floating-activity="simulation"]').count();
+    await page.goto(target);
+    if(pending) await page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
+  };
   const role=async(page,selection)=>{
+    const pending=await page.evaluate(()=>Boolean(unfinishedRoleActivity()));
     await page.locator('[data-role-choose]').first().click();
     await page.locator('[data-role-pick='+selection+']').click();
+    if(pending) await page.locator('.qabas-action-dialog[open] [data-accept]').click();
     await page.locator('[data-role-welcome=skip]').click();
     assert.equal(await page.evaluate(()=>location.hash),'');
   };
@@ -223,6 +230,7 @@ async function main(){
       assert(await equivalent.locator('#qbLegacyEquivalentSubmit').isDisabled());
       assert.match(await equivalent.locator('#qbLegacyEquivalentResult').innerText(),/راجع طريقة الحل/);
       await learn.getByRole('button',{name:'أعد التجربة',exact:true}).click();
+      await classic.page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'إعادة التجربة',exact:true}).click();
       await prediction.first().click();
       await possible.nth(correct).click();
       await verify.click();

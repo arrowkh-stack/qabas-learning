@@ -69,7 +69,7 @@
       <p class="qp-state" aria-live="polite" data-qp-status></p>
     </section>`;
   }
-  const status=text=>{ const node=section?.querySelector('[data-qp-status]'); if(node) node.textContent=text; };
+  const status=text=>{ const node=section?.querySelector('[data-qp-status]'); if(node) QabasActionDialog.notify(node,text); };
   const buttonOf=(key,root=section)=>root?.querySelector('[data-qp-action='+key+']');
   function refresh() {
     try {
@@ -100,7 +100,7 @@
       <header><h2 tabindex="-1" id="qp-dialog-title">${name}</h2>${btn('close',icons.close,false,'aria-label="إغلاق"')}</header>
       <div class="qp-body">${body}<p data-qp-dialog-status role="status"></p></div>
       ${foot?`<footer class="qp-actions">${foot}</footer>`:''}</div>`;
-    if (!dialog.open) dialog.showModal();
+    QabasActionDialog.present(dialog);
     dialog.querySelector('h2').focus({preventScroll:true});
   }
   function viewGuide(opener) {
@@ -199,7 +199,7 @@
     } catch(error) {
       if(current!==visit) return;
       setBusy(false);
-      notice.textContent=messages[error.code]||messages.local;
+      QabasActionDialog.notify(notice,messages[error.code]||messages.local,'danger');
     }
   }
   async function confirmUndo() {
@@ -214,7 +214,7 @@
     } catch(error) {
       if(current!==visit) return;
       setBusy(false);
-      dialog.querySelector('[data-qp-dialog-status]').textContent=messages[error.code]||messages.local;
+      QabasActionDialog.notify(dialog.querySelector('[data-qp-dialog-status]'),messages[error.code]||messages.local,'danger');
     }
   }
   function handle(event) {

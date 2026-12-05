@@ -256,7 +256,7 @@
     trigger=button;
     path='devices'; index=0; all=false;
     render();
-    if (typeof dialog.showModal==='function') dialog.showModal();
+    if (typeof dialog.showModal==='function') QabasActionDialog.present(dialog);
     else dialog.setAttribute('open','');
     dialog.querySelector('#qi-heading').focus({preventScroll:true});
   }

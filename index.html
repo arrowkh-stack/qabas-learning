@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-icons.js?v=science-games"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-icons.js?v=actions"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -42,8 +42,8 @@
 <link rel="apple-touch-startup-image" href="./icons/pwa/startup-2732x2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <link rel="apple-touch-startup-image" href="./icons/pwa/startup-2064x2752.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="./icons/pwa/startup-2752x2064.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<script src="./qabas-install.js?v=app-icon"></script>
-<script src="./qabas-progress-view.js?v=cognitive-performance"></script>
+<script src="./qabas-install.js?v=actions"></script>
+<script src="./qabas-progress-view.js?v=actions"></script>
 <style>
 :root{--bg:#f7fcff;--panel:#ffffff;--line:#d5e9f2;--line2:#e8f3f7;--text:#183b5d;--muted:#547189;--blue:#2383c0;--navy:#1f5b89;--gold:#efc861;--mint:#26a38a;--soft:#ecf8ff;--soft2:#fff8e6;--shadow:0 10px 28px rgba(29,88,131,.08);}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:"Tahoma",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
@@ -117,12 +117,6 @@ body{background:#effaff;color:#123e64}body::before{background:radial-gradient(el
 [data-theme="dark"] .exam-cancel-trigger,[data-theme="dark"] .qdoc-dialog .exam-cancel-confirm{background:#402829;border-color:#ad7774;color:#ffd3cd}
 [data-theme="dark"] .exam-cancel-trigger:hover,[data-theme="dark"] .qdoc-dialog .exam-cancel-confirm:hover{background:#593433}
 @media(max-width:430px){.exam-cancel-row>button,.exam-cancel-dialog .qdoc-actions>button{inline-size:100%}}
-.exam-finish-dialog #examFinishCounts{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
-.exam-finish-dialog #examFinishCounts small{flex-basis:100%}
-.exam-finish-dialog progress{display:block;inline-size:100%;block-size:.55rem;appearance:none;border:0;border-radius:99px;background:#e6d3a9;color:#23776e;accent-color:#23776e;overflow:hidden;margin-block:.25rem .45rem}
-.exam-finish-dialog progress::-webkit-progress-bar{background:#e6d3a9}
-.exam-finish-dialog progress::-webkit-progress-value{background:#23776e}
-.exam-finish-dialog progress::-moz-progress-bar{background:#23776e}.pathway .resource-link{background:var(--a);color:white}.pathway .resource-link.secondary{background:white;color:var(--a)}.pathway .roadmap span{background:var(--p);color:var(--a)}.training-choice:hover{transform:translateY(-4px)}.training-choice{transition:transform .2s}.pathway .learning-grid{margin-top:18px}.pathway .learning-box h3{color:var(--a)}@media(max-width:700px){.pathhero{grid-template-columns:1fr;padding:20px}.pathart{height:235px}.challenge{padding:16px}.challenge .options{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.float-symbol{animation:none}}
 
 .home-focus{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:start;margin:20px 0}
 .compact-banner{margin:0;min-height:100%}
@@ -1533,20 +1527,20 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-question-source.css">
 <script src="./qabas-question-source.js?v=verified-items"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
-<script src="./qabas-mastery.js?v=training-plan"></script><script src="./qabas-diagnostics.js?v=training-plan"></script>
+<script src="./qabas-mastery.js?v=training-plan"></script><script src="./qabas-diagnostics.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=learning-hub"></script><script src="./qabas-role-ui.js?v=ux"></script>
+<script src="./qabas-roles.js?v=learning-hub"></script><script src="./qabas-role-ui.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
 <script src="./qabas-pdf-name.js?v=filenames"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=documents"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=actions"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=documents"></script>
 <link rel="stylesheet" href="./labs/report.css">
 <link rel="stylesheet" href="./qabas-question-view.css">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
-<script src="./qabas-question-visuals.js"></script>
+<script src="./qabas-question-visuals.js?v=actions"></script>
 <script src="./qabas-question-display-marks.js"></script>
 <script src="./qabas-question-view.js"></script>
 <script src="./qabas-question-instructions.js"></script>
@@ -1557,14 +1551,14 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
 <script src="./qabas-privacy-data.js?v=mastery"></script>
-<script src="./qabas-science-games.js?v=ux"></script>
+<script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=lab-reports"></script>
-<script src="./qabas-family.js?v=lab-reports"></script>
+<script src="./qabas-family.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
-<script src="./qabas-privacy.js?v=simple-privacy"></script>
+<script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
-<script src="./qabas-report.js?v=documents"></script>
+<script src="./qabas-report.js?v=actions"></script>
 <script src="./qabas-report-pdf.js?v=training-plan"></script>
 <style>
 .grade-select {
@@ -11166,6 +11160,7 @@ function qbSaveDraft(st) {
       ...(st.kind==='skills-games'?{stars:st.stars,streak:st.streak,bestStreak:st.bestStreak}:{})
     }:{})});
   if (written && st.mode==='simulation') st.hasStoredDraft=true;
+  return written;
 }
 function qbRestoreDraft(path,mode,term,kind,scope=null) {
   const draft=qbRead(qbDraftName(path,mode,term,kind),null) ||
@@ -11293,30 +11288,24 @@ function requestFinishExam(trigger,skipCurrent=false) {
   }
   const remaining=st.questions.length-answered;
   const needsReview=remaining>0 || incomplete>0;
-  const dialog=document.createElement('dialog');
-  dialog.className='qdoc-dialog exam-finish-dialog';
-  dialog.setAttribute('aria-labelledby','examFinishTitle');
-  dialog.setAttribute('aria-describedby','examFinishCounts');
-  dialog.innerHTML=
-    '<form method="dialog"><h2 id="examFinishTitle">'+QabasIcons.html('flag')+'هل تريد تسليم الاختبار؟</h2>'+
-    '<p id="examFinishCounts"><span>المجاب عنها <strong>'+arNum(answered)+'</strong></span>'+
-    '<span>غير المجاب عنها <strong>'+arNum(remaining)+'</strong></span>'+
-    (incomplete?'<small>من الإجابات المسجّلة، '+arNum(incomplete)+' غير مكتملة.</small>':'')+'</p>'+
-    '<progress max="'+st.questions.length+'" value="'+answered+'" aria-label="تقدّم الإجابة" aria-valuetext="'+
-    arNum(answered)+' من '+arNum(st.questions.length)+'"></progress>'+
-    '<div class="qdoc-actions"><button type="submit"'+(needsReview?' class="qdoc-primary" autofocus':'')+
-    '>متابعة الاختبار</button><button type="button" data-confirm-exam'+(!needsReview?' class="qdoc-primary" autofocus':'')+
-    '>تسليم الاختبار</button></div></form>';
-  dialog.addEventListener('close',()=>{
-    dialog.remove();
-    if (trigger?.isConnected) trigger.focus();
-  },{once:true});
-  dialog.querySelector('[data-confirm-exam]').addEventListener('click',()=>submitElectronicExam(st,answers),{once:true});
-  body.append(dialog);
-  dialog.showModal();
+  const counts=document.createElement('div');
+  counts.id='examFinishCounts';
+  counts.className='qabas-exam-counts';
+  counts.innerHTML='<span data-action-tone="positive">'+QabasIcons.action('check')+'المجاب عنها <strong>'+
+    arNum(answered)+'</strong></span><span data-action-tone="notice">'+QabasIcons.action('pending')+
+    'غير المجاب عنها <strong>'+arNum(remaining)+'</strong></span>';
+  let message='أجبت عن جميع الأسئلة. بعد التسليم ستظهر نتيجتك.';
+  if(remaining) message='لديك أسئلة لم تُجب عنها. يمكنك العودة للإجابة قبل التسليم.';
+  if(incomplete) message+=' لديك '+arNum(incomplete)+' من الإجابات غير المكتملة.';
+  if(!remaining&&incomplete) message='يمكنك العودة لإكمال '+arNum(incomplete)+' من الإجابات قبل التسليم.';
+  const dialog=QabasActionDialog.open({title:'هل تريد تسليم الاختبار؟',message,body:counts,
+    safe:'العودة إلى الأسئلة',accept:'تسليم الاختبار',primary:needsReview?'safe':'accept',
+    trigger,parent:body,className:'exam-finish-dialog',
+    onClose(accepted){if(!accepted&&st===challengeState) qbTick();},
+    onAccept(dialog){dialog.close('accept');submitElectronicExam(st,answers);}});
+  dialog?.querySelector('[data-accept]').setAttribute('data-confirm-exam','');
 }
 
-const examCancelIcon='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>';
 function leaveDiscardedExam(st,notice) {
   const destination=examReturnRoute(st);
   const {[examSourceKey]:discarded,...entry}=history.state||{};
@@ -11327,7 +11316,7 @@ function leaveDiscardedExam(st,notice) {
   status.className='exam-cancel-notice qb-no-print';
   status.setAttribute('role','status');
   current.prepend(status);
-  requestAnimationFrame(()=>{status.textContent=notice;});
+  requestAnimationFrame(()=>QabasActionDialog.notify(status,notice));
   setTimeout(()=>status.remove(),6000);
 }
 function discardElectronicExam(st) {
@@ -11348,37 +11337,25 @@ function requestExamDiscard(trigger,restart=false) {
   const st=challengeState;
   const body=document.getElementById('challengeBody');
   if (!st || st.mode!=='simulation' || st.finished || !body || body.querySelector('dialog[open]')) return;
-  const dialog=document.createElement('dialog');
-  dialog.className='qdoc-dialog exam-cancel-dialog';
-  dialog.setAttribute('aria-labelledby','examCancelTitle');
-  dialog.setAttribute('aria-describedby','examCancelExplanation');
-  dialog.innerHTML=`<form method="dialog"><h2 id="examCancelTitle">${examCancelIcon}${restart?'هل تريد بدء الاختبار من جديد؟':'هل تريد إلغاء الاختبار؟'}</h2>
-    <div id="examCancelExplanation"><p>ستفقد جميع إجاباتك في هذا الاختبار، ولن تُحتسب نتيجتك أو تُسجَّل هذه المحاولة ضمن تقدّمك.</p>
-    <p>${restart?'ستبدأ محاولة جديدة من السؤال الأول.':'يمكنك بدء اختبار جديد في أي وقت.'}</p></div>
-    <p data-exam-discard-error role="alert" hidden></p>
-    <div class="qdoc-actions"><button type="submit" class="qdoc-primary" autofocus>متابعة الاختبار</button>
-    <button type="button" class="exam-cancel-confirm">${restart?'نعم، ابدأ من جديد':'نعم، إلغاء الاختبار'}</button></div></form>`;
-  dialog.addEventListener('close',()=>{
-    dialog.remove();
-    if (st!==challengeState) return;
-    if (trigger?.isConnected) trigger.focus();
-    qbTick();
-  },{once:true});
-  dialog.querySelector('.exam-cancel-confirm').addEventListener('click',()=>{
-    if (st!==challengeState || st.finished) return;
-    if (!clearExamDraft(st)) {
-      const error=dialog.querySelector('[data-exam-discard-error]');
-      error.textContent='تعذّر حذف المسودة المحفوظة. حاول مجددًا.';
-      error.hidden=false;
-      return;
-    }
-    discardElectronicExam(st);
-    dialog.close();
-    if (restart) startChallenge(st.id,st.mode,st.semester,st.kind,st.scope,st.returnRoute);
-    else leaveDiscardedExam(st,'تم إلغاء الاختبار دون احتساب النتيجة.');
-  });
-  body.append(dialog);
-  dialog.showModal();
+  const dialog=QabasActionDialog.open({title:restart?'هل تريد بدء الاختبار من جديد؟':'هل تريد إلغاء الاختبار؟',
+    message:'ستفقد جميع إجاباتك في هذا الاختبار، ولن تُحتسب نتيجتك أو تُسجَّل هذه المحاولة ضمن تقدّمك.',
+    safe:'متابعة الاختبار',safeIcon:'resume',accept:restart?'نعم، ابدأ من جديد':'نعم، إلغاء الاختبار',
+    tone:'danger',icon:restart?'restart':'stop',trigger,parent:body,className:'exam-cancel-dialog',
+    onClose(){if(st===challengeState) qbTick();},
+    onAccept(dialog,error){
+      if (st!==challengeState || st.finished) return;
+      if (!clearExamDraft(st)) {
+        error.hidden=false;
+        QabasActionDialog.notify(error,'تعذّر حذف المسودة المحفوظة. حاول مجددًا.','danger');
+        return false;
+      }
+      discardElectronicExam(st);
+      dialog.close('accept');
+      if (restart) startChallenge(st.id,st.mode,st.semester,st.kind,st.scope,st.returnRoute);
+      else leaveDiscardedExam(st,'تم إلغاء الاختبار دون احتساب النتيجة.');
+    }});
+  dialog?.querySelector('[data-accept]').classList.add('exam-cancel-confirm');
+  dialog?.querySelector('[data-action-error]').setAttribute('data-exam-discard-error','');
 }
 
 function qbTick() {
@@ -11386,7 +11363,7 @@ function qbTick() {
   const st=challengeState;
   if (!label || !st || st.finished || st.cancelled) return;
   const remaining=Math.max(0,Math.ceil((st.startedAt+st.limit-Date.now())/1000));
-  if (!remaining && !document.querySelector('.exam-cancel-dialog[open]')) {
+  if (!remaining && !document.querySelector(':is(.exam-cancel-dialog,.exam-finish-dialog)[open]')) {
     submitElectronicExam(st,examAnswers(st,label.closest('#challengeBody'))); return;
   }
   label.innerHTML='الوقت المتبقي <bdi class="qreport-number" dir="ltr">'+QabasPrint.duration(remaining*1000)+'</bdi>';
@@ -12025,7 +12002,7 @@ function renderQbLabs(path) {
         <button class="btn primary" id="qbLegacyEquivalentSubmit" type="button" onclick="qbCheckLegacyEquivalent()">تحقّق من السؤال الإضافي</button>
         <p id="qbLegacyEquivalentResult" role="status"></p>
       </details>
-      <button type="button" class="btn secondary" onclick="renderQbLabs(qbCurrentPath()); document.getElementById('qbPrediction').parentElement.querySelector('button')?.focus()">أعد التجربة</button>
+      <button type="button" class="btn secondary" onclick="requestLegacyLabRestart(this)">${QabasIcons.action('restart')} أعد التجربة</button>
     </section>
     ${labReportPanel()}
   </section>`);
@@ -12055,6 +12032,14 @@ function connectLegacyLabReport(path,lab) {
     if(panel.isConnected) exportLabReport(action.dataset.labDocument,createLabReport(id,current()));
   });
   refresh();
+}
+async function requestLegacyLabRestart(trigger) {
+  const path=qbCurrentPath();
+  const approved=await QabasActionDialog.ask({title:'إعادة التجربة',message:'ستعود إلى خطوة التوقّع لبدء جولة جديدة.',
+    safe:'متابعة التجربة',accept:'إعادة التجربة',tone:'notice',icon:'restart',trigger});
+  if(!approved||!trigger.isConnected) return;
+  renderQbLabs(path);
+  document.getElementById('qbPrediction')?.parentElement.querySelector('button')?.focus();
 }
 function qbSelectLabTile(index) {
   const select=document.getElementById('qbTrial');
@@ -12265,8 +12250,11 @@ function qbCreateClass(event) {
   if (qbWrite('classes',[...rows,{id:qbClassId,name,students:[],archives:[],current:null}])) qbTeacherDraw();
 }
 function qbDeleteClass() {
-  if (!window.confirm('حذف هذا الصف وجميع جلساته من هذا المتصفح؟')) return;
-  if (qbWrite('classes',qbTeacherData().filter(c=>c.id!==qbClassId))) qbTeacherDraw();
+  const id=qbClassId;
+  QabasActionDialog.open({title:"حذف الصف",message:"ستُحذف بيانات هذا الصف وجميع جلساته من هذا المتصفح.",safe:"الاحتفاظ بالصف",accept:"حذف الصف",tone:"danger",icon:"delete",onAccept(){
+    if(qbClassId!==id) return;
+  if (qbWrite('classes',qbTeacherData().filter(c=>c.id!==id))) qbTeacherDraw();
+  }});
 }
 function qbAddStudent(event) {
   event.preventDefault();
@@ -12274,13 +12262,31 @@ function qbAddStudent(event) {
   if (name) qbMutateClass(c=>{if(c.students.length<100) c.students.push({id:qbNewId(),name});});
 }
 function qbEditStudent(i) {
-  const student=qbClass().students[i];
-  const name=window.prompt('اسم الطالب',student.name)?.trim().slice(0,80);
-  if (name) qbMutateClass(c=>{c.students[i].name=name;});
+  const group=qbClass(), student=group?.students[i];
+  if(!student) return;
+  const field=document.createElement('label');
+  const input=document.createElement('input');
+  input.value=student.name;
+  input.maxLength=80;
+  field.append('اسم الطالب',input);
+  QabasActionDialog.open({title:'تعديل اسم الطالب',body:field,safe:'إلغاء التعديل',accept:'حفظ الاسم',icon:'save',
+    onAccept(){
+      const name=input.value.trim();
+      if(name&&qbClass()?.id===group.id) qbMutateClass(c=>{
+        const row=c.students.find(row=>row.id===student.id);
+        if(row) row.name=name;
+      });
+    }});
 }
 function qbRemoveStudent(i) {
-  if (window.confirm('حذف الاسم من قائمة الصف الحالية؟'))
-    qbMutateClass(c=>{ const [student]=c.students.splice(i,1); if(c.current) delete c.current.marks[student.id]; });
+  const group=qbClass(), student=group?.students[i];
+  if(!student) return;
+  QabasActionDialog.open({title:'حذف اسم الطالب',message:'سيُحذف الاسم من قائمة الصف الحالية.',safe:'الاحتفاظ بالاسم',accept:'حذف الاسم',tone:'danger',icon:'delete',
+    onAccept(){
+      if(qbClass()?.id!==group.id) return;
+      qbMutateClass(c=>{c.students=c.students.filter(row=>row.id!==student.id);if(c.current) delete c.current.marks[student.id];});
+    }});
+
 }
 function qbShiftStudent(i,delta) {
   qbMutateClass(c=>{
@@ -12396,8 +12402,10 @@ function qbScoreMarks(values) {
     unassessed:values.filter(value=>value==='unassessed').length,rate:n?Math.round(correct*100/n):null};
 }
 function qbArchiveClass() {
-  if (!window.confirm('إنهاء جلسة التقويم وحفظ نتائجها؟')) return;
-  qbMutateClass(c=>{
+  const id=qbClassId;
+  QabasActionDialog.open({title:'إنهاء جلسة التقويم',message:'ستُحفظ النتائج الحالية ضمن سجل الصف.',safe:'متابعة الجلسة',accept:'إنهاء وحفظ النتائج',icon:'save',onAccept(){
+    if(qbClassId!==id) return;
+    qbMutateClass(c=>{
     if (!c.current) return;
     const {marks,skills,phase}=c.current;
     const archive={date:Date.now(),phase,skills,students:c.students.map(s=>({name:s.name,
@@ -12405,7 +12413,8 @@ function qbArchiveClass() {
     c.archives.unshift(archive);
     c.archives=c.archives.slice(0,40);
     c.current=null;
-  });
+    });
+  }});
 }
 function qbClassReport(archive,index) {
   const scores=archive.students.map(s=>({...s,...qbScoreMarks(s.values)}));
@@ -13718,9 +13727,16 @@ function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, 
     drawChallenge();
   } else if (saved) {
     const scopeArg=scope?',assessmentScopeForRoute()':'';
-    document.getElementById('challengeBody').innerHTML = `<p>لديك محاولة محفوظة في هذا المسار.</p>
-      <button class="btn primary" type="button" onclick="renderActivity('${mode}','${id}',${semester},'${kind}',true${scopeArg})">استئناف</button>
-      <button class="btn secondary" type="button" onclick="startChallenge('${id}','${mode}',${semester},'${kind}'${scopeArg})">بدء محاولة جديدة</button>`;
+    const body=document.getElementById('challengeBody');
+    body.innerHTML = `<p role="status"></p>
+      <button class="btn primary" type="button" onclick="renderActivity('${mode}','${id}',${semester},'${kind}',true${scopeArg})">${QabasIcons.action('resume')} استئناف</button>
+      <button class="btn secondary" type="button" data-replace-attempt>${QabasIcons.action('restart')} بدء محاولة جديدة</button>`;
+    QabasActionDialog.notify(body.querySelector('[role="status"]'),'لديك محاولة محفوظة في هذا المسار.');
+    body.querySelector('[data-replace-attempt]').onclick=async event=>{
+      if(await QabasActionDialog.ask({title:'بدء محاولة جديدة',message:'ستحل المحاولة الجديدة محل المحاولة المحفوظة في هذا المسار.',
+        safe:'الاحتفاظ بالمحاولة',accept:'بدء محاولة جديدة',tone:'danger',icon:'restart',trigger:event.currentTarget})&&body.isConnected)
+        startChallenge(id,mode,semester,kind,scope);
+    };
   } else startChallenge(id,mode,semester,kind,scope);
 }
 
@@ -17029,7 +17045,6 @@ function drawChallenge(moveFocus = false) {
     window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   }
   const mode = modes[st.mode];
-  const scopeArg=st.scope?',challengeState.scope':'';
   if (st.finished) {
     const written=st.questions.some(assessmentRequiresReview);
     const unverified=st.evaluations?.filter(row=>row?.status==='unverified').length || 0;
@@ -17045,7 +17060,7 @@ function drawChallenge(moveFocus = false) {
       ${st.mode === 'simulation' ? QabasDiagnostics.summary(report.diagnostic,st.id) + QabasDiagnostics.nextActivity(st.id,report.diagnostic.skills.map(row=>({key:row.id,label:row.label,evidence:row.items.map(report.diagnostic.response)}))) + resultReportPanel() :
         documentReportCards("qbExport('MODE')",'طباعة تقرير الجولة')}
       <details data-qr-review><summary>راجع الإجابات وطرق الحل</summary>${reviewAnswers(st)}</details>
-      <button type="button" class="btn secondary" onclick="startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})">إعادة الجولة</button>
+      <button type="button" class="btn secondary" onclick="requestActivityRestart(this)">${QabasIcons.action('restart')}إعادة الجولة</button>
       ${mode.save ? actionButton('progress','رحلة تقدمي') : ''}`;
     QabasPdfName.initFields(el);
   } else {
@@ -17064,7 +17079,7 @@ function drawChallenge(moveFocus = false) {
       ${challengeQuestionPanel(q)}
       ${math4Interaction(q,'chooseChallenge','math4SetChallengeAnswer()')}
       ${st.id==='timss8math' && submit && !['diagnostic','skills'].includes(st.kind)?math8Calculator():''}
-      ${st.kind==='skills'?'<button type="button" class="btn secondary" onclick="pauseSkillDiagnostic()">احفظ الجلسة وأكمل لاحقًا</button>':''}
+      ${st.kind==='skills'?'<button type="button" class="btn secondary" onclick="pauseSkillDiagnostic()">'+QabasIcons.action('save')+' احفظ الجلسة وأكمل لاحقًا</button>':''}
       ${st.mode==='games' && (st.id==='timss8math' || st.kind==='skills-games')?`<button class="btn secondary" type="button" data-game-hint data-step="${st.hints?.[st.i]||0}"
         ${st.hints?.[st.i]>=3?'disabled':''} onclick="math8GameHint(this)">أحتاج تلميحًا</button>`:''}
       <p id="challengeFeedback" aria-live="polite"></p>
@@ -17073,10 +17088,10 @@ function drawChallenge(moveFocus = false) {
         ${confirmsAnswer
           ? QabasQuestionView.confirmAnswerButton({id:'nextChallenge',onClick:'advanceChallenge()',disabled:true})
           : `<button type="button" id="nextChallenge" disabled onclick="advanceChallenge()">${st.i + 1 === st.questions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>`}
-        ${submit ? `<button type="button" onclick="advanceChallenge(true)">تخطَّ السؤال</button>
-          <button type="button" class="exam-finish-trigger" onclick="requestFinishExam(this)">${QabasIcons.html('flag')}تسليم الاختبار</button>` : ''}
-        <details class="challenge-session-options"><summary>إجراءات الجلسة</summary><button class="btn secondary" type="button" onclick="${submit?'requestExamDiscard(this,true)':`if(window.confirm('تبدأ محاولة جديدة من السؤال الأول. هل تتابع؟')) startChallenge('${st.id}','${st.mode}',${st.semester ?? 1},'${st.kind || 'short'}'${scopeArg})`}">ابدأ من جديد</button></details>
-      </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${examCancelIcon}إلغاء الاختبار</button></div>`:''}`;
+        ${submit ? `<button type="button" onclick="requestSkipQuestion(this)">${QabasIcons.action('skip')}تخطَّ السؤال</button>
+          <button type="button" class="exam-finish-trigger" onclick="requestFinishExam(this)">${QabasIcons.action('check')}تسليم الاختبار</button>` : ''}
+        <details class="challenge-session-options"><summary>إجراءات الجلسة</summary><button class="btn secondary" type="button" onclick="${submit?'requestExamDiscard(this,true)':'requestActivityRestart(this)'}">${QabasIcons.action('restart')}ابدأ من جديد</button></details>
+      </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${QabasIcons.action('stop')}إلغاء الاختبار</button></div>`:''}`;
     if (submit) qbFillInput(el,q,st.answers[st.i], 'nextChallenge');
   }
   qbTick();
@@ -17086,12 +17101,38 @@ function drawChallenge(moveFocus = false) {
 function pauseSkillDiagnostic() {
   const st=challengeState;
   if(st.kind!=='skills'||st.finished) return;
-  qbSaveDraft(st);
+  const body=document.getElementById('challengeBody');
+  st.answers=examAnswers(st,body);
+  if(!qbSaveDraft(st)) {
+    QabasActionDialog.notify(body.querySelector('#challengeFeedback'),'تعذّر حفظ الجلسة على هذا المتصفح. ما زالت إجاباتك في الجلسة الحالية.','danger');
+    return;
+  }
   activeSimulationRoute=null;
   window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   const target=QabasDiagnostics.route(st.id,st.scope.skills,'setup',st.scope);
   history.replaceState(history.state,'','#'+target);
   route();
+  const status=document.createElement('p');
+  status.className='exam-cancel-notice qb-no-print';
+  status.setAttribute('role','status');
+  document.getElementById('detailView').prepend(status);
+  requestAnimationFrame(()=>QabasActionDialog.notify(status,'حُفظت الجلسة. يمكنك استئنافها لاحقًا.','positive'));
+}
+async function requestSkipQuestion(trigger) {
+  const st=challengeState, body=document.getElementById('challengeBody');
+  if(!st||st.finished||!body) return;
+  const index=st.i, value=examAnswers(st,body)[index];
+  const hasAnswer=Array.isArray(value)?value.some(Boolean):value!==undefined&&value!==null&&value!=='';
+  if(hasAnswer&&!await QabasActionDialog.ask({title:'تخطّي سؤال له إجابة',message:'إذا تخطّيت هذا السؤال، ستُزال الإجابة التي أدخلتها.',
+    safe:'العودة إلى السؤال',accept:'تخطّي السؤال',tone:'danger',icon:'skip',trigger})) return;
+  if(st===challengeState&&!st.finished&&st.i===index) advanceChallenge(true);
+}
+async function requestActivityRestart(trigger) {
+  const st=challengeState;
+  if(!st) return;
+  const approved=await QabasActionDialog.ask({title:'البدء من جديد',message:'ستبدأ محاولة جديدة من السؤال الأول.',
+    safe:'البقاء في المحاولة',accept:'ابدأ من جديد',tone:st.finished?'notice':'danger',icon:'restart',trigger});
+  if(approved&&st===challengeState) startChallenge(st.id,st.mode,st.semester,st.kind,st.scope);
 }
 function previousChallengeQuestion() {
   const st=challengeState;
@@ -17683,7 +17724,7 @@ function connectPlatformSearch() {
   function open() {
     if (dialog.open) return;
     showResults();
-    dialog.showModal();
+    QabasActionDialog.present(dialog);
     input.focus();
   }
   document.getElementById('qabasSearchTrigger').addEventListener('click',open);
@@ -17751,10 +17792,17 @@ function warnUnfinishedSimulation(event) {
   event.preventDefault();
   event.returnValue='';
 }
-window.addEventListener('hashchange', event => {
+let pendingExamNavigation=false;
+window.addEventListener('hashchange', async event => {
   if (unfinishedSimulation()) {
-    if (event.newURL===activeSimulationRoute?.url) return;
-    if (!window.confirm('الاختبار غير مكتمل. هل تريد مغادرة الاختبار؟')) {
+    if (event.newURL===activeSimulationRoute?.url || pendingExamNavigation) return;
+    pendingExamNavigation=true;
+    const previousExam=challengeState;
+    const leave=await QabasActionDialog.ask({title:'مغادرة الاختبار',message:'الاختبار غير مكتمل. هل تريد مغادرته الآن؟',
+      safe:'العودة إلى الأسئلة',accept:'مغادرة الاختبار',tone:'notice',icon:'back'});
+    pendingExamNavigation=false;
+    if(previousExam!==challengeState) return;
+    if (!leave) {
       const current=window.navigation?.currentEntry?.index;
       const previous=activeSimulationRoute?.index;
       if (current>=0 && previous>=0 && current!==previous) history.go(previous-current);

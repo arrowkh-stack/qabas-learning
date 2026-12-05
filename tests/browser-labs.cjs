@@ -239,6 +239,11 @@ async function main(){
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
         assert.equal(await content.getByText('للمعلم',{exact:true}).count(),role==='teacher'?1:0);
         await content.getByRole('button',{name:'أعد التجربة'}).click();
+        const reset=page.locator('.qabas-action-dialog[open]');
+        await reset.getByRole('button',{name:'متابعة التجربة'}).click();
+        assert.match(await content.locator('[data-stage]').innerText(),/تحقّق/);
+        await content.getByRole('button',{name:'أعد التجربة'}).click();
+        await reset.getByRole('button',{name:'إعادة التجربة',exact:true}).click();
         assert.match(await content.locator('[data-stage]').innerText(),/توقّع/);
         assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'توقّع');
         assert.equal(await content.locator('[data-log] li').count(),0);

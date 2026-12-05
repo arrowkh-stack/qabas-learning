@@ -185,7 +185,7 @@
     }
     root.addEventListener('change',changed);
     field('search').addEventListener('input',changed);
-    root.addEventListener('click',event=>{
+    root.addEventListener('click',async event=>{
       const button=event.target.closest('[data-qmd]');
       if(!button)return;
       const cmd=button.dataset.qmd;
@@ -204,7 +204,8 @@
         const target=route(path,planner.skills,Object.keys(actionModes).find(key=>actionModes[key]===planner.mode),planner);
         const draftKind={simulation:'skills',games:'skills-games'}[planner.mode];
         const prior=draftKind?qbRead(qbDraftName(path,planner.mode,0,draftKind),null):null;
-        if(prior?.scopeKey && prior.scopeKey!==keyOf(planner) && !confirm('توجد جلسة محفوظة لهذه المادة. هل تريد استبدالها بجلسة جديدة؟'))return;
+        if(prior?.scopeKey && prior.scopeKey!==keyOf(planner) && !await QabasActionDialog.ask({title:'استبدال الجلسة المحفوظة',message:'بدء جلسة جديدة يستبدل الجلسة المحفوظة لهذه المادة.',safe:'الاحتفاظ بالجلسة',accept:'بدء جلسة جديدة',tone:'danger',icon:'restart',trigger:button}))return;
+        if(!root.isConnected) return;
         const url=new URL(location.href);
         url.hash=route(path,planner.skills,'setup',planner);
         history.replaceState(history.state,'',url);

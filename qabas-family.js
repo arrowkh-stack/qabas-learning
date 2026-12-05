@@ -235,10 +235,10 @@
     const page=document.querySelector('.family-progress');
     if (!page) return;
     page.querySelector('[data-family-student]')?.addEventListener('click',adapter.student);
-    page.querySelector('[data-family-source]')?.addEventListener('click',()=>{
+    page.querySelector('[data-family-source]')?.addEventListener('click',async event=>{
       const next=QabasRoles.familySource()==='parent'?'learner':'parent';
       const label=next==='learner'?'سجل الطالب على هذا المتصفح':'سجل الأسرة السابق';
-      if(window.confirm('هل تريد عرض '+label+'؟ ستبقى السجلات منفصلة.')) {
+      if(await QabasActionDialog.ask({title:'تغيير سجل المتابعة',message:'سيُعرض '+label+'. ستبقى السجلات منفصلة.',safe:'الاحتفاظ بالسجل الحالي',accept:'عرض السجل',icon:'view',trigger:event.currentTarget})&&page.isConnected) {
         if(QabasRoles.save({familyProgressSource:next})) show(path,adapter);
       }
     });

@@ -200,7 +200,7 @@ function showExperiment(container,lab,adapter) {
       ${adapter.teacher?`<details><summary>للمعلم</summary>
         <p>${lab.teacher}</p><p>مجال التحقق: ${lab.domain}.</p><p>${lab.feedback}</p>
       </details>`:''}
-      <button type="button" class="btn secondary q-lab-reset" data-reset>أعد التجربة</button>
+      <button type="button" class="btn secondary q-lab-reset" data-reset>${QabasIcons.action('restart')} أعد التجربة</button>
       </div>
       <p class="q-lab-notice" data-save role="status"></p>
       ${adapter.reportPanel()}
@@ -414,7 +414,7 @@ function showExperiment(container,lab,adapter) {
     const key=(lab.id==='cells'?values.slice(0,1):values).join(',');
     if(!result || observations.has(key)) return;
     if(observations.size>=12) {
-      find('[data-save]').textContent='سجل المقارنات ممتلئ. يمكنك متابعة التحقق أو إعادة التجربة.';
+      QabasActionDialog.notify(find('[data-save]'),'سجل المقارنات ممتلئ. يمكنك متابعة التحقق أو إعادة التجربة.');
       return;
     }
     observations.set(key,values);
@@ -434,14 +434,14 @@ function showExperiment(container,lab,adapter) {
     row.append(summary,restore);
     find('[data-log]').append(row);
     find('[data-go="2"]').disabled=observations.size<2;
-    find('[data-save]').textContent=`ملاحظات مسجّلة: ${num(observations.size)}.`;
+    QabasActionDialog.notify(find('[data-save]'),`ملاحظات مسجّلة: ${num(observations.size)}.`,'positive');
     refreshReport();
   };
   function saveResult(correct) {
     const saved=adapter.save({lab:lab.id,lesson:lab.lesson,date,sessionOrdinal,
       durationMs:Math.round(performance.now()-started),comparisons:observations.size,checks,correct,firstCorrect,
       report:reportData()});
-    find('[data-save]').textContent=saved?'حُفظ إنجاز المختبر على هذا الجهاز.':'تعذّر حفظ إنجاز المختبر على هذا الجهاز.';
+    QabasActionDialog.notify(find('[data-save]'),saved?'حُفظ إنجاز المختبر على هذا الجهاز.':'تعذّر حفظ إنجاز المختبر على هذا الجهاز.',saved?'positive':'danger');
     refreshReport();
   }
 
@@ -524,7 +524,12 @@ function showExperiment(container,lab,adapter) {
       worked.querySelector(`[data-prism="${prism}"]`)?.focus({preventScroll:true});
     };
   }
-  find('[data-reset]').onclick=()=>{
+  find('[data-reset]').onclick=async event=>{
+    const hasWork=observations.size||checks||find('#lab-prediction').value.trim()||
+      find('#lab-conclusion').value.trim()||variables.some(input=>input.value!==input.defaultValue);
+    if(hasWork&&!await QabasActionDialog.ask({title:'إعادة التجربة',message:'ستبدأ التجربة من خطوتها الأولى وتُمسح مدخلات هذه الجولة.',
+      safe:'متابعة التجربة',accept:'إعادة التجربة',tone:'danger',icon:'restart',trigger:event.currentTarget})) return;
+    if(!container.isConnected) return;
     observations.clear();
     rulerReadings.clear();
     if(oxygenRoute){oxygenRoute.open=false;resetOxygen();}
@@ -565,7 +570,7 @@ function showExperiment(container,lab,adapter) {
         if(document.fullscreenElement===container) await document.exitFullscreen();
         else await container.requestFullscreen();
       } catch {
-        find('[data-save]').textContent='تعذّر تشغيل ملء الشاشة على هذا الجهاز.';
+        QabasActionDialog.notify(find('[data-save]'),'تعذّر تشغيل ملء الشاشة على هذا الجهاز.','danger');
       }
     };
   }

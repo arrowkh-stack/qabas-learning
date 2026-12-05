@@ -43,37 +43,23 @@
     </div>`;
   }
   function confirm(scope,button,status,onClear) {
-    const dialog=document.createElement('dialog');
-    dialog.className='qprivacy-dialog';
-    dialog.setAttribute('aria-labelledby','qprivacy-confirm');
-    dialog.innerHTML=`<h3 id="qprivacy-confirm">${button.textContent}</h3><p>${impacts[scope]}</p><p>يبقى ما نزّلته من ملفات على جهازك. لا يمكن التراجع عن الحذف.</p>
-      <div class="qprivacy-actions"><button type="button" class="btn secondary" data-cancel autofocus>إلغاء</button>
-      <button type="button" class="btn secondary qprivacy-delete" data-accept>تأكيد الحذف</button></div><p data-error role="status"></p>`;
-    document.body.append(dialog);
-    const cancel=dialog.querySelector('[data-cancel]'), accept=dialog.querySelector('[data-accept]');
-    let completed=false;
-    dialog.addEventListener('close',()=>{
-      dialog.remove();
-      if (completed) status.focus();
-      else if(button.isConnected) button.focus();
-    },{once:true});
-    dialog.addEventListener('cancel',event=>{if(accept.disabled)event.preventDefault();});
-    cancel.onclick=()=>dialog.close();
-    accept.onclick=async()=>{
-      cancel.disabled=accept.disabled=true;
-      try {
-        await QabasPrivacyData.clear(scope);
-        if (!dialog.open) return;
-        onClear(scope);
-        status.textContent=scope==='all'?'حُذفت بيانات التعلّم الشخصية من هذا المتصفح.':'مُسح سجل المحاولات من هذا المتصفح.';
-        completed=true;
-        dialog.close();
-      } catch {
-        dialog.querySelector('[data-error]').textContent='تعذّر إكمال الحذف. تحقّق من إتاحة التخزين ثم حاول مجددًا.';
-        cancel.disabled=accept.disabled=false;
-      }
-    };
-    dialog.showModal();
+    const confirmation=QabasActionDialog.open({
+      title:button.textContent.trim(),message:impacts[scope]+' لا يمكن التراجع عن الحذف. تبقى الملفات التي نزّلتها على جهازك.',
+      safe:'إلغاء',safeIcon:'close',accept:'تأكيد الحذف',tone:'danger',icon:'delete',className:'qprivacy-dialog',trigger:button,
+      onClose(accepted){if(accepted) status.focus();},
+      async onAccept(dialog,error){
+        try {
+          await QabasPrivacyData.clear(scope);
+          if(!dialog.open) return;
+          onClear(scope);
+          QabasActionDialog.notify(status,scope==='all'?'حُذفت بيانات التعلّم الشخصية من هذا المتصفح.':'مُسح سجل المحاولات من هذا المتصفح.','positive');
+        } catch {
+          error.hidden=false;
+          QabasActionDialog.notify(error,'تعذّر إكمال الحذف. تحقّق من إتاحة التخزين ثم حاول مجددًا.','danger');
+          return false;
+        }
+      }});
+    confirmation?.querySelector('[data-action-error]').setAttribute('data-error','');
   }
   function connect(onClear,diagnosticUrl) {
     const area=document.querySelector('.qprivacy');

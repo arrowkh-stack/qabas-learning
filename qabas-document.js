@@ -141,7 +141,7 @@
         console.error(error);
         if(!current()) return;
         open(mode,{documentName,identity,student:selected,remember,pdf,filename,print,html,onDownload});
-        dialog?.querySelector('[role="status"]').replaceChildren('تعذّر فتح واجهة الطباعة. يمكنك معاينة المستند وتنزيله.');
+        if(dialog) QabasActionDialog.notify(dialog.querySelector('[role="status"]'),'تعذّر فتح واجهة الطباعة. يمكنك معاينة المستند وتنزيله.','danger');
       }
     }
     function recover(error,selected) {
@@ -151,9 +151,9 @@
       if(showHtml(selected)) {
         browserPrint.hidden=!print;
         browserPrint.onclick=()=>runPrint(selected);
-        status.textContent='المستند متاح للعرض. يمكنك حفظه بصيغة PDF من خيارات الطباعة.';
+        QabasActionDialog.notify(status,'المستند متاح للعرض. يمكنك حفظه بصيغة PDF من خيارات الطباعة.');
         if(!browserPrint.hidden) browserPrint.focus();
-      } else status.textContent='تعذّر تجهيز المستند. افتح المنصة في متصفح الجهاز ثم أعد المحاولة.';
+      } else QabasActionDialog.notify(status,'تعذّر تجهيز المستند. افتح المنصة في متصفح الجهاز ثم أعد المحاولة.','danger');
     }
     if (previewButton) {
       form.addEventListener('input',()=>{generated=undefined;clearPreview();status.textContent='';});
@@ -166,7 +166,7 @@
           const file=await makePdf(selected);
           if (!el.open||!current()) return;
           showPdf(file,selected);
-          status.textContent='المعاينة جاهزة.';
+          QabasActionDialog.notify(status,'المعاينة جاهزة.','positive');
         } catch(error) { recover(error,selected); }
         finally { setBusy(false); }
       };
@@ -202,7 +202,7 @@
         onDownload?.(file);
         if(navigator.userActivation?.isActive===false || !('download' in saveLink)) {
           showPdf(file,selected,true);
-          status.textContent='الملف جاهز للحفظ.';
+          QabasActionDialog.notify(status,'الملف جاهز للحفظ.','positive');
           return;
         }
         QabasPdfName.download(file,filename(selected));
@@ -210,7 +210,7 @@
       } catch(error) { recover(error,selected); }
       finally { setBusy(false); }
     });
-    el.showModal();
+    QabasActionDialog.present(el);
     el.querySelector(identity?'input':'[type="submit"]').focus({preventScroll:true});
   }
   globalThis.QabasDocument=Object.freeze({card,pair,options,open});

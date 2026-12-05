@@ -22,7 +22,7 @@ async function verifyExamFinish(open,go) {
       await go(page,index===3?'qb-full-'+subject:'simulation-'+subject+'~term=0&count=5');
       const trigger=page.locator('.exam-finish-trigger');
       const dialog=page.locator('.exam-finish-dialog');
-      const resume=dialog.getByRole('button',{name:'متابعة الاختبار'});
+      const resume=dialog.getByRole('button',{name:'العودة إلى الأسئلة'});
       const confirm=dialog.getByRole('button',{name:'تسليم الاختبار',exact:true});
       await trigger.waitFor();
       assert.equal(await trigger.count(),1);
@@ -69,8 +69,9 @@ async function verifyExamFinish(open,go) {
         await part.fill(value);
         await trigger.click();
         assert.match(await dialog.innerText(),/المجاب عنها\s+٣[\s\S]*غير المجاب عنها\s+٢/);
-        assert.match(await dialog.innerText(),/١ غير مكتملة/);
-        assert.equal(await dialog.locator('progress').getAttribute('value'),'3');
+        assert.match(await dialog.innerText(),/١ من الإجابات غير المكتملة/);
+        assert.equal(await dialog.locator('progress').count(),0);
+        assert.deepEqual(await dialog.locator('#examFinishCounts strong').allTextContents(),['٣','٢']);
         assert.equal(await resume.evaluate(button=>document.activeElement===button),true);
         await page.keyboard.press('Escape');
         await dialog.waitFor({state:'detached'});
@@ -102,6 +103,8 @@ async function verifyExamFinish(open,go) {
             challengeState.startedAt=Date.now()-challengeState.limit;
             qbTick();
           });
+          assert.equal(await page.evaluate(()=>challengeState.finished),false);
+          await confirm.click();
         } else await confirm.click();
       }
       await dialog.waitFor({state:'detached'});
@@ -251,7 +254,12 @@ async function main(){
     page.on('pageerror',error=>errors.push(error.stack||error.message));
     return {context,page};
   };
-  const go=async(page,route)=>page.goto(base+'index.html#'+route);
+  const go=async(page,route)=>{
+    const target=base+'index.html#'+route;
+    const pending=page.url()!==target&&await page.locator('#challengeBody[data-floating-activity="simulation"]').count();
+    await page.goto(target);
+    if(pending) await page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
+  };
   try{
     await verifyExamFinish(open,go);
     await verifyExamCancellation(open,go);

@@ -67,6 +67,23 @@
       slot.innerHTML=html(slot.dataset.qabasIcon);
     }
   }
-  globalThis.QabasIcons=Object.freeze({html,tile,forRoute,lesson,mount});
+  const actionPaths={
+    back:'M4 12h16m-7-7 7 7-7 7', close:'m6 6 12 12M18 6 6 18',
+    check:'m5 12 4 4L19 6', pending:'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+    warning:'M12 4 2.5 20h19L12 4Zm0 6v4m0 3h.01', skip:'m15 6-7 6 7 6M5 6v12',
+    save:'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6',
+    resume:'m8 5 12 7-12 7V5Z', restart:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+    delete:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7',
+    stop:'M6 6h12v12H6z', edit:'m4 20 4-1L20 7l-3-3L5 16z',
+    view:'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+    next:'M20 12H4m7-7-7 7 7 7', download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+    info:'M12 11v6m0-10h.01m9 5a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+    copy:'M8 8h12v12H8zM16 8V4H4v12h4', print:'M6 9V4h12v5M6 16H3V9h18v7h-3M6 14h12v6H6z'
+  };
+  function action(name) {
+    if(!Object.hasOwn(actionPaths,name)) return '';
+    return '<svg class="qabas-action-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
+  }
+  globalThis.QabasIcons=Object.freeze({html,tile,forRoute,lesson,mount,action});
   document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});
 })();
