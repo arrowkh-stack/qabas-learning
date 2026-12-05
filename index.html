@@ -17067,7 +17067,7 @@ function drawChallenge(moveFocus = false) {
     const primary = st.questions[st.i];
     const q = st.recovering ? primary.equivalent : primary;
     const submit = st.mode === 'simulation';
-    const confirmsAnswer=submit || Boolean(assessmentCompound(q) || q.answerRule || !q.options);
+    const confirmsAnswer=submit || st.mode==='games' || Boolean(assessmentCompound(q) || q.answerRule || !q.options);
     el.innerHTML = `<div class="challenge-top"><h3 tabindex="-1">${activityTitle(st.mode,st.kind)}</h3>
       ${submit ? '' : `<button type="button" class="btn secondary" aria-pressed="${soundOn}"
         onclick="soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent=soundOn?'الصوت: تشغيل':'الصوت: إيقاف'">${soundOn?'الصوت: تشغيل':'الصوت: إيقاف'}</button>`}</div>
@@ -17095,7 +17095,10 @@ function drawChallenge(moveFocus = false) {
     if (submit) qbFillInput(el,q,st.answers[st.i], 'nextChallenge');
   }
   qbTick();
-  if (moveFocus) el.querySelector('h3')?.focus();
+  if (moveFocus && st.mode==='games') {
+    el.querySelector('h3')?.focus({preventScroll:true});
+    el.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  } else if (moveFocus) el.querySelector('h3')?.focus();
 }
 
 function pauseSkillDiagnostic() {
@@ -17142,7 +17145,7 @@ function previousChallengeQuestion() {
   drawChallenge(true);
 }
 
-function chooseChallenge(button, index) {
+function chooseChallenge(button, index, confirmed = false) {
   const st = challengeState;
   if (!st || st.solved || st.finished) return;
   const primary = st.questions[st.i];
@@ -17150,7 +17153,7 @@ function chooseChallenge(button, index) {
   const options = [...document.querySelectorAll('#challengeBody button.qb-choice-card')];
   const next = document.getElementById('nextChallenge');
   const feedback = document.getElementById('challengeFeedback');
-  if (st.mode === 'simulation') {
+  if (st.mode === 'simulation' || (st.mode==='games' && !confirmed)) {
     st.answers[st.i] = index;
     options.forEach((option,i) => option.setAttribute('aria-pressed', i === index));
     next.disabled = false;
@@ -17166,6 +17169,8 @@ function chooseChallenge(button, index) {
   if (st.mode === 'games') {
     const hint=document.querySelector('[data-game-hint]');
     if (hint) hint.disabled=true;
+    next.classList.remove('qabas-confirm-answer');
+    next.textContent=st.i+1===st.questions.length?'عرض النتيجة':'السؤال التالي ←';
     st.streak = correct ? st.streak + 1 : 0;
     if (correct) st.stars += st.streak > 1 ? 2 : 1;
     st.bestStreak = Math.max(st.bestStreak, st.streak);
@@ -17192,6 +17197,11 @@ function advanceChallenge(skip = false) {
   if (!st || st.finished) return;
   const q = st.questions[st.i];
   if (!q || (!skip && document.getElementById('nextChallenge').disabled)) return;
+  if (st.mode==='games' && !st.solved && !skip && q.options && !q.answerRule && !assessmentCompound(q)) {
+    const selected=document.querySelector('#challengeBody .qb-choice-card[aria-pressed="true"]');
+    if (selected) chooseChallenge(selected,st.answers[st.i],true);
+    return;
+  }
   if (q.equivalent && st.mode !== 'simulation' && st.mode !== 'games' && !st.recovering && st.answers[st.i] !== q.answer) {
     st.recovering = true;
     st.recoveryAnswer = undefined;

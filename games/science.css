@@ -1,4 +1,4 @@
-html[data-qabas-science-game="true"] .qabas-science-hints {
+html[data-qabas-standalone="game"] .qabas-science-hints {
   margin-block:.55rem; padding:.4rem .65rem; text-align:start;
   border-inline-start:2px solid var(--gold,#c99c48);
 }

@@ -45,7 +45,15 @@ async function main(){
     const dialog=page.locator('.qabas-science-guide[open]');
     if(await dialog.count()) await dialog.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
   };
-  const question=async(page)=>{await page.evaluate(()=>challenge(false));await page.locator('#play:not(.hidden)').waitFor();};
+  const question=async(page)=>{
+    await page.waitForFunction(()=>active || !$('play').classList.contains('hidden'));
+    await page.evaluate(()=>{if(active) challenge(false);});
+    await page.locator('#play:not(.hidden)').waitFor();
+  };
+  const answerChoice=async(page,option)=>{
+    await page.locator('#answers [data-option-id=option-'+option+']').click();
+    await page.locator('#answers .game-confirm').click();
+  };
   const progressRounds=(page)=>page.evaluate(()=>Object.fromEntries(Object.entries(QabasProgress.collect().data.games)
     .filter(([key])=>key.startsWith('science-')).map(([key,entry])=>[key,entry.history||[]])));
   const choosePDF=async(page,button,target)=>{
@@ -106,6 +114,7 @@ async function main(){
         assert.deepEqual(catalog,decks[scope].flatMap(stage=>stage.qs.map(q=>q.itemId)));
         assert.equal(new Set(catalog).size,24);
         await page.locator('#map button').first().click();
+        await page.waitForFunction(()=>active);
         if(scope==='timss4science-1'){
           const control=kind==='drive'?'ArrowUp':'ArrowRight';
           await page.keyboard.down(control);
@@ -125,12 +134,12 @@ async function main(){
         assert(await page.locator('.qabas-science-hints button').isDisabled());
         assert.deepEqual(await page.evaluate(()=>queue.map(q=>[q.k,q.choiceOrder.indexOf(q.a)])),before);
         const wrong=scope==='timss8science-2'&&kind==='drive';
-        await page.locator('#answers [data-option-id=option-'+(wrong?2:1)+']').click();
+        await answerChoice(page,wrong?2:1);
         assert.match(await page.locator('#feedback').innerText(),wrong?/الإجابة الصحيحة/:/أحسنت/);
         await page.locator('#next').click();
         while(await page.evaluate(()=>i<queue.length)){
           await question(page);
-          await page.locator('#answers [data-option-id=option-1]').click();
+          await answerChoice(page,1);
           await page.locator('#next').click();
         }
         // The platform game opens its result at the original exit gate.
@@ -186,16 +195,18 @@ async function main(){
     await phone.page.evaluate(()=>navigator.serviceWorker.ready);
     await phone.page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
     await phone.context.setOffline(true);
-    await phone.page.goto(gameURL('drive','timss8science-2'));
-    await closeGuide(phone.page);
-    assert.equal(await phone.page.locator('#map button').count(),6);
-    await phone.page.locator('#map button').first().click();
-    await question(phone.page);
-    if(process.env.QABAS_SCIENCE_SCREEN_DIR)
-      await phone.page.screenshot({path:path.join(process.env.QABAS_SCIENCE_SCREEN_DIR,'science-mobile.png')});
-    assert.equal(await phone.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-    await phone.page.locator('#answers [data-option-id=option-1]').click();
-    assert.match(await phone.page.locator('#feedback').innerText(),/أحسنت/);
+    for(const kind of Object.keys(files)) {
+      await phone.page.goto(gameURL(kind,'timss8science-2'));
+      await closeGuide(phone.page);
+      assert.equal(await phone.page.locator('#map button').count(),6);
+      await phone.page.locator('#map button').first().click();
+      await question(phone.page);
+      if(process.env.QABAS_SCIENCE_SCREEN_DIR)
+        await phone.page.screenshot({path:path.join(process.env.QABAS_SCIENCE_SCREEN_DIR,'science-mobile-'+kind+'.png')});
+      assert.equal(await phone.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+      await answerChoice(phone.page,1);
+      assert.match(await phone.page.locator('#feedback').innerText(),/أحسنت/);
+    }
     await phone.page.goto(gameURL('drive','timss8science-9'));
     assert.equal(await phone.page.locator('#map').count(),0);
     assert.deepEqual(errors,[]);

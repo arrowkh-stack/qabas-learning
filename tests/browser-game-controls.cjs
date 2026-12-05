@@ -1,0 +1,195 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http=require('node:http');
+const path=require('node:path');
+const {chromium,webkit}=require(process.env.QABAS_PLAYWRIGHT || 'playwright');
+
+const root=path.resolve(__dirname,'..');
+const mount='/qabas-learning/';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
+  '.webp':'image/webp','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+const server=http.createServer((request,response)=>{
+  const {pathname}=new URL(request.url,'http://localhost');
+  const file=path.resolve(root,decodeURIComponent(pathname.slice(mount.length))||'index.html');
+  if(!pathname.startsWith(mount)||!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()) {
+    response.writeHead(404).end();
+    return;
+  }
+  response.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+  fs.createReadStream(file).pipe(response);
+});
+
+function gameState(page,engine) {
+  return page.evaluate(engine=>({
+    pos:engine==='drive'?distance:player.x, speed:engine==='drive'?speed:player.vy,
+    lateral:engine==='drive'?lane:player.y, gems:totalCrystals, energy, item:i,
+    records:log.length, up:keys.has('up'), left:keys.has('left'), right:keys.has('right'), down:keys.has('down')
+  }),engine);
+}
+async function startGame(page,url) {
+  await page.goto(url);
+  await page.locator('.game-help[open]').getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+  await page.locator('#map button').first().click();
+  await page.waitForFunction(()=>active);
+}
+async function heldPoint(page,direction,id) {
+  const button=page.locator('.game-control[data-dir='+direction+']');
+  const box=await button.boundingBox();
+  assert(box?.width>=44 && box.height>=44,direction+' touch target');
+  assert(box.y>=0 && box.y+box.height<=page.viewportSize().height,'control must be visible after returning');
+  const style=await button.evaluate(element=>({
+    selection:getComputedStyle(element).userSelect, action:getComputedStyle(element).touchAction,
+    cancel:!element.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))
+  }));
+  assert.deepEqual(style,{selection:'none',action:'none',cancel:true});
+  return {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2),id};
+}
+async function touchCycle(page,session,engine) {
+  const send=(type,touchPoints=[])=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+  const first=await heldPoint(page,'up',1);
+  const steer=await heldPoint(page,'right',2);
+  if(engine==='drive') {
+    const before=await gameState(page,engine);
+    await send('touchStart',[first]);
+    await page.waitForFunction(()=>keys.has('up') && speed>35);
+    await send('touchStart',[first,steer]);
+    await page.waitForFunction(()=>keys.has('up') && keys.has('right') && lane>.07);
+    assert((await gameState(page,engine)).pos>before.pos);
+    await send('touchEnd');
+    await page.waitForFunction(()=>!keys.has('up') && !keys.has('right'));
+    const speedBeforeBrake=(await gameState(page,engine)).speed;
+    await send('touchStart',[await heldPoint(page,'down',3)]);
+    await page.waitForFunction(speedBeforeBrake=>keys.has('down') && speed<speedBeforeBrake-12,speedBeforeBrake);
+    await send('touchCancel');
+    assert(!(await gameState(page,engine)).down);
+    await send('touchStart',[first]);
+    await page.waitForFunction(()=>keys.has('up'));
+    await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+    assert(!(await gameState(page,engine)).up);
+    await send('touchEnd');
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  } else {
+    await page.waitForFunction(()=>player.ground);
+    await send('touchStart',[steer]);
+    await send('touchStart',[steer,first]);
+    await page.waitForFunction(()=>keys.has('right') && player.vy<-200 && player.x>75);
+    await send('touchCancel');
+    await page.waitForFunction(()=>!keys.has('right') && !keys.has('up'));
+  }
+  assert.equal(await page.evaluate(()=>getSelection().toString()),'');
+}
+async function answerCycle(page,engine,correct,number) {
+  await page.waitForFunction(()=>active);
+  await page.evaluate(()=>{
+    challenge(false);
+    window.scrollTo(0,document.scrollingElement.scrollHeight);
+  });
+  const before=await gameState(page,engine);
+  const hints=page.locator('.qabas-science-hints button');
+  for(let step=0;step<3;step++) await hints.click();
+  assert(await hints.isDisabled());
+  assert.deepEqual(await gameState(page,engine),before,'physics remains frozen in the question');
+  if(await page.locator('#numeric').isVisible()){
+    const answer=await page.evaluate(()=>queue[i].a);
+    await page.locator('#number').fill(correct?answer:'٩٩٩٩٩');
+    await page.locator('#numeric button').click();
+  } else {
+    await page.locator('#answers [data-option-id=option-'+(correct?1:2)+']').click();
+    assert.equal((await gameState(page,engine)).records,before.records,'selecting does not score');
+    await page.locator('#answers .game-confirm').click();
+  }
+  assert.match(await page.locator('#feedback').innerText(),correct?/أحسنت/:/الإجابة الصحيحة/);
+  const after=await gameState(page,engine);
+  assert.equal(after.records,before.records+1);
+  assert.equal(after.energy,before.energy-(correct?0:1));
+  assert.equal(after.gems,before.gems);
+  await page.locator('#next').click();
+  await page.waitForFunction(()=>active && $('play').classList.contains('hidden'));
+  assert.equal((await gameState(page,engine)).item,number);
+  const top=await page.locator('#dive').evaluate(panel=>panel.getBoundingClientRect().top);
+  assert(top>=-2 && top<25,'the play surface returned to its upper edge: '+top);
+  const {up,left,right,down,gems}=await gameState(page,engine);
+  assert(!up && !left && !right && !down);
+  assert.equal(gems,before.gems);
+}
+
+async function main(){
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=process.env.QABAS_RELEASE_URL || 'http://127.0.0.1:'+server.address().port+mount;
+  const browser=await (process.env.QABAS_GAME_BROWSER==='webkit'?webkit:chromium)
+    .launch({executablePath:process.env.QABAS_BROWSER_EXE||undefined});
+  try {
+    for(const [engine,file,size] of [
+      ['drive','bahrain-knowledge-drive.html',{width:390,height:844}],
+      ['treasures','number-treasures.html',{width:768,height:1024}]
+    ]){
+      const context=await browser.newContext({viewport:size,hasTouch:true,isMobile:true,colorScheme:engine==='drive'?'dark':'light'});
+      const mode=engine==='drive'?'system':'dark';
+      await context.addInitScript(mode=>{
+        localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'}));
+        localStorage.setItem('qabas-appearance',mode);
+      },mode);
+      const page=await context.newPage();
+      const errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      await startGame(page,base+'games/'+file);
+      assert.deepEqual(await page.evaluate(()=>[document.documentElement.dataset.themeMode,document.documentElement.dataset.theme]),[mode,'dark']);
+      assert.equal(await page.locator('#dive .divehud > span').count(),6);
+      assert(await page.locator('#crystals').evaluate(node=>{
+        const icon=node.querySelector('[data-qabas-art="gem"]');
+        return Boolean(node.textContent.trim()) && Boolean(icon) &&
+          getComputedStyle(icon).backgroundImage!=='none' && icon.getBoundingClientRect().width>0;
+      }));
+      if(process.env.QABAS_GAME_BROWSER!=='webkit'){
+        const session=await context.newCDPSession(page);
+        await touchCycle(page,session,engine);
+      }
+      if(process.env.QABAS_GAME_SCREEN_DIR) {
+        await page.locator('#dive').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-portrait.png')});
+      }
+      const pause=page.locator('#pauseDive');
+      await pause.tap();
+      const position=(await gameState(page,engine)).pos;
+      await page.waitForTimeout(110);
+      assert.equal((await gameState(page,engine)).pos,position);
+      await page.setViewportSize({width:844,height:390});
+      await pause.tap();
+      assert(await page.evaluate(()=>document.scrollingElement.scrollWidth<=document.documentElement.clientWidth));
+      for(let item=1;item<=3;item++) await answerCycle(page,engine,item!==2,item);
+      if(process.env.QABAS_GAME_SCREEN_DIR) {
+        await page.locator('#dive').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-landscape.png')});
+      }
+      await page.evaluate(engine=>{
+        inv=0;
+        if(engine==='drive') {
+          speed=100/.42; objects=[{z:distance+1,x:lane,type:'car'}];
+        } else {
+          player.y=H+80;
+        }
+      },engine);
+      await page.locator('#play:not(.hidden)').waitFor();
+      assert.equal(await page.evaluate(()=>fallQuestion && !active),true);
+      assert.match(await page.locator('#reason').textContent(),/الإنقاذ/);
+      assert.deepEqual(errors,[]);
+      console.log(file+': HUD, controls, pause, scoring, three returns, rescue, and responsive layout passed.');
+      await context.close();
+    }
+    const context=await browser.newContext({viewport:{width:390,height:844}});
+    const page=await context.newPage();
+    await context.addInitScript(()=>localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'})));
+    for(const bank of ['timss4math','timss8math','timss4science','timss8science']){
+      await page.goto(base+'index.html#games-'+bank);
+      await page.locator('#challengeBody .qb-choice-card').first().click();
+      assert.equal(await page.locator('#challengeFeedback').textContent(),'');
+      await page.locator('#nextChallenge').click();
+      assert((await page.locator('#challengeFeedback').textContent()).trim());
+      await page.locator('#nextChallenge').click();
+      assert.equal(await page.evaluate(()=>challengeState.i),1);
+    }
+    await context.close();
+    console.log('Standalone movement, touch release, three return cycles, HUD, and all four star-round routes passed.');
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

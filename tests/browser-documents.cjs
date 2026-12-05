@@ -180,7 +180,10 @@ async function main(){
         assert.match(await next.textContent(),/المهارة[\s\S]+النشاط التدريبي/u);
       }
       if(settings.game) {
+        const help=page.locator('.game-help[open]');
+        if(await help.count()) await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
         await page.locator('#all').click();
+        await page.waitForFunction(()=>active);
         await page.evaluate(()=>{audio=false;challenge(false);answer(queue[i].a);result(false);});
       }
       const savedAttempts=()=>page.evaluate(()=>typeof readAttempts==='function'?JSON.stringify(readAttempts()):null);

@@ -121,7 +121,10 @@ async function main(){
 
     for(const file of ['number-treasures','bahrain-knowledge-drive']){
       await page.goto(base+'games/'+file+'.html');
+      const help=page.locator('.game-help[open]');
+      if(await help.count()) await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
       await page.locator('#all').click();
+      await page.waitForFunction(()=>active);
       await page.evaluate(()=>{
         audio=false;
         log=baseQueue.map(q=>({q,ok:true,value:q.a}));

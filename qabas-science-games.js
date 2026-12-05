@@ -37,7 +37,10 @@
     const node=document.createElement(tag);node.textContent=text;where?.append(node);return node;
   };
   function decorate(config) {
-    if(!config) return;
+    if(!config) {
+      mountGuide(document.getElementById('menu'),false);
+      return;
+    }
     const menu=document.getElementById('menu');
     if(config.invalid) {
       document.getElementById('home').hidden=true;
@@ -79,14 +82,19 @@
     share.querySelector('p').textContent='اطبع تقريرك أو نزّله بصيغة PDF. تُحفظ سجلات اللعب في هذا المتصفح.';
     document.getElementById('copyReport').hidden=true;
     const guide=menu.querySelector('.guide');
-    const controls=guide.firstElementChild.textContent.trim();
     guide.lastElementChild.replaceChildren();
     append('b','متابعة التقدّم',guide.lastElementChild);
     append('p','تسجّل قَبَس الجولة المكتملة وتُميّز الإجابة المستقلة من الإجابة بعد تلميح.',guide.lastElementChild);
+    mountGuide(menu,true);
+  }
+  function mountGuide(menu,science) {
     const dialog=document.createElement('dialog');
-    dialog.className='qabas-science-guide';
-    dialog.setAttribute('aria-labelledby','science-how-title');
-    append('h2','كيف ألعب؟',dialog).id='science-how-title';
+    dialog.className=science?'game-help qabas-science-guide':'game-help';
+    dialog.setAttribute('aria-labelledby','game-how-title');
+    append('h2','كيف ألعب؟',dialog).id='game-how-title';
+    const instructions=menu.querySelector('.guide').firstElementChild;
+    const controls=[...instructions.childNodes].filter(node=>node.nodeName!=='B')
+      .map(node=>node.textContent.trim()).filter(Boolean).join(' ');
     append('p',controls,dialog);
     append('p','اجمع الجواهر لتفتح سؤالًا. لديك ثلاث أرواح. ابدأ بالإجابة بنفسك أو استخدم أحد التلميحات الثلاثة بالترتيب.',dialog);
     const close=append('button','فهمت طريقة اللعب',dialog);
@@ -94,27 +102,29 @@
     menu.append(dialog);
     const trigger=append('button','كيف ألعب؟',menu.querySelector('.stage-heading'));
     trigger.type='button';trigger.className='secondary';trigger.onclick=()=>QabasActionDialog.present(dialog);
+    const key='qabas-game-guide:'+location.pathname+location.search;
+    if(!QabasRoles.initial) return;
     try {
-      const key='qabas-science-help-'+config.kind;
-      if(QabasRoles.initial&&!localStorage.getItem(key)) {
-        dialog.addEventListener('close',()=>localStorage.setItem(key,'1'),{once:true});
-        QabasActionDialog.present(dialog);
-      }
-    } catch {if(QabasRoles.initial) QabasActionDialog.present(dialog);}
+      if(sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key,'1');
+    } catch { /* The guide remains available when session storage is disabled. */ }
+    QabasActionDialog.present(dialog);
   }
   function hintText(q,step) {
-    if(step===0) return 'ركّز على هذه المهارة: '+q.competency+'.';
+    if(step===0) return 'ركّز على هذه المهارة: '+(q.competency || q.skill)+'.';
     if(step===2) return 'دليل الحل: '+q.e;
-    if(q.v?.html.includes('<table')) return 'اقرأ عناوين الأعمدة أولًا، ثم قارن القيم التي يطلبها السؤال فقط.';
+    if(q.v?.html?.includes('<table')) return 'اقرأ عناوين الأعمدة أولًا، ثم قارن القيم التي يطلبها السؤال فقط.';
     if(q.v) return 'تتبّع التسميات والإشارات في الرسم، ثم اربطها بالحالة التي يصفها السؤال.';
     if(q.skill==='الاستدلال') return 'حدّد الملاحظة أو العامل الذي تغيّر، واستبعد كل تفسير لا تدعمه الأدلة المعطاة.';
     if(q.skill==='المعرفة') return 'استرجع تعريف المفهوم أو وظيفة الجزء المذكور، ثم طابق الوصف مع الاختيارات.';
     return 'استخرج المعطيات من الموقف ثم طبّق العلاقة أو القاعدة العلمية التي درستها.';
   }
   function question(config,q,onSave) {
-    if(!config||config.invalid) return;
-    document.getElementById('skill').textContent=q.competency+' · '+q.skill;
-    document.getElementById('sourceNote').textContent='بنك العلوم في قَبَس · '+q.domain+' · '+q.curriculumLesson+' ('+localNumber(q.lessonId)+')';
+    if(config?.invalid) return;
+    if(config) {
+      document.getElementById('skill').textContent=q.competency+' · '+q.skill;
+      document.getElementById('sourceNote').textContent='بنك العلوم في قَبَس · '+q.domain+' · '+q.curriculumLesson+' ('+localNumber(q.lessonId)+')';
+    }
     const body=document.getElementById('qbody');
     body.querySelector('.qabas-science-hints')?.remove();
     const panel=document.createElement('div');
