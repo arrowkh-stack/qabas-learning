@@ -2,15 +2,15 @@
   "status": "partial-draft-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 115,
+  "reviewedRecordCount": 304,
   "counts": {
     "timss4math": {
-      "total": 77,
-      "knowing": 43,
-      "applying": 26,
-      "reasoning": 8
+      "total": 266,
+      "knowing": 89,
+      "applying": 139,
+      "reasoning": 38
     },
     "timss8math": {
       "total": 17,
@@ -950,6 +950,1518 @@
       "cognitive": "المعرفة",
       "cognitiveDomain": "knowing",
       "reason": "تنفيذ جمع كسرين وتبسيط الناتج",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-21",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-22",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استعمال إجراء حسابي أو علاقة عددية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة الموقف واختيار عملية الجمع أو الطرح لحل المسألة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة الموقف واختيار عملية الجمع أو الطرح لحل المسألة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة الموقف واختيار عملية الجمع أو الطرح لحل المسألة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة الموقف واختيار عملية الجمع أو الطرح لحل المسألة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-23",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة الموقف واختيار عملية الجمع أو الطرح لحل المسألة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-13",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود أو تقويم نتيجة ومبررها أو البحث عن تركيب يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-14",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود أو تقويم نتيجة ومبررها أو البحث عن تركيب يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-16",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود أو تقويم نتيجة ومبررها أو البحث عن تركيب يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-17",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود أو تقويم نتيجة ومبررها أو البحث عن تركيب يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-add-19",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود أو تقويم نتيجة ومبررها أو البحث عن تركيب يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء القسمة المباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء القسمة المباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء القسمة المباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء القسمة المباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-20",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "نمذجة موقف القسمة وتوظيف العلاقة العكسية أو تفسير الباقي في السياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر طرق تحقق قيودًا أو مقارنة البدائل وتبريرها أو تحديد المورد المقيّد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-13",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر طرق تحقق قيودًا أو مقارنة البدائل وتبريرها أو تحديد المورد المقيّد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-15",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر طرق تحقق قيودًا أو مقارنة البدائل وتبريرها أو تحديد المورد المقيّد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-21",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر طرق تحقق قيودًا أو مقارنة البدائل وتبريرها أو تحديد المورد المقيّد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-22",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر طرق تحقق قيودًا أو مقارنة البدائل وتبريرها أو تحديد المورد المقيّد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة البيانات مباشرة أو مطابقة القيم والرموز أو تسمية المحاور",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة البيانات مباشرة أو مطابقة القيم والرموز أو تسمية المحاور",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة البيانات مباشرة أو مطابقة القيم والرموز أو تسمية المحاور",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة البيانات مباشرة أو مطابقة القيم والرموز أو تسمية المحاور",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-22",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-24",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-31",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف البيانات في الحساب أو المقارنة أو إكمال تمثيل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-17",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تقويم استنتاج من رسم أو اختيار التمثيل الأنسب مع تحليل طبيعة البيانات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-data-25",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تقويم استنتاج من رسم أو اختيار التمثيل الأنسب مع تحليل طبيعة البيانات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-22",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-29",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة تعبير أو معادلة لموقف أو تطبيق نمط أو قاعدة معطاة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-11",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-13",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-19",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-20",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-23",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-24",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-25",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-26",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-30",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-algebra-31",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة أو قاعدة من عدة أمثلة أو دمج علاقات للوصول إلى مجهول",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-7",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-21",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب حاصل الضرب أو تحديد العوامل أو مجهول في جملة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "صياغة مسألة ضرب أو قسمة أو تطبيق العلاقة في موقف معطى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-6",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل عدة قيود عددية أو إيجاد تركيب يحقق مساواة أو قيمة قصوى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل عدة قيود عددية أو إيجاد تركيب يحقق مساواة أو قيمة قصوى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-20",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل عدة قيود عددية أو إيجاد تركيب يحقق مساواة أو قيمة قصوى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-multiply-22",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل عدة قيود عددية أو إيجاد تركيب يحقق مساواة أو قيمة قصوى",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-7",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-8",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-24",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على خصائص الأشكال أو تصنيفها أو مقارنة قياسات الزوايا",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-25",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام تمثيل هندسي أو تصور التحويل بين شكل ومجسم أو إنشاء وفق شروط",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-shapes-22",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "ربط قيود أوجه المكعب والمجموع المتقابل لتحديد الموضع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-6",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-16",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-17",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الموضع أو قراءة تدريج أو تحديد محور تماثل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-spatial-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف العلاقات الهندسية أو الاتجاهات أو الانعكاس والدوران",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-8",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-22",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-29",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة أداة قياس أو تنفيذ إجراء قياس أو حساب محيط أو تحويل مباشر",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-20",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-24",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-25",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-31",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-33",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-34",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-36",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استخدام القياسات أو التقدير والعلاقات الحسابية لحل موقف",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-23",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود المكانية أو تقويم مقارنة القياسات أو تعظيم السعة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-30",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود المكانية أو تقويم مقارنة القياسات أو تعظيم السعة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-measure-35",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل القيود المكانية أو تقويم مقارنة القياسات أو تعظيم السعة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo2-fractions-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "استعمال كسر من كسر لتعيين الجزء من المبلغ الكلي",
       "visualReviewPending": false
     }
   ]
