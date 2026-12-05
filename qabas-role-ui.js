@@ -169,7 +169,11 @@
     }
     adapt(grid);
     const cards=[...grid.children];
-    const first={student:['#timss4','#timss8','#daily'],parent:['#progress','#timss4','#timss8'],teacher:['#qb-teacher','#timss4','#timss8']}[R.role];
+    const first={
+      student:['#timss4','#timss8','#progress','#daily'],
+      parent:['#progress','#guide','#timss4','#timss8'],
+      teacher:['#qb-teacher','#qb-teacher-worksheet','#timss4','#timss8']
+    }[R.role];
     const position=card=>first.includes(card.hash)?first.indexOf(card.hash):first.length+(R.entry(card.hash)?.order??100);
     cards.sort((a,b)=>position(a)-position(b));
     grid.append(...cards);

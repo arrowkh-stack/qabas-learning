@@ -112,3 +112,75 @@
   :is(#homeView .home-card:nth-child(n),.role-dialog .role-card,.detail .card) .qabas-icon-tile,
   .qabas-icon-tile { transition: none; transform: rotate(var(--q-icon-tilt)); }
 }
+
+
+/* Curriculum symbols share the same tile and palette as the illustrated icon family. */
+.qabas-curriculum-art { position: relative; color: #28786d; }
+.qabas-curriculum-art::before,.qabas-curriculum-art::after {
+  content: ""; position: absolute; box-sizing: border-box;
+}
+[data-qabas-art="geometry"]::before {
+  inline-size: 55%; block-size: 55%; inset: 7% auto auto 5%; border: 2px solid currentColor; border-radius: 12%;
+}
+[data-qabas-art="geometry"]::after {
+  inline-size: 62%; block-size: 58%; inset: auto 4% 5% auto; background: #c79442;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+[data-qabas-art="ruler"]::before {
+  inline-size: 91%; block-size: 43%; inset: 28% auto auto 4%; border: 2px solid #8b6027; border-radius: 14%;
+  background: repeating-linear-gradient(90deg,#8b6027 0 1px,transparent 1px 20%) left top / 100% 42% no-repeat,#e7b75e;
+  transform: rotate(-30deg);
+}
+[data-qabas-art="fractions"]::before {
+  inset: 12%; border: 2px solid currentColor; border-radius: 12%;
+  background: linear-gradient(90deg,#56a99c 50%,#ffecc0 50%);
+}
+[data-qabas-art="fractions"]::after {
+  inset: 12%; background: linear-gradient(transparent 47%,currentColor 47% 53%,transparent 53%),
+    linear-gradient(90deg,transparent 47%,currentColor 47% 53%,transparent 53%);
+}
+[data-qabas-art="energy"]::before {
+  inset: 1% 15%; background: #c88b31;
+  clip-path: polygon(52% 0,96% 0,62% 41%,92% 41%,26% 100%,42% 53%,9% 53%);
+}
+[data-qabas-art="heat"]::before {
+  inset: 5% 40% 24%; border: 2px solid #995436; border-radius: 10px;
+  background: linear-gradient(#fff0c9 32%,#d68449 32%);
+}
+[data-qabas-art="heat"]::after {
+  inline-size: 34%; block-size: 34%; inset: auto 33% 5%; border-radius: 50%;
+  border: 2px solid #995436; background: #d68449;
+}
+[data-qabas-art="animal"]::before {
+  inset: 42% 23% 9%; border-radius: 62% 62% 43% 43%; background: currentColor;
+}
+[data-qabas-art="animal"]::after {
+  inset: 9% 6% 42%;
+  background: radial-gradient(ellipse at center,currentColor 65%,transparent 72%) 0 74% / 23% 51% no-repeat,
+    radial-gradient(ellipse at center,currentColor 65%,transparent 72%) 29% 0 / 24% 61% no-repeat,
+    radial-gradient(ellipse at center,currentColor 65%,transparent 72%) 71% 0 / 24% 61% no-repeat,
+    radial-gradient(ellipse at center,currentColor 65%,transparent 72%) 100% 74% / 23% 51% no-repeat;
+}
+:root[data-theme="dark"] .qabas-curriculum-art { color: #79cabb; }
+
+[data-qabas-art="body"]::before {
+  inset: 7% 33% 54%; border-radius: 50%; background: #d3a452;
+}
+[data-qabas-art="body"]::after {
+  inset: 49% 16% 8%; border-radius: 42% 42% 14% 14%; background: currentColor;
+}
+[data-qabas-art="density"]::before,[data-qabas-art="density"]::after {
+  inset: 25% auto 25% 4%; inline-size: 43%; border: 2px solid currentColor; border-radius: 16%;
+  background: #e2c483;
+}
+[data-qabas-art="density"]::after { inset-inline-start: 53%; background: #66a89a; }
+[data-qabas-art="water-state"]::before {
+  inset: 9% 69% 22% 19%; border: 1px solid #995436; border-radius: .5rem;
+  background: linear-gradient(#fff0c9 35%,#d68449 35%);
+}
+[data-qabas-art="water-state"]::after {
+  inset: 64% 65% 9% 15%; border: 1px solid #995436; border-radius: 50%; background: #d68449;
+}
+[data-qabas-art="water-state"] > .qabas-art {
+  position: absolute; inset: 20% 0 auto auto; inline-size: 65%; block-size: 65%;
+}

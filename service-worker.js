@@ -1,4 +1,4 @@
-const version='2026-12-05-qabas-game-controls-r3';
+const version='2026-12-05-qabas-unified-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -21,6 +21,17 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './fonts/pdf/PlexBody.ttf','./fonts/pdf/PlexStrong.ttf','./fonts/pdf/KufiHeading.ttf',
   './qabas-privacy-data.js?v=mastery','./qabas-privacy.js?v=actions','./qabas-privacy.css?v=simple-privacy',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
+paths.push(
+  './labs/card-icons.mjs','./labs/curriculum-alignment.mjs','./labs/direct-tools.mjs','./labs/lab-identity.mjs',
+  './labs/lab-sound.mjs','./labs/living-lab.mjs','./labs/motion-timeline.mjs','./labs/report.mjs?v=pdf-names',
+  './labs/review.mjs','./labs/scene-update.mjs','./labs/science-photos/elodea-water.webp','./labs/water-lab.mjs',
+  './labs/water-state.mjs','./labs/wave-motion.mjs','./qabas-approved-extra-math-items.js','./qabas-approved-textbook-science-items.js',
+  './qabas-cards.css?v=subject-navigation','./qabas-document.js?v=pdf-names','./qabas-educational-sources.js','./qabas-family.js?v=path-priorities',
+  './qabas-g4-algebra-reference-items.js','./qabas-g4-data-reference-items.js','./qabas-g4-multiplication-reference-items.js','./qabas-g4-science-reference-items.js',
+  './qabas-g7-reference-items.js','./qabas-icons.css?v=lab-cards','./qabas-icons.js?v=lab-cards','./qabas-pdf-name.js?v=pdf-names',
+  './qabas-question-source.css?v=unified-sources','./qabas-question-source.js?v=unified-sources','./qabas-report-pdf.js?v=unified-sources','./qabas-reviewed-source-items.js',
+  './qabas-role-ui.js?v=path-priorities','./qabas-roles.js?v=merged-navigation'
+);
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

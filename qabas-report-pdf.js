@@ -84,7 +84,19 @@
     function read(node) {
       if (node.nodeType===Node.TEXT_NODE) {pending+=node.textContent;return;}
       const tag=node.localName;
-      if (node.classList?.contains('qreport-summary')) {
+      if (node.matches?.('.worksheet-question-label,.qd-tags,.assessment-origin[data-origin]')) {
+        flush();
+        const isolated=node.matches('.assessment-origin[data-origin]');
+        const badge=isolated?node:node.querySelector('.assessment-origin[data-origin]');
+        const copy=node.cloneNode(true);
+        copy.querySelector('.assessment-origin')?.remove();
+        const title=isolated?'':composedText(copy).trim();
+        if(title||badge) blocks.push({
+          text:title,bold:node.matches('.worksheet-question-label'),
+          keepNext:node.matches('.worksheet-question-label'),
+          sourceBadge:badge?{text:badge.textContent.trim(),official:badge.dataset.origin==='original',icon:badge.querySelector('svg')}:null,
+        });
+      } else if (node.classList?.contains('qreport-summary')) {
         flush();
         const ring=node.querySelector('.qreport-ring');
         read(ring);
@@ -433,7 +445,27 @@
       return rows;
     }
     const writingStep=block=>block.lineStep||31;
+    function badgeWidth(badge) {
+      font(21,true);
+      return Math.ceil(ctx.measureText(badge.text).width)+50;
+    }
+    function sourceTitleRows(block) {
+      return block.text?lines(block.text,26,body-badgeWidth(block.sourceBadge)-24,block.bold):[''];
+    }
+    function drawSourceBadge(badge,x,top) {
+      const ink=badge.official?palette.correct:palette.info;
+      const fill=badge.official?palette.correctBg:palette.infoBg;
+      const size=badgeWidth(badge);
+      rect(x-size,top,size,31,fill);
+      if (badge.icon) {
+        const icon=badge.icon.cloneNode(true);
+        icon.setAttribute('stroke',ink);
+        ctx.drawImage(vector.svg(icon),x-25,top+6,18,18);
+      }
+      text(badge.text,x-28,top+1,{size:21,bold:true,color:ink});
+    }
     function blockHeight(block) {
+      if(block.sourceBadge) return 38*sourceTitleRows(block).length;
       if(block.metrics) return 75*Math.ceil(block.metrics.length/block.columns)+8;
       if(block.ring) return ringHeight(block.ring);
       if(block.division) return 70;
@@ -577,6 +609,17 @@
           const [maxWidth,h]=imageSize(block.image);
           if(y+h+14>bottom) {page();if(label) heading('تابع '+label);}
           y+=imageAt(block.image,(width-maxWidth)/2,y,maxWidth,h,2)+14;
+        } else if (block.sourceBadge) {
+          const rows=sourceTitleRows(block);
+          ensure(38*rows.length+(block.keepNext?firstHeight(blocks[i+1]):0));
+          rows.forEach((row,index)=>{
+            if (row) text(row,right,y,{size:26,bold:block.bold});
+            if (!index) {
+              font(26,block.bold);
+              drawSourceBadge(block.sourceBadge,right-(row?Math.ceil(ctx.measureText(row).width)+16:0),y);
+            }
+            y+=38;
+          });
         } else {
           const indent=block.letter?56:0;
           const rows=lines(block.text,26,body-indent-12,block.bold);

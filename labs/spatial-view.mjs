@@ -11,14 +11,16 @@ export function mountSpatial(host,fallback,id,num,setControl) {
   const compareNet=id==='surface-net';
   let active=!compareNet&&!turtle;
   const opening=turtle?{...home,yaw:.31,pitch:.99,zoom:1.29}:home;
-  let view={...opening},state,model,frame,drag,renderer;
+  let view={...opening},state,model,frame,drag,renderer,swimStart;
   const choices=stack?`<button class="btn secondary" data-space="separate">افصل الطبقات</button>
     <button class="btn secondary" data-space="add">أضف طبقة</button>
     <button class="btn secondary" data-space="remove">أزل طبقة</button>`:
     sphere?'<button class="btn secondary" data-space="cut">اعرض مقطعًا يمرّ بالمركز</button>':
     turtle?`<button class="btn secondary" data-feature="0">الزعانف الأمامية</button>
       <button class="btn secondary" data-feature="1">الزعانف الخلفية</button>
-      <button class="btn secondary" data-feature="2">الدرع</button>`:'';
+      <button class="btn secondary" data-feature="2">الدرع</button>
+      <button class="btn secondary" data-feature="3">الرأس</button>
+      <button class="btn secondary" data-space="swim" aria-pressed="false">شاهد دفعة السباحة</button>`:'';
   host.innerHTML=`
     <button class="btn secondary q-lab-view-toggle" data-space="mode">${active?'اعرض الرسم الثنائي':'اعرض المجسّم'}</button>
     <div data-viewer>
@@ -46,11 +48,35 @@ export function mountSpatial(host,fallback,id,num,setControl) {
   if(!renderer){host.replaceChildren();host.hidden=true;return null;}
   const request=()=>{
     if(!renderer||!active||!model||frame!==undefined)return;
-    frame=requestAnimationFrame(()=>{
+    frame=requestAnimationFrame(now=>{
       frame=undefined;
-      if(canvas.isConnected) renderer?.render(model,view);
+      if(!canvas.isConnected||!active||!canvas.clientHeight)return;
+      if(swimStart!==undefined){
+        const time=Math.min(1,(now-swimStart)/2100);
+        view.finStroke=Math.sin(time*2*Math.PI)*.58;
+        if(time===1)stopSwim();
+      }
+      renderer?.render(model,view);
+      if(swimStart!==undefined)request();
     });
   };
+  function stopSwim(){
+    if(!turtle)return;
+    swimStart=undefined;view.finStroke=0;
+    find('[data-space="swim"]').setAttribute('aria-pressed','false');
+  }
+  function choosePart(event){
+    const bounds=canvas.getBoundingClientRect(),radius=Math.hypot(...model.dimensions)/2;
+    const aspect=bounds.width/bounds.height,fit=.92*view.zoom/radius;
+    const sy=Math.sin(view.yaw),cy=Math.cos(view.yaw),sp=Math.sin(view.pitch),cp=Math.cos(view.pitch);
+    const anchors=[[0,-1.55,.6,-.19],[0,1.55,.6,-.19],[1,-1,-1.4,-.14],[1,1,-1.4,-.14],[2,0,0,.52],[3,0,2.04,.15]];
+    const candidates=anchors.map(([part,x,y,z])=>{
+      const px=bounds.left+bounds.width*(1+(cy*x+sy*y)*fit/Math.max(1,aspect))/2;
+      const py=bounds.top+bounds.height*(1-(cp*z-sp*(-sy*x+cy*y))*fit*Math.min(1,aspect))/2;
+      return [part,Math.hypot(event.clientX-px,event.clientY-py)];
+    }).sort((a,b)=>a[1]-b[1]);
+    if(candidates[0][1]<Math.max(24,bounds.height*.13))setControl(0,candidates[0][0]);
+  }
   const show=()=>{
     viewer.hidden=!active||!renderer;
     fallback.hidden=!viewer.hidden;
@@ -98,7 +124,19 @@ export function mountSpatial(host,fallback,id,num,setControl) {
     const button=event.target.closest('[data-space]');
     if(!button)return;
     const action=button.dataset.space;
-    if(action==='mode'){active=!active;show();}
+    if(action==='mode'){active=!active;stopSwim();show();}
+    else if(action==='swim'){
+      if(swimStart!==undefined)stopSwim();
+      else if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        view.finStroke=-.50;
+        find('[data-mesh-info]').textContent='وضع الدفعة إلى أسفل · تدفع الزعانف الأمامية الجسم إلى الأمام.';
+      }else{
+        swimStart=performance.now();
+        button.setAttribute('aria-pressed','true');
+        find('[data-mesh-info]').textContent='تتحرك الزعنفتان الأماميتان معًا. يولّد معظم الدفع أثناء الضربة إلى أسفل.';
+      }
+      request();
+    }
     else if(action==='add'||action==='remove'){
       setControl(2,state.height+(action==='add'?1:-1));
       if(button.disabled) find(`[data-space="${action==='add'?'remove':'add'}"]`).focus();
@@ -118,14 +156,17 @@ export function mountSpatial(host,fallback,id,num,setControl) {
   });
   canvas.addEventListener('pointerdown',event=>{
     if(!event.isPrimary||event.button!==0)return;
-    drag=[event.clientX,event.clientY];
+    drag={x:event.clientX,y:event.clientY,moved:false};
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove',event=>{
     if(!drag||!event.isPrimary)return;
-    turn((event.clientX-drag[0])*.012,(event.clientY-drag[1])*.010);
-    drag=[event.clientX,event.clientY];
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+    drag={x:event.clientX,y:event.clientY,moved:true};
+    turn(dx*.012,dy*.010);
   });
+  canvas.addEventListener('pointerup',event=>{if(turtle&&drag&&!drag.moved&&model)choosePart(event);});
   canvas.addEventListener('lostpointercapture',()=>{drag=null;});
   canvas.addEventListener('wheel',event=>{
     if(document.activeElement!==canvas)return;
@@ -153,7 +194,8 @@ export function mountSpatial(host,fallback,id,num,setControl) {
   });
   cleanup.observe(document.body,{childList:true,subtree:true});
   show();
-  return {setState,reset(){
+  return {setState,pause:stopSwim,reset(){
+    stopSwim();
     view={...opening};
     const separate=find('[data-space="separate"]');
     const cut=find('[data-space="cut"]');

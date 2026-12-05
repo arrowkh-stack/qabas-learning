@@ -2,6 +2,7 @@ import {catalog} from './catalog.mjs';
 import {controls,evaluate,places} from './models.mjs';
 import {expansion} from './expansion-models.mjs';
 import {explanations} from './learn.mjs';
+import {energyBounds,waterState} from './water-state.mjs';
 
 export const number=new Intl.NumberFormat('ar-BH',{numberingSystem:'arab',maximumFractionDigits:4});
 const num=value=>number.format(value);
@@ -48,9 +49,15 @@ export function reportModel(id,{readings=[],conclusion='',date,legacyCount}={}) 
   const labels=(id==='cells'?spec.slice(0,1):spec).map(([label])=>label);
   const unique=new Set();
   const samples=readings.slice(0,12).flatMap(reading=>{
-    const values=reading?.values;
-    const state=evaluate(id,values);
+    const saved=reading?.values;
+    if(!Array.isArray(saved)) return [];
+    // Older plant reports stored the availability of both materials in one field.
+    const values=id==='plant-light'&&saved.length===2?[...saved,saved[1]]:saved;
+    const measuredWater=id==='water'&&values.length===2&&Number.isInteger(values[1])&&
+      values[1]>=energyBounds[0]&&values[1]<=energyBounds[1];
+    const state=evaluate(id,measuredWater?values.slice(0,1):values);
     if(!state) return [];
+    if(measuredWater) state.state=waterState(values[1]).phase;
     const key=(id==='cells'?values.slice(0,1):values).join(',');
     if(unique.has(key)) return [];
     unique.add(key);

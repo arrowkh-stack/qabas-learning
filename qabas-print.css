@@ -307,7 +307,6 @@
   }
   body.print-worksheet .qprint-paper .worksheet-meta { background:var(--qprint-academic); border:0; }
   .qprint-paper .qprint-paper-tags { color:var(--qprint-muted); }
-  .qprint-paper .assessment-source-links a { color:var(--qprint-correct); }
   body.print-worksheet .qprint-paper .worksheet-questions { display:block; margin:0; padding:0; }
   body.print-worksheet .qprint-paper .worksheet-question {
     display:block; break-inside:avoid; border:0; border-block-end:.45pt solid #aabcc3;

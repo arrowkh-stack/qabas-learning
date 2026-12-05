@@ -216,14 +216,18 @@
         .map(skill=>[skill.key,skill.label])),item=>item[0]),
       ...[...new Set(model.activities.flatMap(row=>row.legacy||[]))].map(label=>['label:'+label,label])
     ]:[];
-    adapter.show('<div class="family-progress"><p>يعرض قَبَس سجلّ التقدّم المحلي الحالي على هذا المتصفح. إذا استخدم أكثر من طالب هذا المتصفح، فتأكّد من أن السجل المعروض يخص ابنك. عند وجود ملفات لعب متعددة، تُعرض نتائج ملف اللعب النشط.</p>'+
+    const recordDetails='<details class="learning-box family-guide"><summary>عن سجل المتابعة المحلي</summary>'+
+      '<p>تأكّد من اختيار سجل ابنك إذا شاركه غيره هذا المتصفح. تُعرض نتائج ملف اللعب النشط.</p>'+
       '<div class="family-actions">'+(hasResults?link('progress-transfer','استيراد التقدّم أو تصدير نسخة احتياطية'):'')+
       (sourceAvailable?'<button class="btn secondary" type="button" data-family-source>اختيار سجل المتابعة المحلي</button>':'')+'</div>'+
       (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
-      introduction()+(path?'<p>'+link('progress','تغيير الصف أو المادة')+'</p>':'<h3>اختر الصف والمادة</h3>'+cards(path,data,adapter))+
+      '</details>';
+    adapter.show('<div class="family-progress">'+(path?'<div class="family-actions"><h3>'+content(adapter.label(path))+'</h3>'+
+      link('progress','تغيير الصف أو المادة')+'</div>':'<h3>اختر الصف والمادة</h3>'+cards(path,data,adapter))+
       (!model?(models.length?reportFormat+documentActions('all'):empty(false)):model.activities.length||model.gameSummary.length?
-        '<h3>'+content(adapter.label(path))+'</h3><div class="family-panels">'+QabasDiagnostics.performance(path,model.all.flatMap(row=>row.evidence),model.all,{history:true,parent:true,trend:model.trend})+
-        '<div class="family-insights">'+trends(model)+QabasDiagnostics.nextActivity(path,model.all,true)+'</div></div>'+adapter.certificate(path,data.evidence)+
+        '<div class="family-panels"><div class="family-insights">'+trends(model)+QabasDiagnostics.nextActivity(path,model.all,true)+'</div>'+
+        QabasDiagnostics.performance(path,model.all.flatMap(row=>row.evidence),model.all,{history:true,parent:true,trend:model.trend})+
+        '</div>'+adapter.certificate(path,data.evidence)+
         '<section class="learning-box family-log"><h3>سجل الأنشطة التعليمية</h3><form class="family-filters qb-no-print">'+
         '<label>نوع النشاط<select name="type"><option value="">جميع الأنشطة</option>'+Object.entries(types).map(([id,name])=>
           '<option value="'+id+'">'+esc(name)+'</option>').join('')+'</select></label>'+
@@ -231,7 +235,8 @@
           '<option value="'+esc(key)+'">'+esc(label)+'</option>').join('')+'</select></label>'+
         '<label>من تاريخ<input type="date" name="from"></label><label>إلى تاريخ<input type="date" name="to"></label></form>'+
         '<p class="family-log-status" aria-live="polite"></p><div data-family-report-actions>'+reportFormat+documentActions('filtered')+'</div>'+
-        '<div data-family-activities></div></section>':empty(true)+QabasDiagnostics.performance(path,[],model.all,{history:true,parent:true}))+'</div>',title);
+        '<div data-family-activities></div></section>':empty(true)+QabasDiagnostics.performance(path,[],model.all,{history:true,parent:true}))+
+      introduction()+recordDetails+'</div>',title);
     const page=document.querySelector('.family-progress');
     if (!page) return;
     page.querySelector('[data-family-student]')?.addEventListener('click',adapter.student);

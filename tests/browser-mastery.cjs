@@ -264,6 +264,21 @@ async function main(){
     await verifyExamFinish(open,go);
     await verifyExamCancellation(open,go);
     const {context,page}=await open('student',1366,'light');
+    const mobile=await open('student',390,'dark');
+    try {
+      await go(mobile.page,'worksheet-timss8science-s2~origin=original&search='+encodeURIComponent('سعيد وهو يركل كرة')+'&count=1&document=practice');
+      const worksheet=mobile.page.locator('.worksheet');
+      await worksheet.waitFor();
+      const graph=worksheet.locator('img[src$="timss8science-g7-22-3-graph.webp"]');
+      await graph.waitFor();
+      await graph.evaluate(img=>img.decode());
+      assert.equal(await worksheet.locator('.worksheet-page .worksheet-question').count(),1);
+      assert.equal(await worksheet.locator('.worksheet-key').count(),0);
+      await mobile.page.evaluate(async()=> {
+        const pdf=await worksheetPdf(document.querySelector('.worksheet'),paperPdfOptions(),false);
+        if(pdf.type!=='application/pdf' || pdf.size<1000) throw new Error('Missing worksheet PDF');
+      });
+    } finally { await mobile.context.close(); }
     await go(page,'qb-diagnostic-timss4math');
     await page.locator('#qmdPlanner').waitFor();
     const catalog=await page.evaluate(()=>Object.fromEntries(QabasDiagnostics.subjects.map(path=>{
@@ -338,6 +353,24 @@ async function main(){
       await page.locator('.assessment-question-fields select[id$=Cognitive]').selectOption('');
       assert(counts.practice>0);
       assert(counts.original>0,path+' should include a verified TIMSS item');
+      if(path==='timss4math'){
+        const results=await page.evaluate(()=>{
+          const scope={path:'timss4math',semester:1,origin:'practice',cognitive:'المعرفة'};
+          const item=assessmentScopedPool(scope,'simulation').find(q=>q.id==='timss4math-approved-key-30');
+          return item && ['4277','٤٢٧٧','۴۲۷۷','٤٧٢٧'].map(value=>math4Correct(item,value));
+        });
+        assert.deepEqual(results,[true,true,true,false]);
+      }
+      if(path==='timss8science'){
+        const supplement=await page.evaluate(()=>{
+          const scope={path:'timss8science',semester:2,origin:'original'};
+          const items=assessmentScopedPool(scope,'simulation').filter(q=>q.sourceGrade===7);
+          if(items.some(item=>!qbCatalog('timss8science').some(q=>q.id===item.id))) return [];
+          return items.map(q=>[q.id,q.options?.[q.answer],QabasQuestionSources.verifiedEducationalSource(q)?.sourceGrade]);
+        });
+        assert.deepEqual(supplement.find(row=>row[0]==='timss8science-g7-22-3'),['timss8science-g7-22-3','٢',7]);
+        assert(supplement.length>8 && supplement.every(row=>row[2]===7));
+      }
       for(const origin of ['original','practice']) for(const mode of ['simulation','worksheet','practice']) {
         filter=await setup();
         await filter.selectOption(origin);

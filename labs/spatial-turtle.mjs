@@ -58,12 +58,12 @@ export function turtleGeometry(mesh,feature) {
     [1.68,.35,-.20,.25,.07],[1.92,.06,-.28,.14,.05],[2.07,-.24,-.34,.015,.014]];
   const hip=[[.61,-1.05,-.07,.18,.10],[.87,-1.20,-.09,.26,.09],[1.06,-1.40,-.12,.24,.07],
     [1.11,-1.58,-.15,.17,.052],[1.04,-1.75,-.17,.03,.02]];
-  for(const side of [-1,1]){
-    skin(mesh,shoulder.map(([x,...rest])=>[side*x,...rest]),feature===0?mix(horn,.19):dark);
-    skin(mesh,hip.map(([x,...rest])=>[side*x,...rest]),feature===1?mix(horn,.19):dark);
-  }
+  for(const side of [-1,1])skin(mesh,hip.map(([x,...rest])=>[side*x,...rest]),feature===1?mix(horn,.19):dark);
+  const first=mesh.triangles.length/9;
+  for(const side of [-1,1])skin(mesh,shoulder.map(([x,...rest])=>[side*x,...rest]),feature===0?mix(horn,.19):dark);
+  mesh.foreflippers=[first,mesh.triangles.length/9];
   skin(mesh,[[0,1.34,.01,.21,.12],[0,1.57,.04,.22,.135],[0,1.77,.11,.24,.19],
-    [0,1.98,.13,.265,.21],[0,2.20,.108,.235,.163],[0,2.36,.075,.146,.080],[0,2.417,.039,.02,.019]],horn);
+    [0,1.98,.13,.265,.21],[0,2.20,.108,.235,.163],[0,2.36,.075,.146,.080],[0,2.417,.039,.02,.019]],feature===3?mix(horn,.27):horn);
   for(const side of [-1,1]){
     skin(mesh,[[side*.236,2.09,.18,.012,.017],[side*.245,2.13,.181,.058,.045],
       [side*.237,2.18,.173,.009,.012]],ink,false);

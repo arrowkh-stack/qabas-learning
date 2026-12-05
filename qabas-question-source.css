@@ -1,9 +1,33 @@
-.assessment-origin[data-origin] { display:inline-block; vertical-align:baseline; margin-inline-start:.3em;
-  padding:.04em .48em; border:1px solid transparent; border-radius:.45em; font-size:.8em; font-weight:600; line-height:1.4; white-space:nowrap; }
-.assessment-origin[data-origin="original"] { color:#145a4f; background:#e8f3ec; border-color:#a2c3b1; }
-.assessment-origin[data-origin="practice"] { color:#6b501c; background:#f8f1df; border-color:#d9c491; }
-.assessment-origin[data-origin="review"] { color:#465660; background:#f0f2f4; border-color:#b9c4ca; }
-.assessment-source-meta { color:#405b61; }
+.assessment-origin[data-origin] {
+  display:inline-flex;
+  align-items:center;
+  gap:.28em;
+  vertical-align:middle;
+  margin-inline-start:.3em;
+  padding:.1em .48em;
+  border:1px solid var(--source-border);
+  border-radius:.5em;
+  font-size:.78em;
+  font-weight:600;
+  line-height:1.4;
+  white-space:nowrap;
+  color:var(--source-ink);
+  background:var(--source-paper);
+}
+.assessment-origin > svg { inline-size:.95em; block-size:.95em; flex:none; }
+.assessment-origin[data-origin="original"] { --source-ink:#155a49; --source-paper:#eaf5ed; --source-border:#a7cdb8; }
+.assessment-origin[data-origin="practice"] { --source-ink:#235785; --source-paper:#eaf4fc; --source-border:#a9c7df; }
+@media screen {
+  :root[data-theme="dark"] .assessment-origin[data-origin] {
+    color:var(--source-ink); background:var(--source-paper); border-color:var(--source-border);
+  }
+  :root[data-theme="dark"] .assessment-origin[data-origin="original"] {
+    --source-ink:#b6e7ce; --source-paper:#1e3b34; --source-border:#477766;
+  }
+  :root[data-theme="dark"] .assessment-origin[data-origin="practice"] {
+    --source-ink:#bedfff; --source-paper:#22394e; --source-border:#4f769a;
+  }
+}
 @media print { .assessment-origin[data-origin] { print-color-adjust:exact; } }
 .question-source-field { min-width:0; }
 .question-source-field > label { display:block; font-weight:700; }

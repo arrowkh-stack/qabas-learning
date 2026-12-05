@@ -1,0 +1,6053 @@
+[
+  {
+    "path": "timss4math",
+    "lesson": "1-1",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "القيمة المنزلية ضمن مئات الألوف",
+    "catalogObjective": "تمييز الرقم ومنزلته وقيمته، وقراءة الصيغ الثلاث",
+    "catalogPages": [
+      11
+    ],
+    "idea": "أبني العدد",
+    "lab": "place",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يميّز قيمة الرقم عند ثبات الرقم وتغيير المنزلة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-2",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "القيمة المنزلية ضمن الملايين",
+    "catalogObjective": "قراءة الأعداد في دورات الآحاد والألوف والملايين",
+    "catalogPages": [
+      16
+    ],
+    "idea": "أنقل رقمًا إلى الملايين",
+    "lab": "place-millions",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة الأعداد في دورات الآحاد والألوف والملايين"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-3",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "مهارة حل المسألة: الخطوات الأربع",
+    "catalogObjective": "تحديد المعطيات والمطلوب، ثم الحل والتحقق",
+    "catalogPages": [
+      19
+    ],
+    "idea": "أحل مسألة شراء بأربع خطوات",
+    "lab": "four-step-grade4",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أفهم المطالبة، أخطط للجمع، أحسب كلفة عنصرين، وأتحقق بإعادة الطرح."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-4",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "المقارنة بين الأعداد الكلية",
+    "catalogObjective": "المقارنة بدءًا من المنازل الأعلى",
+    "catalogPages": [
+      21
+    ],
+    "idea": "أقارن بطاقتي المنازل",
+    "lab": "compare-whole",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "المقارنة بدءًا من المنازل الأعلى"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-5",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "ترتيب الأعداد الكلية",
+    "catalogObjective": "الترتيب تصاعديًا أو تنازليًا باستخدام القيمة المنزلية",
+    "catalogPages": [
+      24
+    ],
+    "idea": "أرتّب القياسات على خط",
+    "lab": "sort-wholes",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الترتيب تصاعديًا أو تنازليًا باستخدام القيمة المنزلية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-6",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "تقريب الأعداد الكلية",
+    "catalogObjective": "تقريب عدد كلي إلى المنزلة المطلوبة",
+    "catalogPages": [
+      28
+    ],
+    "idea": "أختار الطرف الأقرب",
+    "lab": "round-wholes",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقريب عدد كلي إلى المنزلة المطلوبة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "1-7",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "القيمة المنزلية",
+    "title": "استقصاء حل المسألة: اختيار خطة",
+    "catalogObjective": "اختيار استراتيجية وبناء عدد من شروط والتحقق منها",
+    "catalogPages": [
+      31
+    ],
+    "idea": "أختار جدولًا لتتبّع الادخار",
+    "lab": "choose-place-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار جدول ادخار منتظم لتتبع عدد الأيام حتى الهدف، مع تحقق بالضرب والقسمة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-1",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "الجبر: خصائص الجمع وقواعد الطرح",
+    "catalogObjective": "تطبيق الإبدال والتجميع والعنصر المحايد وقواعد الطرح",
+    "catalogPages": [
+      37
+    ],
+    "idea": "أغيّر تجميع أعداد الجمع",
+    "lab": "partial-sums-properties",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تطبيق الإبدال والتجميع والعنصر المحايد وقواعد الطرح"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-2",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "تقدير المجموع والفرق",
+    "catalogObjective": "تقدير ناتج الجمع أو الطرح بالتقريب",
+    "catalogPages": [
+      40
+    ],
+    "idea": "أقدّر جمع عددين أو طرحهما",
+    "lab": "estimate-sums",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقدير ناتج الجمع أو الطرح بالتقريب"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-3",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "مهارة حل المسألة: التقدير أو الإجابة الدقيقة",
+    "catalogObjective": "تحديد متى تكفي إجابة تقديرية ومتى تلزم الدقة",
+    "catalogPages": [
+      43
+    ],
+    "idea": "أختار بين التخطيط والدفع الدقيق",
+    "lab": "exact-or-estimate",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "المقارنة بين الإجابة الدقيقة والتقدير للتخطيط، عند ثبات قاعدة تقريب السعرين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-4",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "جمع الأعداد الكلية",
+    "catalogObjective": "إيجاد مجموع الأعداد الكلية بإعادة التجميع",
+    "catalogPages": [
+      45
+    ],
+    "idea": "أجمع بإعادة التجميع",
+    "lab": "whole-add",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إيجاد مجموع الأعداد الكلية بإعادة التجميع"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-5",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "طرح الأعداد الكلية",
+    "catalogObjective": "حساب الفرق والتحقق بالجمع",
+    "catalogPages": [
+      50
+    ],
+    "idea": "أطرح بإعادة التجميع",
+    "lab": "whole-subtract",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب الفرق والتحقق بالجمع"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "2-6",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جمع الأعداد الكلية وطرحها",
+    "title": "الطرح مع وجود الأصفار",
+    "catalogObjective": "إعادة التجميع عبر أكثر من منزلة فيها صفر",
+    "catalogPages": [
+      54
+    ],
+    "idea": "أعيد التجميع عبر الصفر",
+    "lab": "zero-borrow",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إعادة التجميع عبر أكثر من منزلة فيها صفر"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-1",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "جمع البيانات وتنظيمها",
+    "catalogObjective": "تنظيم المشاهدات في جدول تكراري",
+    "catalogPages": [
+      61
+    ],
+    "idea": "أنظّم مشاهدات الاستطلاع",
+    "lab": "frequency-table",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تنظيم المشاهدات في جدول تكراري"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-2",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "المنوال والوسيط والقيم المتطرفة",
+    "catalogObjective": "تمييز مقاييس الوصف والقيم البعيدة بعد الترتيب",
+    "catalogPages": [
+      64
+    ],
+    "idea": "أغيّر قراءة وألاحظ المركز",
+    "lab": "median-mode",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز مقاييس الوصف والقيم البعيدة بعد الترتيب"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-3",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "خطة حل المسألة: إنشاء جدول",
+    "catalogObjective": "تنظيم المعطيات أو التكرار في جدول لحل مسألة",
+    "catalogPages": [
+      67
+    ],
+    "idea": "أنشئ جدولًا للزيادة اليومية",
+    "lab": "organized-table-grade4",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استخدام جدول يربط عدد الأيام وعدد البطاقات لما تتكرر الزيادة يوميًا بالمقدار نفسه."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-4",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "التمثيل بالنقاط",
+    "catalogObjective": "قراءة عدد النقاط التي تمثل تكرار قيمة",
+    "catalogPages": [
+      69
+    ],
+    "idea": "أمثّل القراءات بنقاط",
+    "lab": "dot-plot",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة عدد النقاط التي تمثل تكرار قيمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-5",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "قراءة التمثيل بالأعمدة",
+    "catalogObjective": "قراءة التدريج ومقارنة أعمدة أو فروقها",
+    "catalogPages": [
+      72
+    ],
+    "idea": "أقرأ ارتفاع العمود",
+    "lab": "bar-reading",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة التدريج ومقارنة أعمدة أو فروقها"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-6",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "قراءة التمثيل بالأعمدة المزدوجة",
+    "catalogObjective": "مقارنة سلسلتين عند الفئة نفسها",
+    "catalogPages": [
+      75
+    ],
+    "idea": "أقارن عمودين لليوم نفسه",
+    "lab": "double-bars",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة سلسلتين عند الفئة نفسها"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-7",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "التمثيل بالخطوط",
+    "catalogObjective": "قراءة الاتجاه والتغير بين قيم متتالية",
+    "catalogPages": [
+      81
+    ],
+    "idea": "أتتبع القراءات حسب الأيام",
+    "lab": "line-readings",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة الاتجاه والتغير بين قيم متتالية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-8",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "تحديد النواتج الممكنة",
+    "catalogObjective": "إحصاء النواتج الممكنة بطريقة منظمة",
+    "catalogPages": [
+      87
+    ],
+    "idea": "أرتّب نواتج القرص والعملة",
+    "lab": "outcome-table-grade4",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إحصاء النواتج الممكنة بطريقة منظمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "3-9",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "تنظيم البيانات وعرضها وتفسيرها",
+    "title": "الاحتمال",
+    "catalogObjective": "وصف إمكانية وقوع الحدث بناءً على المعطيات",
+    "catalogPages": [
+      90
+    ],
+    "idea": "أقارن فرص السحب من الكيس",
+    "lab": "probability-bag",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "وصف إمكانية وقوع الحدث بناءً على المعطيات"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-1",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "تمثيل الجمل العددية وكتابتها",
+    "catalogObjective": "تمثيل علاقة عددية بجملة مناسبة",
+    "catalogPages": [
+      99
+    ],
+    "idea": "أكتب جملة من مجموعتين",
+    "lab": "write-number-sentence",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ربط كميتين محسوسـتين برمز العملية وكتابة جملة مساواة صحيحة للقيمتين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-2",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "التعابير والجمل العددية",
+    "catalogObjective": "التمييز بين تعبير عددي وجملة عددية",
+    "catalogPages": [
+      104
+    ],
+    "idea": "أميّز التعبير من الجملة العددية",
+    "lab": "expression-sentence",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز تعبير حسابي عن جملة عددية تحتوي على علاقة؛ زر يظهر المساواة وناتجها."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-3",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "خطة حل المسألة: تمثيل المسألة",
+    "catalogObjective": "تمثيل القصة أو العمل باستعمال نموذج",
+    "catalogPages": [
+      107
+    ],
+    "idea": "أمثّل المعلوم والمجهول بشريط",
+    "lab": "represent-parts",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل جانبي للمجموع والجزء المعلوم والجزء المجهول؛ طول الشريط يتناسب مع القيمة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-4",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "جداول الدوال: جداول الجمع والطرح",
+    "catalogObjective": "استعمال قاعدة جمع أو طرح لإكمال جدول",
+    "catalogPages": [
+      109
+    ],
+    "idea": "أجرّب قاعدة الجمع والطرح",
+    "lab": "addition-function",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استعمال قاعدة جمع أو طرح لإكمال جدول"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-5",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "جداول الدوال: جداول الضرب والقسمة",
+    "catalogObjective": "استعمال قاعدة ضرب أو قسمة لإكمال جدول",
+    "catalogPages": [
+      113
+    ],
+    "idea": "أجرّب قاعدة الضرب والقسمة",
+    "lab": "product-function",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استعمال قاعدة ضرب أو قسمة لإكمال جدول"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-6",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "تعابير الجمع والطرح الجبرية",
+    "catalogObjective": "ترجمة موقف إلى تعبير يحوي متغيرًا",
+    "catalogPages": [
+      117
+    ],
+    "idea": "أعبّر عن زيادة أو نقص بمتغيّر",
+    "lab": "translate-additive",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ترجمة الزيادة والنقص إلى تعبير بمتغير ثم التعويض بقيمة معروفة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-7",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "معادلات الجمع والطرح",
+    "catalogObjective": "إيجاد المجهول بالعملية العكسية والتحقق",
+    "catalogPages": [
+      122
+    ],
+    "idea": "أجد العدد المفقود",
+    "lab": "whole-equation",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إيجاد المجهول بالعملية العكسية والتحقق"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-8",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "تعابير الضرب والقسمة الجبرية",
+    "catalogObjective": "تمثيل علاقة في مجموعات متساوية بتعبير جبري",
+    "catalogPages": [
+      125
+    ],
+    "idea": "أعبّر عن تكوين المجموعات",
+    "lab": "translate-multiplicative",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ترجمة تكرار المجموعات أو تقسيمها إلى تعبير ضرب أو قسمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "4-9",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الأنماط والجبر",
+    "title": "اكتشاف قاعدة من جدول",
+    "catalogObjective": "استنتاج قاعدة ثابتة من مدخلات ومخرجات والتحقق منها",
+    "catalogPages": [
+      129
+    ],
+    "idea": "أستنتج قاعدة من زوجين",
+    "lab": "table-rule",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استنتاج قاعدة واحدة من أزواج المدخلات والمخرجات، ثم اختبار صلاحيتها على السطر الأخير."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-1",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "العوامل والمضاعفات",
+    "catalogObjective": "تمييز عوامل عدد ومضاعفات عدد",
+    "catalogPages": [
+      139
+    ],
+    "idea": "أختبر عاملًا بمصفوفة",
+    "lab": "factor-arrays",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز عوامل عدد ومضاعفات عدد"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-2",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "الضرب في مضاعفات ١٠، ١٠٠، ١٠٠٠",
+    "catalogObjective": "استعمال القيمة المنزلية لحساب حاصل الضرب",
+    "catalogPages": [
+      143
+    ],
+    "idea": "أضرب بنقل المنازل",
+    "lab": "powers-of-ten",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استعمال القيمة المنزلية لحساب حاصل الضرب"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-3",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "مهارة حل المسألة: معقولية الإجابة",
+    "catalogObjective": "مقارنة الناتج بتقدير مستقل للتحقق",
+    "catalogPages": [
+      146
+    ],
+    "idea": "أختبر معقولية حاصل الضرب",
+    "lab": "check-product",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التحقق من معقولية حاصل ضرب بحدّي أقرب عشرات محيطة للعامل المتغيّر."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-4",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "تقدير ناتج الضرب",
+    "catalogObjective": "تقريب عامل قبل ضربه في عامل من رقم واحد",
+    "catalogPages": [
+      148
+    ],
+    "idea": "أقدّر ضرب عدد في رقم واحد",
+    "lab": "estimate-product-one",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقريب العامل المكوّن من رقمين إلى أقرب عشرة، وتثبيت العامل المكوّن من رقم واحد."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-5",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقم واحد من دون إعادة التجميع",
+    "catalogObjective": "حساب الناتج دون إعادة التجميع",
+    "catalogPages": [
+      151
+    ],
+    "idea": "أضرب الآحاد والعشرات",
+    "lab": "multiply-no-carry",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب الناتج دون إعادة التجميع"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-6",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقم واحد مع إعادة التجميع",
+    "catalogObjective": "حساب الناتج مع إعادة تجميع الآحاد أو العشرات",
+    "catalogPages": [
+      156
+    ],
+    "idea": "أحوّل آحاد الناتج إلى عشرات",
+    "lab": "multiply-carry",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب الناتج مع إعادة تجميع الآحاد أو العشرات"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-7",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "استقصاء حل المسألة: اختيار خطة",
+    "catalogObjective": "اختيار خطة لمسألة ضرب متعددة الخطوات",
+    "catalogPages": [
+      159
+    ],
+    "idea": "أختار بين الرسم والضرب",
+    "lab": "choose-grouping-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار رسم صفوف أو عمليات ضرب لعدّ مجموعات الأشياء المتساوية."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-8",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "الضرب في أعداد كبيرة",
+    "catalogObjective": "ضرب عدد متعدد المنازل في عامل من رقم واحد",
+    "catalogPages": [
+      161
+    ],
+    "idea": "أضرب العدد حسب قيمة كل منزلة",
+    "lab": "multiply-large-one",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استعمال القيمة المنزلية لحساب حاصل ضرب عدد كبير في عدد من رقم واحد وجمع النواتج الجزئية."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "5-9",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "الضرب في عدد مكون من رقم واحد",
+    "title": "الضرب مع وجود الأصفار",
+    "catalogObjective": "حفظ قيمة المنازل عند وجود صفر في أحد العوامل",
+    "catalogPages": [
+      164
+    ],
+    "idea": "أضرب عددًا في وسطه صفر",
+    "lab": "multiply-zero",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الصفر في منزلة وسطية جزء من كتابة العدد"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-1",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "الضرب في مضاعفات العشرة",
+    "catalogObjective": "ربط الضرب بمضاعف عشرة بحقائق الضرب الأساسية",
+    "catalogPages": [
+      171
+    ],
+    "idea": "أضرب في عدد من العشرات",
+    "lab": "multiply-multiple-ten",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تحويل مضاعف العشرة إلى عدد العشرات مضروبًا في ١٠ ثم إعادة تجميع الناتج."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-2",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "تقدير ناتج الضرب",
+    "catalogObjective": "تقريب عاملين قبل ضربهما",
+    "catalogPages": [
+      174
+    ],
+    "idea": "أقدّر الضرب بعد تقريب عاملين",
+    "lab": "estimate-product-two",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقريب العاملين إلى أقرب عشرة ثم ضرب القيم المقربة ومقارنتها بالناتج الدقيق."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-3",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "خطة حل المسألة: تمثيل المسألة",
+    "catalogObjective": "تمثيل حاصل الضرب بمجموعات أو نموذج",
+    "catalogPages": [
+      177
+    ],
+    "idea": "أمثّل تكلفة الحزم بجزأين",
+    "lab": "represent-product",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل الضرب بتوزيعه على عشرات العامل الثاني وآحاده، ثم جمع الناتجين الجزئيين. الأعداد جميعها صحيحة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-4",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقمين",
+    "catalogObjective": "جمع النواتج الجزئية مع محاذاة المنازل",
+    "catalogPages": [
+      181
+    ],
+    "idea": "أجمع حواصل الضرب الجزئية",
+    "lab": "partial-products",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "جمع النواتج الجزئية مع محاذاة المنازل"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-5",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "ضرب عدد مكون من ثلاثة أرقام في عدد مكون من رقمين",
+    "catalogObjective": "الضرب في الآحاد والعشرات ثم الجمع",
+    "catalogPages": [
+      184
+    ],
+    "idea": "أضرب في الآحاد والعشرات ثم أجمع",
+    "lab": "multiply-three-two",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ضرب عدد ثلاثي الأرقام في عاملي الآحاد والعشرات من العدد الآخر ثم جمع الجزأين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "6-6",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الضرب في عدد مكون من رقمين",
+    "title": "ضرب الأعداد الكبيرة",
+    "catalogObjective": "استعمال النواتج الجزئية في أعداد ذات منازل أكثر",
+    "catalogPages": [
+      187
+    ],
+    "idea": "أجمع حاصلَي ضرب عدد من أربع منازل",
+    "lab": "multiply-large-two",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "توزيع ضرب عامل من رقمين على جزأي قيمته المنزلية ثم جمع حصيلتي الضرب"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-1",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "القسمة مع باقٍ",
+    "catalogObjective": "إيجاد خارج القسمة والباقي وتفسيرهما",
+    "catalogPages": [
+      13
+    ],
+    "idea": "أوزّع القطع بالتساوي",
+    "lab": "division-remainder",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إيجاد خارج القسمة والباقي وتفسيرهما"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-2",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "قسمة مضاعفات ١٠، ١٠٠، ١٠٠٠",
+    "catalogObjective": "قسمة مضاعفات المنازل باستخدام حقائق القسمة",
+    "catalogPages": [
+      16
+    ],
+    "idea": "أقسّم مضاعفات العشرة والمئة والألف",
+    "lab": "divide-tens",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قسمة مضاعفات المنازل باستخدام حقائق القسمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-3",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "خطة حل المسألة (التخمين ثم التحقق)",
+    "catalogObjective": "تخمين عدد ثم التحقق من الشروط بالضرب أو القسمة",
+    "catalogPages": [
+      19
+    ],
+    "idea": "أخمن عدد الهدايا وأتحقّق",
+    "lab": "guess-check-grade4",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التخمين ثم التحقق لكلفة أربع هدايا من نوعين ثابتَي السعر، ومقارنتها بالميزانية."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-4",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "تقدير ناتج القسمة",
+    "catalogObjective": "اختيار عدد متناغم لإيجاد خارج تقريبي",
+    "catalogPages": [
+      21
+    ],
+    "idea": "أقدّر القسمة بعدد متناغم",
+    "lab": "division-estimate",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار عدد متناغم لإيجاد خارج تقريبي"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-5",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "القسمة (الناتج مكون من رقمين)",
+    "catalogObjective": "القسمة على رقم واحد عند كون الناتج من رقمين",
+    "catalogPages": [
+      24
+    ],
+    "idea": "أقسّم وأتتبّع رقمَي الناتج",
+    "lab": "division-two-digits",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قسمة عدد على رقم واحد بالقيمة المنزلية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-6",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "استقصاء حل المسألة (اختيار خطة)",
+    "catalogObjective": "اختيار إجراء لقسمة سياقية وتفسير الباقي",
+    "catalogPages": [
+      27
+    ],
+    "idea": "أوزّع الركاب ثم أتعامل مع الباقي",
+    "lab": "choose-division-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار القسمة لتوزيع عدد على سعة مركبة ثابتة واحتساب مركبة إضافية عند وجود باقٍ."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-7",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "القسمة (الناتج مكون من ثلاثة أرقام)",
+    "catalogObjective": "القسمة مع المحافظة على قيمة المنازل",
+    "catalogPages": [
+      29
+    ],
+    "idea": "أقسّم إلى مئات وعشرات وآحاد",
+    "lab": "division-three-digits",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقسيم المقسوم منزلًا منزلًا للحصول على خارج من ثلاثة أرقام، والتحقق بإعادة الضرب."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "7-8",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القسمة على عدد مكون من رقم واحد",
+    "title": "القسمة (الناتج يحتوي على أصفار)",
+    "catalogObjective": "إثبات الصفر في موضعه في خارج القسمة",
+    "catalogPages": [
+      32
+    ],
+    "idea": "أحافظ على منزلة الصفر في القسمة",
+    "lab": "division-zero",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إثبات الصفر في موضعه في خارج القسمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-1",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "الأشكال الثلاثية الأبعاد",
+    "catalogObjective": "التمييز بين المجسمات وعدّ الأوجه والأحرف والرؤوس",
+    "catalogPages": [
+      39
+    ],
+    "idea": "أميّز المجسّمات بخصائصها",
+    "lab": "solid-match",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار مجسّم وتحديد الصفة المرتبطة بنوع قاعدته أو سطحه، مع رسم موضّح للمكعب والأسطوانة والمخروط والكرة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-2",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "الأشكال الثنائية الأبعاد",
+    "catalogObjective": "تصنيف الأشكال المستوية بحسب عدد الأضلاع والرؤوس",
+    "catalogPages": [
+      42
+    ],
+    "idea": "أعدّ أضلاع الشكل المستوي",
+    "lab": "flat-shapes",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز المضلعات من عدد أضلاعها المستقيمة والرؤوس، والتحقق من أن الدائرة خارج هذه الفئة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-3",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "خطة حل المسألة (البحث عن نمط)",
+    "catalogObjective": "استنتاج حدّ في نمط هندسي بالبحث عن تغير ثابت",
+    "catalogPages": [
+      45
+    ],
+    "idea": "أتتبّع دورة من أربع بلاطات",
+    "lab": "shape-pattern-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تكرار ترتيب أربعة ألوان، وتحديد موضع العنصر داخل الدورة باستخدام موضعه."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-4",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "الزوايا",
+    "catalogObjective": "تمييز الزوايا بمقارنتها بالزاوية القائمة",
+    "catalogPages": [
+      47
+    ],
+    "idea": "أفتح زاوية وأقيسها",
+    "lab": "classify-angle",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز الزوايا بمقارنتها بالزاوية القائمة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-5",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "المثلثات",
+    "catalogObjective": "تصنيف مثلث وفق خاصية تحددها المعطيات",
+    "catalogPages": [
+      50
+    ],
+    "idea": "أقارن أضلاع المثلث",
+    "lab": "classify-triangle",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تصنيف مثلث وفق خاصية تحددها المعطيات"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "8-6",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الأشكال الهندسية",
+    "title": "الأشكال الرباعية",
+    "catalogObjective": "وصف وتصنيف رباعي باستخدام الزوايا والأضلاع",
+    "catalogPages": [
+      53
+    ],
+    "idea": "أقارن خصائص الأشكال الرباعية",
+    "lab": "quadrilateral-edges",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تحدد النماذج المصورة خصائص أضلاع وزوايا المربع والمستطيل ومتوازي الأضلاع وشبه المنحرف."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-1",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "تعيين النقاط على خط الأعداد",
+    "catalogObjective": "قراءة موضع نقطة على تدريج منتظم",
+    "catalogPages": [
+      61
+    ],
+    "idea": "أعيّن نقطة على مستقيم الأعداد",
+    "lab": "points-number-line",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تحديد نقطة على تدريج عددي متساوي الوحدات مع تفسير العدد بالانتقال من الصفر."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-2",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "المستقيم والقطعة المستقيمة والشعاع",
+    "catalogObjective": "تمييز عناصر الرسم بعدد النهايات وطريقة الامتداد",
+    "catalogPages": [
+      66
+    ],
+    "idea": "أميّز المستقيم والقطعة والشعاع",
+    "lab": "line-ray-segment",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "القطعة لها نقطتا نهاية، والشعاع له نقطة بداية ويستمر في اتجاه واحد، والمستقيم يمتد في الاتجاهين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-3",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "خطة حل المسألة (إنشاء قائمة منظمة)",
+    "catalogObjective": "إنشاء قائمة شاملة بلا تكرار",
+    "catalogPages": [
+      69
+    ],
+    "idea": "أنشئ قائمة بأزواج الألوان",
+    "lab": "ordered-list-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء قائمة بالأزواج المختلفة من ألوان محددة دون تكرار الزوج نفسه بترتيب معكوس."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-4",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "المستوى الإحداثي",
+    "catalogObjective": "قراءة الزوج المرتب بالانتقال الأفقي ثم الرأسي",
+    "catalogPages": [
+      71
+    ],
+    "idea": "أصل إلى نقطة على الشبكة",
+    "lab": "coordinate-point",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة الزوج المرتب بالانتقال الأفقي ثم الرأسي"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-5",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "الدوران والانعكاس والانسحاب",
+    "catalogObjective": "التفريق بين التحويلات في أشكال مستوية",
+    "catalogPages": [
+      76
+    ],
+    "idea": "أدوّر المثلث وأعكسه وأنقله",
+    "lab": "transform-tiles",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تحويل مثلث على شبكة بدوران قائم عن الأصل أو انعكاس أو انسحاب"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-6",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "تطابق الأشكال",
+    "catalogObjective": "تمييز توافق الشكل والقياس بعد تحويل",
+    "catalogPages": [
+      79
+    ],
+    "idea": "أختبر تطابق مثلثين بعد الحركة",
+    "lab": "congruent-tiles",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يتطابق مثلثان إذا اتفقت الأبعاد المناظرة، ويمكن تحريكهما أو تدويرهما دون تغيير التطابق."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-7",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "التماثل",
+    "catalogObjective": "تمييز محور التماثل أو عد المحاور",
+    "catalogPages": [
+      82
+    ],
+    "idea": "أطابق نقطتين بالطيّ",
+    "lab": "mirror-fold",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة صورة انعكاسية عبر محور؛ تطابق كل زوج من النقاط بعد الطي يؤكد التماثل."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-8",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "إنشاءات هندسية: رسم مستقيم عمودي",
+    "catalogObjective": "إنشاء مستقيمين متعامدين والتحقق من الزاوية",
+    "catalogPages": [
+      85
+    ],
+    "idea": "أرسم مستقيمًا عموديًا من نقطة",
+    "lab": "vertical-line",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء مستقيمين متعامدين والتحقق من الزاوية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-9",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "إنشاءات هندسية: رسم مستقيم موازٍ",
+    "catalogObjective": "إنشاء مستقيم مواز والتحقق من ثبات البعد",
+    "catalogPages": [
+      86
+    ],
+    "idea": "أرسم مستقيمًا موازيًا عبر نقطة",
+    "lab": "parallel-line",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء مستقيم مواز والتحقق من ثبات البعد"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-10",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "إنشاءات هندسية: رسم المربع",
+    "catalogObjective": "إكمال إنشاء بأضلاع متساوية وزوايا قائمة",
+    "catalogPages": [
+      87
+    ],
+    "idea": "أنشئ مربعًا بالتدريج",
+    "lab": "construct-square",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء مربع متتابع بأضلاع متساوية وزوايا قائمة، باستخدام مؤشر قائم وتدريج متساوي."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "9-11",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "فهم الاستدلال المكاني",
+    "title": "إنشاءات هندسية: رسم المستطيل",
+    "catalogObjective": "إكمال إنشاء بزوايا قائمة وأضلاع متقابلة متساوية",
+    "catalogPages": [
+      88
+    ],
+    "idea": "أنشئ مستطيلًا بالتدريج",
+    "lab": "construct-rectangle",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء مستطيل متتابع بطول وعرض مستقلين، مع تعامد الأضلاع المتجاورة وتساوي المتقابلة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-1",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "وحدات قياس الطول",
+    "catalogObjective": "اختيار وحدة مناسبة والتحويل في النظام المتري",
+    "catalogPages": [
+      97
+    ],
+    "idea": "أقيس من صفر المسطرة",
+    "lab": "length-scale",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار وحدة مناسبة والتحويل في النظام المتري"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-2",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "قياس المحيط",
+    "catalogObjective": "جمع الأطوال حول الشكل مع الحفاظ على الوحدة الخطية",
+    "catalogPages": [
+      100
+    ],
+    "idea": "أقيس حد المستطيل",
+    "lab": "rectangle-perimeter",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "جمع الأطوال حول الشكل مع الحفاظ على الوحدة الخطية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-3",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "مساحة المستطيل والمربع",
+    "catalogObjective": "الحساب بوحدات مربعة والتمييز عن المحيط",
+    "catalogPages": [
+      103
+    ],
+    "idea": "مساحة تتغيّر ومحيط ثابت",
+    "lab": "area",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يقارن مساحة مستطيلات لها محيط ثابت."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-4",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "وحدات قياس السعة",
+    "catalogObjective": "اختيار اللتر أو الملليلتر والتحويل بينهما",
+    "catalogPages": [
+      107
+    ],
+    "idea": "أقرأ مخبار السعة",
+    "lab": "capacity-scale",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار اللتر أو الملليلتر والتحويل بينهما"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-5",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "خطة حل المسألة (الاستدلال المنطقي)",
+    "catalogObjective": "استنتاج ترتيب أو قياس من مجموعة شروط",
+    "catalogPages": [
+      110
+    ],
+    "idea": "أستبعد الأطوال التي تخالف الشرط",
+    "lab": "measurement-logic",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "توحيد وحدات الطول بالسنتيمتر لتحديد الأجسام الموافقة لمعلومة مقارنة."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-6",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "وحدات قياس الكتلة",
+    "catalogObjective": "اختيار الغرام أو الكيلوغرام والتحويل بينهما",
+    "catalogPages": [
+      112
+    ],
+    "idea": "أقرأ كتلة الجسم بوحدتين",
+    "lab": "mass-scale",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار الغرام أو الكيلوغرام والتحويل بينهما"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-7",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "تقدير الحجم وقياسه",
+    "catalogObjective": "حساب عدد مكعبات الوحدة بوحدات مكعبة",
+    "catalogPages": [
+      115
+    ],
+    "idea": "أملأ صندوقًا بمكعّبات",
+    "lab": "cube-measure",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب عدد مكعبات الوحدة بوحدات مكعبة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "10-8",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "القياس",
+    "title": "قياس الزمن",
+    "catalogObjective": "حساب الزمن المنقضي والتحويل بين الساعات والدقائق",
+    "catalogPages": [
+      118
+    ],
+    "idea": "أحسب زمنًا عبر الساعة",
+    "lab": "elapsed-time",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب الزمن المنقضي والتحويل بين الساعات والدقائق"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-1",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "الكسور الاعتيادية بوصفها أجزاء من الكل",
+    "catalogObjective": "تمييز البسط والمقام من أجزاء متساوية",
+    "catalogPages": [
+      125
+    ],
+    "idea": "أجزّئ شريطًا متساويًا",
+    "lab": "fractions-of-whole",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز البسط والمقام من أجزاء متساوية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-2",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "خطة حل المسألة (رسم صورة)",
+    "catalogObjective": "رسم نموذج بالتقسيم إلى أجزاء متساوية",
+    "catalogPages": [
+      127
+    ],
+    "idea": "أرسم مجموعات لتمثيل جزء من مجموعة",
+    "lab": "fraction-drawing-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "رسم مجموعة مقسمة بالتساوي، وتعليل أخذ الكسر بعدد الصفوف والأجزاء المتساوية."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-3",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "تمثيل الكسور الاعتيادية على خط الأعداد",
+    "catalogObjective": "تعيين الكسر بتدريج من أجزاء متساوية",
+    "catalogPages": [
+      129
+    ],
+    "idea": "أمشي على خط الكسور",
+    "lab": "fraction-numberline",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تعيين الكسر بتدريج من أجزاء متساوية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-4",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "الكسور الاعتيادية المتكافئة",
+    "catalogObjective": "التحقق من التكافؤ بضرب البسط والمقام أو قسمتهما بالعامل نفسه",
+    "catalogPages": [
+      134
+    ],
+    "idea": "أقسّم الجزء دون تغيير مساحته",
+    "lab": "equal-fractions",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التحقق من التكافؤ بضرب البسط والمقام أو قسمتهما بالعامل نفسه"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-5",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "مقارنة الكسور الاعتيادية وترتيبها",
+    "catalogObjective": "المقارنة باستخدام نماذج أو كسور مكافئة",
+    "catalogPages": [
+      138
+    ],
+    "idea": "أقارن أجزاء لها الحجم نفسه",
+    "lab": "compare-fractions",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "المقارنة باستخدام نماذج أو كسور مكافئة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-6",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "جمع الكسور الاعتيادية المتشابهة",
+    "catalogObjective": "جمع البسطين مع ثبات المقام",
+    "catalogPages": [
+      143
+    ],
+    "idea": "أجمع أجزاء من ثمانية",
+    "lab": "add-like-fractions",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "جمع البسطين مع ثبات المقام"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-7",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "طرح الكسور الاعتيادية المتشابهة",
+    "catalogObjective": "طرح البسطين مع ثبات المقام",
+    "catalogPages": [
+      148
+    ],
+    "idea": "أزيل أجزاء من ثمانية",
+    "lab": "subtract-like-fractions",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "طرح البسطين مع ثبات المقام"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-8",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "الأعداد الكسرية",
+    "catalogObjective": "تمثيل الواحدات الكاملة والجزء الكسري بقيمة واحدة",
+    "catalogPages": [
+      151
+    ],
+    "idea": "أبني عددًا كسريًا من أرباع",
+    "lab": "mixed-number",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل الواحدات الكاملة والجزء الكسري بقيمة واحدة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "11-9",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الكسور الاعتيادية",
+    "title": "استقصاء حل المسألة (اختيار خطة)",
+    "catalogObjective": "حل مشكلة بكسور متشابهة واختيار تمثيل مناسب",
+    "catalogPages": [
+      155
+    ],
+    "idea": "أختار خطة لإيجاد كسر من عدد",
+    "lab": "choose-fraction-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار القسمة لإيجاد كسر من مجموعة، والتحقق بجدول المجموعات المتساوية."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-1",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "الأجزاء من عشرة والأجزاء من مئة",
+    "catalogObjective": "تمييز الأعشار والأجزاء من مئة بالقيمة أو النموذج",
+    "catalogPages": [
+      163
+    ],
+    "idea": "أبدّل العُشر بأجزاء من مئة",
+    "lab": "tenths-to-hundredths",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمييز الأعشار والأجزاء من مئة بالقيمة أو النموذج"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-2",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "الأعداد الكسرية والكسور العشرية",
+    "catalogObjective": "كتابة عدد كسري على صورة عشرية",
+    "catalogPages": [
+      166
+    ],
+    "idea": "أكتب الوحدات والأعشار بصيغة عشرية",
+    "lab": "decimal-mixed",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل وحدات كاملة وأعشار الوحدة الأخيرة؛ نحافظ على الجزء الصحيح في الصيغتين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-3",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "خطة حل المسألة (إنشاء نموذج)",
+    "catalogObjective": "استخدام نموذج عشري لحل مسألة",
+    "catalogPages": [
+      169
+    ],
+    "idea": "أنشئ نموذج أعشار لقياس مجموع سائلين",
+    "lab": "decimal-model-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء نموذج لأشرطة بأعشار الوحدة للتعبير عن كمية مكونة من جزأين ومقارنتها بحد."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-4",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "تمثيل الكسور العشرية على خط الأعداد",
+    "catalogObjective": "قراءة الأجزاء العشرية على تدريج منتظم",
+    "catalogPages": [
+      171
+    ],
+    "idea": "أحدد عددًا عشريًا على الخط",
+    "lab": "decimal-line",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قراءة الأجزاء العشرية على تدريج منتظم"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-5",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "مقارنة الكسور العشرية وترتيبها",
+    "catalogObjective": "مقارنة المنازل بدءًا من اليسار حسب الكتابة العددية",
+    "catalogPages": [
+      173
+    ],
+    "idea": "أقارن قيمتين على تدريج المئة",
+    "lab": "decimal-order",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة المنازل بدءًا من اليسار حسب الكتابة العددية"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-6",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "تكافؤ الكسور الاعتيادية والكسور العشرية",
+    "catalogObjective": "الربط بين تمثيلين متكافئين للقيمة",
+    "catalogPages": [
+      176
+    ],
+    "idea": "من الكسر إلى العدد العشري",
+    "lab": "hundredths",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يمثّل أجزاء مئة من وحدة ثابتة في صيغتين."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-7",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "الكسور العشرية والكسور الاعتيادية والأعداد الكسرية",
+    "catalogObjective": "التحويل بين التمثيلات ضمن نطاق الكتاب",
+    "catalogPages": [
+      179
+    ],
+    "idea": "أقارن ثلاث كتابات للكمية نفسها",
+    "lab": "fraction-decimal-mixed",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل الجزء من مئة ككسر وعدد عشري وعدد كسري مكافئ، مع اختزال الجزء الكسري."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-8",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "تقريب الكسور العشرية",
+    "catalogObjective": "التقريب إلى منزلة محددة",
+    "catalogPages": [
+      181
+    ],
+    "idea": "أقرّب القياس إلى أقرب عُشر",
+    "lab": "decimal-rounding",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التقريب إلى منزلة محددة"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-9",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "تقدير نواتج الجمع والطرح",
+    "catalogObjective": "تقريب الأعداد العشرية قبل إجراء الحساب",
+    "catalogPages": [
+      184
+    ],
+    "idea": "أقدّر حاصل جمع عددين عشريين أو طرحهما",
+    "lab": "estimate-decimal",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقريب عددين عشريين إلى أقرب عدد صحيح قبل الجمع أو الطرح للحصول على تقدير."
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-10",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "جمع الكسور العشرية",
+    "catalogObjective": "محاذاة المنازل والفاصلة في الجمع",
+    "catalogPages": [
+      189
+    ],
+    "idea": "أجمع أجزاء من مئة",
+    "lab": "add-decimals",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "محاذاة المنازل والفاصلة في الجمع"
+    }
+  },
+  {
+    "path": "timss4math",
+    "lesson": "12-11",
+    "term": 2,
+    "chapter": 12,
+    "chapterTitle": "الكسور العشرية",
+    "title": "طرح الكسور العشرية",
+    "catalogObjective": "محاذاة المنازل والفاصلة وإعادة التجميع في الطرح",
+    "catalogPages": [
+      194
+    ],
+    "idea": "أطرح أجزاء من مئة",
+    "lab": "subtract-decimals",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "محاذاة المنازل والفاصلة وإعادة التجميع في الطرح"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "1-1",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "تصنيف المخلوقات الحية",
+    "title": "الخلايا",
+    "catalogObjective": null,
+    "catalogPages": [
+      12,
+      19
+    ],
+    "idea": "نافذة على الخلايا",
+    "lab": "cells",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يقارن بين خلية ورقة خضراء وخلية حيوانية نموذجية من حيث تراكيب محددة."
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "1-2",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "تصنيف المخلوقات الحية",
+    "title": "ممالك المخلوقات الحية",
+    "catalogObjective": null,
+    "catalogPages": [
+      20,
+      26
+    ],
+    "idea": "أصنّف ثلاث عينات من صور حقيقية",
+    "lab": "kingdom-evidence",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار عينات نبات أخضر وحيوان وفطر، ومقارنة طريقة التغذي ومجموعة العينة ضمن الأمثلة الثلاثة."
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "2-1",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "المملكة النباتية والمملكة الحيوانية",
+    "title": "المملكة النباتية",
+    "catalogObjective": null,
+    "catalogPages": [
+      32,
+      41
+    ],
+    "idea": "أغيّر عوامل البناء الضوئي",
+    "lab": "plant-light",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "هل يكفي وجود الماء وحده إذا غاب الضوء؟"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "2-2",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "المملكة النباتية والمملكة الحيوانية",
+    "title": "المملكة الحيوانية",
+    "catalogObjective": null,
+    "catalogPages": [
+      42,
+      52
+    ],
+    "idea": "أقارن حيوانين من البحر",
+    "lab": "animal-groups",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التصنيف قائم على وجود عمود فقري"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "3-1",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "المادة وتغيراتها",
+    "title": "وصف المادة",
+    "catalogObjective": null,
+    "catalogPages": [
+      58,
+      65
+    ],
+    "idea": "أقارن كتلة عينتين متساويتَي الحجم",
+    "lab": "matter-properties",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "عند ثبات حجم العينة يمكن أن تختلف كتلتها بسبب اختلاف المادة"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "3-2",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "المادة وتغيراتها",
+    "title": "تغيرات المادة",
+    "catalogObjective": null,
+    "catalogPages": [
+      66,
+      74
+    ],
+    "idea": "الماء يتغيّر",
+    "lab": "water",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يحدد حالة الماء النقي بعد الاتزان بعيدًا عن درجات تحول الحالة."
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "4-1",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الفضاء",
+    "title": "الأرض والشمس والقمر",
+    "catalogObjective": null,
+    "catalogPages": [
+      80,
+      91
+    ],
+    "idea": "أدير الأرض بين ضوء الشمس والظل",
+    "lab": "earth-rotation",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نهار المكان المواجه للشمس وليل في الجهة المحجوبة"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "4-2",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "الفضاء",
+    "title": "النظام الشمسي والنجوم والبروج السماوية",
+    "catalogObjective": null,
+    "catalogPages": [
+      92,
+      100
+    ],
+    "idea": "ترتيب الكواكب",
+    "lab": "planets",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يستدل على ترتيب الكواكب من الشمس باستخدام متوسط بُعدها."
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "5-1",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "عمليات الحياة في الإنسان وغذائه الصحي",
+    "title": "الهضم والإخراج والتنفس والدوران",
+    "catalogObjective": null,
+    "catalogPages": [
+      106,
+      113
+    ],
+    "idea": "أتتبّع وظيفة أجهزة الجسم",
+    "lab": "body-systems",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تتبع مراحل نوعية من وظائف أجهزة الجسم الأربعة"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "5-2",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "عمليات الحياة في الإنسان وغذائه الصحي",
+    "title": "الغذاء والصحة والمرض",
+    "catalogObjective": null,
+    "catalogPages": [
+      114,
+      121
+    ],
+    "idea": "أربط المعادن الغذائية بوظائفها",
+    "lab": "balanced-food",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ربط الكالسيوم والحديد والفوسفور بأمثلة أدوارها في الجسم كما يوردها كتاب الطالب"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "6-1",
+    "term": 2,
+    "chapter": 6,
+    "chapterTitle": "استكشاف الأنظمة البيئية",
+    "title": "النظام البيئي والمناطق الحيوية",
+    "catalogObjective": null,
+    "catalogPages": [
+      12,
+      19
+    ],
+    "idea": "أرصد مكونات بيئة رطبة",
+    "lab": "ecosystem-factors",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أيٌّ من مكونات المستنقع يمكن أن ينمو ويتكاثر؟"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "6-2",
+    "term": 2,
+    "chapter": 6,
+    "chapterTitle": "استكشاف الأنظمة البيئية",
+    "title": "العلاقات في الأنظمة البيئية",
+    "catalogObjective": null,
+    "catalogPages": [
+      20,
+      27
+    ],
+    "idea": "أتتبع الطاقة في سلسلة غذائية",
+    "lab": "food-chain",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إلى أي كائن تنتقل الطاقة التي تحصل عليها الجرادة من العشب؟"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "7-1",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "البقاء في الأنظمة البيئية",
+    "title": "تكيفات المخلوقات الحية",
+    "catalogObjective": null,
+    "catalogPages": [
+      34,
+      41
+    ],
+    "idea": "أربط شكل السلحفاة البحرية بوظيفته",
+    "lab": "habitat-adaptation",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التكيّف البنيوي للسباحة في السلحفاة البحرية، مع مقارنة وظيفة الزعنفة والدرع"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "7-2",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "البقاء في الأنظمة البيئية",
+    "title": "التغيرات في الأنظمة البيئية",
+    "catalogObjective": null,
+    "catalogPages": [
+      42,
+      49
+    ],
+    "idea": "أغيّر توفر الماء في مستنقع نموذجي",
+    "lab": "ecosystem-changes",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "جفاف المستنقع يقلل الحيز المائي المتاح في المنطقة الافتراضية"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "8-1",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "القوى",
+    "title": "القوى والحركة",
+    "catalogObjective": null,
+    "catalogPages": [
+      56,
+      67
+    ],
+    "idea": "أقارن مسافة الانزلاق",
+    "lab": "surface-friction",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "انزلاق على سطح أفقي ومقاومة عكس اتجاه الحركة"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "8-2",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "القوى",
+    "title": "الشغل والطاقة",
+    "catalogObjective": null,
+    "catalogPages": [
+      68,
+      75
+    ],
+    "idea": "أقيس الشغل الذي تبذله قوة السحب",
+    "lab": "work-energy",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قوة ثابتة في اتجاه الإزاحة"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "9-1",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "صور أخرى من الطاقة",
+    "title": "الحرارة",
+    "catalogObjective": null,
+    "catalogPages": [
+      82,
+      89
+    ],
+    "idea": "أرصد انتقال الحرارة بالتوصيل",
+    "lab": "heat-contact",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "توصيل بين جسمين متلامسين، وتسوية حرارية لجسمين بسعتين متماثلتين داخل نموذج معزول"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "9-2",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "صور أخرى من الطاقة",
+    "title": "الضوء",
+    "catalogObjective": null,
+    "catalogPages": [
+      90,
+      97
+    ],
+    "idea": "أقيس البعد البؤري لعدسة محدبة",
+    "lab": "lens-focus",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أشعة محورية متوازية تلتقي في بؤرة عدسة محدبة رقيقة مثالية"
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "10-1",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "موارد الأرض",
+    "title": "الماء والتربة",
+    "catalogObjective": null,
+    "catalogPages": [
+      104,
+      117
+    ],
+    "idea": "أقارن نفاذ الماء بين عينتين من التربة",
+    "lab": "soil-infiltration",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة نوعية لنفاذ الماء في عينتي تربة، مع ثبات ارتفاع العمود والماء المضاف، واعتبار أثر البنية والرطوبة والضغط."
+    }
+  },
+  {
+    "path": "timss4science",
+    "lesson": "10-2",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "موارد الأرض",
+    "title": "موارد من الماضي",
+    "catalogObjective": null,
+    "catalogPages": [
+      118,
+      126
+    ],
+    "idea": "أتتبّع كيف تبقى طبعة في الصخر",
+    "lab": "fossil-imprint",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 4,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثل الخطوات قالبًا غائرًا في رسوبيات تتماسك بعد تحلل الجزء الذي ترك الطبعة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "1-1",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "المجموعات",
+    "title": "الخطوات الأربع لحل المسألة",
+    "catalogObjective": null,
+    "catalogPages": [
+      10,
+      13
+    ],
+    "idea": "أحل مقارنة الكلفتين بأربع خطوات",
+    "lab": "four-step-grade8",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تطبيق خطوات أفهم، أخطط، أحلّ، أتحقق على مقارنة كلفتين من سعر أساسي وكلفة لكل كيلومتر."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "1-2",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "المجموعات",
+    "title": "التعبير عن المجموعة بذكر الصفة المميزة",
+    "catalogObjective": null,
+    "catalogPages": [
+      14,
+      18
+    ],
+    "idea": "أحوّل الصفة إلى مجموعة عناصر",
+    "lab": "set-builder",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تصف الصفة المميزة مجموعة جزئية من عالم أعداد محدد؛ النموذج يفحص عناصر العالم ويبرز عناصر المجموعة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "1-3",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "المجموعات",
+    "title": "المجموعة الجزئية",
+    "catalogObjective": null,
+    "catalogPages": [
+      19,
+      24
+    ],
+    "idea": "أختبر هل الزوج مجموعة جزئية",
+    "lab": "subset-check",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تكون أ مجموعة جزئية من ب إذا انتمى كل عضو في أ إلى ب"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "1-4",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "المجموعات",
+    "title": "مجموعة الفرق والمجموعة المتممة",
+    "catalogObjective": null,
+    "catalogPages": [
+      25,
+      32
+    ],
+    "idea": "أميّز الفرق من المتممة",
+    "lab": "set-difference",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الفرق أ ناقص ب يستبعد عناصر ب من أ"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "1-5",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "المجموعات",
+    "title": "خطة حل المسألة (استعمال أشكال ڤن)",
+    "catalogObjective": null,
+    "catalogPages": [
+      33,
+      34
+    ],
+    "idea": "أعدّ المشاركين بمخطّط ڤن",
+    "lab": "venn-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تجزئة استبيان إلى منطقتي الانتماء الفردي والتقاطع والخارج، وجمع كل منطقة مرة واحدة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-1",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "الأعداد النسبية",
+    "catalogObjective": null,
+    "catalogPages": [
+      38,
+      42
+    ],
+    "idea": "أربط الكسر بموقعه العشري",
+    "lab": "represent-rational",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الكسر نسبي إذا كان بسطه ومقامه عددين صحيحين والمقام غير صفري"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-2",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "مقارنة الأعداد النسبية وترتيبها",
+    "catalogObjective": null,
+    "catalogPages": [
+      43,
+      46
+    ],
+    "idea": "أرتّب الأرباع والأثمان",
+    "lab": "rational-order",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "على مستقيم الأعداد نقارن القيم، مع بسطين من −٧ إلى ٧ ومقامين موجبين ٤ و٨"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-3",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "ضرب الأعداد النسبية",
+    "catalogObjective": null,
+    "catalogPages": [
+      47,
+      51
+    ],
+    "idea": "أضرب كسرين بإشارات مختلفة",
+    "lab": "multiply-rational",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نضرب البسطين والمقامين ثم نبسّط"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-4",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "قسمة الأعداد النسبية",
+    "catalogObjective": null,
+    "catalogPages": [
+      52,
+      56
+    ],
+    "idea": "أقسم كسرًا على كسر",
+    "lab": "divide-rational",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قسمة كسر على كسر غير صفري تكافئ ضرب الأول في مقلوب الثاني"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-5",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "جمع الأعداد النسبية وطرحها",
+    "catalogObjective": null,
+    "catalogPages": [
+      57,
+      62
+    ],
+    "idea": "أوحّد مقامَي كسرين نسبيين",
+    "lab": "add-rational",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "لجمع أو طرح أرباع وأسداس، نحولها إلى أجزاء من اثني عشر ثم نجمع أو نطرح البسطين."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-6",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "حل معادلات تتضمن أعدادًا نسبية",
+    "catalogObjective": null,
+    "catalogPages": [
+      63,
+      66
+    ],
+    "idea": "أعزل مجهولًا يضاف إليه كسر",
+    "lab": "solve-rational",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "في س + ب/٤ = ج/٤، نطرح ب/٤ من الطرفين مع الحفاظ على مقام مشترك."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-7",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "خطة حل المسألة (البحث عن نمط)",
+    "catalogObjective": null,
+    "catalogPages": [
+      67,
+      68
+    ],
+    "idea": "أجد نمط مجموع الأعداد الفردية",
+    "lab": "number-pattern-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل مجموع الأعداد الفردية المتتالية بمربع يكبر صفًا وعمودًا في كل خطوة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-8",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "القوى والأسس",
+    "catalogObjective": null,
+    "catalogPages": [
+      69,
+      72
+    ],
+    "idea": "أبني قوة من عوامل متساوية",
+    "lab": "power-tiles",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ماذا يزيد عندما نغيّر الأس مع تثبيت الأساس؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "2-9",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "الجبر: الأعداد النسبية",
+    "title": "الصيغة العلمية",
+    "catalogObjective": null,
+    "catalogPages": [
+      73,
+      76
+    ],
+    "idea": "أصل بين الصيغة العادية والعلمية",
+    "lab": "scientific-notation",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "كيف تتغير قيمة العدد إذا زاد أس العشرة واحدًا وثبت المعامل؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-1",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "الجذور التربيعية",
+    "catalogObjective": null,
+    "catalogPages": [
+      80,
+      82
+    ],
+    "idea": "أجد ضلعًا من مساحة",
+    "lab": "square-root",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "هل يتضاعف ضلع المربع حين تتضاعف مساحته؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-2",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "تقدير الجذور التربيعية",
+    "catalogObjective": null,
+    "catalogPages": [
+      83,
+      85
+    ],
+    "idea": "أحصر جذرًا بين مربعين كاملين",
+    "lab": "bound-square-root",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نجد مربعين كاملين متتاليين يحيطان بالعدد، ثم نحصر الجذر بين العددين الصحيحين المقابلين."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-3",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "خطة حل المسألة (الحل العكسي)",
+    "catalogObjective": null,
+    "catalogPages": [
+      86,
+      87
+    ],
+    "idea": "أعود إلى البداية بخطوات عكسية",
+    "lab": "reverse-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "عكس تسلسل عمليتين بالترتيب العكسي، والتأكد بإعادة تطبيق العمليات الأصلية."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-4",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "نظام الأعداد الحقيقية",
+    "catalogObjective": null,
+    "catalogPages": [
+      88,
+      91
+    ],
+    "idea": "أصنّف الأعداد في المجموعات الحقيقية",
+    "lab": "number-families",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الأمثلة المعروضة أعداد حقيقية"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-5",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "نظرية فيثاغورس",
+    "catalogObjective": null,
+    "catalogPages": [
+      93,
+      98
+    ],
+    "idea": "أقيس وتر مثلث قائم",
+    "lab": "pythagoras",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "كيف يتغيّر طول الوتر إذا مددت أحد الضلعين القائمين؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "3-6",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "الأعداد الحقيقية ونظرية فيثاغورس",
+    "title": "هندسة: المسافات في المستوى الإحداثي",
+    "catalogObjective": null,
+    "catalogPages": [
+      100,
+      104
+    ],
+    "idea": "أقيس المسافة بين نقطتين",
+    "lab": "coordinate-distance",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مسافة بين نقطتين وفق فيثاغورس على الضلعين الأفقي والرأسي"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-1",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "النسبة والمعدل",
+    "catalogObjective": null,
+    "catalogPages": [
+      108,
+      113
+    ],
+    "idea": "أحسب المسافة في ساعة واحدة",
+    "lab": "unit-rate",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "معدل الوحدة يقسم الكيلومترات على الساعات ويعبّر عن المسافة في ساعة واحدة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-2",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "العلاقة الخطية",
+    "catalogObjective": null,
+    "catalogPages": [
+      114,
+      119
+    ],
+    "idea": "أختبر الفروق في علاقة خطية",
+    "lab": "linear-relation",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة الفروق الأولى لمدخلات متتابعة؛ الفرق الثابت في النموذج يدل على العلاقة الخطية."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-3",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "حل التناسبات",
+    "catalogObjective": null,
+    "catalogPages": [
+      120,
+      123
+    ],
+    "idea": "أوازن حاصلَي الضرب التبادلي",
+    "lab": "cross-products",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "في تناسب مقاماه غير صفريين، يتساوى حاصل ضرب كل بسط في المقام المقابل"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-4",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "خطة حل المسألة (رسم شكل)",
+    "catalogObjective": null,
+    "catalogPages": [
+      124,
+      125
+    ],
+    "idea": "أحلّ عدد المقاعد برسم صفوف",
+    "lab": "drawing-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يرسم نموذج صفوف مقاعد مع ممر"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-5",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "المضلعات المتشابهة",
+    "catalogObjective": null,
+    "catalogPages": [
+      126,
+      132
+    ],
+    "idea": "أطابق أضلاع مثلثين متشابهين",
+    "lab": "polygon-similarity",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تشابه مثلثين قائمين بعد ضرب جميع الأضلاع بالعامل الموجب نفسه"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-6",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "التكبير والتصغير",
+    "catalogObjective": null,
+    "catalogPages": [
+      133,
+      137
+    ],
+    "idea": "أكبّر أو أصغّر مثلثًا حول الأصل",
+    "lab": "dilation-grid",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تكبير أو تصغير مركزي من الأصل"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "4-7",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "التناسب والتشابه",
+    "title": "مقياس الرسم ومقياس النموذج",
+    "catalogObjective": null,
+    "catalogPages": [
+      139,
+      142
+    ],
+    "idea": "أحوّل طول الخريطة إلى مسافة",
+    "lab": "drawing-scale",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقياس رسم خريطة: طول الرسم بالسنتيمتر × عدد الكيلومترات لكل سنتيمتر"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-1",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "الكسور الاعتيادية والعشرية والنسب المئوية",
+    "catalogObjective": null,
+    "catalogPages": [
+      148,
+      152
+    ],
+    "idea": "أكتب قراءة شبكة المئة بثلاث صيغ",
+    "lab": "percent-models",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "في شبكة مئة خلية، العدد الملوّن من مئة يحدد الكسر والتمثيل العشري والنسبة المئوية المتكافئة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-2",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "الجبر: التناسب المئوي",
+    "catalogObjective": null,
+    "catalogPages": [
+      153,
+      156
+    ],
+    "idea": "أحلّ تناسبًا مئويًا",
+    "lab": "percent-proportion",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "التناسب المئوي يربط الجزء بالكل كما تربط النسبة ب١٠٠."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-3",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "إيجاد النسبة المئوية ذهنيًا",
+    "catalogObjective": null,
+    "catalogPages": [
+      157,
+      159
+    ],
+    "idea": "أحسب النسب المئوية ذهنيًا",
+    "lab": "mental-percent",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إيجاد ١٥٪ أو ٢٥٪ بجمع أجزاء يسهل حسابها أو باستخدام الربع."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-4",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "النسبة المئوية والتقدير",
+    "catalogObjective": null,
+    "catalogPages": [
+      160,
+      162
+    ],
+    "idea": "أقرّب نسبة وقيمة للحساب السريع",
+    "lab": "estimate-percent",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تقريب النسبة والكمية إلى قيم متوافقة ثم حساب نسبة تقريبية."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-5",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "مهارة حل المسألة (التحقق من معقولية الجواب)",
+    "catalogObjective": null,
+    "catalogPages": [
+      163,
+      164
+    ],
+    "idea": "أراجع معقولية جواب النسبة",
+    "lab": "reasonable-percent",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الجواب المعقول لنسبة تقع بين ٢٠٪ و٣٠٪ يجب أن يقع بين حدي القيمتين بعد تطبيقهما على الكل."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "5-6",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "النسبة المئوية",
+    "title": "النسبة المئوية للتغير",
+    "catalogObjective": null,
+    "catalogPages": [
+      165,
+      170
+    ],
+    "idea": "أقيس التغير بالنسبة إلى الأصل",
+    "lab": "percentage-change",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "هل فرق ٢٠ يعطي نسبة التغير نفسها في كل موقف؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-1",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "علاقات الزوايا والمستقيمات",
+    "catalogObjective": null,
+    "catalogPages": [
+      174,
+      180
+    ],
+    "idea": "أقارن الزوايا عند تقاطع مستقيمين",
+    "lab": "line-angles",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تتقابل الزوايا المتساوية بالرأس؛ زاويتان متجاورتان على مستقيم مجموعهما ١٨٠°"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-2",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "خطة حل المسألة (استعمال الاستدلال المنطقي)",
+    "catalogObjective": null,
+    "catalogPages": [
+      183,
+      184
+    ],
+    "idea": "أستبعد المثلثات التي تخالف المعطيات",
+    "lab": "logic-plan-grade8",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استبعاد أشكال لا تحقق القيود الهندسية حتى يبقى المثلث الموافق لها."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-3",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "إنشاءات هندسية: رسم مثلث",
+    "catalogObjective": null,
+    "catalogPages": [
+      185,
+      186
+    ],
+    "idea": "أرسم مثلثًا من ضلع وزاويتين",
+    "lab": "construct-triangle",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إنشاء مثلث من الضلع وزاويتين مجاورتين له"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-4",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "المضلعات والزوايا",
+    "catalogObjective": null,
+    "catalogPages": [
+      187,
+      189
+    ],
+    "idea": "أقسّم مضلعًا إلى مثلثات",
+    "lab": "polygon-interior",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يُجزّأ مضلع محدب من رأس واحد إلى ن − ٢ من المثلثات؛ مجموع الزوايا الداخلية ١٨٠° × (ن − ٢)"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-5",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "المضلعات المتطابقة",
+    "catalogObjective": null,
+    "catalogPages": [
+      190,
+      193
+    ],
+    "idea": "أطابق الأضلاع والزوايا بعد التحويل",
+    "lab": "congruent-polygons",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "المضلعات المتطابقة متساوية القياسات المناظرة؛ التدوير يغيّر الوضع والتكبير يغيّر الأطوال."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-6",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "التماثل",
+    "catalogObjective": null,
+    "catalogPages": [
+      196,
+      199
+    ],
+    "idea": "أختبر خط تماثل الشكل",
+    "lab": "figure-symmetry",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يكون للمستطيل غير المربع محورا تماثل، وللمربع أربعة، وللمثلث المتساوي الأضلاع ثلاثة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-7",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "الانعكاس",
+    "catalogObjective": null,
+    "catalogPages": [
+      200,
+      203
+    ],
+    "idea": "أعكس مثلثًا حول محور",
+    "lab": "mirror-coordinates",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الانعكاس حول محور أفقي أو رأسي يحفظ الأطوال ويغيّر إشارة الإحداثي العمودي على المحور"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "6-8",
+    "term": 1,
+    "chapter": 6,
+    "chapterTitle": "الهندسة والاستدلال المكاني",
+    "title": "الانسحاب",
+    "catalogObjective": null,
+    "catalogPages": [
+      204,
+      207
+    ],
+    "idea": "أنقل شكلًا بإزاحة ثابتة",
+    "lab": "translate-grid",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الانسحاب يضيف الإزاحة الأفقية والرأسية نفسها إلى كل رأس من المثلث"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-1",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "محيط الدائرة ومساحتها",
+    "catalogObjective": null,
+    "catalogPages": [
+      12,
+      16
+    ],
+    "idea": "أغيّر نصف قطر دائرة",
+    "lab": "circle-measures",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أيّهما ينمو أسرع عند مضاعفة نصف القطر، المحيط أم المساحة؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-2",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "مساحة المعين والطائرة الورقية",
+    "catalogObjective": null,
+    "catalogPages": [
+      17,
+      20
+    ],
+    "idea": "أقيس قطرَي المعين والطائرة الورقية",
+    "lab": "kite-diagonals",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نصف حاصل ضرب طولي القطرين المتعامدين للمعيّن والطائرة الورقية"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-3",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "خطة حل المسألة (حل مسألة أبسط)",
+    "catalogObjective": null,
+    "catalogPages": [
+      21,
+      22
+    ],
+    "idea": "أحلّ عدّ المربعات بحالات أبسط",
+    "lab": "simpler-area-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "عد المربعات المحاذية لأضلاع شبكة من أصغرها إلى الأكبر، وإضافة مجاميع الأحجام."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-4",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "مساحات الأشكال المركبة",
+    "catalogObjective": null,
+    "catalogPages": [
+      24,
+      27
+    ],
+    "idea": "أطرح مساحة الجزء المقتطع",
+    "lab": "composite-area",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مساحة حرف L في النموذج تساوي مساحة المستطيل الخارجي مطروحًا منها المستطيل المقتطع"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-5",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "الأشكال الثلاثية الأبعاد",
+    "catalogObjective": null,
+    "catalogPages": [
+      28,
+      31
+    ],
+    "idea": "أميّز أوجه المجسّم وأحرفه ورؤوسه",
+    "lab": "solid-parts",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إظهار الأوجه والأحرف والرؤوس لمكعّب ومنشور ثلاثي وهرم رباعي من رؤوس متصلة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-6",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "حجم المنشور والأسطوانة",
+    "catalogObjective": null,
+    "catalogPages": [
+      32,
+      36
+    ],
+    "idea": "طبقات المنشور",
+    "lab": "volume",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يربط عدد مكعبات الوحدة في الطبقة بعدد الطبقات والحجم."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-7",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "حجم الهرم والمخروط",
+    "catalogObjective": null,
+    "catalogPages": [
+      37,
+      40
+    ],
+    "idea": "أقارن حجم هرم أو مخروط بمُجسّم له القاعدة نفسها",
+    "lab": "pyramid-cone",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حجم هرم أو مخروط يساوي ثلث مساحة القاعدة في الارتفاع العمودي"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-8",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "مساحة سطح المنشور والأسطوانة",
+    "catalogObjective": null,
+    "catalogPages": [
+      42,
+      46
+    ],
+    "idea": "أفتح شبكة المجسّم وأقيس سطحه",
+    "lab": "surface-net",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "شبكة منشور مستطيل مغلق ومساحته تساوي مجموع المستطيلات الستة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-9",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "مساحة سطح الهرم",
+    "catalogObjective": null,
+    "catalogPages": [
+      48,
+      50
+    ],
+    "idea": "أجمع مساحات شبكة الهرم",
+    "lab": "pyramid-surface",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أربعة مثلثات قائمة الارتفاع على أضلاع القاعدة المربعة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "7-10",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "القياس: المساحة والحجم",
+    "title": "مساحة سطح الكرة وحجمها",
+    "catalogObjective": null,
+    "catalogPages": [
+      51,
+      54
+    ],
+    "idea": "أقيس سطح الكرة وحجمها",
+    "lab": "measure-sphere",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "في كرة مثالية، مساحة السطح ٤πنق² والحجم ٤πنق³/٣"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-1",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "تبسيط التعابير الجبرية",
+    "catalogObjective": null,
+    "catalogPages": [
+      58,
+      62
+    ],
+    "idea": "أجمع بلاطات الحدود المتشابهة",
+    "lab": "like-terms",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تُجمع معاملات الحدود المتشابهة وتبقى الثوابت مستقلة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-2",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "حل معادلات ذات خطوتين",
+    "catalogObjective": null,
+    "catalogPages": [
+      63,
+      66
+    ],
+    "idea": "أعزل المجهول بخطوتين",
+    "lab": "two-step-balance",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تبقى المساواة محفوظة بطرح الكمية نفسها من الطرفين، ثم قسمة الطرفين على المعامل الموجب"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-3",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "كتابة معادلات ذات خطوتين",
+    "catalogObjective": null,
+    "catalogPages": [
+      67,
+      70
+    ],
+    "idea": "أكتب معادلة لكلفة من جزأين",
+    "lab": "build-two-step",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ترجمة كلفة ثابتة وكلفة لكل وحدة إلى معادلة ص = أ × س + ب، مع إظهار كيف تتكوّن مع المعطيات المتغيرة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-4",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "حل معادلات تتضمن متغيرات في طرفيها",
+    "catalogObjective": null,
+    "catalogPages": [
+      73,
+      75
+    ],
+    "idea": "أجمع حدود المجهول في طرف",
+    "lab": "both-sides",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نطرح الحد المتغيّر نفسه من الطرفين ثم نعزل المجهول"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-5",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "خطة حل المسألة (التخمين والتحقق)",
+    "catalogObjective": null,
+    "catalogPages": [
+      76,
+      77
+    ],
+    "idea": "أخمن قيمة مجهول ثم أختبرها",
+    "lab": "guess-check-grade8",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "اختيار قيمة مرشحة في معادلة ذات خطوتين ثم حساب يسارها ومقارنته بالهدف."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-6",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "المتباينات",
+    "catalogObjective": null,
+    "catalogPages": [
+      78,
+      80
+    ],
+    "idea": "أظلّل حلول متباينة على خط الأعداد",
+    "lab": "inequality-line",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل جهة الحل على مستقيم الأعداد وبيان تضمين الحد بنقطة مغلقة أو استثنائه بنقطة مفتوحة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "8-7",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "الجبر: المعادلات والمتباينات",
+    "title": "حل المتباينات",
+    "catalogObjective": null,
+    "catalogPages": [
+      81,
+      86
+    ],
+    "idea": "أحل متباينة بمعامل سالب",
+    "lab": "solve-inequality",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قسمة طرفي متباينة على معامل سالب تستلزم عكس رمز المتباينة؛ يُختبر الاتجاه بصور القيم."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-1",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "المتتابعات",
+    "catalogObjective": null,
+    "catalogPages": [
+      90,
+      93
+    ],
+    "idea": "أبني متتابعة حسابية",
+    "lab": "sequence-step",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ما الذي يظل ثابتًا من حد إلى الحد التالي؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-2",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "الدوال",
+    "catalogObjective": null,
+    "catalogPages": [
+      94,
+      97
+    ],
+    "idea": "أتتبّع مدخلات الدالة ومخرجاتها",
+    "lab": "function-mapping",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "العلاقة دالة عندما يكون لكل مدخل مخرج وحيد"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-3",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "تمثيل الدوال الخطية",
+    "catalogObjective": null,
+    "catalogPages": [
+      98,
+      102
+    ],
+    "idea": "أرسم قاعدة خطية",
+    "lab": "linear",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يربط جدول القيم والمستقيم ويحل مثالًا بالبحث عن مدخل يحقق قيمة خرج."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-4",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "ميل المستقيم",
+    "catalogObjective": null,
+    "catalogPages": [
+      103,
+      107
+    ],
+    "idea": "أقرأ ميل المستقيم",
+    "lab": "slope-rise-run",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ماذا يعني عبور الرسم إلى أسفل المحور عند اتجاهنا نحو اليمين؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-5",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "التغير الطردي",
+    "catalogObjective": null,
+    "catalogPages": [
+      108,
+      112
+    ],
+    "idea": "أكتشف نسبة ثابتة",
+    "lab": "direct-variation",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "عندما يتضاعف المدخل، ماذا يحدث للمخرج؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-6",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "معادلة المستقيم بدلالة الميل والمقطع الصادي",
+    "catalogObjective": null,
+    "catalogPages": [
+      113,
+      116
+    ],
+    "idea": "أفصل الميل عن المقطع الصادي",
+    "lab": "slope-intercept",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الميل يضبط تغير ص لكل وحدة في س، والمقطع الصادي هو قيمة ص عند س = ٠."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-7",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "أنظمة المعادلات",
+    "catalogObjective": null,
+    "catalogPages": [
+      117,
+      121
+    ],
+    "idea": "أبحث عن نقطة تحقق معادلتين",
+    "lab": "linear-system",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ماذا تمثّل نقطة التقاء المستقيمين؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-8",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "شكل الانتشار",
+    "catalogObjective": null,
+    "catalogPages": [
+      122,
+      125
+    ],
+    "idea": "أقارن اتجاهات مخطط الانتشار",
+    "lab": "scatter-trends",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نماذج نقاط ذات ارتباط موجب أو سالب أو دون علاقة خطية واضحة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-9",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "خطة حل المسألة (إنشاء نموذج)",
+    "catalogObjective": null,
+    "catalogPages": [
+      126,
+      127
+    ],
+    "idea": "أبني أشكالًا من مربعات متصلة",
+    "lab": "algebra-model-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تكوين أشكال من مربعات متصلة ضلعًا بضلع، وحذف الأشكال المكافئة بالدوران أو الانعكاس لتعداد الأشكال المختلفة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-10",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "ضرب وحيدات الحد",
+    "catalogObjective": null,
+    "catalogPages": [
+      128,
+      130
+    ],
+    "idea": "أضرب وحيدتَي حد",
+    "lab": "monomial-product",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ضرب وحيدات حد موجبة يضرب المعاملات ويجمع الأسس للمتغير ذي الأساس نفسه."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-11",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "قسمة وحيدات الحد",
+    "catalogObjective": null,
+    "catalogPages": [
+      131,
+      134
+    ],
+    "idea": "أبسط قسمة وحيدتَي حد",
+    "lab": "monomial-quotient",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قسمة وحيدات حد تطرح الأسس عند تساوي الأساس"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "9-12",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الجبر: الدوال الخطية ووحيدات الحد",
+    "title": "قوى وحيدات الحد",
+    "catalogObjective": null,
+    "catalogPages": [
+      135,
+      140
+    ],
+    "idea": "أرفع وحيدة حد إلى قوة",
+    "lab": "monomial-power",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "رفع وحيدة الحد لقوة يرفع معاملها لتلك القوة ويضرب أس المتغير في الأس الخارجي."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-1",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "خطة حل المسألة (إنشاء جدول)",
+    "catalogObjective": null,
+    "catalogPages": [
+      144,
+      145
+    ],
+    "idea": "أنظّم القياسات في جدول فئات",
+    "lab": "organized-table-grade8",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تنظيم قراءات فردية في جدول تكراري بفترات غير متداخلة للتحقق من عددها في كل فئة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-2",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "المدرجات التكرارية",
+    "catalogObjective": null,
+    "catalogPages": [
+      146,
+      149
+    ],
+    "idea": "أضع القراءات في مدرج",
+    "lab": "histogram-bins",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "إلى أي فئة تنتمي قراءة تقع عند الحد بين فئتين؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-3",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "القطاعات الدائرية",
+    "catalogObjective": null,
+    "catalogPages": [
+      150,
+      155
+    ],
+    "idea": "أبني قطاعًا من بيانات",
+    "lab": "pie-sectors",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "قطاع فئة في مجموع من ٢٠ قراءة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-4",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "مقاييس النزعة المركزية والمدى",
+    "catalogObjective": null,
+    "catalogPages": [
+      158,
+      162
+    ],
+    "idea": "أقارن الوسط والوسيط والمدى",
+    "lab": "center-range",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "أي مقياس يتغير أكثر عند زيادة قيمة كبيرة؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-5",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "مقاييس التشتت",
+    "catalogObjective": null,
+    "catalogPages": [
+      164,
+      167
+    ],
+    "idea": "أقيس انتشار النصف الأوسط",
+    "lab": "deviation-spread",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "المدى الربيعي يساوي الربيع الأعلى ناقص الأدنى"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-6",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "التمثيل بالصندوق وطرفيه",
+    "catalogObjective": null,
+    "catalogPages": [
+      168,
+      172
+    ],
+    "idea": "أقرأ الصندوق والطرفين",
+    "lab": "box-plot",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تسع قراءات مرتبة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-7",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "التمثيل بالساق والورقة",
+    "catalogObjective": null,
+    "catalogPages": [
+      173,
+      176
+    ],
+    "idea": "أرتّب القراءات بالساق والورقة",
+    "lab": "stem-leaves",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "للأعداد الصحيحة من منزلتين، العشرات ساق والآحاد أوراق مرتبة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "10-8",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الإحصاء",
+    "title": "اختيار طريقة التمثيل المناسبة",
+    "catalogObjective": null,
+    "catalogPages": [
+      177,
+      180
+    ],
+    "idea": "أختار رسمًا مناسبًا لعرض البيانات",
+    "lab": "display-choice",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "نقارن تمثيلين للبيانات نفسها، ونختار الأعمدة لمقارنة الفئات أو التمثيل الخطي لإظهار نمو قيمة عبر الزمن."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "11-1",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الاحتمالات",
+    "title": "عد النواتج",
+    "catalogObjective": null,
+    "catalogPages": [
+      184,
+      187
+    ],
+    "idea": "أعدّ أزواج الاختيارات",
+    "lab": "count-outcomes",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "لكل اختيار في المجموعة الأولى جميع اختيارات المجموعة الثانية"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "11-2",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الاحتمالات",
+    "title": "احتمال الأحداث المركبة",
+    "catalogObjective": null,
+    "catalogPages": [
+      188,
+      192
+    ],
+    "idea": "أعدّ النواتج الموافقة لحدثين مستقلين",
+    "lab": "compound-events",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "القرصان مستقلان ولكل منهما أربع خانات متكافئة"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "11-3",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الاحتمالات",
+    "title": "الاحتمال النظري والاحتمال التجريبي",
+    "catalogObjective": null,
+    "catalogPages": [
+      193,
+      196
+    ],
+    "idea": "أقارن رميات النرد بالاحتمال",
+    "lab": "dice-frequency",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "هل يساوي تكرار الستة دائمًا سدس الرميات؟"
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "11-4",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الاحتمالات",
+    "title": "خطة حل المسألة (تمثيل مسألة)",
+    "catalogObjective": null,
+    "catalogPages": [
+      197,
+      198
+    ],
+    "idea": "أمثّل أربع محاولات مستقلة",
+    "lab": "probability-model-plan",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تمثيل أربع محاولات مستقلة متكافئة بجدول من ستة عشر مسارًا ممكنًا وعدّ المسارات الموافقة."
+    }
+  },
+  {
+    "path": "timss8math",
+    "lesson": "11-5",
+    "term": 2,
+    "chapter": 11,
+    "chapterTitle": "الاحتمالات",
+    "title": "استعمال المعاينة في التنبؤ",
+    "catalogObjective": null,
+    "catalogPages": [
+      199,
+      203
+    ],
+    "idea": "أقدّر نتيجة المجتمع من عينة",
+    "lab": "sample-predict",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "الرياضيات",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حصة فئة في عينة تمثيلية × حجم المجتمع تعطي تقديرًا للمجتمع، ويُعرض أثر تحيّز الاختيار على التقدير."
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "1-1",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "طبيعة المادة",
+    "title": "المخاليط والمحاليل",
+    "catalogObjective": "مقارنة المخاليط وتفسير عوامل الذوبان",
+    "catalogPages": [
+      14,
+      23
+    ],
+    "idea": "تركيز محلول السكر",
+    "lab": "solution",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يستنتج علاقة التركيز الكتلي بكتلة المذاب وحجم المحلول النهائي."
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "1-2",
+    "term": 1,
+    "chapter": 1,
+    "chapterTitle": "طبيعة المادة",
+    "title": "المحاليل الحمضية والمحاليل القاعدية",
+    "catalogObjective": "تفسير نتائج الكواشف والرقم الهيدروجيني",
+    "catalogPages": [
+      24,
+      31
+    ],
+    "idea": "أصنّف عينات على مقياس pH",
+    "lab": "ph-scale",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير نتائج الكواشف والرقم الهيدروجيني"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "2-1",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جهازا الدوران والمناعة",
+    "title": "الدم والدورة الدموية",
+    "catalogObjective": "ربط بنية الجزء بوظيفته وتتبع مسار الدم",
+    "catalogPages": [
+      44,
+      52
+    ],
+    "idea": "أتتبع مسار الدم بين القلب والرئتين",
+    "lab": "blood-flow",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ربط بنية الجزء بوظيفته وتتبع مسار الدم"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "2-2",
+    "term": 1,
+    "chapter": 2,
+    "chapterTitle": "جهازا الدوران والمناعة",
+    "title": "المناعة والمرض",
+    "catalogObjective": "تمييز الدفاعات الطبيعية والاستجابة المناعية",
+    "catalogPages": [
+      53,
+      61
+    ],
+    "idea": "أختبر دور الجلد كحاجز طبيعي",
+    "lab": "defense-barriers",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الجلد السليم حاجز فطري"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "3-1",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "أجهزة الهضم والتنفس والإخراج",
+    "title": "الجهاز الهضمي والتغذية",
+    "catalogObjective": "ربط أعضاء الجهاز الهضمي بوظائفها",
+    "catalogPages": [
+      76,
+      85
+    ],
+    "idea": "مسار الغذاء",
+    "lab": "digestion",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يربط موضع العضو بوظيفته ويحدّد الموقع الرئيس لامتصاص المغذّيات."
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "3-2",
+    "term": 1,
+    "chapter": 3,
+    "chapterTitle": "أجهزة الهضم والتنفس والإخراج",
+    "title": "جهازا التنفس والإخراج",
+    "catalogObjective": "تفسير آليات التنفس والإخراج",
+    "catalogPages": [
+      86,
+      96
+    ],
+    "idea": "أتابع الحجاب الحاجز في الشهيق والزفير",
+    "lab": "lung-volume",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير آليات التنفس والإخراج"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "4-1",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "استكشاف الفضاء",
+    "title": "الأرض والنظام الشمسي",
+    "catalogObjective": "تفسير الظواهر باستخدام مواضع الأجرام وحركتها",
+    "catalogPages": [
+      110,
+      121
+    ],
+    "idea": "أتابع أطوار القمر من الأرض",
+    "lab": "lunar-phases",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير الظواهر باستخدام مواضع الأجرام وحركتها"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "4-2",
+    "term": 1,
+    "chapter": 4,
+    "chapterTitle": "استكشاف الفضاء",
+    "title": "الفضاء والنجوم والمجرات",
+    "catalogObjective": "مقارنة وسائل الرصد وتنظيم الأجرام بحسب المقياس",
+    "catalogPages": [
+      122,
+      126
+    ],
+    "idea": "أربط بُعد النجم بزمن وصول الضوء",
+    "lab": "light-years",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "مقارنة وسائل الرصد وتنظيم الأجرام بحسب المقياس"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "5-1",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "المادة",
+    "title": "المادة والحرارة",
+    "catalogObjective": "تفسير تغيرات الحالة باستخدام نموذج الجسيمات",
+    "catalogPages": [
+      142,
+      152
+    ],
+    "idea": "أحدد اتجاه انتقال الطاقة",
+    "lab": "direction-of-heat",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير تغيرات الحالة باستخدام نموذج الجسيمات"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "5-2",
+    "term": 1,
+    "chapter": 5,
+    "chapterTitle": "المادة",
+    "title": "سلوك الموائع",
+    "catalogObjective": "استنتاج أثر المساحة والعمق في الضغط وتفسير الطفو",
+    "catalogPages": [
+      153,
+      160
+    ],
+    "idea": "أوزّع القوة على سطح",
+    "lab": "pressure-area",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "استنتاج أثر المساحة والعمق في الضغط وتفسير الطفو"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "6-1",
+    "term": 2,
+    "chapter": 6,
+    "chapterTitle": "الموجات والصوت والضوء",
+    "title": "الموجات",
+    "catalogObjective": "قراءة نموذج الموجة وعزل خصائصها",
+    "catalogPages": [
+      14,
+      20
+    ],
+    "idea": "أقيس طول الموجة",
+    "lab": "wave",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "يربط الطول الموجي بالتردد عند ثبات سرعة الانتشار."
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "6-2",
+    "term": 2,
+    "chapter": 6,
+    "chapterTitle": "الموجات والصوت والضوء",
+    "title": "موجات الصوت وموجات الضوء",
+    "catalogObjective": "تفسير سلوك الصوت والضوء بالاستناد إلى الوسط",
+    "catalogPages": [
+      21,
+      30
+    ],
+    "idea": "أقارن تردّد النغمة وحدّتها",
+    "lab": "sound-pitch",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير سلوك الصوت والضوء بالاستناد إلى الوسط"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "7-1",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "أجهزة الدعامة والحركة والاستجابة",
+    "title": "الجلد والعضلات",
+    "catalogObjective": "ربط نوع النسيج ووظائف الجلد بالحركة",
+    "catalogPages": [
+      44,
+      52
+    ],
+    "idea": "أقارن عضلتي ثني الساعد وبسطه",
+    "lab": "limb-lever",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "ربط نوع النسيج ووظائف الجلد بالحركة"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "7-2",
+    "term": 2,
+    "chapter": 7,
+    "chapterTitle": "أجهزة الدعامة والحركة والاستجابة",
+    "title": "الجهاز الهيكلي والجهاز العصبي",
+    "catalogObjective": "تفسير عمل الجهاز الهيكلي ونقل الإشارات",
+    "catalogPages": [
+      53,
+      61
+    ],
+    "idea": "أحرّك المفصل الرزي عند المرفق",
+    "lab": "joint-motion",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير عمل الجهاز الهيكلي ونقل الإشارات"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "8-1",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "التنظيم والتكاثر",
+    "title": "جهازا الغدد الصماء والتكاثر",
+    "catalogObjective": "تفسير دور الإشارات الهرمونية في التنظيم",
+    "catalogPages": [
+      74,
+      83
+    ],
+    "idea": "أتتبّع إشارة البنكرياس",
+    "lab": "endocrine-signal",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "البنكرياس يستجيب لارتفاع سكر الدم بإفراز الإنسولين في مسار تعليمي مبسّط؛ لا كميات أو عتبات سريرية."
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "8-2",
+    "term": 2,
+    "chapter": 8,
+    "chapterTitle": "التنظيم والتكاثر",
+    "title": "مراحل حياة الإنسان",
+    "catalogObjective": "ترتيب مراحل النمو وتمييز مراحل الحياة",
+    "catalogPages": [
+      84,
+      92
+    ],
+    "idea": "أقارن تغيرات الجسم بعد الولادة",
+    "lab": "life-stages",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "الترتيب بعد الولادة يوضّح تغير القدرات والحاجة إلى الدعم، من الرضاعة والطفولة إلى المراهقة والرشد والتقدم في السن"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "9-1",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الغلاف الجوي وتلوث الأرض",
+    "title": "الغلاف الجوي والطقس",
+    "catalogObjective": "تفسير تباين الضغط وقراءة قياسات الطقس",
+    "catalogPages": [
+      106,
+      114
+    ],
+    "idea": "أقارن ضغط الهواء مع الارتفاع",
+    "lab": "air-altitude",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير تباين الضغط وقراءة قياسات الطقس"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "9-2",
+    "term": 2,
+    "chapter": 9,
+    "chapterTitle": "الغلاف الجوي وتلوث الأرض",
+    "title": "التلوث",
+    "catalogObjective": "تقييم أسباب التلوث وطرق تقليله",
+    "catalogPages": [
+      117,
+      123
+    ],
+    "idea": "أتتبّع ملوثات الجريان السطحي",
+    "lab": "runoff-path",
+    "status": "READY_FOR_REVIEW",
+    "next": "التدقيق التفصيلي للهدف والنموذج بعد مراجعة النماذج المرجعية",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "طريق ممهد يسمح بجريان ماء المطر حاملًا رواسب"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "10-1",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الحركة والتسارع",
+    "title": "الحركة",
+    "catalogObjective": "تفسير الحركة وحساب السرعة من المسافة والزمن",
+    "catalogPages": [
+      136,
+      141
+    ],
+    "idea": "أرسم مسافة حركة منتظمة",
+    "lab": "uniform-motion",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "تفسير الحركة وحساب السرعة من المسافة والزمن"
+    }
+  },
+  {
+    "path": "timss8science",
+    "lesson": "10-2",
+    "term": 2,
+    "chapter": 10,
+    "chapterTitle": "الحركة والتسارع",
+    "title": "التسارع",
+    "catalogObjective": "حساب التسارع والاستدلال عليه من البيانات",
+    "catalogPages": [
+      142,
+      147
+    ],
+    "idea": "أقارن سرعات جسم متسارع",
+    "lab": "constant-acceleration",
+    "status": "READY_FOR_REVIEW",
+    "implementation": {
+      "state": "needs_review",
+      "grade": 8,
+      "subject": "العلوم",
+      "design": "implemented",
+      "scientific": "verified_scope",
+      "explanation": "implemented",
+      "technical": "browser_passed_emulation",
+      "approval": "awaiting_review",
+      "targetConcept": "حساب التسارع والاستدلال عليه من البيانات"
+    }
+  }
+]

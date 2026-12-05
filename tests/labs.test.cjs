@@ -1,17 +1,41 @@
 const assert=require('node:assert/strict');
 const test=require('node:test');
-test('public lab identities map every activity to a unique lesson in the four courses',async()=>{
+const registry=require('../docs/labs/lab-registry.json');
+const coverage=require('../docs/labs/coverage.json');
+const curriculum=require('../docs/labs/curriculum-alignment.json');
+const decisions=require('../docs/labs/educational-value-review.json');
+
+test('review registry reconciles the four lesson indexes without implying institutional approval',async()=>{
   const {catalog}=await import('../labs/catalog.mjs');
   require('../labs/identity.js');
-  const counts=Object.fromEntries(Object.entries(Object.groupBy(catalog,row=>row.path)).map(([path,rows])=>[path,rows.length]));
-  assert.deepEqual(counts,{timss4math:99,timss4science:20,timss8math:83,timss8science:20});
-  assert.equal(new Set(catalog.map(lab=>lab.path+'|'+lab.lesson)).size,222);
-  assert.equal(new Set(catalog.map(lab=>lab.id)).size,222);
-  assert.equal(Object.keys(globalThis.QabasLabIdentity).length,222);
-  for(const {id,path,lesson,title,term} of catalog){
-    assert.deepEqual(globalThis.QabasLabIdentity[id],{path,lesson,title});
-    assert([1,2].includes(term),id);
+  const actual=Object.groupBy(coverage,row=>row.path);
+  assert.deepEqual(Object.values(actual).map(rows=>rows.length),[99,20,83,20]);
+  assert.equal(new Set(coverage.map(row=>row.path+'|'+row.lesson)).size,222);
+  for(const spec of catalog){
+    const identity=globalThis.QabasLabIdentity[spec.id];
+    assert.deepEqual(identity,{path:spec.path,lesson:spec.lesson,title:spec.title});
+    const row=coverage.find(row=>row.path===spec.path&&row.lesson===spec.lesson);
+    assert.equal(row.lab,spec.id);
+    assert.equal(row.term,spec.term);
+    assert.equal(row.chapterTitle,spec.chapter);
+    assert.equal(registry.find(row=>row.id===spec.id).status,'READY_FOR_REVIEW');
   }
+  assert.equal(Object.values(actual).flat().filter(row=>row.status==='READY_FOR_REVIEW').length,catalog.length);
+  assert.equal(catalog.length,222);
+  assert.equal(new Set(catalog.map(lab=>lab.id)).size,222);
+  assert.equal(registry.length,222);
+  const {automaticObservations}=await import('../labs/review.mjs');
+  const {labTile}=await import('../labs/lab-identity.mjs');
+  const ids=new Set(decisions.labs.map(lab=>lab.id));
+  assert.equal(ids.size,catalog.length+2);
+  assert(catalog.every(lab=>ids.has(lab.id)));
+  assert(decisions.labs.filter(lab=>lab.mergeInto).every(lab=>ids.has(lab.mergeInto)));
+  assert.equal(decisions.automatic,automaticObservations.size);
+  assert.match(labTile('dot-plot','dots'),/data-lab-symbol="plot"/);
+  assert.match(labTile('two-step-balance','algebra'),/data-lab-symbol="balance"/);
+  assert(coverage.every(row=>row.lab&&row.implementation.scientific==='verified_scope'));
+  assert(registry.every(row=>row.bookPagesVerified&&!row.humanApproved));
+  assert(!coverage.some(row=>row.status==='APPROVED'));
 });
 
 test('mathematical and scientific readings match documented independent cases',async()=>{
@@ -90,7 +114,7 @@ test('expansion reads documented cases and each lesson has a distinct equivalent
     ['square-root',[8],'area',64],['pythagoras',[6,8],'c',10],['percentage-change',[80,100],'percent',25],
     ['circle-measures',[2],'area',4*Math.PI],['sequence-step',[3,4,5],'value',19],
     ['slope-rise-run',[4,6],'slope',1.5],['direct-variation',[3,4],'y',12],
-    ['plant-light',[0,1],'possible',false],['food-chain',[2],'index',2],['ph-scale',[7],'type','متعادل'],
+    ['plant-light',[0,1,1],'possible',false],['plant-light',[1,0,1],'possible',false],['plant-light',[1,1,0],'possible',false],['plant-light',[1,1,1],'possible',true],['food-chain',[2],'index',2],['ph-scale',[7],'type','متعادل'],
     ['pressure-area',[20,4],'pressure',50000],['uniform-motion',[2,4],'distance',8],['constant-acceleration',[2,4],'speed',8],
     ['place-millions',[7,6],'value',7000000],['sort-wholes',[185,100,122],'sorted',[100,122,185]],
     ['round-wholes',[250,2],'rounded',300],['factor-arrays',[24,5],'remaining',4],['powers-of-ten',[34,2],'value',3400],
@@ -111,7 +135,7 @@ test('expansion reads documented cases and each lesson has a distinct equivalent
     ['rational-order',[-2,-3],'compare','<'],['rational-order',[2,4],'compare','='],
     ['unit-rate',[120,3],'rows',[[3,120],[1,40]]],['cross-products',[3,2],'product',24],
     ['drawing-scale',[4,5],'distance',20],['like-terms',[2,3,4],'total',5],
-    ['two-step-balance',[3,4,4],'d',16],['both-sides',[3,2,4],'d',15],
+    ['two-step-balance',[3,4,4,2],'d',16],['both-sides',[3,2,4,2],'d',15],
     ['pie-sectors',[5],'degrees',90],['box-plot',[11],'summary',[1,2.5,5,7.5,11]],
     ['stem-leaves',[27],'rows',[[2,7],[4,4,7],[1]]],['count-outcomes',[3,2],'count',6],
     ['earth-rotation',[0],'part','ليل'],['earth-rotation',[12],'part','نهار'],
@@ -234,6 +258,8 @@ test('procedural laboratory meshes preserve dimensions, layers, cross-sections a
   const turtleB=buildSpatialModel('habitat-adaptation',evaluate('habitat-adaptation',[1]));
   assert.equal(turtleA.triangles.length,turtleB.triangles.length);
   assert.notDeepEqual(turtleA.triangles,turtleB.triangles);
+  const [flippersStart,flippersEnd]=turtleA.foreflippers;
+  assert(flippersStart>0&&flippersEnd>flippersStart&&flippersEnd<turtleA.triangles.length/9);
   for(const id of spatialLabs){
     for(const column of [1,2,4]){
       const model=buildSpatialModel(id,evaluate(id,controls[id].map(input=>input[column])));
@@ -252,4 +278,52 @@ test('oxygen tracer routes inhaled oxygen through four transitions and keeps a w
   assert.equal(state.current,4);
   assert(state.complete);
   assert.equal(oxygenStep(4,0).current,4);
+});
+
+test('water preserves temperature during phase transitions and the sample count at all energies',async()=>{
+  const {energyForTemperature,energyBounds,waterState,phaseEdges,moleculePhase}=await import('../labs/water-state.mjs');
+  for(const degrees of [-20,-10,0,20,99,100,110,120])assert(Math.abs(waterState(energyForTemperature(degrees)).temperature-degrees)<1e-9);
+  const [a,b,c,d]=phaseEdges;
+  assert.deepEqual([a+25,b-25].map(q=>waterState(q).temperature),[0,0]);
+  assert.deepEqual([c+25,d-25].map(q=>waterState(q).temperature),[100,100]);
+  assert(waterState(a+25).ice>waterState(b-25).ice);
+  assert(waterState(c+25).gas<waterState(d-25).gas);
+  for(let q=energyBounds[1];q>=energyBounds[0];q-=19){
+    const state=waterState(q);
+    assert(Math.abs(state.ice+state.liquid+state.gas-1)<1e-12);
+    const symbols=Array.from({length:48},(_,i)=>moleculePhase(i,48,state));
+    assert.equal(symbols.filter(x=>['ice','liquid','gas'].includes(x)).length,48);
+  }
+});
+
+test('motion uses the model relationships and clamps only at the timeline boundary',async()=>{
+  const {motionAt}=await import('../labs/motion-timeline.mjs');
+  assert.deepEqual(motionAt('uniform-motion',{speed:3,t:4,distance:12},2),{time:2,distance:6,speed:3,stop:4});
+  assert.deepEqual(motionAt('constant-acceleration',{a:3,t:4},2),{time:2,distance:6,speed:6,stop:4});
+  const stopped=motionAt('surface-friction',{surface:1,speed:8,meters:16},50);
+  assert.deepEqual(stopped,{time:4,distance:16,speed:0,stop:4});
+  const {classifySpecimen,foodEvidence}=await import('../labs/living-lab.mjs');
+  assert.equal(classifySpecimen('animal-groups',0,0).correct,true);
+  assert.equal(classifySpecimen('kingdom-evidence',2,0).correct,false);
+  assert.equal(classifySpecimen('kingdom-evidence',2,2).correct,true);
+  assert.notEqual(foodEvidence(0,1),foodEvidence(1,1));
+});
+
+test('curriculum references distinguish textbook and guide evidence for every lesson',async()=>{
+  const {alignment,editions}=await import('../labs/curriculum-alignment.mjs');
+  assert.equal(curriculum.labs.length,coverage.length);
+  assert.equal(curriculum.classic.length,2);
+  for(const row of curriculum.labs){
+    const entry=alignment[row.id];
+    assert(coverage.some(lesson=>lesson.lab===row.id&&lesson.term===row.term&&lesson.title===row.lesson));
+    assert(entry&&editions[entry[4]]&&row.references.student.pages.length>0);
+    assert.equal(entry[6].length,row.references.teacher.pages.length);
+    const sourcePath=source=>decodeURIComponent(new URL(source).pathname);
+    const chapterRoot=sourcePath(row.references.student.url).replace(/index\.html$/,'');
+    for(const page of row.references.student.pages)assert(sourcePath(page.url).startsWith(chapterRoot));
+    for(const page of row.references.teacher.pages){
+      assert(new URL(page.url).hash.startsWith('#page='));
+      assert.equal(sourcePath(page.url),sourcePath(row.references.teacher.url));
+    }
+  }
 });

@@ -83,11 +83,10 @@
   });
   const subjects=[['timss4math','رياضيات الرابع'],['timss4science','علوم الرابع'],['timss8math','رياضيات الثامن'],['timss8science','علوم الثامن']];
   for (const [path,subject] of subjects) {
-    rows.push([path,subject,'library','practice','tps','simple','لوحة المسار وخيارات التعلّم والاختبار.']);
+    rows.push([path,subject,path.endsWith('math')?'math':'science','practice','tps','simple','التعلّم والاختبارات والألعاب في المادة.',undefined,'لوحة التعلّم مسار المادة']);
     const bank=path.replace(/^timss([48])(math|science)$/,'grade$1-$2-bank');
     rows.push([bank,'بنك أسئلة '+subject,'bank','assess','tps','simple','البحث في الأسئلة حسب الفصل والدرس.']);
     for (const [family,title,group,visible,benefit] of [
-      ['qb-desk','لوحة التعلّم','progress','tps','توصيات بحسب المهارات ونتائج المساحة المحلية.'],
       ['qb-mistakes','مراجعة الأخطاء','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
       ['qb-sim','التقويم والاختبارات','assess','tps','اختيار نوع الاختبار والتشخيص.'],
       ['qb-games','عالم ألعاب قَبَس','explore','tps','ألعاب بحسب الصف والمادة.'],

@@ -1193,25 +1193,64 @@
     "timss8math-source-g8-digital-233-19",
     "timss8math-source-g8-digital-234-20",
   ]);
-  const title='نوع السؤال';
+  const title='مصدر السؤال';
   const all='جميع الأسئلة';
-  const categories={
-    original:{plural:'أسئلة من مصادر معتمدة',singular:'سؤال من مصدر معتمد'},
-    practice:{plural:'أسئلة تدريبية',singular:'سؤال تدريبي'},
-    review:{plural:'أسئلة قيد مراجعة المصدر',singular:'مصدر قيد المراجعة'}
-  };
+  const categories=Object.freeze({
+    original:{plural:'الأسئلة الأصلية',singular:'سؤال أصلي'},
+    practice:{plural:'الأسئلة التدريبية',singular:'سؤال تدريبي'}
+  });
   const legacy=['official','training','mock'];
   const escape=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const legacyCategory=q=>q.questionOrigin==='official' || q.sourceType==='official'?'official':q.sourceType==='training'?'training':'mock';
   const officialHosts=new Set(['timssandpirls.bc.edu','timss.bc.edu','pirls.bc.edu','isc.bc.edu','nces.ed.gov','surveys.nces.ed.gov','www.iea.nl','iea.nl']);
-  const practiceTypes=['training','mock','adapted','existing','original-aligned','original-enrichment'];
+  const practiceFiles=new Set(['timss4math-01','timss4math-04','timss8math-01','timss8math-02']);
+  const authoredTypes=new Set(['mock','adapted','original-aligned','original-enrichment']);
+  const authorshipRecords=Object.freeze({
+    'qabas-practice-forms':'مجموعة قَبَس التدريبية الأصلية، بما فيها الأسئلة المكافئة والمحاكاة.',
+    'qabas-workbook-practice':'أسئلة ألّفتها قَبَس للتدرّب على مهارات مذكرات المدارس.',
+    'qabas-grade4-science-supplement':'أسئلة قَبَس الإضافية لسد فجوات التغطية في علوم الرابع.',
+  });
+  function recordedAuthorship(q) {
+    if (Object.hasOwn(authorshipRecords,q.authorshipEvidence)) return authorshipRecords[q.authorshipEvidence];
+    if (q.grade!==4||q.subject!=='رياضيات'||!Array.isArray(q.source)||q.source[2]!==q.id) return null;
+    if (/^school-[0-7]$/.test(q.id)&&q.source[0]==='school-question-bank.js') return authorshipRecords['qabas-workbook-practice'];
+    if (/^[0-2]-(?:[0-9]|1[01])$/.test(q.id)&&q.source[0]==='question-bank.js / learning.js') return authorshipRecords['qabas-practice-forms'];
+    return null;
+  }
   const provenance=q=>[q.questionOrigin,q.source].filter(value=>typeof value==='string').join(' ');
-  const authored=q=>practiceTypes.includes(q.sourceType)||
-    (q.timssPublication?.verified===true && q.timssPublication.relationship==='adapted')||
-    /تأليف|تدريب\s*مدرسي|معاد\s*(?:صياغته|التأليف)|مستلهم/.test(provenance(q));
+  const authored=q=>authoredTypes.has(q.sourceType)||
+    /تأليف|تطوير من تدريب|سؤال تدريبي|تدريب إثرائي|مستلهم|سؤال(?:ات| أسئلة)? مبني|أسئلة مكافئة/.test(provenance(q));
+  const adaptations=Object.freeze({
+    'g4s-written-plant-light':'أعيد بناء السؤال بأمثلة جديدة وأصبح تفسير الاستفادة من الضوء مطلبًا صريحًا.',
+    'g4s-written-transmission':'ضُيّق سياق السؤال إلى سعال شخص مصاب، وأصبح المطلوب بيان طريق واحد للانتقال في هذا الموقف.',
+    'timss4math-source-memo1-algebra-2':'استُبدل الاختيار من متعدد باستجابة مفتوحة بسبب عدم تطابق البدائل مع المعطيات.',
+    'timss4math-source-memo2-shapes-4':'أضيفت علامات تساوي الأطوال وتغيّر مفتاح التصنيف وفق الرسم الجديد.',
+    'timss4science-source-g4s-paper-01-01':'استُبدلت ستة بدائل مصوّرة بخمسة أسماء لأجزاء الخلية.',
+    'timss8math-source-g8-enrichment-014-50':'استُبدلت الأزواج التي يختارها الطالب بأزواج ذات قيم س محددة مسبقًا.',
+    'timss8math-source-g8-enrichment-016-57':'تغيّر ميل الخط في الرسم المنقّح لتتفق البيانات مع القاعدة المطلوبة.',
+    'timss8math-source-g8-enrichment-017-60':'تغيّر المطلوب من كتابة القاعدة إلى اختيارها.',
+    'timss8math-source-g8-enrichment-018-63':'تغيّر المطلوب من تكوين المعادلتين إلى اختيارهما.',
+    'timss8math-source-g8-enrichment-020-68':'تغيّرت بعض العبارات المطلوب تقييمها في أجزاء الصح والخطأ.',
+    'timss8math-source-g8-enrichment-021-70':'أعيدت صياغة المقارنة إلى مطالب محددة، وصُحّحت نتيجة المقارنة.',
+    'timss8math-source-g8-enrichment-026-86':'استُبدل سياق رياضة الرماية بمقارنة رميات على هدف باستخدام كرة.',
+    'timss8math-source-g8-enrichment-026-87':'استُبدل التفسير المفتوح بحساب عددين واختيار تفسير من بدائل.',
+    'timss8math-source-g8-enrichment-029-95':'استُبدل الحكم على تحسّن الجودة مع تفسيره باختيار استنتاج عن تغير النسبة.',
+    'timss8math-source-g8-enrichment-029-99':'استُبدل رسم القطاعات الثلاثة وتسميتها بتظليل قطاع وإدخال كسرين.',
+    'timss8science-source-guide-56-52':'استُبدل التفسير المفتوح بمطلبين لهما بدائل جاهزة.',
+    'timss8science-source-guide-64-8':'استُبدل سياق النصيحة الصحية بمقارنة محتوى السكريات.',
+    'timss8science-source-guide-65-12':'استُبدلت نصيحة ما بعد الجراحة بسؤال عن دور العصارة الصفراوية.',
+    'timss8science-source-guide-79-42':'استُبدل اقتراح حلّين في إجابة مفتوحة باختيار حلّين من بدائل.',
+    'timss8science-source-guide-82-49':'استُبدل تفسير سبب عدد الكليتين في إجابة مفتوحة باختيار سبب من بدائل.',
+    'timss8science-source-guide-97-19':'استُبدل اقتراح الظروف والتجهيزات باختيارها من بدائل.',
+    'timss8science-source-guide-101-29':'استُبدل رسم موضع القمر باختياره من بدائل.',
+  });
+  const supplementReferences=Object.freeze({
+    'g4s-written-plant-light':{file:'رابع - علوم.pdf',page:8,number:4,keyPage:4},
+    'g4s-written-transmission':{file:'الأنشطة الورقية للصف الرابع علوم الفصل الأول.pdf',page:6,number:15,keyPage:1},
+  });
   function verifiedPublication(q) {
     const publication=q.timssPublication;
-    if (authored(q)||publication?.verified!==true||!String(publication.itemId||'').trim()||
+    if (authored(q)||Object.hasOwn(adaptations,q.id)||publication?.verified!==true||!String(publication.itemId||'').trim()||
         !Number.isInteger(publication.year)||publication.year<1995||
         (publication.relationship!=='published'&&
           !(publication.relationship==='translation'&&String(publication.translationReference||'').trim()))) return null;
@@ -1225,42 +1264,82 @@
     const [fileIndex,page]=approvedItems[q.id];
     return {file:approvedFiles[fileIndex],page};
   }
+  function educationalReferences(q) {
+    const sources=globalThis.QabasEducationalSources?.byQuestionId?.[q.id];
+    return Array.isArray(sources)?sources:[];
+  }
+  function verifiedEducationalSource(q) {
+    return educationalReferences(q).find(source=>source.relationship==='direct' &&
+      source.verified===true && source.file && Number.isInteger(source.page) && source.page>0 &&
+      (typeof source.number==='number' || typeof source.number==='string') && String(source.number).trim()) || null;
+  }
+  function approvedEducationalSource(q) {
+    const approved=globalThis.QabasEducationalSources?.approvedFilePageCounts || {};
+    return verifiedEducationalSource(q) || educationalReferences(q).find(source=>
+      source.relationship==='reference' && Object.hasOwn(approved,source.fileId) &&
+      source.file && Number.isInteger(source.page) && source.page>0 && source.page<=approved[source.fileId] &&
+      (typeof source.number==='number' || typeof source.number==='string') && String(source.number).trim()) || null;
+  }
+  function practiceSource(q) {
+    const files=globalThis.QabasEducationalSources?.approvedFilePageCounts || {};
+    return educationalReferences(q).find(source=>practiceFiles.has(source.fileId) &&
+      ['direct','reference','duplicate-source'].includes(source.relationship) && source.file &&
+      Number.isInteger(source.page) && source.page>0 && source.page<=files[source.fileId]) || null;
+  }
   function classify(q) {
-    if (practiceItems.has(q.id)) return 'practice';
-    if (verifiedPublication(q)||approvedReference(q)) return 'original';
-    return authored(q)||/ق[َ]?ب[َ]?س/.test(provenance(q))?'practice':'review';
+    if (Object.hasOwn(adaptations,q.id)||q.timssPublication?.relationship==='adapted'||practiceItems.has(q.id)||practiceSource(q)) return 'practice';
+    if (verifiedPublication(q)) return 'original';
+    if (authored(q)) return 'practice';
+    if (approvedEducationalSource(q)||approvedReference(q)) return 'original';
+    return recordedAuthorship(q)?'practice':'review';
+  }
+  function metadata(q) {
+    const classification=classify(q), reference=approvedEducationalSource(q)||practiceSource(q)||approvedReference(q), publication=q.timssPublication;
+    const supplement=Object.hasOwn(supplementReferences,q.id)?supplementReferences[q.id]:null;
+    const authorship=recordedAuthorship(q);
+    const notes=adaptations[q.id] || publication?.adaptationNote || q.adaptationNote || q.note || null;
+    const file=q.sourceFile || reference?.file || supplement?.file || null;
+    const originalNumber=q.originalItemId ?? q.sourceQuestionNumber ?? q.number ?? reference?.number ?? supplement?.number ?? null;
+    return {
+      id:q.id,classification:categories[classification]?classification:null,
+      source:q.sourceLabel || (typeof q.source==='string'?q.source:null) || file,
+      file,publisher:verifiedPublication(q)?'IEA':q.sourcePublisher || q.publisher || null,
+      sourceUrl:q.sourceUrl || publication?.url || null,answerKeyUrl:q.keyUrl || null,
+      answerKeyPage:q.keyPage ?? supplement?.keyPage ?? null,
+      page:q.sourcePage ?? supplement?.page ?? (authorship?null:q.page) ?? reference?.page ?? null,originalNumber,
+      year:verifiedPublication(q)?.year ?? q.sourceYear ?? null,
+      internationalItem:publication?.itemId ?? null,internationalRelationship:publication?.relationship ?? null,
+      verification:classification==='review'?'pending':verifiedPublication(q)?'international':
+        classification==='original'?'indexed-reference':practiceItems.has(q.id)?'documented-practice':
+        notes?'documented-authorship-or-adaptation':authorship?'archived-authorship':'documented-authorship-or-adaptation',
+      authorship,
+      adaptation:notes,reference:classification==='practice'?(q.sourceUrl || publication?.url || file || null):null
+    };
   }
   function validFilter(value) {
     return ['original','practice',...legacy].includes(value)?value:'';
   }
-  function label(value) {
-    return categories[value]?.plural || (value==='official'?'مراجع تعليمية محفوظة':legacy.includes(value)?categories.practice.plural:'');
-  }
+  const visibleFilter=value=>value==='official'?'original':['training','mock'].includes(value)?'practice':value;
+  const label=value=>categories[visibleFilter(value)]?.plural || '';
+  const questionLabel=question=>categories[typeof question==='string'?question:classify(question)]?.singular || '';
   function matches(q,value) {
     if (!value) return true;
-    if (legacy.includes(value)) {
-      // Preserve the scope of saved drafts and links using the old internal values.
-      return legacyCategory(q)===value;
-    }
-    return classify(q)===value;
+    // Historical drafts retain their filter keys and keep their original selection scope.
+    return legacy.includes(value)?legacyCategory(q)===value:classify(q)===value;
   }
+  const marks={
+    original:'<path d="m8 1.5 2 1.5 2.5.3.4 2.5 1.6 2-1.6 2-.4 2.5-2.5.3L8 14l-2-1.4-2.5-.3-.4-2.5-1.6-2 1.6-2 .4-2.5L6 3z"/><path d="m5.7 7.7 1.5 1.6 3-3.1"/>',
+    practice:'<path d="m3 10.7-.8 3.1 3.1-.8 7.9-7.9-2.3-2.3zM9.5 4.2l2.3 2.3"/>'
+  };
   function badge(question) {
-    const key=typeof question==='string'?question:classify(question);
-    const source=categories[key];
-    if (!source) return '';
-    const item=typeof question==='object' && question;
-    const reference=item && approvedReference(item);
-    const text=key==='original' && item && verifiedPublication(item)?'سؤال TIMSS أصلي موثق دوليًا':source.singular;
-    const cite=reference?' <small>'+escape(reference.file)+' · ص '+
-      String(reference.page).replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[n])+'</small>':'';
-    return '<span class="assessment-origin" data-origin="'+key+'">'+text+cite+'</span>';
+    const key=typeof question==='string'?question:classify(question), text=questionLabel(key);
+    if (!text) return '';
+    return '<span dir="rtl" class="assessment-origin" data-origin="'+key+'"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+marks[key]+'</svg>'+text+'</span>';
   }
   function field(id,selected='',attributes='') {
     const choices=[['',all],['original',categories.original.plural],['practice',categories.practice.plural]];
-    const saved=legacy.includes(selected)
-      ?'<option value="'+selected+'" selected hidden>'+label(selected)+' (اختيار محفوظ)</option>':'';
     return '<div class="question-source-field"><label for="'+escape(id)+'">'+title+'</label><select id="'+escape(id)+'" '+attributes+'>'+choices.map(([key,text])=>
-      '<option value="'+key+'"'+(selected===key?' selected':'')+'>'+text+'</option>').join('')+saved+'</select></div>';
+      '<option value="'+key+'"'+(visibleFilter(selected)===key?' selected':'')+'>'+text+'</option>').join('')+'</select></div>';
   }
-  globalThis.QabasQuestionSources=Object.freeze({title,all,categories,classify,validFilter,label,matches,badge,field,verifiedPublication});
+  globalThis.QabasQuestionSources=Object.freeze({title,all,categories,classify,validFilter,visibleFilter,label,questionLabel,matches,badge,field,verifiedPublication,educationalReferences,verifiedEducationalSource,approvedEducationalSource,practiceSource,metadata});
 })();

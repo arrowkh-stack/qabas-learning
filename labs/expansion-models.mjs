@@ -71,7 +71,8 @@ const minerals=[
 const adaptations=[
   ['الزعانف الأمامية','يدفع تحريكها الجسم خلال الماء.'],
   ['الزعانف الخلفية','تساهم في توجيه حركة السلحفاة في الماء.'],
-  ['الدرع','يغطي أجزاء من الجسم ويوفر لها حماية.']
+  ['الدرع','يغطي أجزاء من الجسم ويوفر لها حماية.'],
+  ['الرأس','تساعد العينان السلحفاة على رؤية ما حولها في الماء.']
 ];
 const fossilStages=[
   ['سطح رسوبي','يضغط الجسم على رسوبيات رخوة وقد يُدفن تحت طبقة جديدة.'],
@@ -163,6 +164,8 @@ function buildShapes() {
 const connectedShapes=buildShapes();
 const destinationSamples=['أقصر من ١٥٠ سم','أطول من ١٥٠ سم','الأقرب إلى ١٠٠ سم'];
 
+const balanceReading=(r,n)=>`عند س = ${n(r.trial)} · الطرف الأول ${n(r.left)} · الطرف الثاني ${n(r.right)} · ${r.left===r.right?'الطرفان متساويان':'الطرفان مختلفان'}`;
+
 export const expansion={
   'compare-whole':{
     inputs:[['العشرات في العدد الأول',0,9,1,2],['العشرات في العدد الثاني',0,9,1,5]],
@@ -183,12 +186,12 @@ export const expansion={
     text:(r,n)=>`الوسيط ${n(r.median)} · المنوال ${r.mode.map(n).join(' و')}`
   },
   'dot-plot':{
-    inputs:[['قراءة العينة الخامسة',1,6,1,2],['قراءة العينة السادسة',1,6,1,4]],
+    inputs:[['عدد الكتب للقارئ الخامس',0,6,1,0,['بدون تسجيل','١','٢','٣','٤','٥','٦']],['عدد الكتب للقارئ السادس',0,6,1,0,['بدون تسجيل','١','٢','٣','٤','٥','٦']]],
     run:(a,b)=>{
       const counts=series(6).map(i=>[1,2,2,4,a,b].filter(v=>v===i+1).length);
-      return {kind:'dots',counts,atTwo:counts[1]};
+      return {kind:'dots',counts,atTwo:counts[1],a,b};
     },
-    text:(r,n)=>`عند القيمة ٢ · ${n(r.atTwo)} تسجيلات`
+    text:(r,n)=>`عدد التسجيلات ${n(4+Number(Boolean(r.a))+Number(Boolean(r.b)))} · تكرار العدد ٢ هو ${n(r.atTwo)}`
   },
   'division-remainder':{
     inputs:[['عدد القطع',5,32,1,17],['عدد المجموعات',2,5,1,4]],
@@ -257,9 +260,9 @@ export const expansion={
     text:(r,n)=>`س ${n(r.x)} · ص ${n(r.y)} · النسبة ص ÷ س = ${n(r.k)}`
   },
   'plant-light':{
-    inputs:[['الضوء',0,1,1,1,['غائب','متاح']],['الماء وثاني أكسيد الكربون',0,1,1,1,['عامل غائب','متاحان']]],
-    run:(light,materials)=>({kind:'plant',light,materials,possible:Boolean(light&&materials)}),
-    text:r=>r.possible?'عوامل النموذج متاحة للبناء الضوئي':'أحد العوامل اللازمة غائب في النموذج'
+    inputs:[['الضوء',0,1,1,1,['غائب','متاح']],['الماء',0,1,1,1,['غائب','متاح']],['ثاني أكسيد الكربون',0,1,1,1,['غائب','متاح']]],
+    run:(light,water,carbon)=>({kind:'plant',light,water,carbon,possible:Boolean(light&&water&&carbon)}),
+    text:r=>[r.light?'الضوء متاح':'الضوء غائب',r.water?'الماء متاح':'الماء غائب',r.carbon?'ثاني أكسيد الكربون متاح':'ثاني أكسيد الكربون غائب',r.possible?'عوامل النموذج متاحة':'ينقص عامل في النموذج'].join(' · ')
   },
   'food-chain':{
     inputs:[['موضع التتبّع',0,3,1,0,['العشب','الجرادة','الضفدع','طائر جارح']]],
@@ -501,14 +504,14 @@ export const expansion={
     text:(r,n)=>`${n(r.a)}س + ${n(r.b)}س + ${n(r.c)} = ${n(r.total)}س + ${n(r.c)}`
   },
   'two-step-balance':{
-    inputs:[['معامل س',2,5,1,3],['الثابت في الطرف الأول',1,9,1,4],['قيمة س في المثال',1,9,1,4]],
-    run:(a,b,x)=>({kind:'algebra',a,b,c:0,d:a*x+b,x}),
-    text:(r,n)=>`${n(r.a)}س + ${n(r.b)} = ${n(r.d)} · س = ${n(r.x)}`
+    inputs:[['معامل س',2,5,1,3],['الثابت في الطرف الأول',1,9,1,4],['مثال من المجموعة',1,9,1,4],['قيمة س التي أجرّبها',0,10,1,2]],
+    run:(a,b,x,trial)=>({kind:'algebra',a,b,c:0,d:a*x+b,x,trial,left:a*trial+b,right:a*x+b}),
+    text:(r,n)=>balanceReading(r,n)
   },
   'both-sides':{
-    inputs:[['الفرق بين المعاملين',1,5,1,3],['معامل س في الطرف الثاني',1,4,1,2],['قيمة س في المثال',1,8,1,4]],
-    run:(gap,c,x)=>({kind:'algebra',a:gap+c,b:3,c,d:gap*x+3,x}),
-    text:(r,n)=>`${n(r.a)}س + ${n(r.b)} = ${n(r.c)}س + ${n(r.d)} · س = ${n(r.x)}`
+    inputs:[['الفرق بين المعاملين',1,5,1,3],['معامل س في الطرف الثاني',1,4,1,2],['مثال من المجموعة',1,8,1,4],['قيمة س التي أجرّبها',0,10,1,2]],
+    run:(gap,c,x,trial)=>({kind:'algebra',a:gap+c,b:3,c,d:gap*x+3,x,trial,left:(gap+c)*trial+3,right:c*trial+gap*x+3}),
+    text:(r,n)=>balanceReading(r,n)
   },
   'pie-sectors':{
     inputs:[['عدد تفضيلات الفئة الأولى',1,19,1,5]],
@@ -650,7 +653,7 @@ export const expansion={
   'animal-groups':{
     inputs:[['العينة الحيوانية',0,1,1,0,['السلحفاة الخضراء','نجم البحر']]],
     run:index=>({kind:'animal-groups',index,vertebrate:index===0}),
-    text:r=>r.vertebrate?'السلحفاة الخضراء · فقارية، لها عمود فقري':'نجم البحر · لافقاري، لا عمود فقري له'
+    text:r=>r.vertebrate?'السلحفاة الخضراء · درع وزعانف':'نجم البحر · أذرع حول مركز الجسم'
   },
   'matter-properties':{
     inputs:[['حجم كل عينة (سم³)',10,50,10,20],['عينة الميزان',0,1,1,0,['العينة أ','العينة ب']]],
@@ -909,7 +912,7 @@ export const expansion={
   'kingdom-evidence':{
     inputs:[['العينة',0,2,1,0,kingdoms.map(row=>row[0])]],
     run:index=>({kind:'kingdom-evidence',index,sample:kingdoms[index]}),
-    text:r=>`${r.sample[0]} · ${r.sample[1]} · ${r.sample[2]}`
+    text:r=>r.sample[0]+' · سجّل العيّنة التي فحصتها'
   },
   'body-systems':{
     inputs:[['الجهاز',0,3,1,0,systems.map(row=>row[0])],['محطة التتبع',1,3,1,1]],
@@ -922,7 +925,7 @@ export const expansion={
     text:r=>r.values.join(' · ')
   },
   'habitat-adaptation':{
-    inputs:[['البنية التي أراقبها',0,2,1,0,adaptations.map(row=>row[0])]],
+    inputs:[['البنية التي أراقبها',0,3,1,0,adaptations.map(row=>row[0])]],
     run:index=>({kind:'habitat-adaptation',index,part:adaptations[index][0],role:adaptations[index][1]}),
     text:r=>`${r.part} · ${r.role}`
   },

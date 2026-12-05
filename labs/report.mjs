@@ -152,8 +152,10 @@ function plant({state}) {
     path('M77 47 H113',state.light?gold:line,3)+
     `<path d="${leaf}" fill="${state.possible?green:'#a6b8a0'}" stroke="${ink}" stroke-width="1.6"/>`+
     path('M132 95 L167 53',mint,2)+
-    `<path d="M258 26 Q278 51 273 64 Q260 85 246 66 Q239 53 258 26 Z" fill="${state.materials?'#528eab':'#d9e2e5'}" stroke="${ink}"/>`+
-    path('M239 57 H197',state.materials?green:line,3));
+    `<path d="M258 17 Q273 35 269 44 Q259 59 248 46 Q242 36 258 17 Z" fill="${state.water?'#528eab':'#d9e2e5'}" stroke="${ink}"/>`+
+    path('M240 39 L199 49',state.water?green:line,3)+
+    `<circle cx="258" cy="84" r="15" fill="${state.carbon?'#9bb99d':'#d9e2e5'}" stroke="${ink}"/>`+
+    path('M238 79 L196 67',state.carbon?green:line,3));
 }
 
 function figureMarkup(figure) {
@@ -196,5 +198,5 @@ export function createLabReport(id,readings) {
     (conclusion?section('استنتاجي','<p class="lab-report-conclusion">'+escape(conclusion)+'</p>','partial'):'')+
     section('ماذا تعلّمت؟','<p>'+escape(principle)+'</p>','correct');
   return {source,model,options:{title:reportTitle,subject:[subject,grade,term].join(' | '),
-    filename:{type:reportTitle,subject,grade,scope:lab.title,dated:true,date:date??undefined}}};
+    filename:{type:reportTitle,subject,grade,scope:lab.title,dated:true}}};
 }

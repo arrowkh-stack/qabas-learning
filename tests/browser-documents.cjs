@@ -25,11 +25,12 @@ const scenarios=[
   {route:'#qb-teacher-worksheet',id:'key',role:'teacher',width:390,print:'طباعة نموذج الإجابة',save:'تنزيل نموذج الإجابة PDF'},
   {route:'#simulation-timss4math~term=0&count=5',id:'result-brief',width:390,fields:['',''],finish:true,domains:false,print:'طباعة التقرير',save:'تنزيل PDF',noViewer:true},
   {route:'#simulation-timss8science~term=0&count=5',id:'result-full',width:1366,theme:'dark',fields:[name,'رابع 1'],finish:true,full:true,print:'طباعة التقرير',save:'تنزيل PDF'},
+  {route:'#simulation-timss8math~term=0&count=5',id:'result-math8',width:768,fields:['رحّال',''],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#progress',id:'progress',width:768,fields:[name,''],print:'طباعة جميع التقارير',save:'تنزيل جميع التقارير PDF'},
   {route:'#progress~family-timss4math',id:'family',width:768,theme:'dark',fields:[name,'رابع 1'],print:'طباعة تقرير التقدّم',save:'تنزيل تقرير التقدّم PDF'},
   ...[1,3].map(answers=>({route:'#timss4science',id:'plan-'+answers,width:answers===1?390:1366,
     answers,fields:['',''],noViewer:true,print:'طباعة التقرير',save:'تنزيل PDF'})),
-  {route:'#qb-labs-timss4science~review=cells',id:'lab',role:'teacher',width:768,fields:['',''],print:'طباعة التقرير',save:'تنزيل التقرير PDF'},
+  {route:'#qb-labs-timss4science~review=cells',id:'lab',width:768,fields:[name,'رابع 1'],print:'طباعة التقرير',save:'تنزيل التقرير PDF'},
   {route:'#qb-teacher',id:'class-individual',role:'teacher',width:1366,fields:[name,'رابع 1'],print:'طباعة تقرير الطالب',save:'تنزيل PDF'},
   {route:'#qb-teacher',id:'class-aggregate',role:'teacher',width:768,print:'طباعة تقرير الجلسة',save:'تنزيل PDF'},
   {route:'institution.html',id:'institution',role:'teacher',width:1366,print:'طباعة التقرير',save:'تنزيل PDF'},
@@ -221,6 +222,18 @@ async function main(){
         await dialog.locator('iframe').waitFor();
       }
       if(out) fs.writeFileSync(path.join(out,settings.id+'-preview.pdf'),preview);
+      if(settings.game||settings.id==='paper'){
+        const savingPreview=page.waitForEvent('download');
+        await dialog.locator('[data-preview-save]').click();
+        const fromPreview=await savingPreview;
+        checkPdf(fs.readFileSync(await fromPreview.path()));
+        assert.ok(fromPreview.suggestedFilename().startsWith(name+' - '+section+' - '));
+        await dialog.locator('[data-qdoc-cancel]').click();
+        await trigger(settings.print);
+        await dialog.waitFor();
+        assert.equal(await dialog.locator('[name=name]').inputValue(),name);
+        assert.equal(await dialog.locator('[name=section]').inputValue(),section);
+      }
       if(settings.answers){
         const plan=dialog.locator('.qd-plan-table');
         assert.deepEqual(await plan.locator('th').allTextContents(),['اليوم والمدة','المهارة','النشاط التدريبي','الهدف']);
@@ -243,7 +256,7 @@ async function main(){
       await page.waitForFunction(()=>window.printed?.text);
       const printed=await page.evaluate(()=>window.printed);
       assert.equal(printed.open,false);
-      if(settings.fields?.[0]) assert.ok(printed.text.includes(name)&&printed.title.startsWith(name));
+      if(settings.fields?.[0]) assert.ok(printed.text.includes(settings.fields[0])&&printed.title.startsWith(settings.fields[0]));
       if(settings.fields?.[1]) assert.ok(printed.title.includes(section));
       if(out) {
         const native=await page.pdf({path:path.join(out,settings.id+'-native.pdf'),preferCSSPageSize:true,printBackground:true});
@@ -259,11 +272,35 @@ async function main(){
       if(await save.isVisible()) await save.click();
       const file=await download;
       checkPdf(fs.readFileSync(await file.path()));
-      if(settings.fields?.[0]) assert.ok(file.suggestedFilename().startsWith(name));
+      if(settings.fields?.[0]) assert.ok(file.suggestedFilename().startsWith(settings.fields[0]));
+      if(settings.id==='result-math8') assert.ok(file.suggestedFilename().startsWith('رحّال - ثامن - تقرير اختبار إلكتروني - '));
       assert.ok(file.suggestedFilename().endsWith('.pdf'));
+      assert.equal(file.suggestedFilename(),printed.title+'.pdf');
+      if(settings.id==='lab'){
+        const nativeTitle=await page.evaluate(()=>{
+          window.keepPrintLayout=false;
+          window.print();
+          return window.printed.title;
+        });
+        assert.equal(nativeTitle,printed.title);
+      }
       assert.equal(await savedAttempts(),before);
       assert.deepEqual(errors,[]);
       assert.ok(!requests.some(request=>decodeURI(request).includes(name)));
+      if(settings.id==='paper'){
+        await page.goto(base+'#simulation-timss4math~term=0&count=5');
+        await page.locator('.exam-finish-trigger').click();
+        await page.locator('.exam-finish-dialog').getByRole('button',{name:'تسليم الاختبار',exact:true}).click();
+        await page.locator('.result-report').getByRole('button',{name:'طباعة التقرير',exact:true}).click();
+        await dialog.waitFor();
+        assert.equal(await dialog.locator('[name=name]').inputValue(),name);
+        assert.equal(await dialog.locator('[name=section]').inputValue(),section);
+        await page.evaluate(()=>{window.printed=null;window.keepPrintLayout=false;});
+        await dialog.locator('[type=submit]').click();
+        await page.waitForFunction(()=>window.printed?.text);
+        assert.match(await page.evaluate(()=>window.printed.title),
+          /^طالب افتراضي للاختبار - رابع ١ - تقرير اختبار إلكتروني - الرياضيات(?: - .+)? - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}$/u);
+      }
       await context.close();
       console.log(settings.id,'preview, print and download passed');
     }

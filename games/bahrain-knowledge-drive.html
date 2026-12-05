@@ -3,10 +3,10 @@
 <title>سباق المعرفة – طرق البحرين</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/pwa/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../icons/pwa/favicon-16.png">
-<link rel="stylesheet" href="../qabas-question-source.css"><script src="../qabas-question-source.js"></script><link rel="stylesheet" href="../qabas-print.css?v=table-colors"><link rel="stylesheet" href="../qabas-footer.css"><script src="../qabas-footer.js?v=educational-output"></script><script src="../qabas-text.js?v=numeric-grading"></script>
-<script src="../qabas-roles.js?v=20261203-navigation"></script><link rel="stylesheet" href="../qabas-roles.css?v=ux"><script src="../qabas-role-ui.js?v=actions"></script>
-<script src="../qabas-pdf-name.js?v=filenames"></script>
-<link rel="stylesheet" href="../qabas-document.css?v=documents"><script src="../qabas-document.js?v=actions"></script>
+<link rel="stylesheet" href="../qabas-question-source.css"><script src="../qabas-question-source.js?v=unified-sources"></script><link rel="stylesheet" href="../qabas-print.css?v=table-colors"><link rel="stylesheet" href="../qabas-footer.css"><script src="../qabas-footer.js?v=educational-output"></script><script src="../qabas-text.js?v=numeric-grading"></script>
+<script src="../qabas-roles.js?v=20261203-navigation"></script><link rel="stylesheet" href="../qabas-roles.css?v=ux"><script src="../qabas-role-ui.js?v=path-priorities"></script>
+<script src="../qabas-pdf-name.js?v=pdf-names"></script>
+<link rel="stylesheet" href="../qabas-document.css?v=documents"><script src="../qabas-document.js?v=pdf-names"></script>
 <script src="../qabas-print.js?v=documents"></script>
 <script src="../qabas-privacy-data.js?v=mastery"></script>
 <script src="../qabas-science-games.js?v=play-repair"></script>
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',()=>QabasPrivacyData.onReset(scope=
 });</script>
 <link rel="stylesheet" href="../qabas-floating-navigation.css">
 <script src="../qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="../qabas-report.css?v=page-trigger"><script src="../qabas-report.js?v=actions"></script><script src="../qabas-report-pdf.js?v=documents"></script>
+<link rel="stylesheet" href="../qabas-report.css?v=page-trigger"><script src="../qabas-report.js?v=actions"></script><script src="../qabas-report-pdf.js?v=unified-sources"></script>
 <script>
 QabasReport.configureGame({id:'bahrain-knowledge-drive',title:'قيادة المعرفة',snapshot:()=>{
   const inQuestion=!$('play').classList.contains('hidden');
@@ -401,6 +401,7 @@ function openGameDocument(mode) {
   const reportFor=student=>({...snapshot,...student});
   QabasDocument.open(mode,{student:snapshot,filename:student=>gamePdfOptions(reportFor(student)),
     pdf:student=>createPDFReport(reportFor(student)),
+    onDownload:(_file,student)=>{gameReportStudent=student;},
     html(student) {
       const report=reportFor(student);
       return QabasPrint.preview(qabasGamePrintContent(report),gamePrintLayout(report));

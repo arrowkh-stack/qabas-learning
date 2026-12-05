@@ -40,7 +40,7 @@ async function main(){
       page.on('pageerror',error=>errors.push(error.message));
       const open=async(course,id)=>{
         await page.goto(base+'index.html#qb-labs-'+course+'~review='+id);
-        await page.getByRole('button',{name:'ابدأ التجربة',exact:true}).click();
+        await page.locator('.q-lab-workspace').waitFor();
       };
       const host=page.locator('[data-spatial-host]');
       const canvas=host.locator('canvas');
@@ -75,7 +75,7 @@ async function main(){
       assert.equal(await canvas.getAttribute('data-pieces'),'12');
       await open('timss4science','matter-properties');
       await canvas.waitFor();
-      await page.locator('#lab-control-1').press('End');
+      await page.locator('#lab-control-1').selectOption('1');
       assert.match(await page.locator('[data-reading]').innerText(),/٤٠ جرامًا/);
 
       await open('timss4science','body-systems');
@@ -125,7 +125,7 @@ async function main(){
       await content.locator('[data-capture]').click();
       await content.locator('#lab-control-0').press('End');
       await content.locator('[data-capture]').click();
-      await content.getByRole('button',{name:'لاحظ وقارن'}).click();
+      await content.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
       const comparison=content.locator('[data-comparison]');
       await comparison.locator('summary').click();
       assert.match(await comparison.locator('[data-comparison-output]').innerText(),/التردد/);

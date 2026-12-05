@@ -32,8 +32,11 @@ test('every lab report has a documented curriculum concept and preserves the sel
 test('shows only model conditions, controlled readings and recorded ruler measurements',async()=>{
   const {reportModel}=await import('../labs/report-model.mjs');
   const plant=reportModel('plant-light',{readings:[{values:[0,1]},{values:[1,1]}]});
-  assert.deepEqual(plant.rows.map(row=>row.slice(1)),[['غائب','متاحان','غير متاحة'],['متاح','متاحان','متاحة']]);
+  assert.deepEqual(plant.rows.map(row=>row.slice(1)),[['غائب','متاح','متاح','غير متاحة'],['متاح','متاح','متاح','متاحة']]);
   assert.equal(plant.figure.kind,'plant');
+  const water=reportModel('water',{readings:[{values:[0,40]},{values:[0,210]},{values:[20]}]});
+  assert.equal(water.rows.length,3);
+  assert.deepEqual(water.rows.map(row=>row.at(-1)),['ثلج وماء','ثلج وماء','سائل']);
   const mixed=reportModel('solution',{readings:[{values:[4,200]},{values:[5,300]}]});
   assert.equal(mixed.figure,null);
   const controlled=reportModel('solution',{readings:[{values:[4,200]},{values:[4,400]},{values:[5,200]}]});

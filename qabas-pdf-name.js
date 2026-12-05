@@ -18,8 +18,8 @@
       .replace(/^الصف\s+([١-٩])(?=\s|$)/u,(_,n)=>gradeNames[n.charCodeAt(0)-0x660])
       .replace(/^(?:الصف|صف)\s+/u,'')
       .replace(/^([١-٩])(?=\s)/u,(_,n)=>gradeNames[n.charCodeAt(0)-0x660])
-      .replace(/^(?:الرابع|رابع)(?:\s+(?:الابتدائي|ابتدائي))?(?=\s|$)/u,'رابع')
-      .replace(/^(?:الثامن|ثامن|الثاني الإعدادي|ثاني إعدادي)(?:\s+(?:الإعدادي|إعدادي))?(?=\s|$)/u,'ثامن')
+      .replace(/^(?:الرابع|رابع)(?:\s+(?:الابتدائي|ابتدائي))?(?=\s|[٠-٩]|$)/u,'رابع ')
+      .replace(/^(?:الثامن|ثامن|الثاني الإعدادي|ثاني إعدادي)(?:\s+(?:الإعدادي|إعدادي))?(?=\s|[٠-٩]|$)/u,'ثامن ')
       .replace(/\s+(?:الشعبة|شعبة)\s+/gu,' ').replace(/\s+/gu,' ').trim();
   }
   const normalize=({name='',section:group=''}={})=>({
@@ -65,39 +65,60 @@
       .map(({type,value})=>[type,value]));
     return digits([parts.year,parts.month,parts.day].join('-'));
   }
-  function filename({type='مستند تعليمي',subject='',grade='',scope='',student,dated=false,date=Date.now()}={}) {
+  const encoder=new TextEncoder();
+  const bytes=value=>encoder.encode(value).length;
+  function clip(value,limit) {
+    let result='';
+    for (const char of value) {
+      limit-=bytes(char);
+      if (limit<0) break;
+      result+=char;
+    }
+    return result.replace(/[.\s-]+$/gu,'');
+  }
+  function filename({type='مستند تعليمي',subject='',grade='',scope='',student,dated,date=Date.now()}={}) {
     const identity=normalize(student || {});
     const name=clean(identity.name), normalizedGrade=clean(section(grade));
-    const classOnly=/^(?:(?:الشعبة|شعبة)\s+)?(?:[٠-٩]+|[أبجدهـ])$/u.test(identity.section);
+    const classOnly=/^(?:(?:الشعبة|شعبة)\s+)?(?:[٠-٩]+|[أبجد]|هـ?)$/u.test(identity.section);
     const group=clean(classOnly&&normalizedGrade?
       normalizedGrade+' '+identity.section.replace(/^(?:الشعبة|شعبة)\s+/u,''):identity.section);
     const personal=Boolean(name||group);
-    const parts=(personal?[name,group||normalizedGrade]:[]).filter(Boolean);
-    const scopeParts=String(scope??'').split(/\s+(?:[|•·–—]|-)\s+/u);
+    const identityParts=(personal?[name,group||normalizedGrade]:[]).filter(Boolean);
+    const scopeParts=String(scope??'').split(/\s*[|•·]\s*|\s+[-–—]\s+/u);
     const documentType=clean(type);
     const genericType=!documentType||/^قبس(?:للتعلم)?$/u.test(signature(documentType))?'مستند تعليمي':documentType;
-    const order=personal?[genericType,subject,...scopeParts]:[genericType,subject,grade,...scopeParts];
+    const order=personal?[subject,...scopeParts]:[subject,grade,...scopeParts];
     const gradeSignature=signature(normalizedGrade);
-    const seen=new Set(personal&&gradeSignature?[gradeSignature]:[]);
+    const seen=new Set([signature(genericType),...identityParts.map(signature)]);
+    if (personal&&gradeSignature) seen.add(gradeSignature);
+    const label=genericType.replace(/\p{M}/gu,'');
+    const paper=/^(?:اختبار ورقي|ورقة عمل|أوراق عمل|نموذج إجابة)(?:\s|$)/u.test(label);
+    const report=/^(?:تقرير|تقارير|رحلة التقدم)(?:\s|$)/u.test(label);
+    const suffix=!paper&&(dated??report)?' - '+dateLabel(date):'';
+    const limit=240-bytes(suffix+'.pdf');
+    let parts=[...identityParts,genericType];
+    if (bytes(parts.join(' - '))>limit) {
+      const [first,second]=identityParts;
+      const typePart=clip(genericType,Math.min(bytes(genericType),80));
+      const groupPart=second?clip(second,52):'';
+      const used=bytes(typePart)+bytes(groupPart)+(groupPart?6:3);
+      parts=[first?clip(first,limit-used):'',groupPart,typePart].filter(Boolean);
+    }
     for (const value of order) {
       const part=clean(value);
       const key=gradeSignature&&signature(section(part))===gradeSignature?gradeSignature:signature(part);
       if (!key || seen.has(key)) continue;
-      parts.push(part);
+      const available=limit-bytes(parts.join(' - '))-3;
+      if (available<1) break;
+      const fitted=clip(part,available);
+      if (!fitted) break;
+      parts.push(fitted);
       seen.add(key);
+      if (fitted!==part) break;
     }
-    const suffix=dated?' - '+dateLabel(date):'';
-    const body=(parts.join(' - ')||'مستند تعليمي')
+    const body=parts.join(' - ')
       .replace(/^(CON|PRN|AUX|NUL|(?:COM|LPT)[١-٩¹²³])(?=\.|$)/i,'$1_');
-    // Keep the complete identity prefix and leave room for the date on filesystems with byte limits.
-    const encoder=new TextEncoder();
-    let limit=240-encoder.encode(suffix+'.pdf').length, clipped='';
-    for (const char of body) {
-      limit-=encoder.encode(char).length;
-      if (limit<0) break;
-      clipped+=char;
-    }
-    return clipped.replace(/[.\s-]+$/gu,'')+suffix+'.pdf';
+    return clip(body,limit)+suffix+'.pdf';
   }
   function title(target,documentName,onFinish) {
     if (!documentName || titles.has(target)) return false;

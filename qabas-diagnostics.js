@@ -26,7 +26,7 @@
   function route(path,keys,action,settings={}) {
     const tail=new URLSearchParams();
     if(keys.length)tail.set('skills',JSON.stringify([...new Set(keys)].sort()));
-    for(const field of ['per','level','role','mode','purpose'])if(settings[field])tail.set(field,settings[field]);
+    for(const field of ['per','level','role','mode','purpose','origin'])if(settings[field])tail.set(field,settings[field]);
     return (action==='setup'?'qb-diagnostic':'qb-skills-'+action)+'-'+path+(tail.size?'~'+tail:'');
   }
   function read(path,source='') {
@@ -39,16 +39,18 @@
     return {path,semester:0,purpose,skills:[...new Set(keys.filter(key=>known.has(key)))].sort(),
       per:params.get('per')==='auto'?'auto':Number.isInteger(count) && count>=1 && count<=20?count:minimum,
       role:['parent','teacher'].includes(role)?role:'student',level:role==='teacher'&&levelNames.includes(params.get('level'))?params.get('level'):'',
+      origin:QabasQuestionSources.validFilter(params.get('origin')),
       mode:Object.values(actionModes).includes(mode)?mode:'simulation'};
   }
   function keyOf(scope) {
     const key=new URLSearchParams({skills:JSON.stringify([...scope.skills].sort()),per:scope.per,level:scope.level||''});
     if(scope.purpose) key.set('purpose',scope.purpose);
+    if(scope.origin) key.set('origin',scope.origin);
     return key.toString();
   }
 
   function prepare(scope,mode='simulation') {
-    const pool=assessmentScopedPool({path:scope.path,semester:0,level:scope.level},mode==='worksheet'?undefined:'simulation');
+    const pool=assessmentScopedPool({path:scope.path,semester:0,level:scope.level,origin:scope.origin},mode==='worksheet'?undefined:'simulation');
     const candidates=Object.groupBy(pool,q=>skill(q).primary);
     const recent=new Set(scope.purpose&&mode==='simulation'?qbMasteryRows(scope.path).flatMap(row=>row.aliases||[]):[]);
     const eligible=question=>QabasMastery.aliases(question).every(alias=>!recent.has(alias));
@@ -103,6 +105,7 @@
       <div class="qmd-controls">
         <label hidden>الواجهة<select data-field="role"><option value="student">الطالب</option><option value="parent">ولي الأمر</option><option value="teacher">المعلم</option></select></label>
         <label>نوع الجلسة<select data-field="mode"><option value="simulation">تشخيص إلكتروني</option><option value="worksheet">اختبار ورقي</option><option value="practice">تدريب</option><option value="games">لعبة تعليمية</option></select></label>
+        ${QabasQuestionSources.field('qmdSource',planner.origin,'data-field="origin"')}
         <label>أسئلة لكل مهارة<select data-field="per"><option value="3">٣ · فحص سريع</option><option value="5">٥ · تشخيص مختصر</option><option value="10">١٠ · تشخيص موسّع</option><option value="auto">توزيع تلقائي</option><option value="custom">عدد مخصّص</option></select></label>
         <label data-custom hidden>العدد المخصّص<input data-field="custom" type="number" min="1" max="20" inputmode="numeric" value="5"></label>
         <label data-teacher hidden>الصعوبة<select data-field="level"><option value="">جميع المستويات</option>${levelNames.map(l=>'<option>'+esc(l)+'</option>').join('')}</select></label>

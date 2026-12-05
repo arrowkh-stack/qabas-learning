@@ -20,6 +20,101 @@ async function checkPlanetPhotos(page,content) {
     .every(photo=>photo.complete&&photo.naturalWidth>0));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
 }
+async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
+  for(const course of new Set(catalog.map(lab=>lab.path))){
+    await go('qb-labs-'+course);
+    const terms=content.getByRole('navigation',{name:'الفصل الدراسي'});
+    for (const term of [1,2]) {
+      const termName=term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني';
+      if (term===2) await terms.getByRole('link',{name:termName,exact:true}).click();
+      await terms.locator('[aria-current="page"]').filter({hasText:termName}).waitFor();
+      const labs=catalog.filter(lab=>lab.path===course&&lab.term===term);
+      const expectedByChapter=Object.groupBy(labs,lab=>Number(lab.lesson.split('-')[0]));
+      const units=content.locator('[data-lab-unit]');
+      assert.equal(await units.count(),Object.keys(expectedByChapter).length);
+      assert.equal(await page.locator('.qb-page button').filter({hasText:/طباعة|تنزيل PDF/}).count(),0);
+      const layout=await units.first().evaluate(button=>({
+        columns:getComputedStyle(button.parentElement).gridTemplateColumns.split(' ').length,
+        width:button.closest('.q-lab-directory').clientWidth,
+        textDecoration:getComputedStyle(button).textDecorationLine,
+        selection:getComputedStyle(button).userSelect,
+        tile:button.querySelector('.qabas-icon-tile').getBoundingClientRect().width,
+      }));
+      assert.equal(layout.columns,layout.width>=864?3:layout.width>=336?2:1);
+      assert.equal(layout.textDecoration,'none');
+      assert.equal(layout.selection,'none');
+      assert.ok(layout.tile>=45);
+      const reduced=await page.evaluate(()=>matchMedia('(prefers-reduced-motion:reduce)').matches);
+      if(reduced) assert.equal(await units.first().evaluate(card=>getComputedStyle(card).transitionDuration),'0s');
+      if(width===1440&&!reduced&&term===1&&course==='timss4science') {
+        const card=units.first();
+        const normalBorder=await card.evaluate(node=>getComputedStyle(node).borderColor);
+        await card.hover();
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-lab-unit]')).transform!=='none');
+        await page.waitForFunction(before=>getComputedStyle(document.querySelector('[data-lab-unit]')).borderColor!==before,normalBorder);
+        const rect=await card.boundingBox();
+        await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+        await page.mouse.down();
+        await page.waitForFunction(()=>document.querySelector('[data-lab-unit]').matches(':active'));
+        await page.mouse.up();
+        if (await card.getAttribute('aria-expanded')==='true') await card.press('Enter');
+      }
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      const seen=new Set();
+      for (const [number,rows] of Object.entries(expectedByChapter)) {
+        const choice=content.locator('[data-lab-unit="'+number+'"]');
+        if (touch) await choice.tap(); else await choice.press('Enter');
+        assert.equal(await choice.getAttribute('aria-expanded'),'true');
+        assert.equal(await content.locator('#qLabExperimentsTitle').evaluate(node=>node===document.activeElement),true);
+        const cards=content.locator('#qLabExperiments .q-lab-card');
+        const found=await cards.evaluateAll(items=>items.map(card=>({
+          href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt,
+          decoration:getComputedStyle(card).textDecorationLine,
+        })));
+        const legacy=rows.some(lab=>lab.id==='water'||lab.id==='area');
+        const expected=rows.map(lab=>'#qb-labs-'+course+'~review='+lab.id);
+        if (legacy) expected.push('#qb-labs-'+course+'~classic');
+        assert.deepEqual(found.map(x=>x.href).sort(),expected.sort());
+        assert.ok(found.every(x=>x.icon&&x.icon!=='lab'&&x.decoration==='none'));
+        for(const item of found) seen.add(item.href);
+      }
+      assert.equal(seen.size,labs.length+Number(labs.some(lab=>lab.id==='water'||lab.id==='area')));
+      const search=content.getByRole('searchbox');
+      assert.ok(await search.evaluate(input=> {
+        const icon=input.parentElement.querySelector('.qabas-icon-tile').getBoundingClientRect();
+        const field=input.getBoundingClientRect();
+        return Math.abs((icon.top+icon.bottom)-(field.top+field.bottom))<3 &&
+          icon.left>=field.right-1;
+      }),'Search icon and field are aligned in RTL');
+      await search.fill('لا يوجد مختبر بهذا النص');
+      assert.match(await content.locator('[data-lab-search-results]').innerText(),/لا توجد/);
+      await search.fill(course==='timss4science'&&term===1?'تغير حالة الماء':labs[0].title);
+      const result=content.locator('[data-lab-search-results] .q-lab-card').first();
+      await result.waitFor();
+      const href=await result.getAttribute('href');
+      await search.fill('');
+      assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
+      await search.fill(course==='timss4science'&&term===1?'تغير حالة الماء':labs[0].title);
+      await content.locator('[data-lab-search-results] .q-lab-card').first().click();
+      if (href.endsWith('~classic')) {
+        await page.locator('#qbLabExperiment').waitFor({state:'attached'});
+        assert.match(await page.locator('a[href$="~review=s1-c3"]').innerText(),/المادة وتغيراتها/);
+        await page.locator('a[href$="~review=s1-c3"]').click();
+      } else {
+        await content.locator('#lab-review-title').waitFor();
+        await content.locator('.q-lab-back').click();
+      }
+      await content.locator('#qLabExperiments').waitFor();
+      assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
+      if (process.env.QABAS_LABS_SCREENSHOTS&&course==='timss4science'&&term===1) {
+        await content.locator('.q-lab-directory').screenshot({path:path.join(process.env.QABAS_LABS_SCREENSHOTS,'lab-'+width+'-'+appearance+'.png')});
+      }
+    }
+  }
+}
+
+
+
 async function main(){
   const {catalog}=await import('../labs/catalog.mjs');
   const {explanations}=await import('../labs/learn.mjs');
@@ -29,23 +124,48 @@ async function main(){
   const errors=[];
   let scenario;
   try {
-    const viewports=[
+    const directoryOnly=Boolean(process.env.QABAS_LABS_DIRECTORY_ONLY);
+    const sizeMatrix=directoryOnly?[360,768,1440].flatMap(width=>['light','dark'].map(theme=>
+      [width,900,width===1440?'teacher':'student',theme,theme,width<1000])):[
       [360,740,'student','dark','system',true],[740,360,'student','light','light',true],
       [768,1024,'parent','dark','dark',true],[1440,900,'teacher','light','light',false],
       [1920,1080,'teacher','light','light',false]
     ];
-    const selected=process.env.QABAS_LABS_WIDTH;
-    for(const [width,height,role,scheme,appearance,touch] of viewports.filter(([width])=>!selected||Number(selected)===width)){
-      const context=await browser.newContext({viewport:{width,height},colorScheme:scheme,hasTouch:touch,reducedMotion:'reduce'});
+    for(const [width,height,role,scheme,appearance,touch] of sizeMatrix.filter(([width])=>!process.env.QABAS_LABS_WIDTH||Number(process.env.QABAS_LABS_WIDTH)===width)){
+      const context=await browser.newContext({viewport:{width,height},colorScheme:scheme,hasTouch:touch,reducedMotion:directoryOnly&&width===1440&&appearance==='dark'?'no-preference':'reduce'});
       await context.addInitScript(({role,appearance})=>{
         if (!localStorage.getItem('qabas-roles-v1')) localStorage.setItem('qabas-roles-v1',JSON.stringify({role}));
         localStorage.setItem('qabas-appearance',appearance);
       },{role,appearance});
       const page=await context.newPage();
+      if (directoryOnly) page.setDefaultTimeout(12000);
       page.on('pageerror',error=>errors.push(error.message));
       const content=page.locator('#qabasLabReview');
       const activate=button=>touch?button.tap():button.click();
       const go=hash=>page.goto(base+'index.html#'+hash);
+      if (directoryOnly) {
+        await checkDirectory(page,content,go,catalog,width,touch,appearance);
+        if (width===1440&&appearance==='light') {
+          for (const lab of catalog) {
+            scenario=lab.id;
+            await go('qb-labs-'+lab.path+'~review='+lab.id);
+            await content.getByRole('heading',{name:lab.title,exact:true}).waitFor();
+          }
+          await page.evaluate(()=>navigator.serviceWorker.ready);
+          await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+          await context.setOffline(true);
+          await go('qb-labs-timss4science~review=s1-c3');
+          await page.reload();
+          const water=content.locator('#qLabExperiments a[href$="review=water"]');
+          await water.click();
+          await content.getByRole('heading',{name:'الماء يتغيّر',exact:true}).waitFor();
+          assert.equal(await content.locator('[data-lab-document]').count(),2);
+          await context.setOffline(false);
+        }
+        await context.close();
+        console.log(width+' '+appearance+': all eight lab directories passed');
+        continue;
+      }
       if(role!=='parent'){
         await go('qb-labs-timss4math~classic');
         await page.locator('#qbLabExperiment').waitFor({state:'attached'});
@@ -60,30 +180,7 @@ async function main(){
         await page.locator('#qbTrial').selectOption('2');
         assert.equal(await page.locator('[data-lab-tile="2"]').getAttribute('aria-pressed'),'true');
       }
-      if(width===360){
-        for(const course of new Set(catalog.map(lab=>lab.path))){
-          await go('qb-desk-'+course);
-          await page.locator('a[href="#qb-labs-'+course+'"]').first().click();
-          const terms=content.getByRole('navigation',{name:'الفصل الدراسي'});
-          await terms.waitFor();
-          for(const term of [1,2]){
-            if(term===2) await terms.getByRole('link',{name:'الفصل الدراسي الثاني',exact:true}).click();
-            const active=terms.locator('[aria-current="page"]');
-            await active.filter({hasText:term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'}).waitFor();
-            const cards=content.locator('.q-lab-cards a');
-            const links=await cards.evaluateAll(items=>items.map(card=>card.getAttribute('href')).sort());
-            assert.deepEqual(links,catalog.filter(lab=>lab.path===course&&lab.term===term)
-              .map(lab=>'#qb-labs-'+course+'~review='+lab.id).sort());
-          }
-          assert.equal(await content.locator('a[href$="~classic"]').count(),course.startsWith('timss4')?1:0);
-        }
-      }
-      await go('qb-labs-timss8science~review=s2');
-      const waveChapter=content.locator('.q-lab-chapter').filter({hasText:'الموجات والصوت والضوء'});
-      await waveChapter.locator('summary').click();
-      const waveLink=waveChapter.locator('a[href$="review=wave"]');
-      assert.equal(await waveLink.count(),1);
-      assert.match(await waveLink.innerText(),/طول الموجة/);
+      if (width===360) await checkDirectory(page,content,go,catalog,width,touch,appearance);
       for(const lab of catalog) {
         scenario=width+'×'+height+' '+role+' '+lab.id;
         await go('qb-labs-'+lab.path+'~review='+lab.id);
@@ -97,8 +194,7 @@ async function main(){
         assert.equal(introduction.question,lab.question);
         assert(introduction.task.includes(lab.instructions));
         assert(introduction.font>=18 && introduction.taskFont>=16 && introduction.titleFont>=23);
-        const advance=content.getByRole('button',{name:'ابدأ التجربة'});
-        if(touch) await activate(advance); else await advance.press('Enter');
+        await content.locator('.q-lab-workspace').waitFor();
         assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'جرّب');
         const surface=await content.locator('.q-lab-surface').boundingBox();
         const controls=await content.locator('.q-lab-instruments').boundingBox();
@@ -163,13 +259,23 @@ async function main(){
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),lab.id);
         const capture=content.locator('[data-capture]');
         const reading=content.locator('[data-reading]');
-        await capture.click();
-        const range=content.locator('input[type=range]').first();
+        const manual=await capture.isVisible();
+        if(manual)await capture.click();
+        const setting=content.locator('[data-lab-setting]').first();
         const first=await reading.innerText();
-        const numeric=Number(await range.inputValue()),max=Number(await range.getAttribute('max'));
-        await range.press(numeric<max?'ArrowRight':'ArrowLeft');
-        // RTL range arrows can follow the inline direction; use Home/End if the key reached a bound.
-        if((await reading.innerText())===first) await range.press(numeric<max?'End':'Home');
+        const numeric=Number(await setting.inputValue());
+        const type=await setting.evaluate(el=>el.type);
+        if(type==='hidden'){
+          const direct=content.locator(`[data-visual] button[data-lab-control="0"]:not([data-value="${numeric}"])`).first();
+          await activate(direct);
+        } else if(type==='select-one'){
+          const other=await setting.evaluate(el=>[...el.options].find(o=>o.value!==el.value).value);
+          await setting.selectOption(other);
+        } else {
+          const max=Number(await setting.getAttribute('max'));
+          await setting.press(numeric<max?'ArrowRight':'ArrowLeft');
+          if((await reading.innerText())===first) await setting.press(numeric<max?'End':'Home');
+        }
         assert.notEqual(await reading.innerText(),first,lab.id);
         if(lab.id==='animal-groups') {
           await page.waitForFunction(()=>document.querySelector('.q-lab-animal img')?.naturalWidth>0);
@@ -181,22 +287,25 @@ async function main(){
           assert.equal(await current.count(),1);
           assert.equal(await current.locator('img').getAttribute('src'),
             await content.locator('.q-lab-planet-focus img').getAttribute('src'));
-          assert((await range.getAttribute('aria-valuetext')).includes(
-            await content.locator('.q-lab-planet-name').innerText()));
+          assert.equal(await setting.getAttribute('type'),'hidden');
         }
-        await capture.click();
-        await activate(content.getByRole('button',{name:'لاحظ وقارن'}));
-        assert.equal(await content.locator('[data-log] li').count(),2,lab.id);
+        if(manual)await capture.click();
+        await activate(content.getByRole('button',{name:'اكتشف من ملاحظاتك'}));
+        const total=await content.locator('[data-log] li').count();
+        assert(manual?total===2:total>=2,lab.id);
         if(lab.id==='place'){
+          const saved=await content.locator('[data-log] li span').first().innerText();
           await activate(content.getByRole('button',{name:'أعد هذه الإعدادات',exact:true}).first());
-          assert.equal(await reading.innerText(),first);
-          await activate(content.getByRole('button',{name:'لاحظ وقارن'}));
+          assert.equal(await reading.innerText(),saved);
+          await activate(content.getByRole('button',{name:'اكتشف من ملاحظاتك'}));
         }
-        await activate(content.getByRole('button',{name:'استنتج',exact:true}));
+        assert.equal(await content.locator('.q-lab-steps li').count(),3);
+        assert.equal(await content.locator('.q-lab-steps [aria-current=step]').innerText(),'اكتشف');
+        assert(await content.locator('#lab-conclusion').isVisible());
         await activate(content.getByRole('button',{name:'تعلّم من التجربة'}));
-        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'تعلّم');
+        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'اكتشف');
         assert(await content.locator('[data-panel="4"]').isVisible());
-        assert.equal(await content.locator('[data-learn-log] li').count(),2);
+        assert.equal(await content.locator('[data-learn-log] li').count(),total);
         const correct=explanations[lab.id][6];
         const choices=content.locator('[data-verify] .q-lab-choice');
         const answer=lab.id==='place'?(correct+1)%3:correct;
@@ -216,17 +325,17 @@ async function main(){
         await activate(content.getByRole('button',{name:'تحقّق من فهمك',exact:true}));
         assert.equal(await choices.first().locator('.q-lab-letter').innerText(),'أ');
         await activate(choices.nth(answer));
-        await content.getByRole('button',{name:'تحقّق',exact:true}).click();
-        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'تحقّق من فهمك');
+        await content.locator('[data-verify]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).click();
+        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'تحقّق');
         assert.match(await content.locator('[data-save]').innerText(),/حُفظ إنجاز المختبر/);
         if(lab.id==='place') {
           const beforeRetry=await page.evaluate(async()=>{const backup=await QabasProgress.createBackup(); return backup.text;});
           assert.match(await content.locator('[data-misconception]').innerText(),/قيمة منزلته/);
           await content.locator('[data-retry-box] summary').click();
           await activate(content.locator('[data-retry] .q-lab-choice').nth(lab.correct));
-          await content.getByRole('button',{name:'تحقّق من السؤال الإضافي'}).click();
+          await content.locator('[data-retry]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).click();
           assert.match(await content.locator('[data-retry-result]').innerText(),/سبع مئات/);
-          assert(await content.getByRole('button',{name:'تحقّق من السؤال الإضافي'}).isDisabled());
+          assert(await content.locator('[data-retry]').getByRole('button',{name:'تأكيد الإجابة',exact:true}).isDisabled());
           const saved=await page.evaluate(async text=>{
             const packet=await QabasProgress.openBackup(new File([text],'qabas.json',{type:'application/json'}));
             const old=packet.data.labHistory.find(row=>row.lab==='place');
@@ -238,15 +347,21 @@ async function main(){
         }
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
         assert.equal(await content.getByText('للمعلم',{exact:true}).count(),role==='teacher'?1:0);
+        if(role==='teacher'&&['dot-plot','lung-volume','wave'].includes(lab.id)){
+          await content.getByText('للمعلم',{exact:true}).click();
+          await content.locator('[data-curriculum-note]').getByText(/كتاب الطالب/).waitFor();
+          assert(await content.locator('[data-curriculum-note] a').count()>0);
+          if(lab.id==='wave')assert.match(await content.locator('[data-curriculum-note]').innerText(),/لم تثبت مطابقة/);
+        }
         await content.getByRole('button',{name:'أعد التجربة'}).click();
         const reset=page.locator('.qabas-action-dialog[open]');
         await reset.getByRole('button',{name:'متابعة التجربة'}).click();
         assert.match(await content.locator('[data-stage]').innerText(),/تحقّق/);
         await content.getByRole('button',{name:'أعد التجربة'}).click();
         await reset.getByRole('button',{name:'إعادة التجربة',exact:true}).click();
-        assert.match(await content.locator('[data-stage]').innerText(),/توقّع/);
-        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'توقّع');
-        assert.equal(await content.locator('[data-log] li').count(),0);
+        assert.match(await content.locator('[data-stage]').innerText(),/١ من ٣/);
+        assert.equal(await content.locator('.q-lab-steps li[data-state=current]').innerText(),'جرّب');
+        assert.equal(await content.locator('[data-log] li').count(),manual?0:1);
       }
       const backup=await page.evaluate(async()=>{
         const dataset=QabasProgress.collect().data;
@@ -290,18 +405,18 @@ async function main(){
         await page.reload();
         await content.locator('h3').filter({hasText:'أرسم قاعدة خطية'}).waitFor();
         await go('qb-labs-timss4science~review=planets');
-        await content.locator('[data-go="1"]').first().click();
+        await content.locator('.q-lab-workspace').waitFor();
         await checkPlanetPhotos(page,content);
         await go('qb-labs-timss4science~review=cells');
-        await content.locator('[data-go="1"]').first().click();
+        await content.locator('.q-lab-workspace').waitFor();
         await page.waitForFunction(()=>document.querySelector('.q-lab-micrograph img')?.naturalWidth>0);
         await content.getByRole('button',{name:'بطانة الخدّ',exact:true}).click();
         await page.waitForFunction(()=>document.querySelector('.q-lab-micrograph img')?.naturalWidth>0);
         await go('qb-labs-timss8science~review=digestion');
-        await content.locator('[data-go="1"]').first().click();
+        await content.locator('.q-lab-workspace').waitFor();
         await page.waitForFunction(()=>document.querySelector('.q-lab-anatomy img')?.naturalWidth>0);
         await go('qb-labs-timss8math~review=volume');
-        await content.locator('[data-go="1"]').first().click();
+        await content.locator('.q-lab-workspace').waitFor();
         await content.getByRole('button',{name:'افصل الطبقات'}).click();
         assert(await content.getByRole('button',{name:'ركّب الطبقات'}).isVisible());
         await context.setOffline(false);

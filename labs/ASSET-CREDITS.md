@@ -27,12 +27,13 @@
 
 ## عينتا المملكة الحيوانية
 
-- السلحفاة البحرية الخضراء. صورة David Vogel لخدمة الأسماك والحياة البرية الأمريكية، ملك عام. صُغّرت وحُوّلت إلى WebP. [الصورة الأصلية](https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg).
+- السلحفاة البحرية الخضراء. صورة Profmauri، مع تعديل الألوان بواسطة Togabi. صُغّرت وحُوّلت إلى WebP. [صورة المصدر](https://commons.wikimedia.org/wiki/File:Green_turtle_swimming.JPG)، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - نجم البحر الأوكر (*Pisaster ochraceus*). صورة D. Gordon E. Robertson برخصة CC BY-SA 3.0. صُغّرت وحُوّلت إلى WebP وتبقى الصورة المحوّلة تحت الرخصة نفسها. [الصورة الأصلية](https://commons.wikimedia.org/wiki/File:Ochre_sea_star.jpg)، [الرخصة](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## صور علمية إضافية
 
-- عيش الغراب (*Agaricus bisporus*). Böhringer Friedrich، نسخة مقتطعة بواسطة Salicyna ثم صُغّرت وحُوّلت إلى WebP تحت الرخصة نفسها. [صورة المصدر](https://commons.wikimedia.org/wiki/File:Agaricus_bisporus_Zuchtchampignon_(cropped).JPG)، [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
+- عيش الغراب (*Agaricus bisporus*). صورة Mars 2002. صُغّرت وحُوّلت إلى WebP. [صورة المصدر](https://commons.wikimedia.org/wiki/File:Agaricus-bisporus-1291.jpg)، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- الإلوديا الكندية (*Elodea canadensis*). صورة Michel Royon للنبات تحت الماء. صُغّرت وحُوّلت إلى WebP. [صورة المصدر](https://commons.wikimedia.org/wiki/File:Elodea_canadiensis.jpg)، [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - طبعة ثلاثي الفصوص. Dario Crespi. صُغّرت الصورة وحوّلت إلى WebP تحت الرخصة نفسها. [الأصل](https://commons.wikimedia.org/wiki/File:Trilobite_fossil.JPG)، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - استُخدمت صورة المستنقع الميدانية في تجربة تغير الموطن إلى جانب الرسم التعليمي. الصورة تعرض موطنًا مرجعيًا ولا تعرض حالة الجفاف الممثلة.
 

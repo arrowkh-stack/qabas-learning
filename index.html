@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-icons.js?v=actions"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-icons.js?v=lab-cards"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -857,6 +857,18 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
     border:2px solid #fff; border-radius:1.15rem; transform:rotate(-5deg);
     background:linear-gradient(145deg,#fff,#fff0be); box-shadow:var(--interior-icon-shadow); }
   .qb-journey-card .qb-journey-actions { align-items:center; margin:0; }
+  body:not(.entry-mode) .detail .qpath-heading { display:flex; align-items:center; justify-content:flex-start; gap:.9rem; margin-block:0 1rem; padding:0; }
+  .qpath-heading > .qabas-icon-tile { flex:none; }
+  .qpath-heading h2,.qpath-heading p,.qpath-board > h3 { margin:0; }
+  .qpath-board,.qpath-details { display:grid; gap:var(--q-fluid-gap,.85rem); min-inline-size:0; }
+  .qpath-board { margin-block-end:1rem; }
+  .qpath-board .qabas-route-cards { margin:0 auto; inline-size:100%; }
+  .qpath-board .qabas-route-cards .home-card { padding-block-start:.65rem; }
+  .qpath-details > .learning-box { margin:0; min-inline-size:0; }
+  .qpath-details summary { cursor:pointer; font-weight:700; }
+  .qpath-details details[open] > summary { margin-block-end:.75rem; }
+  .qpath-school { margin-block-start:.85rem; }
+  .qpath-progress { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; }
   body:not(.entry-mode) .detail .qb-journey-actions > .btn:first-child {
     background:var(--q-green); border-color:var(--q-green); color:white;
   }
@@ -899,6 +911,14 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .qb-lab-tiles button { min-width:0; display:grid; place-items:center; padding:.35rem; }
   .qb-lab-tiles button[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-2px; }
   .qb-lab-tiles svg { display:block; inline-size:100%; block-size:auto; }
+  .qb-classic-steps { display:flex; flex-wrap:wrap; gap:.45rem; margin-block:.65rem; }
+  .qb-classic-steps button { flex:1; min-width:5.25rem; border:1px solid #82ab9d; color:#21473f; background:#e2f4e8; }
+  .qb-classic-steps button:nth-child(2) { border-color:#b3873f; color:#5b3e17; background:#faedcf; }
+  .qb-classic-steps button:nth-child(3) { border-color:#7aa2c5; color:#214463; background:#e5f2fb; }
+  .qb-classic-steps button[aria-current="step"] { box-shadow:inset 0 -3px 0 currentColor; font-weight:750; }
+  .qb-classic-question { background:#e5f2fb; color:#214463; padding:.55rem .75rem; border-radius:.55rem; }
+  .qb-classic-water { max-inline-size:25rem; margin:.65rem auto; text-align:center; }
+  .qb-classic-water svg { display:block; width:100%; height:auto; }
   .qb-state { display:grid; justify-items:center; max-width:19rem; margin:.7rem auto; padding:.75rem;
     border:1px solid #8cb8b3; border-radius:1rem; background:#e5f1f2; }
   .qb-state span { font-size:3.5rem; line-height:1.3; }
@@ -1084,7 +1104,6 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .assessment-topic-heading > .btn { margin:0; min-height:44px; padding:.4rem .7rem; }
   .assessment-origin { display:inline-block; margin-inline-start:.3em; padding:.04em .4em; border-radius:.4rem;
     background:#e2efe9; color:#126259; font-size:.78em; font-weight:600; white-space:nowrap; }
-  .assessment-source-links { display:flex; flex-wrap:wrap; gap:.35rem 1rem; }
   .science4-question-table { border-collapse: collapse; margin-block: .35rem; font: inherit; }
   .science4-question-table :is(th,td) { border: 1px solid #78a99b; padding: .2em .55em; text-align: center; }
   .science4-question-table th { background: #e8f3ee; }
@@ -1133,7 +1152,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .worksheet-question-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .12em .6em; color: var(--ink); }
   .worksheet-question-label { display: inline-flex; align-items: baseline; gap: .35em; }
   .worksheet-question-label h4 { margin: 0; font-size: inherit; font-weight: 700; color: var(--paper-green); white-space: nowrap; }
-  .worksheet-question-label .assessment-origin { margin-inline-start: 0; border: 1px solid var(--paper-mint-border); }
+  .worksheet-question-label .assessment-origin { margin-inline-start: 0; }
   .worksheet-question-heading > span { font-size: .9em; color: var(--muted); }
   .worksheet-question > p { margin: .25rem 0; color: inherit; font-weight: 600; }
   .worksheet-options { font-size: .9rem; }
@@ -1524,16 +1543,25 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 }
 </style>
 <script src="./assessment-official-sources.js?v=verified-items"></script>
-<link rel="stylesheet" href="./qabas-question-source.css">
-<script src="./qabas-question-source.js?v=verified-items"></script>
+<link rel="stylesheet" href="./qabas-question-source.css?v=unified-sources">
+<script src="./qabas-educational-sources.js"></script>
+<script src="./qabas-reviewed-source-items.js"></script>
+<script src="./qabas-g7-reference-items.js"></script>
+<script src="./qabas-g4-science-reference-items.js"></script>
+<script src="./qabas-g4-data-reference-items.js"></script>
+<script src="./qabas-g4-multiplication-reference-items.js"></script>
+<script src="./qabas-g4-algebra-reference-items.js"></script>
+<script src="./qabas-approved-extra-math-items.js"></script>
+<script src="./qabas-approved-textbook-science-items.js"></script>
+<script src="./qabas-question-source.js?v=unified-sources"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
 <script src="./qabas-mastery.js?v=training-plan"></script><script src="./qabas-diagnostics.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=learning-hub"></script><script src="./qabas-role-ui.js?v=actions"></script>
+<script src="./qabas-roles.js?v=merged-navigation"></script><script src="./qabas-role-ui.js?v=path-priorities"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
-<script src="./qabas-pdf-name.js?v=filenames"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=actions"></script>
+<script src="./qabas-pdf-name.js?v=pdf-names"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=pdf-names"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=documents"></script>
 <link rel="stylesheet" href="./labs/report.css">
@@ -1546,7 +1574,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-instructions.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=vision-page"><link rel="stylesheet" href="./qabas-icons.css?v=teacher-role">
+<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=subject-navigation"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1554,12 +1582,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=lab-reports"></script>
-<script src="./qabas-family.js?v=actions"></script>
+<script src="./qabas-family.js?v=path-priorities"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
 <script src="./qabas-report.js?v=actions"></script>
-<script src="./qabas-report-pdf.js?v=training-plan"></script>
+<script src="./qabas-report-pdf.js?v=unified-sources"></script>
 <style>
 .grade-select {
   display: grid;
@@ -1763,7 +1791,7 @@ const sections = [
   {id:'timss8', title:'الصف الثامن – الثاني الإعدادي', subtitle:'مسارا الرياضيات والعلوم', cls:'timss'},
   {id:'training', title:'الحقيبة الإلكترونية', subtitle:'تمارين مفتوحة وموارد لكل مسار', cls:'math'},
   {id:'guide', title:'ركن أولياء الأمور', subtitle:'التدريب المنزلي ومتابعة التعلّم', cls:'community'},
-  {id:'timss-about', title:'عن الدراسة والجاهزية الرقمية', subtitle:'المجالات المعرفية والأسئلة الدولية المحرّرة', cls:'timss'},
+  {id:'timss-about', title:'دليل الاستعداد للدراسة', subtitle:'المجالات المعرفية والجاهزية الرقمية', cls:'timss'},
   {id:'simulation', ...assessmentDisplay.simulation, subtitle:'اختر المادة وأجب عن الأسئلة على الشاشة', cls:'timss'},
   {id:'mastery', title:'خطوات حلّ المسألة', subtitle:'ست خطوات للتفكير المنظّم', cls:'story'},
   {id:'games', title:'العب وتعلّم', subtitle:'لعبة جولة النجوم في الرياضيات والعلوم', cls:'math'},
@@ -1876,24 +1904,55 @@ function tone(ok){if(!soundOn)return;try{const c=new(window.AudioContext||window
 const digitalActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w380597c0933d44128a0b559a0279ccc1&amp;csf=1&amp;web=2&amp;share=IQDAlwU4PZMSRIoLVZoCeczBAYEcwmXjHf26OpIPOvea818&amp;e=AvqfDa', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/(%D8%A3%D9%86%D8%B4%D8%B7%D8%A9-%D8%B1%D9%82%D9%85%D9%8A%D8%A9-(%D8%AD%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A7%D8%AA--%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B5%D8%A7%D8%A1.aspx?d=w6e40c073694b46ee96ed5521d54eb99f&amp;csf=1&amp;web=2&amp;share=IQBzwEBuS2nuRpbtVSHVTrmfAfuukNFC3xHD3D2JETb4F84&amp;e=YQKVqL' };
 const paperActivitiesLinks = { '4': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=we60f2522996b4786b9ff16e956437a95&amp;csf=1&amp;web=2&amp;share=IQAiJQ_ma5mGR7n_FulWQ3qVAQaLrJoM2kki9BunIBUbegQ&amp;e=vYY2Ga', '8': 'https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9.aspx?d=w2186a80bef8543e8a617e0c8526d1a11&amp;csf=1&amp;web=2&amp;share=IQALqIYhhe_oQ6YX4MhSbRoRAVEGvjSFkZgxXcqhj1BGZCE&amp;e=B4pdDH' };
 const subjectDigitalActivitiesLinks = {"timss4math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA.aspx?d=wff5bbc49ceff4e5fb179d61d87d6229e&amp;csf=1&amp;web=2&amp;share=IQBJvFv__85fTrF51h2H1iKeAfiXWqbG0tpbM20GNh36zbo&amp;e=s0mso1","timss4science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G4/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85.aspx?d=wa0cfac69967f4ae698b311059d3c57bf&amp;csf=1&amp;web=2&amp;share=IQBprM-gf5bmSpizEQWdPFe_AbPPG8H4FAnpQRzPJnbspc4&amp;e=JiGDi3","timss8math":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w61f9a319ab2749739af70136073dfdd4&amp;csf=1&amp;web=2&amp;share=IQAZo_lhJ6tzSZr3ATYHPf3UAVtPMaNJnJup1PAQ30DP8kg&amp;e=ZJRyd6","timss8science":"https://moebh.sharepoint.com/:u:/r/sites/BHR_eTIMSS_Dashboard_G8/SitePages/%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86.aspx?d=w42d967f212f44352a198a6311658cf03&amp;csf=1&amp;web=2&amp;share=IQDyZ9lC9BJSQ6GYpjEWWM8DAfn4t9tJHAx_2s8yWgsmH6U&amp;e=OPtGpL"};
-function renderPath(id){const x=routesData[id],t=pathThemes[id],d=document.getElementById('detailView'),grade=id.includes('4')?'4':'8';document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="pathway ${t.cls}"><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div><section class="pathhero"><div><span class="kicker">${QabasStudyName.markup()} | الصف ${x.grade} | ${x.subject}</span><h2>${t.name}</h2><p>${t.tag}</p><div class="hero-actions"><a class="btn primary" href="#qb-desk-${id}">لوحة التعلّم</a>${assessmentLink('simulation',assessmentScopeBankRoute({path:id}))}${assessmentLink('worksheet',assessmentScopeBankRoute({path:id}))}<button class="btn secondary" onclick="document.getElementById('pathChallenge').scrollIntoView({behavior:'smooth'})">جرّب التحدي ↓</button></div></div><div class="pathart"><img src="${grade==='4'?studentPhoto4:studentPhoto8}" alt="صورة توضيحية لطالب في الصف ${x.grade}">${t.symbols.map(v=>`<span class="float-symbol qabas-icon-tile" aria-hidden="true">${QabasIcons.lesson(v,'science')}</span>`).join('')}</div></section>${qbPathPreview(id)}<nav class="pathnav"><button onclick="document.getElementById('pathResources').scrollIntoView()">مصادر التدريب</button><button onclick="document.getElementById('pathSkills').scrollIntoView()">مجالات الاختبار</button><button onclick="document.getElementById('pathChallenge').scrollIntoView()">تحدٍّ تفاعلي</button><button onclick="goPage('guide')">دليل الاستعداد</button></nav><div class="learning-grid" id="pathResources"><article class="learning-box"><h3>خطوات التفكير</h3>${road()}${masteryCard()}</article>
-      ${renderConcepts(id)}
-      ${id === 'timss4science' ? gameCard('#grade4-science-bank','bank','بنك أسئلة علوم الصف الرابع','تدرّب بحسب فصول كتاب الطالب ودروسه') : ''}
-      ${id === 'timss4math' ? gameCard('#grade4-math-bank','bank','بنك أسئلة رياضيات الصف الرابع','تدرّب بحسب فصول كتابَي الطالب ودروسهما') : ''}
-      ${id.startsWith('timss8') ? gameCard('#'+assessmentScopeBankRoute({path:id}),'bank','بنك أسئلة '+subjectTitle(id),'اختر المهارة وعدد الأسئلة') : ''}
-      ${learningBox('طبّق وراجع', `
-        ${id === 'timss4math' ? '' : actionButton('games-'+id,'العب وتعلّم')}
-        <button class="btn secondary" onclick="goPage('progress')">نتائجي ومراجعة الأخطاء</button>`)}
-      ${id === 'timss4math' ? gameCard('#fourth-math-games','games','العب وتعلّم','ألعاب رياضيات الصف الرابع') : ''}<details class="learning-box"><summary>مواد المدرسة</summary>${safeLink(x.portal,'منصة TIMSS الإلكترونية')}${safeLink(x.page,'مجلد تدريبات '+x.subject,true)}<a class="resource-link secondary" href="${subjectDigitalActivitiesLinks[id]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية ↗</a><a class="resource-link secondary" href="${digitalActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية (حلّ المشكلات / الاستقصاء) ↗</a><a class="resource-link secondary" href="${paperActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الورقية ↗</a><p>استخدم حسابك المدرسي في <bdi lang="en" dir="ltr">Microsoft 365</bdi> عند طلب تسجيل الدخول.</p>
-        <p>تدريبات قَبَس المدمجة متاحة دون حساب.</p></details></div><div class="challenge" id="pathChallenge"><div id="challengeBody"></div></div><div class="learning-grid" id="pathSkills"><article class="learning-box"><h3>مجالات المحتوى</h3>${bars(x.content)}</article><article class="learning-box"><h3>المجالات المعرفية</h3>${bars(['المعرفة','التطبيق','الاستدلال'].map((v,i)=>[v,x.cog[i]]))}<p class="source-note">وفق إطار ${QabasStudyName.markup()} الرسمي.</p></article></div></div>`;startChallenge(id);window.scrollTo(0,0)}
-function renderGrade(id){const g=id==='timss4'?'4':'8',name=g==='4'?'الرابع الابتدائي':'الثامن (الثاني الإعدادي)',d=document.getElementById('detailView');document.getElementById('homeView').classList.add('hide');d.classList.add('active');d.innerHTML=`<div class="detail-head"><div><div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss')">${QabasStudyName.markup()}</button></div><h2>مرحبًا بك في مسار الصف ${name}</h2><p>اختر المادة وابدأ رحلة التدريب.</p></div></div><div class="grade-select">${['math','science'].map(m=>`<button type="button" onclick="goPage('timss${g}${m}')">
-  ${QabasIcons.tile(m)}
-  <strong>${routesData['timss'+g+m].subject}</strong>
-  <span class="subject-description">${pathThemes['timss'+g+m].name}</span>
-</button>`).join('')}</div><div class="learning-box"><h3>تدرّب في قَبَس</h3><p>اختر الرياضيات أو العلوم للبدء دون تسجيل الدخول.</p>${actionButton('training','الحقيبة الإلكترونية')}
-  <div class="hero-actions">${['math','science'].map(subject=>assessmentLink('worksheet',assessmentScopeBankRoute({path:'timss'+g+subject}),
-    'الاختبار الورقي | '+(subject==='math'?'الرياضيات':'العلوم'))).join('')}</div></div>`;window.scrollTo(0,0)}
+function renderPath(id) {
+  const x=routesData[id], theme=pathThemes[id], grade=id.startsWith('timss4')?'4':'8';
+  const detail=document.getElementById('detailView');
+  document.getElementById('homeView').classList.add('hide');
+  detail.classList.add('active');
+  challengeState=null;
+  detail.innerHTML=`<div class="pathway qpath ${theme.cls}">
+    <div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div>
+    <header class="detail-head qpath-heading">
+      ${QabasIcons.tile(id.endsWith('math')?'math':'science')}
+      <div><h2>${subjectTitle(id)}</h2><p>${theme.tag}</p></div>
+    </header>
+    ${qbDashboardContent(id,true)}
+    <div class="qpath-details">
+      <details class="learning-box" id="pathChallenge"><summary>تحدّي الفهم</summary><div class="challenge"><div id="challengeBody"></div></div></details>
+      ${id==='timss4science'?`<details class="learning-box"><summary>تعلّم المفاهيم</summary>${renderConcepts(id)}</details>`:''}
+      <details class="learning-box" id="pathResources"><summary>موارد إضافية</summary>
+        ${road()}${masteryCard()}${actionButton('training','الحقيبة الإلكترونية')}
+        ${actionButton('guide','دليل الاستعداد')}
+        <div class="qpath-school">${safeLink(x.portal,'منصة TIMSS الإلكترونية')}${safeLink(x.page,'مجلد تدريبات '+x.subject,true)}<a class="resource-link secondary" href="${subjectDigitalActivitiesLinks[id]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية ↗</a><a class="resource-link secondary" href="${digitalActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الرقمية (حلّ المشكلات / الاستقصاء) ↗</a><a class="resource-link secondary" href="${paperActivitiesLinks[grade]}" target="_blank" rel="noopener noreferrer">الأنشطة الورقية ↗</a><p>استخدم حسابك المدرسي في <bdi lang="en" dir="ltr">Microsoft 365</bdi> عند طلب تسجيل الدخول.</p>
+        <p>تدريبات قَبَس المدمجة متاحة دون حساب.</p></div>
+      </details>
+      <details class="learning-box" id="pathSkills"><summary>عن إطار ${QabasStudyName.markup()}</summary>
+        <div class="learning-grid"><section><h3>مجالات المحتوى</h3>${bars(x.content)}</section>
+        <section><h3>المجالات المعرفية</h3>${bars(['المعرفة','التطبيق','الاستدلال'].map((value,index)=>[value,x.cog[index]]))}
+        <p class="source-note">وفق إطار ${QabasStudyName.markup()} الرسمي.</p></section></div>
+      </details>
+    </div></div>`;
+  detail.querySelector('#pathChallenge').addEventListener('toggle',event=>{
+    const panel=event.currentTarget;
+    if(panel.open&&!panel.querySelector('#challengeBody').hasChildNodes()) startChallenge(id);
+  });
+  window.scrollTo(0,0);
+}
+function subjectLinks(services) {
+  return services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,icon])=>
+    `<a class="btn secondary" href="#${qbEscape(route)}">${QabasIcons.html(icon)} ${qbEscape(title)}</a>`).join('');
+}
 
+
+function renderGrade(id) {
+  const title=sections.find(item=>item.id===id).title;
+  const services=['math','science'].map(icon=>{
+    const path=id+icon;
+    return [path,routesData[path].subject,pathThemes[path].tag,icon];
+  });
+  showLearningPage(id,routeCards(services,'اختيار المادة','subject-cards subject-picker'),title,
+    {parent:['timss','رحلة '+QabasStudyName.name],icon:id==='timss4'?'grade-four':'grade-eight',description:'اختر مادة للبدء.'});
+}
 
 const qabasChoiceLetters = ['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
 const qabasChoiceLetter = index => qabasChoiceLetters[index] || String(index+1);
@@ -2212,7 +2271,17 @@ const assessmentCompoundItems={
     ],
   },
 };
-const assessmentCompound=q=>assessmentCompoundItems[q.id] || reviewedQuestionItem(q.id,true);
+const assessmentCompound=q=>assessmentCompoundItems[q.id] || reviewedQuestionItem(q.id,true) || q.sourceCompound;
+
+function reviewedSourceSupplement(path) {
+  return (globalThis.QabasEducationalSources?.reviewedBatch?.[path] || []).map(row=>{
+    if (row.sourceRubric) {
+      const {label,forms,wrong}=row.sourceRubric;
+      openRubrics[row.id]=openRubric(row.modelAnswer,[openCriterion(label,forms)],wrong);
+    }
+    return {...row,family:row.family || row.id,timss2027:true};
+  });
+}
 
 const assessmentTranscribedItems={
   'timss4math-source-memo1-add-1':{prompt:'أوجد ناتج [[5631 + 286]].'},
@@ -7701,6 +7770,7 @@ function normalizeOpenAnswer(value) {
 
 const openAnswerStates=Object.fromEntries(Object.entries(QabasPrint.states).map(([key,state])=>[key,state.label]));
 const assessmentCanGrade=q=>{
+  if (q.paperOnly) return false;
   if (!assessmentRequiresReview(q) || Object.hasOwn(openRubrics,q.id)) return true;
   const item=assessmentCompound(q);
   return !!item && (!item.alt || !!q.sourceGraph);
@@ -8160,11 +8230,11 @@ const formBank = Object.fromEntries(Object.entries(banks).map(([id, practice]) =
     const extras = items.map(([cognitive,prompt,key,distractors,explanation,response]) =>
       ({skill, domain, cognitive, prompt, options:[key,...distractors], answer:0, explanation, response}));
     return [equivalent, mocks[id][skillIndex], ...extras].map((q,index) =>
-      ({...q, id:`${skillIndex}-${index}`, skillIndex}));
+      ({...q, id:`${skillIndex}-${index}`, skillIndex, authorshipEvidence:'qabas-practice-forms'}));
   });
   const workbookItems = schoolItems[id].map(([domain,cognitive,skill,prompt,key,distractors,explanation], index) =>
     ({id:`school-${index}`, skillIndex:schoolGroup, skill, domain, cognitive, prompt, options:[key,...distractors], answer:0,
-      explanation, response:cognitive === 'الاستدلال' ? 'أجيب وأفسّر.' : undefined}));
+      explanation, response:cognitive === 'الاستدلال' ? 'أجيب وأفسّر.' : undefined, authorshipEvidence:'qabas-workbook-practice'}));
   return [id, [...practiceItems, ...workbookItems].map(q =>
     ({...q, level:levelNames[cognitiveOrder.indexOf(q.cognitive)]}))];
 }));
@@ -9045,6 +9115,7 @@ function classifyScience4Legacy(question, id) {
 const grade4ScienceFirstNew = science4NewItems.map(([id,lesson,page,cognitive,family,skill,prompt,options,explanation,source,table]) => ({
   ...science4Metadata(lesson,page,family,'NEW',source || 'قَبَس • سؤال مبني على كتاب الطالب'),
   id:'g4s-'+id, skill, prompt, options, answer:0, explanation, table, type:'choice',
+  authorshipEvidence:'qabas-grade4-science-supplement',
   domain:lesson.startsWith('3') ? 'العلوم الفيزيائية' : lesson.startsWith('4') ? 'علوم الأرض' : 'علوم الحياة',
   cognitive:cognitiveOrder[cognitive], level:levelNames[cognitive],
 }));
@@ -9228,6 +9299,11 @@ const science4SourceActivities=new Map((globalThis.qabasLocalAssessmentSources?.
   return [row.id,{...assessmentSourceItem(row),grade:4,subject:'علوم',chapter:lesson.chapter,
     domain:row.chapterId<=2 || [5,6,7].includes(row.chapterId)?'علوم الحياة':[4,10].includes(row.chapterId)?'علوم الأرض':'العلوم الفيزيائية'}];
 }));
+for (const row of reviewedSourceSupplement('timss4science')) {
+  const lesson=grade4ScienceLessonById.get(row.lessonId);
+  science4SourceActivities.set(row.id,{...row,chapter:lesson?.chapter,chapterId:lesson?.chapterId,
+    lesson:lesson?.title,curriculumScope:lesson?'curriculum':'cumulative'});
+}
 function science4ScopedPool(scope) {
   return [...science4Active(scope.semester),...science4SourceActivities.values()].filter(q=>!q.id.startsWith('practice-')
     && (!scope.semester || q.semester===scope.semester)
@@ -9261,7 +9337,6 @@ function assessmentQuestionDetails(q,prefix='',index=0) {
   return `<details data-bank-question="${math4Safe(q.id)}"><summary><span class="qview-bank-number">${QabasQuestionView.number(index+1)}</span> ${assessmentInteractivePrompt(q)} ${assessmentOriginBadge(q)}</summary>
     ${assessmentInstructionMarkup(q)}
     <p><small>${[q.skill,q.cognitive].filter(Boolean).map(math4Safe).join(' | ')}</small></p>
-    ${assessmentSourceLinks(q)}
     ${questionDataTable(q,true)}
     ${assessmentCompound(q)?`${math4Interaction(q,'','')}
       ${QabasQuestionView.confirmAnswerButton({onClick:'gradeBankResponse(this)'})}<div data-open-feedback role="status"></div>`
@@ -9639,6 +9714,12 @@ function math4Check(rule, input) {
     return values.length===expected.length && expected.every(key=>values.includes(key));
   }
   if (!normalized || normalized.length > 120) return false;
+  if (kind==='distinct-rounding-interval') {
+    const values=normalized.split(/[،,؛;]/u).map(value=>math4Rational(value.trim(),'decimal'));
+    const lower=math4Rational(keys[0]), upper=math4Rational(keys[1]);
+    return values.length===2 && values.every(value=>value && math4Add(value,lower,-1n)[0]>=0n
+      && math4Add(value,upper,-1n)[0]<0n) && !math4Equal(values[0],values[1]);
+  }
   if (kind==='decimal-between') {
     const value=math4Rational(normalized,'decimal');
     return !!value && math4Add(value,math4Rational(keys[0]),-1n)[0]>0n && math4Add(math4Rational(keys[1]),value,-1n)[0]>0n;
@@ -9792,7 +9873,12 @@ function math4Key(rule) {
   if (kind === 'mask') return 'مثل ' + arNum(keys[1]);
   if (kind==='increasing-mask') return 'مثل ' + arNum(keys.at(-1));
   if (kind==='any-list') return 'مثل ' + arNum(keys[0].join('، '));
+  if (kind==='card-expression') {
+    const operator={'+':'+','-':'−','*':'×'}[keys[0]];
+    return 'مثل '+keys.slice(1).map(pair=>notation(pair.join(' '+operator+' '))).join(' أو ');
+  }
   if (kind==='decimal-between') return 'مثل '+notation(keys[2]);
+  if (kind==='distinct-rounding-interval') return 'قياسان مختلفان في النطاق من '+arNum(keys[0])+' إلى أقل من '+arNum(keys[1]);
   if (kind === 'division') return notation(keys.join(' ÷ '));
   if (kind === 'equation-difference') return notation(keys[2]+' + '+keys[0]+' = '+keys[1]);
   if (kind === 'linear') return notation((Number(keys[1])===1?'':keys[1])+keys[0]+
@@ -9992,7 +10078,9 @@ function math4Form(written,term) {
     if (Array.isArray(forms)) history = forms.slice(0,2).filter(form =>
       Array.isArray(form) && form.length === formLength && form.every(item => typeof item === 'string'));
   } catch { /* In-page regeneration remains available. */ }
-  const candidates = math4Core.filter(q => term ? q.semester === term : written || q.timss2027);
+  const verifiedSupplement=[...math4OfficialActivities.values()].filter(q=>q.timss2027 &&
+    QabasQuestionSources.verifiedEducationalSource(q));
+  const candidates = [...math4Core,...verifiedSupplement].filter(q => term ? q.semester === term : written || q.timss2027);
   const hasNewForm = dates => {
     const previous = new Set(dates.flat());
     return candidates.filter(q => !previous.has(q.id));
@@ -10194,7 +10282,13 @@ const math4SearchText=value=>math4Normalize(value).normalize('NFD')
 const math4OfficialActivities=new Map((globalThis.qabasLocalAssessmentSources?.timss4math || [])
   .map(row=>[row.id,{...assessmentSourceItem(row),grade:4,subject:'رياضيات',
     domain:grade4MathLessonById.get(row.lessonId)?.domain}]));
-const math4AssessmentBank=[...math4Core,...math4OfficialActivities.values()];
+for (const row of [...(globalThis.QabasEducationalSources?.math4Supplement || []),...reviewedSourceSupplement('timss4math')]) {
+  const lesson=grade4MathLessonById.get(row.lessonId);
+  const duplicateOf=globalThis.QabasEducationalSources?.duplicateDecisions?.find(entry=>entry.previousId===row.id)?.retainedId;
+  math4OfficialActivities.set(row.id,{...row,chapter:lesson?.chapter ?? row.chapter,chapterId:lesson?.chapterId ?? row.chapterId,
+    lesson:lesson?.title,domain:lesson?.domain ?? row.domain,skillId:lesson?.skillId,family:duplicateOf || row.family || row.id,timss2027:true,duplicateOf});
+}
+const math4AssessmentBank=[...math4Core,...[...math4OfficialActivities.values()].filter(q=>!q.duplicateOf)];
 function math4ScopedPool(scope) {
   const pool=math4AssessmentBank.filter(q=>(!scope.semester || q.semester===scope.semester)
     && (!scope.chapter || String(q.chapterId)===scope.chapter) && (!scope.lesson || q.lessonId===scope.lesson)
@@ -10372,6 +10466,11 @@ const science8SourceActivities=new Map((globalThis.qabasLocalAssessmentSources?.
     lesson:lesson.title,chapterId:lesson.chapterId,semester:lesson.semester,domain:lesson.domain,
     textbookPageRange:[lesson.start,lesson.end],curriculumScope:'curriculum'}];
 }));
+for (const row of [...(globalThis.QabasEducationalSources?.science8Supplement || []),...reviewedSourceSupplement('timss8science')]) {
+  const lesson=science8Lessons.find(entry=>entry.id===row.lessonId);
+  science8SourceActivities.set(row.id,{...row,chapter:lesson?.chapter || '',lesson:lesson?.title || 'معارف تراكمية',
+    chapterId:lesson?.chapterId,family:row.id,timss2027:true,curriculumScope:lesson?'curriculum':'cumulative'});
+}
 const science8ConceptHints={
   '1-1':'ميّز بين المذاب والمذيب، وحدّد العامل الوحيد الذي تغيّر في المقارنة.',
   '1-2':'قارن دليل الكاشف أو قيمة الرقم الهيدروجيني بحالة التعادل.',
@@ -10643,7 +10742,7 @@ const science8ById=new Map(science8All.map(q=>[q.id,q]));
 formBank.timss8science=science8All.filter(q=>q.status!=='DUPLICATE');
 
 function science8Form(written) {
-  const pool=formBank.timss8science.filter(q=>written || q.options || q.answerRule);
+  const pool=qbCatalog('timss8science').filter(q=>written || q.options || q.answerRule);
   const key='science8-form-'+(written?'sheet':'test');
   const previous=science8LastForm(key);
   const fresh=pool.filter(q=>!previous.has(q.id));
@@ -10795,6 +10894,10 @@ const math8OfficialActivities=(globalThis.qabasLocalAssessmentSources?.timss8mat
       cognitive:cognitiveOrder[activity.cognitive],level:levelNames[activity.cognitive]},
     row.lessonId,'curriculum',row.sourceLabel);
   });
+for (const row of reviewedSourceSupplement('timss8math')) {
+  const question=math8Metadata(row,row.lessonId,row.lessonId?'curriculum':'cumulative','مصدر تعليمي معتمد');
+  math8OfficialActivities.push({...question,semester:question.semester ?? row.semester});
+}
 const math8OfficialActivityById=new Map(math8OfficialActivities.map(q=>[q.id,q]));
 const math8AssessmentBank=[...formBank.timss8math,...math8OfficialActivities];
 
@@ -10899,8 +11002,13 @@ function qbSchoolDays(date,count=5) {
 }
 function qbCatalog(id) {
   const existing=id==='timss4math'?math4Core:id==='timss4science'?[...grade4ScienceCore,...grade4ScienceSecondCore]:(formBank[id] || []);
-  const source=id==='timss4math'?[...math4OfficialActivities.values()]:[];
-  return [...existing,...source].filter(assessmentCanGrade);
+  const source={
+    timss4math:math4OfficialActivities,timss4science:science4SourceActivities,
+    timss8math:math8OfficialActivityById,timss8science:science8SourceActivities,
+  }[id];
+  const eligible=[...(source?.values() || [])].filter(q=>!q.duplicateOf &&
+    (id==='timss4math' || QabasQuestionSources.verifiedEducationalSource(q)));
+  return [...existing,...eligible].filter(assessmentCanGrade);
 }
 function qbQuestion(id,key) {
   if (id==='timss4math') return math4ById.get(key) || math4OfficialActivities.get(key);
@@ -11179,7 +11287,7 @@ function qbRestoreDraft(path,mode,term,kind,scope=null) {
     if (!scope && path==='timss4math' && q && row.version===1 && Object.hasOwn(math4PriorPrompts,q.id))
       q={...q,version:1,prompt:math4Display(math4PriorPrompts[q.id])};
     if (!q || !assessmentCanGrade(q) || row.version!==(q.version || 1) ||
-        skillsDraft&&!scope.skills.includes(QabasMastery.skill(q)) || pool && !pool.some(item=>item.id===q.id)) return null;
+        skillsDraft&&!scope.skills.includes(QabasMastery.skill(q)) || pool && !pool.some(item=>item.id===q.id || item.id===q.duplicateOf)) return null;
     if (!q.options) return q;
     if (!Array.isArray(row.order) || row.order.length!==q.options.length || new Set(row.order).size!==q.options.length ||
       row.order.some(i=>!Number.isInteger(i) || i<0 || i>=q.options.length)) return null;
@@ -11373,7 +11481,7 @@ const qbRouteLink=(code,path,label)=>actionButton('qb-'+code+'-'+path,label);
 const qbWeekdays=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const qbDescriptions=[
   ['daily','daily','تحدي اليوم','سؤال مدرسي بحسب توقيت البحرين.'],
-  ['lessons','companion',QabasRoles.learningCompanion.title,QabasRoles.learningCompanion.description],
+  ['lessons','companion',QabasRoles.learningCompanion.title,'افهم الدرس وتمرّن على المهارة.'],
   ['map','map','خريطة أدائي','تقدير الإتقان وأدلة كل مهارة.'],
   ['mistakes','review','أخطائي','راجع الإجابات واختر سؤالًا مكافئًا.'],
   ['games','games','عالم الألعاب','تحديات صفية ومغامرات قَبَس.'],
@@ -11410,19 +11518,22 @@ function labReportPanel() {
     <div data-lab-report-preview></div></details>`;
 }
 const labReportSheets=new WeakMap();
-function mountLabReport(target,report) {
+function mountLabReport(target,report,saved=false) {
   const {source,options}=report;
   const sheet=QabasPrint.preview(source,options);
   sheet.className='lab-report-sheet';
   sheet.querySelector('.qprint-credit-fallback')?.remove();
   sheet.insertAdjacentHTML('beforeend',QabasPrint.footer());
-  labReportSheets.set(sheet,report);
+  labReportSheets.set(sheet,{report,saved});
   target.replaceChildren(sheet);
 }
+function labReportOptions(options,saved) {
+  const familyRecord=saved&&QabasRoles.role==='parent';
+  const student=familyRecord?QabasPdfName.profile(QabasRoles.familySource()):QabasPdfName.documentStudent();
+  return {...options,remember:!familyRecord,filename:{...options.filename,student}};
+}
 function exportLabReport(mode,{source,options},saved=false) {
-  const family=QabasRoles.role==='parent';
-  const student=family&&saved?QabasPdfName.profile(QabasRoles.familySource()):undefined;
-  qbExport(mode,source,{...options,remember:!(family&&saved),filename:{...options.filename,student}});
+  qbExport(mode,source,labReportOptions(options,saved));
 }
 function renderQbSavedLabReport(path,token) {
   const role=QabasRoles.role;
@@ -11433,14 +11544,14 @@ function renderQbSavedLabReport(path,token) {
     '<p>تقرير التجربة غير متاح في سجلّ التقدّم المحلي المحدد.</p>');
   const container=document.querySelector('[data-saved-lab-report]');
   if(!container) return;
-  import('./labs/report.mjs?v=axes').then(({createLabReport})=>{
+  import('./labs/report.mjs?v=pdf-names').then(({createLabReport})=>{
     if(!container.isConnected||QabasRoles.role!==role) return;
     const report=createLabReport(row.lab,{...row.report,date:row.date,legacyCount:row.comparisons});
     if(!report) return;
     container.innerHTML='<div class="qdoc-grid qb-no-print">'+
       QabasDocument.card('print','طباعة التقرير','data-saved-report="print"')+
       QabasDocument.card('download','تنزيل التقرير PDF','data-saved-report="download"')+'</div><div></div>';
-    mountLabReport(container.lastElementChild,report);
+    mountLabReport(container.lastElementChild,report,true);
     for(const action of container.querySelectorAll('[data-saved-report]')) {
       action.onclick=()=>exportLabReport(action.dataset.savedReport,report,true);
     }
@@ -11457,9 +11568,13 @@ function renderQbLabReview(path,token) {
     style.href='./labs/review.css';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?reports=1'),import('./labs/report.mjs?v=axes')]).then(([{show},{createLabReport}])=>{
+  Promise.all([import('./labs/review.mjs?reports=1'),import('./labs/report.mjs?v=pdf-names')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
+    const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
+      timss8math:math8Lessons,timss8science:science8Lessons}[path];
+    const titles=new Map(lessons.map(lesson=>[lesson.id,lesson.title]));
     show(container,path,token,{
+      lessonTitle:id=>titles.get(id),
       teacher:QabasRoles.advanced,
       icon:QabasIcons.tile,
       reportPanel:labReportPanel,
@@ -11484,54 +11599,81 @@ function renderQbLabReview(path,token) {
 function qbPage(path,title,body) {
   const printable=['لوحة التعلّم','خريطة أدائي'].includes(title);
   showLearningPage('qb',`<div class="qb-page ${path.includes('8')?'qb-older':''}" data-path="${path}">${body}
-    <div class="qb-toolbar qb-no-print">${/^لوحة (?:التعلّم|تعلّم ابني)$/.test(title)?'':qbRouteLink('desk',path,'لوحة التعلّم')}${actionButton(path,'مسار المادة')}
+    <div class="qb-toolbar qb-no-print">${actionButton(path,'مسار المادة')}
     </div>${printable?documentReportCards():''}</div>`,
   title+' • '+subjectTitle(path));
 }
 function qbJourneyCard(description,actions) {
   return `<section class="qb-intro qb-journey-card">
     <div class="qb-journey-summary"><span class="qb-journey-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html('vision')}</span>
-      <div><h3>أكمل رحلتك</h3><p>${description}</p></div>
+      <div><h3>أكمل رحلتك</h3>${description?`<p>${description}</p>`:''}</div>
     </div><div class="qb-toolbar qb-journey-actions">${actions}</div></section>`;
 }
-function qbPathPreview(path) {
+function qbPendingJourney(path) {
   const due=qbReviewRows(path).filter(row=>!row.resolved && row.due<=Date.now()).length;
-  const lesson=qbRead('lesson-resume',null);
-  return qbJourneyCard(due?'لديك '+arNum(due)+' مراجعات حلّ موعدها.'
-    : lesson?.path===path?'تابع المهارة التي اخترتها في زيارتك الماضية.':'لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.',
-    (due?qbRouteLink('mistakes',path,'أخطائي'):qbRouteLink('lessons',path,'افتح '+QabasRoles.learningCompanion.title))+
-    qbRouteLink('map',path,'خريطة أدائي'));
-}
-function renderQbDashboard(path) {
-  const due=qbReviewRows(path).filter(row=>!row.resolved && row.due<=Date.now()).length;
+  const filtered=[0,1,2].map(term=>{
+    const saved=qbRead(qbDraftName(path,'simulation',term,'filtered'),null);
+    return {term,saved,scope:saved?assessmentReadScope(term,saved.scopeKey,path):null};
+  }).filter(({term,scope})=>scope&&qbRestoreDraft(path,'simulation',term,'filtered',scope))
+    .sort((a,b)=>b.saved.updated-a.saved.updated)[0];
   const draft=[['full',0],['diagnostic',0],...([0,1,2].map(term=>['short',term]))]
     .find(([kind,term])=>qbRestoreDraft(path,'simulation',term,kind));
   const lesson=qbRead('lesson-resume',null);
   const skillsResume=qbRead(qbDraftName(path,'simulation',0,'skills'),null)?.skillsRoute;
-  const resume=skillsResume?.startsWith('qb-skills-run-'+path+'~')?actionButton(skillsResume,'استأنف تشخيص المهارات'):draft ? (draft[0]==='short'
+  const skills=skillsResume?.startsWith('qb-skills-run-'+path+'~') && QabasDiagnostics.read(path,skillsResume.split('~')[1]);
+  const filteredQuery=new URLSearchParams(filtered?.saved.scopeKey);
+  if(filtered) filteredQuery.set('term',filtered.term);
+  const resume=skills&&qbRestoreDraft(path,'simulation',0,'skills',skills)?actionButton(skillsResume,'استأنف تشخيص المهارات'):
+    filtered?assessmentLink('simulation','simulation-'+path+'~'+filteredQuery,'استأنف الاختبار الإلكتروني'):
+    draft ? (draft[0]==='short'
     ? assessmentLink('simulation','simulation-'+path+(draft[1]===2?'-s2':(draft[1]===1 && path==='timss4math'?'-s1':'')),'استأنف الاختبار الإلكتروني')
     : actionButton('qb-'+draft[0]+'-'+path+(draft[0]==='diagnostic'?'~legacy=1':''),'استأنف المحاولة المحفوظة'))
-    : lesson?.path===path && qbLearningPath(path,lesson.skill) ? qbRouteLink('lessons',path,'تابع درسَك مع '+QabasRoles.learningCompanion.title) : qbRouteLink('diagnostic',path,'ابدأ التشخيص');
-  const priority=qbMapData(path).find(skill=>skill.status==='support');
-  const heading=QabasRoles.role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
-  const cards=qbDescriptions;
-  qbPage(path,heading,`${qbJourneyCard(priority ? 'مجال الدعم الحالي: '+qbEscape(priority.label)
-    : due ? 'لديك '+arNum(due)+' مراجعات حلّ موعدها.' : 'لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.',
-    resume+(due?qbRouteLink('mistakes',path,'مراجعات اليوم'):''))}
-    <nav class="grid qb-dashboard-grid" aria-label="أقسام لوحة التعلّم">${cards.map(([slug,icon,title,description])=>
-      `<a class="card" href="#qb-${slug}-${path}"><span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
-        <h3>${title}</h3><p>${description}</p><span class="arrow" aria-hidden="true">←</span></a>`).join('')}</nav>
-    <div class="qb-toolbar">${actionButton('progress','إنجازاتي وسجل المحاولات')}
-    ${actionButton('qb-settings','إعدادات القراءة')}</div>${masteryCard()}`);
+    : lesson?.path===path && qbLearningPath(path,lesson.skill)?.items.length ?
+      actionButton('qb-lessons-'+path+'~'+encodeURIComponent(lesson.skill),'تابع درسَك') : '';
+  return due||resume?qbJourneyCard(due?'مراجعات مستحقة: '+arNum(due):'',resume+
+    (due?qbRouteLink('mistakes',path,'مراجعات اليوم'):'')):'';
+}
+function qbDashboardContent(path,showHeading=false) {
+  const role=QabasRoles.role;
+  const bank=assessmentScopeBankRoute({path});
+  const card=slug=>{
+    const [,icon,title,description]=qbDescriptions.find(row=>row[0]===slug);
+    return ['qb-'+slug+'-'+path,title,description,icon];
+  };
+  const paper=[assessmentBankEntry(bank,'worksheet'),assessmentDisplay.worksheet.title,'أعدّ نسخة للطباعة.',assessmentDisplay.worksheet.icon];
+  const online=[assessmentBankEntry(bank,'simulation'),assessmentDisplay.simulation.title,'اختر الأسئلة وابدأ الاختبار.',assessmentDisplay.simulation.icon];
+  const diagnostic=['qb-diagnostic-'+path,'تشخيص المهارات','حدّد المهارات التي تحتاج إلى تدريب.','diagnostic'];
+  const family=['progress~family-'+path,'رحلة تقدّم ابني','النتائج والتوصيات بحسب المادة.','family-progress'];
+  const teacher=['qb-teacher','مركز أدوات المعلم','أدوات التقويم الصفي وسجلاته.','teacher-tools'];
+  const heading=role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
+  const primary=role==='parent'?[family,card('lessons'),paper]:
+    role==='teacher'?[teacher,paper,online,diagnostic,card('map')]:
+    [card('lessons'),online,paper,card('labs'),card('games'),card('daily')];
+  const secondary=role==='parent'?[card('map'),online,diagnostic,card('sim'),card('mistakes'),card('labs'),card('games'),card('daily')]:
+    role==='teacher'?[card('lessons'),card('labs'),card('games'),card('mistakes'),card('sim')]:
+    [card('mistakes'),diagnostic,card('sim')];
+  return `${role==='student'?qbPendingJourney(path):''}<section class="qpath-board" aria-label="${heading}">
+    ${showHeading?`<h3>${heading}</h3>`:''}
+    ${routeCards(primary,heading)}
+    ${role==='student'?'<div class="qpath-progress">'+actionButton('progress~subject-'+path,'رحلة تقدّمي')+qbRouteLink('map',path,'خريطة أدائي')+'</div>':''}
+    <details class="learning-box"><summary>${role==='student'?'خيارات التقويم والمراجعة':'أدوات تعلّم إضافية'}</summary>
+      <div class="qb-toolbar">${secondary.map(([route,title])=>actionButton(route,title)).join('')}
+      ${role==='teacher'?actionButton('qb-teacher-worksheet~'+path,'إعداد ورقة عمل ونموذج إجابة'):''}
+      ${actionButton(bank,'بنك الأسئلة')}
+      ${actionButton('qb-settings','إعدادات القراءة')}</div>
+    </details></section>`;
+}
+function renderQbDashboard(path) {
+  qbPage(path,QabasRoles.role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم',qbDashboardContent(path)+masteryCard());
 }
 function renderQbSimulation(path) {
-  qbPage(path,'التقويم والاختبارات',`<div class="qb-cards">
-    ${learningBox(QabasRoles.learningCompanion.title,qbRouteLink('lessons',path,'اختر مهارة لتتدرّب عليها'))}
-    ${learningBox('تشخيص المهارات','<p>اختر مهارة واحدة أو عدة مهارات وعدد الأسئلة لكل مهارة.</p>'+qbRouteLink('diagnostic',path,'ابدأ التشخيص'))}
-    ${learningBox(`${assessmentDisplay.simulation.title} و${assessmentDisplay.worksheet.title}`,
-      actionButton(assessmentScopeBankRoute({path}),'اختر الأسئلة'))}
-    ${learningBox(activityTitle('simulation','full'),'<p>٢٠ سؤالًا، ٣٠ دقيقة. يمكنك تخطّي السؤال.</p>'+
-      assessmentLink('simulation','qb-full-'+path,'ابدأ الاختبار'))}</div>`);
+  const bank=assessmentScopeBankRoute({path});
+  qbPage(path,'التقويم والاختبارات',routeCards([
+    [assessmentBankEntry(bank,'simulation'),assessmentDisplay.simulation.title,'','simulation'],
+    [assessmentBankEntry(bank,'worksheet'),assessmentDisplay.worksheet.title,'','paper'],
+    ['qb-diagnostic-'+path,'تشخيص المهارات','','diagnostic'],
+    ['qb-full-'+path,activityTitle('simulation','full'),'٢٠ سؤالًا في ٣٠ دقيقة.','simulation']
+  ],'خدمات التقويم','subject-cards'));
 }
 function renderScienceGames(path,term) {
   const scope=QabasScienceGames.context(path,term);
@@ -11542,17 +11684,16 @@ function renderScienceGames(path,term) {
   showLearningPage('games','<div class="learning-grid">'+cards+'</div>'+
     actionButton('qb-games-'+path,'اختر فصلًا دراسيًا آخر'), 'ألعاب '+scope);
 }
-function scienceGameOptions(path) {
-  return [1,2].map(term=>gameCard('#'+QabasScienceGames.route(path,term),'science',
-    term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني','سباق المعرفة ومغامرة كنوز العلوم في هذا الفصل.')).join('');
-}
 function renderQbGames(path) {
-  qbPage(path,'عالم ألعاب قَبَس',`<div class="qb-cards">
-    ${path==='timss4math'?gameCard('#fourth-math-games','games','مغامرات قَبَس','مغامرة كنوز الأعداد')+
-      gameCard('#qb-labs-'+path+'~classic','lab','تحدّي مساحة المستطيل','ابنِ مستطيلات لها المحيط نفسه.'):''}
-    ${path.endsWith('science')?scienceGameOptions(path):''}
-    ${gameCard('#games-'+path,'games','جولة النجوم','أجب وراجع شرح الإجابة.')}
-    ${gameCard('#qb-daily-'+path,'daily','التحدي المدرسي','تحديات يومية وأسبوعية.')}</div>`);
+  const services=[['games-'+path,'جولة النجوم','أجب وراجع شرح الإجابة.','daily']];
+  if (path==='timss4math') services.push(
+    ['fourth-math-games','مغامرات قَبَس','سباق المعرفة ومغامرة كنوز الأعداد.','treasure'],
+    ['qb-labs-'+path+'~classic','تحدّي مساحة المستطيل','','lab']);
+  if (path.endsWith('science')) for (const term of [1,2]) {
+    services.push([QabasScienceGames.route(path,term),term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني',
+      'سباق المعرفة ومغامرة كنوز العلوم.','science']);
+  }
+  qbPage(path,'الألعاب التعليمية',routeCards(services,'ألعاب المادة','subject-cards'));
 }
 function qbMapData(path) {
   const book=qbMasteryBook(path);
@@ -11670,6 +11811,7 @@ function qbRenderStudy(path,item,origin) {
   const el=document.getElementById('qbStudy');
   const lesson=el.dataset.practiceLesson;
   if (lesson && lesson===qbSkill(q)) {
+    qbWrite('lesson-resume',{path,skill:lesson});
     practiceCycleFor(el,lesson).remember(item);
     const reasoning=document.getElementById('qbReasoningExercise');
     if (reasoning && q.cognitive==='الاستدلال') practiceCycleFor(reasoning,lesson).remember(item);
@@ -11743,23 +11885,23 @@ const qbExamples={
 function renderQbLessons(path) {
   const skills=qbPathSkills(path).filter(s=>s.items.length);
   const stored=qbRead('lesson-resume',null);
-  const {title,description}=QabasRoles.learningCompanion;
+  const {title}=QabasRoles.learningCompanion;
   const guidance={
     student:'اختر درسًا أو مهارة، وجرّب بنفسك، ثم راجع تغذيتك الراجعة لتحدّد خطوتك التالية.',
     parent:'شجّع ابنك على اختيار مهارة وشرح طريقة تفكيره، وامنحه وقتًا ليحاول بنفسه.',
     teacher:'وجّه طلبتك إلى المهارات التي يحتاجونها، ودعهم يجرّبون الحل ويحدّدون ما يحتاج إلى مراجعة.'
   }[QabasRoles.role];
-  qbPage(path,title,`<p>${description} ${guidance}</p>
+  qbPage(path,title,`<p>${guidance}</p>
     ${lessonPickerField('الدرس أو المهارة','qbLessonSelect',skills.map(s=>`<option value="${qbEscape(s.key)}"${stored?.path===path && stored.skill===s.key?' selected':''}>${qbEscape(s.label)}</option>`).join(''),'onchange="qbShowLesson()"')}
-    <div class="qb-journey" id="qbJourney"></div>`);
-  qbShowLesson();
+    <div class="qb-journey" id="qbJourney"></div>${subjectLessonResources(path)}`);
+  qbShowLesson(false);
 }
-function qbShowLesson() {
+function qbShowLesson(remember=true) {
   const path=qbCurrentPath(), select=document.getElementById('qbLessonSelect'), skill=select.value;
   syncLessonPicker(select,path);
   const plan=qbLearningPath(path,skill);
   if (!plan) return;
-  qbWrite('lesson-resume',{path,skill});
+  if (remember) qbWrite('lesson-resume',{path,skill});
   const example=qbExamples[path+'|'+skill];
   const [guided]=plan.items;
   const reasoning=plan.items.find(q=>q.cognitive==='الاستدلال' && q.id!==guided.id);
@@ -11913,8 +12055,16 @@ function qbLabTrial(path,index,zoom=true) {
       visual:renderMath4Visual(['array',rows,columns],zoom)};
   }
   const states=['صلب | ثلج','سائل | ماء','غاز | بخار ماء'];
-  return {label:arNum(qbLegacyLabValues.timss4science[index]).replace('-','−')+' °س',observation:states[index],visual:`<div class="qb-state qb-state-${index}">
-    <span aria-hidden="true">${['❄','◒','≈'][index]}</span><strong>${states[index]}</strong></div>`};
+  const particles=Array.from({length:24},(_,i)=>{
+    const x=index===0?129+i%6*12:index===1?81+i%8*25+(i*7)%8:51+i%8*31+(i*11)%13;
+    const y=index===0?77+Math.floor(i/6)*12:index===1?94+Math.floor(i/8)*12+(i*3)%7:37+Math.floor(i/8)*39+(i*17)%25;
+    return `<circle cx="${x}" cy="${y}" r="3" fill="currentColor"/>`;
+  }).join('');
+  return {label:arNum(qbLegacyLabValues.timss4science[index]).replace('-','−')+' °س',observation:states[index],visual:`<figure class="qb-classic-water">
+    <svg viewBox="0 0 320 154" role="img" aria-label="تمثيل ترتيب جزيئات الماء">
+      <rect x="37" y="18" width="245" height="123" rx="13" fill="none" stroke="currentColor" stroke-width="2"/>
+      ${particles}
+    </svg><figcaption>${states[index]}</figcaption></figure>`};
 }
 const qbLegacyLabLearn={
   timss4math:{
@@ -11936,20 +12086,38 @@ const qbLegacyLabLearn={
     explain:'هذه الحرارة أعلى من درجة الغليان التقريبية عند الضغط الجوي الاعتيادي.'
   }
 };
-const qbLegacyLabStages=['توقّع','جرّب','لاحظ','استنتج','تعلّم','تحقّق من فهمك'];
+const qbLegacyLabStages=['جرّب','اكتشف','تحقّق'];
+const qbLegacyLabPhase=[0,0,0,1,1,2];
 function qbLegacyLabStage(step) {
-  document.getElementById('qbLegacyLabStage').textContent=qbLegacyLabStages[step]+' · '+arNum(step+1)+' من ٦';
+  const phase=qbLegacyLabPhase[step];
+  const status=document.getElementById('qbLegacyLabStage');
+  status.textContent=qbLegacyLabStages[phase]+' · '+arNum(phase+1)+' من ٣';
+  const highest=Math.max(Number(status.dataset.highest||0),phase);
+  status.dataset.highest=highest;
+  status.previousElementSibling.querySelectorAll('button').forEach((button,i)=>{
+    button.disabled=i>highest;
+    if(i===phase)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  });
+}
+function qbGoLegacyPhase(phase) {
+  const target=document.getElementById(['qbLabExperiment','qbLabInference','qbLegacyEquivalent'][phase]);
+  if(!target||target.hidden)return;
+  if(phase===2)target.open=true;
+  qbLegacyLabStage([1,3,5][phase]);
+  target.scrollIntoView({block:'start',behavior:'instant'});
 }
 function qbFinishLegacyLab() {
   const panel=document.getElementById('qbLegacyLabLearn');
   panel.hidden=false;
-  document.getElementById('qbLegacyEquivalent').hidden=false;
+  const verify=document.getElementById('qbLegacyEquivalent');
+  verify.hidden=false;
   const conclusion=document.getElementById('qbConclusion').parentElement;
   for(const button of conclusion.querySelectorAll('.qb-choice-card')) button.disabled=true;
   document.getElementById('qbLabVerify').querySelector('button').disabled=true;
   panel.tabIndex=-1;
   panel.focus();
   qbLegacyLabStage(4);
+  document.getElementById('qbLegacyLabStage').previousElementSibling.querySelector('button:last-child').disabled=false;
 }
 function qbCheckLegacyEquivalent() {
   const output=document.getElementById('qbLegacyEquivalentResult');
@@ -11970,9 +12138,11 @@ function renderQbLabs(path) {
   const learn=qbLegacyLabLearn[path];
   const log=qbRead('lab-log',{});
   qbPage(path,'مختبرات قَبَس',`<section class="learning-box"><h3>${lab.title}</h3>
-    <p>${lab.objective}</p><p>${lab.question}</p>
-    <a class="btn secondary" href="#qb-labs-${path}">مختبرات الفصلين</a>
-    <p id="qbLegacyLabStage" role="status">توقّع · ١ من ٦</p>
+    <p class="qb-classic-question">${lab.question}</p>
+    <a class="btn secondary" href="#qb-labs-${path}~review=${path==='timss4math'?'s2-c10':'s1-c3'}">العودة إلى ${path==='timss4math'?'القياس':'المادة وتغيراتها'}</a>
+    ${QabasRoles.advanced?`<a class="btn secondary" href="#qb-labs-${path}~review=${path==='timss4math'?'area':'water'}">النشاط ومرجعه للمعلم</a>`:''}
+    <nav class="qb-classic-steps" aria-label="مراحل المختبر">${qbLegacyLabStages.map((label,i)=>`<button class="btn secondary" type="button" onclick="qbGoLegacyPhase(${i})" ${i>0?'disabled':'aria-current="step"'}>${label}</button>`).join('')}</nav>
+    <p id="qbLegacyLabStage" role="status">جرّب · ١ من ٣</p>
     ${path==='timss4science'?'<p>نموذج مبسّط للماء النقي عند الضغط الجوي الاعتيادي، بعد استقرار العينة عند درجة الحرارة المختارة.</p>':''}
     ${!QabasRoles.advanced?`<button class="btn secondary" type="button" onclick="this.hidden=true; document.getElementById('qbLabExperiment').hidden=false; document.getElementById('qbLabInference').hidden=false">عرض كل الخطوات</button>`:''}
     ${qbLabChoices('qbPrediction','توقّع',lab.options)}
@@ -11981,10 +12151,11 @@ function renderQbLabs(path) {
       ${[0,1,2].map(i=>`<button type="button" class="btn secondary" data-lab-tile="${i}" aria-pressed="${i===0}"
         onclick="qbSelectLabTile(${i})"><span aria-hidden="true">${qbLabTrial(path,i,false).visual}</span><strong>${qbLabTrial(path,i).label}</strong></button>`).join('')}
       </div>`:''}
-    <div class="qb-toolbar"><label>${path==='timss4math'?'أبعاد المستطيل':lab.control}<select id="qbTrial"${path==='timss4math'?' onchange="qbSelectLabTile(Number(this.value))"':''}>
+    <div class="qb-toolbar"><label>${path==='timss4math'?'أبعاد المستطيل':lab.control}<select id="qbTrial"${path==='timss4math'?' onchange="qbSelectLabTile(Number(this.value))"':' onchange="qbPreviewLegacyLab()"'}>
       ${[0,1,2].map(i=>`<option value="${i}">${qbLabTrial(path,i).label}</option>`).join('')}</select></label>
     <button class="btn primary" type="button" onclick="qbRunLab()">جرّب وسجّل</button></div>
-    <p id="qbLabStatus" role="status"></p><div id="qbLabResult"></div>
+    <div id="qbLegacyLabPreview"></div>
+    <p id="qbLabStatus" role="status"></p><div id="qbLabResult" hidden></div>
     <h4>لاحظ</h4><div id="qbLabLog"></div></section>
     <section id="qbLabInference"${QabasRoles.advanced?'':' hidden'}>
     <p>قارن القراءتين. ما الذي تغيّر؟ وما الذي بقي ثابتًا؟</p>
@@ -11999,7 +12170,7 @@ function renderQbLabs(path) {
       <p><strong>مثال آخر.</strong> ${learn.apply}</p>
       <details id="qbLegacyEquivalent" hidden><summary>تحقّق من فهمك</summary>
         ${qbLabChoices('qbLegacyEquivalentChoice',learn.check,learn.answers)}
-        <button class="btn primary" id="qbLegacyEquivalentSubmit" type="button" onclick="qbCheckLegacyEquivalent()">تحقّق من السؤال الإضافي</button>
+        <button class="btn primary" id="qbLegacyEquivalentSubmit" type="button" onclick="qbCheckLegacyEquivalent()">${QabasQuestionView.confirmAnswerLabel}</button>
         <p id="qbLegacyEquivalentResult" role="status"></p>
       </details>
       <button type="button" class="btn secondary" onclick="requestLegacyLabRestart(this)">${QabasIcons.action('restart')} أعد التجربة</button>
@@ -12007,6 +12178,7 @@ function renderQbLabs(path) {
     ${labReportPanel()}
   </section>`);
   qbRenderLabLog(path,log[path]);
+  qbPreviewLegacyLab();
   connectLegacyLabReport(path,lab);
 }
 function connectLegacyLabReport(path,lab) {
@@ -12020,7 +12192,7 @@ function connectLegacyLabReport(path,lab) {
     return {readings:picks.map(index=>({values:[values[index]]})),conclusion};
   }
   const id=path==='timss4math'?'area':'water';
-  const load=()=>import('./labs/report.mjs?v=axes');
+  const load=()=>import('./labs/report.mjs?v=pdf-names');
   function refresh() {
     load().then(({createLabReport})=>{
       if(panel.isConnected) mountLabReport(panel.querySelector('[data-lab-report-preview]'),createLabReport(id,current()));
@@ -12041,12 +12213,20 @@ async function requestLegacyLabRestart(trigger) {
   renderQbLabs(path);
   document.getElementById('qbPrediction')?.parentElement.querySelector('button')?.focus();
 }
+function qbPreviewLegacyLab() {
+  const path=qbCurrentPath(),value=Number(document.getElementById('qbTrial').value);
+  const trial=qbLabTrial(path,value);
+  if(!trial)return;
+  document.getElementById('qbLegacyLabPreview').innerHTML=trial.visual;
+  document.getElementById('qbLabStatus').textContent=trial.observation;
+}
 function qbSelectLabTile(index) {
   const select=document.getElementById('qbTrial');
   select.value=String(index);
   for(const tile of select.closest('section').querySelectorAll('[data-lab-tile]')) {
     tile.setAttribute('aria-pressed',Number(tile.dataset.labTile)===index);
   }
+  qbPreviewLegacyLab();
 }
 function qbLabChoices(id,label,options) {
   return `<section class="qb-lab-options"><h4>${label}</h4><input type="hidden" id="${id}" value="">
@@ -12161,17 +12341,18 @@ function qbMutateClass(operation, redraw=true) {
 }
 function renderQbTeacher() {
   showLearningPage('qb-teacher',`<div class="qb-teacher">
+    ${routeCards([['qb-teacher-worksheet','إعداد الاختبارات وأوراق العمل','اختر المهارات وأعدّ نسخة للطباعة.'],
+      ['teachers','دليل المعلم','إرشادات لاستخدام أدوات قَبَس.']],'أدوات المعلم')}
     <section class="learning-box"><h3>إدارة الصف</h3>
-      <p>يُحفظ سجل الصف على هذا المتصفح. استخدم جهازًا مدرسيًا موثوقًا.</p>
-      <a class="btn secondary" href="#privacy~teacher">خصوصية بيانات الصف</a>
       <div id="qbTeachContent"></div><p id="qbTeachNotice" role="status"></p>
     </section>
-    <div class="qb-toolbar qb-no-print">
-      ${assessmentLink('worksheet','qb-teacher-worksheet','إعداد الاختبار الورقي')}${actionButton('teachers','دليل المعلم')}
-      <a class="btn secondary" href="./institution.html">الإنجازات المؤسسية</a>
-    </div>
     <details class="learning-box"><summary>تشخيص مهارة</summary><div class="qb-toolbar">
       ${QabasDiagnostics.subjects.map(path=>QabasDiagnostics.link(path,[],'setup',subjectTitle(path),{role:'teacher'})).join('')}
+    </div></details>
+    <details class="learning-box qb-no-print"><summary>المراجع وخصوصية سجل الصف</summary>
+    <p>يُحفظ السجل على هذا المتصفح. استخدم جهازًا مدرسيًا موثوقًا.</p><div class="qb-toolbar">
+      <a class="btn secondary" href="#privacy~teacher">خصوصية بيانات الصف</a>
+      <a class="btn secondary" href="./institution.html">الإنجازات المؤسسية</a>
     </div></details></div>`,'مركز أدوات المعلم');
   qbTeacherDraw();
 }
@@ -12463,7 +12644,7 @@ function qbPrintClassStudent(mode,index,studentIndex) {
   return qbExport(mode,source,{title,timss:false,remember:false,filename:{type:title,student,scope:archive.phase,dated:true}});
 }
 
-function renderQbTeacherWorksheet() {
+function renderQbTeacherWorksheet(initialPath='') {
   showLearningPage('qb-teacher-worksheet',`<div class="qb-teacher learning-box">
     <form id="qbWorksheetSetup" onsubmit="qbMakeWorksheet(event)">
       <div class="qb-toolbar"><label>الصف والمادة <select name="path" onchange="qbWorksheetFields(true)">
@@ -12486,13 +12667,15 @@ function renderQbTeacherWorksheet() {
       </div>
     </form><p id="qbWorksheetStatus" role="status"></p>${actionButton('qb-teacher','مركز أدوات المعلم')}</div>`,'إعداد '+assessmentDisplay.worksheet.title);
   const form=document.getElementById('qbWorksheetSetup');
-  if (qbTeacherWorksheetForm) for (const [key,value] of Object.entries(qbTeacherWorksheetForm))
+  const saved=!initialPath || initialPath===qbTeacherWorksheetForm?.path?qbTeacherWorksheetForm:null;
+  if (saved) for (const [key,value] of Object.entries(saved))
     if (form.elements[key] && key!=='chapter' && key!=='skill') form.elements[key].value=value;
+  if (initialPath) form.elements.path.value=initialPath;
   qbWorksheetFields(true);
-  if (qbTeacherWorksheetForm) {
-    form.elements.chapter.value=qbTeacherWorksheetForm.chapter;
+  if (saved) {
+    form.elements.chapter.value=saved.chapter;
     qbWorksheetFields(false);
-    form.elements.skill.value=qbTeacherWorksheetForm.skill;
+    form.elements.skill.value=saved.skill;
     syncLessonPicker(form.elements.skill,form.elements.path.value);
   }
   form.elements.count.dataset.preferred=form.elements.count.value;
@@ -12863,11 +13046,18 @@ function syncLessonPicker(select,path) {
 }
 const learningBox = (title, body) => `<article class="learning-box"><h3>${title}</h3>${body}</article>`;
 
-function showLearningPage(id, body, title = sections.find(item => item.id === id)?.title, subtitle = '') {
+function showLearningPage(id, body, title = sections.find(item => item.id === id)?.title, presentation = '') {
   document.getElementById('homeView').classList.add('hide');
   const detail = document.getElementById('detailView');
   detail.classList.add('active');
-  detail.innerHTML = `<div class="detail-head">
+  const overview=typeof presentation==='object'?presentation:null;
+  const subtitle=typeof presentation==='string'?presentation:'';
+  detail.innerHTML = overview?`<div class="detail-head subject-heading">
+    <div class="crumbs"><a href="#">الصفحة الرئيسية</a><span aria-hidden="true">/</span>
+      <a href="#${overview.parent[0]}">${qbEscape(overview.parent[1])}</a></div>
+    <div class="subject-heading-content">${QabasIcons.tile(overview.icon)}
+      <div><h2>${title}</h2><p>${qbEscape(overview.description)}</p></div></div>
+  </div>${body}`:`<div class="detail-head">
     <div><div class="crumbs"><button type="button" onclick="goHome()">الصفحة الرئيسية</button> / ${title}</div><h2>${['progress','progress-transfer'].includes(id)?QabasIcons.html(QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${title}</h2>${subtitle?'<p>'+subtitle+'</p>':''}</div>
   </div>${body}`;
   QabasPdfName.initFields(detail);
@@ -12888,10 +13078,37 @@ function subjectChoices(prefix, asLinks = false) {
 }
 
 function renderConcepts(id) {
-  if (id==='timss4math' || id.startsWith('timss8')) return learningBox(QabasRoles.learningCompanion.title,actionButton('qb-lessons-'+id,'اختر درسًا من كتاب الطالب'));
-  return learningBox('تعلّم المفاهيم', `<div class="lesson-catalog">${banks[id].map(q=>
+  return `<div class="lesson-catalog">${banks[id].map(q=>
     `<details><summary class="lesson-row">${lessonRowContent(q.skill,{},'⌄')}</summary>
-      <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`);
+      <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`;
+}
+function subjectScienceConcepts() {
+  return `<div class="lesson-catalog">${banks.timss4science.map(q=>
+    `<details><summary class="lesson-row">${lessonRowContent(q.skill,{},'⌄')}</summary>
+      <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`;
+}
+
+function subjectLessonResources(path) {
+  const {subject,portal,page}=routesData[path], grade=path[5];
+  return `<div class="subject-details">
+    <details class="subject-extra"><summary>تحدّي الفهم</summary>
+      <button type="button" class="btn secondary" onclick="startChallenge(qbCurrentPath());this.hidden=true">ابدأ التدريب</button>
+      <div id="challengeBody"></div>
+    </details>
+    <details class="subject-extra"><summary>خطوات التفكير</summary>
+      <ol class="guide-list">${masterySteps.map(([step,tip])=>`<li><strong>${step}.</strong> ${tip}</li>`).join('')}</ol>
+      <div class="subject-links">${subjectLinks([['qb-settings','إعدادات القراءة','settings']])}</div>
+    </details>
+    ${path==='timss4science'?`<details class="subject-extra"><summary>مراجعة المفاهيم</summary>${subjectScienceConcepts()}</details>`:''}
+    <details class="subject-extra"><summary>بنك الأسئلة ومصادر المدرسة</summary>
+      <div class="subject-links">${subjectLinks([[assessmentScopeBankRoute({path}),'بنك الأسئلة','bank']])}
+        ${safeLink(portal,'منصة TIMSS الإلكترونية')}${safeLink(page,'مجلد تدريبات '+subject,true)}
+        ${resource(subjectDigitalActivitiesLinks[path],'الأنشطة الرقمية للمادة')}
+        ${resource(digitalActivitiesLinks[grade],'حلّ المشكلات والاستقصاء')}
+        ${resource(paperActivitiesLinks[grade],'الأنشطة الورقية')}</div>
+      <p>قد تتطلّب بعض مصادر المدرسة حساب Microsoft 365. تدريبات قَبَس متاحة دون حساب.</p>
+    </details>
+  </div>`;
 }
 
 function renderTraining() {
@@ -12908,14 +13125,19 @@ function renderAbout() {
     ${learningBox('المعرفة والتطبيق والاستدلال', `<p><strong>المعرفة</strong> تسترجع مفهومًا أو إجراءً.</p><p><strong>التطبيق</strong> تستخدم ما تعلمته في مسألة أو موقف.</p><p><strong>الاستدلال</strong> تربط المعطيات وتستنتج وتفسّر بالدليل.</p>`)}
     ${learningBox('الجاهزية الرقمية', `<ul class="guide-list"><li>جرّب تدريبات قَبَس على الجهاز الذي تستخدمه وتعرّف إلى أزرار التنقّل.</li><li>اقرأ تعليمات التفاعل قبل الكتابة أو السحب والإفلات أو تغيير اختيارك.</li><li>تحقّق من المعطيات والوحدات ومدى معقولية الإجابة. في الاختبار الإلكتروني، اضغط «${QabasQuestionView.confirmAnswerLabel}» بعد المراجعة.</li></ul>${actionButton('training','الحقيبة الإلكترونية')}`)}
     ${learningBox('جرّب بنفسك', assessmentLink('simulation','simulation') + actionButton('daily','تحدي اليوم'))}
-  </div>`);
+  </div><details class="subject-extra"><summary>مجالات الاختبار بحسب الصف والمادة</summary>
+    <div class="learning-grid">${Object.entries(routesData).map(([path,data])=>learningBox(subjectTitle(path),
+      `<h4>مجالات المحتوى</h4>${bars(data.content)}<h4>المجالات المعرفية</h4>
+      ${bars(['المعرفة','التطبيق','الاستدلال'].map((label,index)=>[label,data.cog[index]]))}`)).join('')}</div>
+    <p class="source-note">وفق إطار ${QabasStudyName.markup()} الرسمي.</p>
+  </details>`);
 }
 
-function routeCards(services,label) {
-  return `<nav class="qabas-route-cards" aria-label="${label}">${services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,description])=>
-    `<a class="card home-card" href="#${route}">
-      <span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(QabasIcons.forRoute(route,QabasRoles.role))}</span>
-      <h3>${title}</h3><p>${description}</p><span class="arrow" aria-hidden="true">←</span>
+function routeCards(services,label,style='') {
+  return `<nav class="qabas-route-cards${style?' '+style:''}" aria-label="${qbEscape(label)}">${services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,description,icon])=>
+    `<a class="card home-card" href="#${qbEscape(route)}" aria-label="${qbEscape(title)}">
+      <span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon || QabasIcons.forRoute(route,QabasRoles.role))}</span>
+      <h3>${title}</h3>${description?`<p>${description}</p>`:''}<span class="arrow" aria-hidden="true">←</span>
     </a>`).join('')}</nav>`;
 }
 
@@ -13106,6 +13328,8 @@ function pagePdfOptions() {
   const activity=document.querySelector('#challengeBody');
   if (activity && challengeState?.finished) return resultPdfOptions(challengeState,QabasPdfName.documentStudent());
   const path=document.querySelector('.qb-page')?.dataset.path || /timss[48](?:math|science)/.exec(route)?.[0];
+  if (route.startsWith('qb-parent-')) return {type:'تقرير رحلة تقدّم ابني',...pdfPathParts(path),
+    student:QabasPdfName.profile(QabasRoles.familySource()),dated:true};
   if (route==='progress') {
     const diagnostic=/~diagnostic-(timss[48](?:math|science))$/.exec(location.hash)?.[1];
     if (QabasRoles.role==='parent') {
@@ -13118,7 +13342,7 @@ function pagePdfOptions() {
   }
   const kind=route.replace(/-timss[48](?:math|science).*$/,'');
   if (kind==='qb-lessons') return {type:QabasRoles.learningCompanion.title,...pdfPathParts(path),
-    student:QabasPdfName.documentStudent(),scope:document.querySelector('#qbLessonSelect option:checked')?.textContent?.trim()};
+    student:QabasPdfName.documentStudent(),dated:true,scope:document.querySelector('#qbLessonSelect option:checked')?.textContent?.trim()};
   const reportTypes={'qb-desk':'رحلة التقدم التعليمي','qb-map':'تقرير إتقان المهارات',
     'qb-labs':'تقرير مختبرات قَبَس','qb-mistakes':'تقرير مراجعة الأخطاء'};
   if (reportTypes[kind]) return {type:reportTypes[kind],...pdfPathParts(path),student:QabasPdfName.documentStudent(),dated:true,
@@ -13140,7 +13364,7 @@ function assessmentReadScope(semester,query='',path='timss4science') {
     ...(fields?.get('document')==='practice'?{document:'practice'}:{}),
     domain:fields?.get('domain') || '',cognitive:fields?.get('cognitive') || '',
     level:fields?.get('level') || '',type:fields?.get('type') || '',
-    origin:QabasQuestionSources.validFilter(fields?.get('origin')),
+    origin:QabasQuestionSources.visibleFilter(QabasQuestionSources.validFilter(fields?.get('origin'))),
     ...(path.startsWith('timss8')?{skill:fields?.get('skill') || '',scope:fields?.get('scope') || ''}:{}),
     search:(fields?.get('search') || '').trim().slice(0,70),count:assessmentQuestionCount(fields?.get('count'))};
 }
@@ -13205,19 +13429,6 @@ function assessmentSourceItem(row) {
     skill:row.topic,prompt:`${row.topic} | السؤال ${arNum(row.number)} في المصدر`,
     modelAnswer:row.keyPage?`راجع السؤال ${arNum(row.number)} في دليل الإجابة، ص ${arNum(row.keyPage)}.`:''};
 }
-function assessmentSourceLinks(q) {
-  const publication=QabasQuestionSources.verifiedPublication(q);
-  const file=q.sourceLabel || q.sourceFile || (typeof q.source==='string'?q.source:'');
-  const page=q.sourcePage ?? (q.sourceUrl?q.page:null);
-  const item=publication?.itemId || q.originalItemId || q.sourceQuestionNumber || (q.sourceUrl?q.number:'');
-  const year=publication?.year || q.sourceYear;
-  const notes=[file,year?'السنة '+arNum(year):'',page?'ص '+arNum(page):'',item?'معرّف المرجع '+arNum(item):'',publication?.translationReference].filter(Boolean);
-  if (!notes.length && !publication && !q.sourceUrl && !q.keyUrl) return '';
-  return `<div class="assessment-source-meta">${notes.length?`<p><small>مرجع السؤال | ${notes.map(math4Safe).join(' | ')}</small></p>`:''}
-    ${publication || q.sourceUrl || q.keyUrl?`<p class="assessment-source-links">
-      ${publication || q.sourceUrl?`<a href="${math4Safe(publication?.url || q.sourceUrl)}" target="_blank" rel="noopener">فتح المرجع</a>`:''}
-      ${q.keyUrl?`<a href="${math4Safe(q.keyUrl)}" target="_blank" rel="noopener">${q.keyBasis==='parallel'?'دليل إجابة السؤال المناظر':'دليل الإجابة'}${q.keyPage?'، ص '+arNum(q.keyPage):''}</a>`:''}</p>`:''}</div>`;
-}
 const assessmentAvailable=items=>new Set(items.map(q=>q.family || q.id)).size;
 const assessmentScopeCount=(items,count)=>Math.min(assessmentQuestionCount(count),assessmentAvailable(items));
 function assessmentScopedForm(scope,mode) {
@@ -13276,7 +13487,7 @@ function assessmentSyncCount(pool,field=document.getElementById('grade4QuestionL
 function assessmentScopedActions(scope,pool) {
   const count=assessmentScopeCount(pool,scope.count);
   const electronic=assessmentScopeCount(pool.filter(assessmentCanGrade),scope.count);
-  const emptyMessage=scope.origin==='original'?'لا توجد أسئلة TIMSS موثّقة تطابق الاختيار.':scope.origin?'لا توجد أسئلة من النوع المحدد تطابق الاختيار.':'لا توجد أسئلة تطابق المرشّحات الحالية.';
+  const emptyMessage=scope.origin==='original'?'لا توجد أسئلة من المصادر المعتمدة تطابق الاختيار.':scope.origin?'لا توجد أسئلة من النوع المحدد تطابق الاختيار.':'لا توجد أسئلة تطابق المرشّحات الحالية.';
   const hint=!count?emptyMessage : electronic<count
     ? `المتاح للاختبار الإلكتروني ${arNum(electronic)} من الأسئلة المحددة. يتوفر الاختيار كاملًا في الاختبار الورقي.`:'';
   const intent=assessmentBankIntent();
@@ -13297,6 +13508,10 @@ const assessmentTypeLabels={
   'numeric':'إجابة عددية','multi-number':'إجابة عددية متعددة المطالب','choice-reason':'اختيار يتبعه تفسير','compound':'سؤال مركّب',
 };
 const assessmentOriginBadge=QabasQuestionSources.badge;
+const publicModelAnswer=q=>{
+  const answer=q.modelAnswer || '';
+  return q.keyPage && answer.startsWith('راجع السؤال ')?'':answer;
+};
 function assessmentQuestionType(q) {
   const compound=assessmentCompound(q);
   if (compound) return compound.parts.every(part=>part.number!==undefined)?'multi-number'
@@ -13588,7 +13803,7 @@ function printWorksheetQuestion(q,index,key=false,{report=false,section=''}={}) 
   const response=compound?assessmentPaperParts(q,key):q.type==='match'?math4PaperMatching(q):
     q.options || q.selection?qabasPaperChoices(q,key):key||report?'':QabasQuestionView.paperSpace(responseQuestion);
   const rubric=openRubrics[q.id];
-  const answer=key && !compound?(q.answerRule || q.options?qabasAnswerKey(q):math4Safe(rubric?.model || q.modelAnswer || '')):'';
+  const answer=key && !compound?(!q.paperOnly && (q.answerRule || q.options)?qabasAnswerKey(q):math4Safe(rubric?.model || publicModelAnswer(q))):'';
   return `<li class="worksheet-question" data-question="${math4Safe(q.id)}"${splitAtParts?' data-paper-flow="parts"':''}>
     ${section?`<h3 class="qprint-section">${qbEscape(section)}</h3>`:''}
     ${report?'':`<div class="worksheet-question-heading"><div class="worksheet-question-label">
@@ -13598,7 +13813,6 @@ function printWorksheetQuestion(q,index,key=false,{report=false,section=''}={}) 
     ${key?`${answer?`<p class="qprint-model"><strong>الإجابة النموذجية</strong> ${answer}</p>`:''}
       ${q.explanation?`<p class="qprint-feedback"><strong>التفسير</strong> ${q.explanation}</p>`:''}
       ${rubric?.feedback && rubric.feedback!==q.explanation?`<p class="qprint-academic-note">${math4Safe(rubric.feedback)}</p>`:''}
-      ${assessmentSourceLinks(q)}
       ${q.rubric?`<ul>${q.rubric.map(([score,criterion])=>`<li>${diagNumber(score)} من ${diagNumber(q.rubric[0][0])} | ${criterion}</li>`).join('')}</ul>`:''}
       <p class="qprint-paper-tags">${[q.lesson || q.skill,q.cognitive,q.domain].filter(Boolean).map(math4Safe).join(' | ')}</p>`:''}
   </li>`;
@@ -13838,7 +14052,6 @@ function reviewAnswers(st) {
       ${assessmentInstructionMarkup(row.question,'report')}${questionDataTable(row.question,true)}
       ${resultAnswerLines(row).map(([label,value,status,detail]) => `<p><strong>${label}:</strong>
         ${comparisonDiagnosticValue(detail,status) || qabasReportedChoice(row.question,row.selected,label) || math4Safe(value)}</p>`).join('')}
-      ${row.question.sourceQuestionImage?assessmentSourceLinks(row.question):''}
 
     </li>`).join('')}</ol>`;
   }
@@ -16799,10 +17012,10 @@ function questionDataTable(q,interactive=false,{zoom=true}={}) {
   const reviewedTable=compound?.table || (q.reviewedImageAlt && q.table);
   const sharedTable=reviewedTable?assessmentTableMarkup(reviewedTable,true):'';
   if (compound?.chart) return sharedTable+assessmentChartFigure(compound.chart,zoom);
-  if ((compound || q.reviewedImageAlt) && q.sourceGraph) {
+  if (q.sourceGraph && (compound || q.reviewedImageAlt || q.sourceGraph.alt)) {
     const {src,width,height}=compound?.displayGraph || QabasMediaLayout.graph(q.id,q.sourceGraph);
     const layout=compound?.visualLayout || q.visualLayout || '';
-    const alt=compound?.alt || q.reviewedImageAlt || 'رسم السؤال';
+    const alt=compound?.alt || q.reviewedImageAlt || q.sourceGraph.alt || 'رسم السؤال';
     const axis=QabasQuestionVisuals.sourceAxis(q.id,alt);
     if (axis) return sharedTable+axis;
     const sourceChart=QabasQuestionVisuals.sourceChart(q.id,{zoom});
@@ -16899,7 +17112,7 @@ function resultReportText(report) {
       ...(report.options.domains?d.performance.content.map(g=>g.label+' | '+(g.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(g.rate))):[]),
       '', 'الأداء حسب السؤال والمهارة',
       ...d.rows.flatMap(row=>['',`${QabasQuestionView.label(row.number)} — ${row.skill} — ${diagStatusLabels[row.status]}`,
-        QabasQuestionSources.categories[QabasQuestionSources.classify(row.question)].singular,
+        QabasQuestionSources.questionLabel(row.question),
         qabasPublishedText(assessmentDisplayPrompt(row.question)),
         ...resultDataLines(row.question).map(qabasPublishedText),
         ...diagnosticLines(row).map(([label,value])=>`${label}: ${qabasPublishedText(value)}`)]),
@@ -17022,7 +17235,9 @@ function resultPdfOptions(state,student) {
   const type=['diagnostic','skills'].includes(state.kind)?'تقرير تشخيصي':
     state.mode==='simulation'?'تقرير اختبار إلكتروني':state.mode==='games'?'تقرير جولة النجوم':
     state.mode==='daily'?'تقرير تحدي اليوم':'تقرير تدريبي';
-  return {type,...pdfPathParts(state.id),scope:pdfScope(state.scope,state.semester),student,dated:true};
+  const savedScope=state.scopeKey && (['skills','skills-practice'].includes(state.kind)?
+    QabasDiagnostics.read(state.id,state.scopeKey):assessmentReadScope(state.semester,state.scopeKey,state.id));
+  return {type,...pdfPathParts(state.id),scope:pdfScope(state.scope||savedScope,state.semester),student,dated:true};
 }
 
 function challengeQuestionPanel(q) {
@@ -17376,9 +17591,9 @@ function studentProgressPlan(path) {
   const trend=QabasMastery.trend((readAttempts()||[]).filter(row=>row.id===path).map(row=>row.comparisonSession));
   return QabasDiagnostics.cards(rows,path,{trend})+QabasDiagnostics.nextActivity(path,rows);
 }
-function renderProgress(diagnosticPath='') {
+function renderProgress(diagnosticPath='',subjectPath='') {
   if(QabasRoles.role==='parent') return renderFamilyProgress(diagnosticPath);
-  const attempts = readAttempts()?.sort((a,b)=>b.date-a.date);
+  const attempts=readAttempts()?.filter(row=>!subjectPath || row.id===subjectPath).sort((a,b)=>b.date-a.date);
   visibleProgressAttempts=attempts||[];
   const policy = 'يُحفظ سجل محاولاتك المكتملة في هذا المتصفح. يمكنك نقل تقدّمك باستخدام نسخة احتياطية، أو مشاركة تقريرك يدويًا عبر القناة المعتمدة في مدرستك.';
   const empty = !attempts ? '<p>التخزين المحلي غير متاح في هذا المتصفح.</p>'
@@ -17395,7 +17610,7 @@ function renderProgress(diagnosticPath='') {
         ${change.change>0?'تحسّن':change.change<0?'انخفاض':'لا تغيّر مرصود'} · ${diagNumber(Math.abs(change.change))} نقطة مئوية.</p>`:
         '<p>تعرض المحاولات منفردة حتى تتوافر إجابات مستقلة في نموذجين بأسئلة مختلفة ومواصفات متقاربة.</p>'}
       ${history?`<details><summary>اعرض مقارنة المحاولتين</summary>${diagHistoryView(history)}</details>`:''}
-      ${actionButton('qb-map-'+id,'استعرض أدلة المهارات')}
+      ${!subjectPath?actionButton('qb-map-'+id,'استعرض أدلة المهارات'):''}
       <details class="progress-attempts"><summary>تقارير المحاولات</summary><ul class="guide-list">
         ${rows.map(row => `<li>${formatDate.format(row.date)} | ${modes[row.mode].title}${row.semester === 2 ? ' للفصل الثاني' : row.semester === 1 ? ' للفصل الأول' : ''} | ${arNum(row.score)} من ${arNum(row.total)}${documentReportCards("exportSavedAttempt('MODE',"+visibleProgressAttempts.indexOf(row)+")",'طباعة المحاولة')}</li>`).join('')}
       </ul></details>${actionButton(id,'مراجعة المسار')}`;
@@ -17411,27 +17626,36 @@ function renderProgress(diagnosticPath='') {
   const recentAttempt=attempts?.[0];
   const recentActivity=[...(recentAttempt?[{path:recentAttempt.id,date:recentAttempt.date}]:[]),
     ...qbStoredEvidence(),...latestGames].reduce((latest,row)=>row.date>(latest?.date||0)?row:latest,null);
-  const planPath=diagnosticPath||recentActivity?.path||qbRead('last-subject','');
+  const planPath=subjectPath||diagnosticPath||recentActivity?.path||qbRead('last-subject','');
+  if (subjectPath) games=Object.fromEntries(Object.entries(games).filter(([id])=>qbGameEvidenceIdentity(id)?.path===subjectPath));
   const gameStats=Object.entries(games).filter(([id])=>id==='treasures'||id==='drive').map(([id,data])=>learningBox(
     id==='treasures'?'مغامرة كنوز الأعداد':'سباق المعرفة – طرق البحرين',
     '<p>المراحل المكتملة: '+arNum(Object.values(data.stages).filter(stage=>stage.done).length)+' من ٦.</p>'));
-  const labs=(labHistory||[]).filter(row=>row.lab&&(!diagnosticPath||row.path===diagnosticPath));
+  const labs=(labHistory||[]).filter(row=>row.lab&&(!(subjectPath||diagnosticPath)||row.path===(subjectPath||diagnosticPath)));
+  const due=subjectPath?qbReviewRows(subjectPath).filter(row=>!row.resolved && row.due<=Date.now()).length:0;
   const labSummary=labs.length?learningBox('إنجازات المختبرات',`<ul>${labs.slice(0,20).map(row=>`<li>
     ${qbEscape(QabasLabIdentity[row.lab].title)} · ${formatDate.format(row.date)} · ${QabasPrint.duration(row.durationMs)} ·
     ${row.correct?(row.firstCorrect?'تحقّق صحيح من المحاولة الأولى':'تحقّق صحيح بعد المراجعة'):'أُكمل النشاط مع عرض التفسير'}
     <a class="btn secondary qb-no-print" href="${labReportUrl(row.path,row)}">عرض تقرير التجربة</a></li>`).join('')}</ul>`):'';
   showLearningPage('progress', `<div class="learning-grid">
-    ${learningBox('نتائجي على هذا المتصفح', `<p>${policy}</p>${attempts?.length ? '' : empty}
-      <a class="btn secondary qb-no-print" href="#privacy~data">إدارة البيانات ومسح السجل</a>
-      ${actionButton('privacy','خصوصيتك')}${actionButton('training','اختر مسارك')}${actionButton('daily','تحدي اليوم')}`)}
+    ${attempts?.length?'':learningBox('رحلة تقدّمي',empty+
+      actionButton('training','اختر مسارك')+actionButton('daily','تحدي اليوم'))}
+    ${subjectPath?subjectLinks([
+        ['qb-map-'+subjectPath,'خريطة أدائي','map'],
+        ['qb-mistakes-'+subjectPath,due?'مراجعة الأخطاء ('+arNum(due)+' مستحقة)':'مراجعة الأخطاء','review'],
+        ['progress','تقدّمي في جميع المواد','progress'],[subjectPath,'مسار المادة','library']
+      ]):''}
     ${studentProgressPlan(planPath)}${summaries}${labSummary}${gameStats.join('')}${scienceProgressMarkup(games)}
     ${diagnosticPath?`<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
-      QabasDiagnostics.subjects.map(QabasDiagnostics.progress).join('')}
+      (subjectPath?[subjectPath]:QabasDiagnostics.subjects).map(QabasDiagnostics.progress).join('')}
   </div><details class="learning-box qb-no-print" data-progress-files><summary>ملفات تقاريري ونقل التقدّم</summary>
     ${documentReportCards("exportProgressReports('MODE')",'طباعة جميع التقارير','تنزيل جميع التقارير PDF')}
     <a class="btn secondary" href="#progress-transfer">${QabasIcons.html('transfer')} ${QabasRoles.title(QabasRoles.entry('progress-transfer'))}</a>
-    </details>`,'رحلة تقدمي');
+    </details><details class="learning-box"><summary>عن السجل المحلي</summary><p>${policy}</p>
+      <div class="qb-toolbar qb-no-print"><a class="btn secondary" href="#privacy~data">إدارة البيانات ومسح السجل</a>
+        ${actionButton('privacy','خصوصيتك')}${attempts?.length?actionButton('training','اختر مسارك')+actionButton('daily','تحدي اليوم'):''}
+      </div></details>`,subjectPath?'رحلة تقدّمي • '+subjectTitle(subjectPath):'رحلة تقدمي');
 }
 
 function renderProgressTransfer(openGuide=false) {
@@ -17448,7 +17672,7 @@ const learningPages = {
   'grade4-science-bank-s1':renderGrade4ScienceBank, 'grade4-science-bank-s2':renderGrade4ScienceBank,
   'grade8-math-bank':renderGrade8Assessment, 'grade8-science-bank':renderGrade8Assessment,
   'grade4-math-bank':renderMath4Bank, 'grade4-math-bank-s1':renderMath4Bank, 'grade4-math-bank-s2':renderMath4Bank,
-  'qb-settings':renderQbSettings, 'qb-teacher':renderQbTeacher, 'qb-teacher-worksheet':renderQbTeacherWorksheet,
+  'qb-settings':renderQbSettings, 'qb-teacher':renderQbTeacher, 'qb-teacher-worksheet':()=>renderQbTeacherWorksheet(),
 };
 const aliases = {partners:'guide', math:'training', science:'training', champions:'daily', stars:'progress'};
 const retiredLibraryRoutes = new Set(['library','innovation','motivation']);
@@ -17462,8 +17686,9 @@ compactNavToggle.addEventListener('click',()=>setCompactNav(compactNavToggle.get
 window.addEventListener('hashchange',()=>setCompactNav(false));
 
 function updateInteriorNavigation(id, activity) {
+  const routeName=id.split('~',1)[0];
   const active = activity?.[1] === 'daily' || activity?.[1] === 'games' || ['games','fourth-math-games'].includes(id)
-    ? 'daily' : activity?.[1] === 'worksheet' || ['progress','teachers','privacy'].includes(id) ? 'guide'
+    ? 'daily' : activity?.[1] === 'worksheet' || ['progress','teachers','privacy'].includes(routeName) ? 'guide'
     : /^grade[48]-(science|math)-bank/.test(id) ? 'timss'+id[5] : /^timss[48]/.test(id) ? id.slice(0,6)
     : ['story','daily','guide'].includes(id) ? id : 'timss';
   for (const item of interiorNav.querySelectorAll('button[data-route]')) {
@@ -17492,12 +17717,15 @@ function route() {
   const reportQuestion=/^report-question-(timss[48](?:math|science))~([\w.-]{1,110})$/.exec(id);
   const privacyMode=/^privacy~(parent|teacher|data)$/.exec(id)?.[1];
   const diagnosticPath=/^progress~diagnostic-(timss[48](?:math|science))$/.exec(id)?.[1];
+  const subjectProgress=/^progress~subject-(timss[48](?:math|science))$/.exec(id)?.[1];
+  const teacherWorksheetPath=/^qb-teacher-worksheet~(timss[48](?:math|science))$/.exec(id)?.[1];
   const scienceScope=/^science-games-(timss[48]science)-s([12])$/.exec(id);
   const familyPath=/^progress~family-(timss[48](?:math|science))$/.exec(id)?.[1];
   const transferGuide=id==='progress-transfer~guide';
   const home = document.getElementById('homeView');
   const detail = document.getElementById('detailView');
-  const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || familyPath || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
+  const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || subjectProgress ||
+    teacherWorksheetPath || familyPath || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
   const scope=scopedActivity?assessmentScopeForRoute():null;
@@ -17523,6 +17751,11 @@ function route() {
   updateInteriorNavigation(privacyMode?'privacy':id, activity);
   if (privacyMode) renderPrivacy(privacyMode==='data'?QabasRoles.role:privacyMode,privacyMode==='data');
   else if (familyPath) renderFamilyProgress(familyPath);
+  else if (subjectProgress) {
+    if (QabasRoles.role==='parent') renderFamilyProgress(subjectProgress);
+    else renderProgress('',subjectProgress);
+  }
+  else if (teacherWorksheetPath) renderQbTeacherWorksheet(teacherWorksheetPath);
   else if (scienceScope) renderScienceGames(scienceScope[1],Number(scienceScope[2]));
   else if (diagnosticPath) renderProgress(diagnosticPath);
   else if (transferGuide) renderProgressTransfer(true);
@@ -17669,7 +17902,6 @@ function buildPlatformSearchIndex() {
     const label=subject+' الصف '+grade;
     const keywords=path.startsWith('timss4')?'4 رابع ابتدائي':'8 ثامن الثاني الإعدادي';
     entries.push({title:'بنك أسئلة '+label,href:'#'+assessmentScopeBankRoute({path}),category:'بنك أسئلة',keywords});
-    entries.push({title:'لوحة التعلّم | '+label,href:'#qb-desk-'+path,category:'لوحة التعلّم',keywords});
     const available=new Set(items.map(item=>item.lessonId));
     for (const lesson of lessons) {
       if (!available.has(lesson.id)) continue;
@@ -17851,9 +18083,10 @@ function handleRoleServiceRoute() {
 }
 window.addEventListener('beforeprint', () => {
   if (document.body.classList.contains('qprint-active')) return;
-  const labReport=labReportSheets.get(document.querySelector('#detailView .lab-report-sheet'));
-  if(labReport) {
-    QabasPrint.prepare(labReport.source,labReport.options);
+  const lab=labReportSheets.get(document.querySelector('#detailView .lab-report-sheet'));
+  if(lab) {
+    const {report,saved}=lab;
+    QabasPrint.prepare(report.source,labReportOptions(report.options,saved));
     QabasPrint.suggestPreparedName();
     return;
   }

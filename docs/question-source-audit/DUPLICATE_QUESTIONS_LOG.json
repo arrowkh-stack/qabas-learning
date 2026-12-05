@@ -1,0 +1,105 @@
+{
+  "complete": false,
+  "confirmed": [
+    {
+      "fileId": "timss4math-04",
+      "page": 27,
+      "number": 1,
+      "retainedId": "timss4math-source-memo1-add-4",
+      "reason": "الجمع الرأسي نفسه، بالمعطيات والبدائل والمفتاح نفسها."
+    },
+    {
+      "fileId": "timss4math-04",
+      "page": 28,
+      "number": 2,
+      "retainedId": "timss4math-source-memo1-add-8",
+      "reason": "مسألة صفحات سارة نفسها بالمعطيات والمطلوب والإجابة."
+    },
+    {
+      "fileId": "timss4math-04",
+      "page": 33,
+      "number": 7,
+      "retainedId": "timss4math-source-memo1-add-14",
+      "reason": "مسألة الدجاج نفسها؛ المقارنة والتفسير والإجابة متطابقة."
+    },
+    {
+      "fileId": "timss4math-04",
+      "page": 41,
+      "number": 15,
+      "retainedId": "timss4math-source-memo1-add-1",
+      "reason": "الجمع ٥٦٣١ + ٢٨٦ والإجابة ٥٩١٧ في المصدرين.",
+      "previousId": "timss4math-approved-key-41"
+    },
+    {
+      "fileId": "timss4math-04",
+      "page": 43,
+      "number": 17,
+      "retainedId": "timss4math-source-memo1-add-9",
+      "reason": "الجملة العددية نفسها وبالبدائل ومفتاح الإجابة نفسها."
+    },
+    {
+      "fileId": "timss4math-04",
+      "page": 60,
+      "number": 15,
+      "retainedId": "timss4math-source-memo1-add-17",
+      "reason": "مسألة بطاقات منصور ونزار نفسها بالأعداد والطلبات الثلاثة. ترد ترتيبات الإجابة في الصفحة ٦١."
+    },
+    {
+      "bank": "timss8science",
+      "fileId": "timss8science-01",
+      "page": 6,
+      "number": 2,
+      "retainedId": "timss8science-source-guide-67-16",
+      "reason": "السؤالان يقيسان تبادل الغازات بالجلد عند الضفدع بالبدائل الأربعة نفسها ومفتاح الجلد. صياغة البنك تصرّح بالوظيفة التي يدل عليها سياق المقارنة بالرئتين."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 69,
+      "number": 5,
+      "retainedId": "timss4math-source-memo1-data-11",
+      "reason": "بيانات الزهور نفسها والطلبان والبدائل ومفتاح الإجابة متطابقة."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 80,
+      "number": 14,
+      "retainedId": "timss4math-reviewed-02-36-32",
+      "reason": "نفس استبيان المواد الخمس والقطاعات والرسوم الأربعة ومفتاح الإجابة."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 82,
+      "number": 15,
+      "retainedId": "timss4math-source-memo1-data-12",
+      "reason": "قيم جدول منير نفسها والأعمدة الناقصة نفسها في التمثيل."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 78,
+      "number": 12,
+      "retainedId": "timss4math-source-memo1-data-9",
+      "reason": "السؤال الرقمي مطابق للجزء الثاني من بند مدرسة الصنوبر القائم، الذي يحتفظ بالجزء الأول الإضافي."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 157,
+      "number": 2,
+      "retainedId": "m4-5-8",
+      "reason": "عملية الضرب ٥١٢ × ٣ نفسها وإجابة ١٥٣٦ في السؤال الإلكتروني."
+    },
+    {
+      "bank": "timss4math",
+      "fileId": "timss4math-04",
+      "page": 175,
+      "number": 20,
+      "retainedId": "timss4math-source-memo1-multiply-14",
+      "reason": "مسألة ٨ دفاتر لكل طالب و١١٥ طالبًا، بنفس الناتج ٩٢٠."
+    }
+  ],
+  "pending": []
+}

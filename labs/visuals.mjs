@@ -2,6 +2,7 @@ import {expansion} from './expansion-models.mjs';
 import {expansionVisual} from './expansion-visuals.mjs';
 import {prismDiagram} from './prism.mjs';
 import {evaluate,places,planets} from './models.mjs';
+import {wavePath} from './wave-motion.mjs';
 const label=(x,y,text,more='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${more}>${text}</text>`;
 const rect=(x,y,w,h,style='',attrs='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${style}" ${attrs}/>`;
 const dot=(x,y,r,style='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${style}"/>`;
@@ -35,8 +36,10 @@ function planetVisual({name,order}) {
     <ul class="q-lab-planet-strip" role="list" aria-label="الشمس والكواكب بترتيبها">
       <li><img src="${photo('sun')}" alt="" width="460" height="360"><span>الشمس</span></li>
       ${planets.map(([planet],i)=>`<li${i+1===order?' aria-current="true"':''}>
-        <img src="${photo(planetPhotos[i][0])}" alt="" width="460" height="360">
-        <span>${num(i+1)} ${planet}</span>
+        <button type="button" data-lab-control="0" data-value="${i+1}" aria-pressed="${i+1===order}">
+          <img src="${photo(planetPhotos[i][0])}" alt="" width="460" height="360">
+          <span>${num(i+1)} ${planet}</span>
+        </button>
       </li>`).join('')}
     </ul>
     <div class="q-lab-planet-credit">الصور الرصدية من ناسا وشركائها.</div>
@@ -137,20 +140,23 @@ function digestiveVisual(state) {
 function solutionVisual(state) {
   const {mass,volume}=state;
   return `<div class="q-lab-solution">
-    ${diagram('solution',state)}
+    <div class="q-lab-vessel" data-dose-target>
+      ${diagram('solution',state)}
+    </div>
+    <p class="q-lab-tool-note">اسحب الملعقة أو الماء إلى المخبار. يمكنك أيضًا الضغط على الأداة.</p>
     <div class="q-lab-solution-tools">
       <div role="group" aria-label="ضبط كتلة السكر">
         <strong>${num(mass)} غ من السكر</strong>
         <div class="q-lab-slides">
           <button type="button" class="btn secondary" data-lab-control="0" data-value="${mass-1}" ${mass===1?'disabled':''}>أنقص ١ غ</button>
-          <button type="button" class="btn secondary" data-lab-control="0" data-value="${mass+1}" ${mass===8?'disabled':''}>أضف ١ غ</button>
+          <button type="button" class="btn secondary" data-lab-control="0" data-value="${mass+1}" ${mass===8?'disabled':''} data-dose="0"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M5 12c0-5 8-7 11-3 2 3 1 4-2 6-4 3-9 0-9-3zm10-1 14-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>أضف ١ غ</button>
         </div>
       </div>
       <div role="group" aria-label="ضبط حجم المحلول النهائي">
         <strong>${num(volume)} مل من المحلول</strong>
         <div class="q-lab-slides">
           <button type="button" class="btn secondary" data-lab-control="1" data-value="${volume-100}" ${volume===100?'disabled':''}>أنقص ١٠٠ مل</button>
-          <button type="button" class="btn secondary" data-lab-control="1" data-value="${volume+100}" ${volume===400?'disabled':''}>زد ١٠٠ مل</button>
+          <button type="button" class="btn secondary" data-lab-control="1" data-value="${volume+100}" ${volume===400?'disabled':''} data-dose="1"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 3c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>زد ١٠٠ مل</button>
         </div>
       </div>
     </div>
@@ -163,7 +169,9 @@ const displays={
     const style=i<r.count?'q-lab-hundredth filled':'q-lab-hundredth grid';
     return rect(85+(i%10)*15,10+Math.floor(i/10)*15,14,14,style,`data-lab-control="0" data-value="${value}"`);
   }).join(''),
-  area:r=>grid(r.area,r.length,(320-r.length*20)/2,(170-r.width*20)/2,20,r.area),
+  area:r=>grid(r.area,r.length,(320-r.length*20)/2,(170-r.width*20)/2,20,r.area)+
+    `<g data-math-drag="width"><rect x="135" y="${85+r.width*10-7}" width="50" height="14" rx="7" class="highlight"/>
+      <path d="M153 ${85+r.width*10}h14" class="axis"/></g>`,
   cells:r=>{
     const rim=r.plant?'<rect x="-62" y="-46" width="124" height="92" rx="16" class="grid"/>':'';
     return `<g transform="translate(160 85) scale(${r.zoom*.82})">${rim}${r.plant?
@@ -182,17 +190,24 @@ const displays={
   },
   solution:r=>{
     const level=137-r.volume/4;
+    const sampleDots=Array.from({length:Math.ceil(r.concentration/2)},(_,i)=>{
+      const cell=(17*i+14)%40;
+      return dot(239+(cell%5)*11,49+Math.floor(cell/5)*8,1.65,'filled');
+    }).join('');
     return `<path class="q-lab-glass-fill" d="M126 ${level} Q149 ${level+7} 172 ${level} V140 Q149 150 126 140 Z"/>
       <path class="q-lab-glass" d="M122 19 Q148 25 176 19 M124 20 V143 Q150 156 174 143 V20 M149 151 V158 M127 159 H170"/>
       <path class="q-lab-glass-measure" d="M126 ${level} Q149 ${level+7} 172 ${level}"/>
       ${[100,200,300,400].map(v=>path(`M159 ${140.5-v/4} H173`)+label(194,144-v/4,num(v),'class="small"')).join('')}
-      ${label(210,22,'مل','class="small"')}`;
+      ${label(202,22,'مل','class="small"')}
+      ${label(263,28,'تمثيل التركيز','class="small"')}
+      <rect x="231" y="39" width="61" height="75" rx="8" class="q-lab-sample-box"/>
+      ${sampleDots}${label(263,135,'حجم عيّنة ثابت','class="small"')}`;
   },
   wave:(r,view)=>{
     const span=24, left=28, right=294, plot=x=>left+x*(right-left)/span;
-    const cycle=Array.from({length:241},(_,i)=>`${i===0?'M':'L'}${plot(i/10).toFixed(2)} ${(79-31*Math.cos(2*Math.PI*(i/10-r.wavelength/4)/r.wavelength)).toFixed(2)}`).join(' ');
-    const a=r.wavelength/4,b=a+r.wavelength;
-    const curve=path('M28 79 H294')+path(cycle,'trace');
+    const offset=view?.offset??0;
+    const a=(r.wavelength/4+offset)%r.wavelength,b=a+r.wavelength;
+    const curve=path('M28 79 H294')+`<path d="${wavePath(r.wavelength,offset)}" class="trace" data-wave-trace/>`;
     if(view?.ruler){
       const [first,last]=view.ruler;
       const marks=[first,last].map((v,i)=>`<g data-wave-marker="${i}">${path(`M${plot(v)} 35 V132`,'measure')}
@@ -200,9 +215,9 @@ const displays={
       return curve+`<path d="M${plot(first)} 29 H${plot(last)}" class="measure"/>`+marks+
         [0,6,12,18,24].map(v=>path(`M${plot(v)} 132 v7`)+label(plot(v),151,num(v),'class="small"')).join('');
     }
-    return curve+path(`M${plot(a)} 48 V30 H${plot(b)} V48`,'measure')+
+    return curve+'<g class="q-wave-reference">'+path(`M${plot(a)} 48 V30 H${plot(b)} V48`,'measure')+
       dot(plot(a),48,3,'highlight')+dot(plot(b),48,3,'highlight')+
-      label((plot(a)+plot(b))/2,22,'λ')+label(28,128,'٠','class="small"')+label(285,128,'٢٤ م','class="small"');
+      label((plot(a)+plot(b))/2,22,'λ')+'</g>'+label(28,128,'٠','class="small"')+label(285,128,'٢٤ م','class="small"');
   },
   linear:r=>{
     const x=v=>160+v*38,y=v=>83-v*7.5;
@@ -210,7 +225,8 @@ const displays={
       [-3,-2,-1,0,1,2,3].map(i=>path(`M${x(i)} 79 v8`)+label(x(i),98,num(i),'class="small"')).join('')+
       [-8,-4,4,8].map(i=>path(`M156 ${y(i)} h8`)+label(149,y(i)+3,num(i),'class="small"')).join('')+
       path(`M${x(-3)} ${y(r.intercept-3*r.slope)} L${x(3)} ${y(r.intercept+3*r.slope)}`,'trace')+
-      path(`M${x(r.x)} 83 V${y(r.y)} H160`,'measure')+dot(x(r.x),y(r.y),4,'highlight');
+      path(`M${x(r.x)} 83 V${y(r.y)} H160`,'measure')+
+      `<g data-math-drag="point">${dot(x(r.x),y(r.y),8,'highlight')}</g>`;
   }
 };
 export function visual(id,state,view) {

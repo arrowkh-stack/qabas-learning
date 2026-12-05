@@ -1,14 +1,23 @@
+import {labGlyph,labTile} from './lab-identity.mjs';
 import {explanations} from './learn.mjs';
+import {wireDirectTools} from './direct-tools.mjs';
+import {wireLabSound} from './lab-sound.mjs';
 import {showPrismAction} from './prism.mjs';
 import {catalog} from './catalog.mjs';
-import {controls,evaluate,places} from './models.mjs';
+import {chapterNumber,unitIcon,experimentIcon} from './card-icons.mjs';
+import {controls,evaluate,places,planets} from './models.mjs';
+import {updateScene} from './scene-update.mjs';
+import {mountWater,waterMarkup} from './water-lab.mjs';
+import {mountSpecimenTools,specimenTools} from './living-lab.mjs';
+import {mountMotion,motionMarkup} from './motion-timeline.mjs';
+import {mountWave} from './wave-motion.mjs';
 import {describe,num,visual} from './visuals.mjs';
 import {wireOxygenJourney} from './oxygen-route.mjs';
 import {spatialLabs} from './spatial-models.mjs';
 
+export const automaticObservations=new Set(["place","place-millions","hundredths","powers-of-ten","scientific-notation","compare-whole","whole-add","whole-subtract","zero-borrow","multiply-no-carry","multiply-carry","partial-products","like-terms","estimate-sums","estimate-decimal","exact-or-estimate","divide-tens","division-estimate","division-zero","rational-order","represent-rational","multiply-rational","divide-rational","add-rational","monomial-product","monomial-quotient","monomial-power","expression-sentence","translate-additive","translate-multiplicative","multiply-large-one","multiply-zero","multiply-multiple-ten","estimate-product-one","estimate-product-two","multiply-three-two","multiply-large-two","division-two-digits","division-three-digits","mental-percent","estimate-percent","decimal-mixed","fraction-decimal-mixed","number-families"]);
 const base=path=>'#qb-labs-'+path+'~review';
 const route=(path,token)=>base(path)+(token?'='+token:'');
-const completion=(history,id)=>history.some(row=>row.lab===id);
 const termLabel=term=>'الفصل الدراسي '+(term===1?'الأول':'الثاني');
 const searchText=value=>value.normalize('NFD').replace(/\p{Mark}|ـ/gu,'').replace(/[ىي]/g,'ي').trim();
 
@@ -28,60 +37,110 @@ const choiceCards=(answers,name)=>answers.map((answer,i)=>`<label class="q-lab-c
     <input type="radio" name="${name}" value="${i}" required>
     <span class="q-lab-letter" aria-hidden="true">${'أبجد'[i]}</span><bdi dir="${/[ء-ي]/.test(answer)?'auto':'ltr'}">${answer}</bdi></label>`).join('');
 
+const classicExperiments={
+  timss4math:{id:'area',title:'تحدّي مساحة المستطيل'},
+  timss4science:{id:'water',title:'تجربة تغيّر حالة الماء'},
+};
+const unitRoute=lab=>route(lab.path,'s'+lab.term+'-c'+chapterNumber(lab));
+const safeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+function labCard({title,icon,href,attributes='',done=false},adapter) {
+  const tag=href?'a':'button';
+  return `<${tag} class="q-lab-card" ${href?`href="${safeText(href)}"`:'type="button"'} ${attributes}>
+    ${adapter.icon(icon)}<strong>${safeText(title)}</strong>
+    ${done?'<span class="q-lab-completed">أُنجز</span>':''}</${tag}>`;
+}
+
 export function show(container,path,token,adapter) {
   const entries=catalog.filter(lab=>lab.path===path);
   const selected=entries.find(lab=>lab.id===token);
   container.classList.add('q-lab');
-  if (selected) {
-    showExperiment(container,selected,adapter);
-    return;
+  if (selected) return showExperiment(container,selected,adapter);
+  const [,termNumber,chapter]=/^s([12])(?:-c(\d+))?$/.exec(token) || [];
+  const term=Number(termNumber || 1);
+  const legacy=classicExperiments[path];
+  const groups=new Map();
+  const ordered=entries.filter(lab=>lab.term===term).sort((a,b)=>a.lesson.localeCompare(b.lesson,'en',{numeric:true}));
+  for (const lab of ordered) {
+    const number=chapterNumber(lab);
+    if (!groups.has(number)) groups.set(number,{number,title:lab.chapter,labs:[]});
+    groups.get(number).labs.push(lab);
+    if (lab.id===legacy?.id) groups.get(number).labs.push({...lab,title:legacy.title,classic:true});
   }
-  const term=token==='s2'?2:1;
-  const classic={timss4math:'تحدّي مساحة المستطيل',timss4science:'تجربة تغيّر حالة الماء'}[path];
-  const history=adapter.history();
-  const groups=[...new Set(entries.filter(lab=>lab.term===term).map(lab=>lab.chapter))];
-  container.innerHTML=`<nav class="qb-toolbar" aria-label="الفصل الدراسي">
-    ${[1,2].filter(value=>entries.some(lab=>lab.term===value)).map(value=>
-      `<a class="btn ${value===term?'primary':'secondary'}" href="${route(path,'s'+value)}"${value===term?' aria-current="page"':''}>${termLabel(value)}</a>`).join('')}</nav>
-    ${groups.map(chapter=>`<details class="learning-box q-lab-chapter"><summary>${chapter}</summary>
-      <div class="q-lab-cards">${entries.filter(lab=>lab.term===term&&lab.chapter===chapter).map(lab=>
-        `<a class="card" href="${route(path,lab.id)}">${adapter.icon('lab')}<strong>${lab.title}</strong>
-          ${completion(history,lab.id)?'<small>أُنجز</small>':''}</a>`).join('')}</div></details>`).join('')}
-    ${classic?`<a class="btn secondary" href="#qb-labs-${path}~classic">${classic}</a>`:''}`;
-  const nav=container.querySelector('nav');
-  nav.insertAdjacentHTML('afterend',`<label class="q-lab-search">
-    <span>ابحث في مختبرات هذا الفصل</span><input type="search" autocomplete="off"></label>
-    <p data-lab-search-note role="status" hidden></p>`);
+  const completed=new Set(adapter.history().map(row=>row.lab));
+  const renderCards=labs=>`<div class="q-lab-cards">${labs.map(lab=>labCard({
+    title:lab.title,icon:experimentIcon(lab),
+    href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
+    done:!lab.classic && completed.has(lab.id),
+  },adapter)).join('')}</div>`;
+  container.innerHTML=`<div class="q-lab-directory">
+    <nav class="q-lab-terms" aria-label="الفصل الدراسي">
+      ${[1,2].filter(value=>entries.some(lab=>lab.term===value)).map(value=>labCard({
+        title:termLabel(value),icon:'library',href:route(path,'s'+value),attributes:value===term?'aria-current="page"':'',
+      },adapter)).join('')}
+    </nav>
+    <label class="q-lab-search">
+      ${adapter.icon('diagnostic')}<span class="q-lab-visually-hidden">ابحث في مختبرات هذا الفصل</span>
+      <input type="search" autocomplete="off" placeholder="ابحث عن تجربة أو درس">
+    </label>
+    <p class="q-lab-visually-hidden" data-lab-search-note role="status"></p>
+    <div class="q-lab-unit-grid" role="group" aria-label="الفصول في الكتاب">
+      ${[...groups.values()].map(group=>labCard({
+        title:group.title,icon:unitIcon(path,group.number),
+        attributes:`data-lab-unit="${group.number}" aria-expanded="false" aria-controls="qLabExperiments"`,
+      },adapter)).join('')}
+    </div>
+    <section id="qLabExperiments" class="q-lab-experiments" aria-labelledby="qLabExperimentsTitle" hidden>
+      <h3 id="qLabExperimentsTitle" tabindex="-1"></h3><div data-lab-experiments></div>
+    </section>
+    <div data-lab-search-results hidden></div>
+  </div>`;
+  const units=container.querySelector('.q-lab-unit-grid');
+  const panel=container.querySelector('#qLabExperiments');
+  const title=panel.querySelector('h3');
+  const cards=panel.querySelector('[data-lab-experiments]');
+  const buttons=[...units.querySelectorAll('[data-lab-unit]')];
+  const results=container.querySelector('[data-lab-search-results]');
+  const status=container.querySelector('[data-lab-search-note]');
   const search=container.querySelector('input[type="search"]');
-  const note=container.querySelector('[data-lab-search-note]');
-  const chapters=[...container.querySelectorAll('.q-lab-chapter')];
-  const records=chapters.map(chapter=>{
-    const title=chapter.querySelector('summary').textContent;
-    const cards=[...chapter.querySelectorAll('.q-lab-cards a')].map(link=>({
-      link,keywords:searchText(title+' '+link.querySelector('strong').textContent)
-    }));
-    return {chapter,cards};
+  let active=0;
+  function selectUnit(number,moveFocus=false) {
+    active=number===active?0:number;
+    for (const button of buttons) button.setAttribute('aria-expanded',String(Number(button.dataset.labUnit)===active));
+    panel.hidden=!active;
+    const group=groups.get(active);
+    title.textContent=group?.title || '';
+    cards.innerHTML=group?renderCards(group.labs):'';
+    if (group && moveFocus) title.focus();
+  }
+  units.addEventListener('click',event=>{
+    const button=event.target.closest('[data-lab-unit]');
+    if (button) selectUnit(Number(button.dataset.labUnit),true);
   });
-  let previous=null;
+  if (groups.has(Number(chapter))) selectUnit(Number(chapter),true);
   search.addEventListener('input',()=>{
     const query=searchText(search.value);
-    if(query&&!previous)previous=chapters.map(chapter=>chapter.open);
-    let visible=0;
-    for(const [i,{chapter,cards}] of records.entries()){
-      const results=cards.filter(({link,keywords})=>{
-        link.hidden=Boolean(query)&&!keywords.includes(query);
-        return !link.hidden;
-      });
-      visible+=results.length;
-      chapter.hidden=!results.length;
-      if(query)chapter.open=results.length>0;
-      else if(previous)chapter.open=previous[i];
+    units.hidden=Boolean(query);
+    panel.hidden=Boolean(query)||!active;
+    results.hidden=!query;
+    if (!query) {
+      status.textContent='';
+      results.replaceChildren();
+      return;
     }
-    note.hidden=!query;
-    note.textContent=visible?`المختبرات المطابقة ${num(visible)}`:'لا توجد مختبرات مطابقة في هذا الفصل.';
-    if(!query)previous=null;
+    const terms=query.split(/\s+/u);
+    const matched=[...groups.values()].map(group=>({...group,labs:group.labs.filter(lab=>{
+      const keywords=searchText([group.title,lab.title,adapter.lessonTitle?.(lab.lesson)].filter(Boolean).join(' '));
+      return terms.every(term=>keywords.includes(term));
+    })})).filter(group=>group.labs.length);
+    const count=matched.reduce((total,group)=>total+group.labs.length,0);
+    status.textContent=count?`المختبرات المطابقة ${num(count)}`:'لا توجد مختبرات مطابقة في هذا الفصل.';
+    results.innerHTML=count?matched.map(group=>`<section class="q-lab-experiments"><h3>${safeText(group.title)}</h3>
+      ${renderCards(group.labs)}</section>`).join(''):'<p>لا توجد مختبرات مطابقة في هذا الفصل.</p>';
   });
 }
+
+
 
 function equipmentPhoto(id) {
   const photo=equipmentPhotos[id];
@@ -96,49 +155,74 @@ function equipmentPhoto(id) {
     </details>`;
 }
 
+function controlNames(id,index,labels) {
+  if(id==='planets')return Object.fromEntries(planets.map(([name],i)=>[i+1,name]));
+  if(id==='place'&&index===1)return places;
+  if(id==='plant-light'&&index===0)return ['غائب','متاح'];
+  return labels;
+}
+function controlMarkup(id,[name,min,max,step,value,labels],i) {
+  const names=controlNames(id,i,labels);
+  const controlId='lab-control-'+i;
+  if(['planets','animal-groups','kingdom-evidence','plant-light','solution'].includes(id)){
+    return `<input id="${controlId}" data-lab-setting type="hidden" value="${value}">`;
+  }
+  if(names){
+    const options=[];
+    for(let n=min;n<=max;n+=step)options.push(`<option value="${n}"${n===value?' selected':''}>${names[n]??num(n)}</option>`);
+    return `<label><span>${name}</span><select id="${controlId}" data-lab-setting>${options.join('')}</select></label>`;
+  }
+  return `<label><span>${name}</span><output for="${controlId}"></output>
+    <input id="${controlId}" data-lab-setting type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
 function showExperiment(container,lab,adapter) {
   const spec=controls[lab.id];
-  const stages=['توقّع','جرّب','لاحظ','استنتج','تعلّم','تحقّق من فهمك'];
+  const stages=['جرّب','اكتشف','تحقّق'];
+  const phaseByPanel=[0,0,1,1,1,2];
+  const automatic=automaticObservations.has(lab.id);
   const [observed,reason,principle,transfer,retryQuestion,retryAnswers,retryCorrect,retryFeedback,misconceptions]=explanations[lab.id];
   container.innerHTML=`
     <article class="learning-box q-lab-experiment" aria-labelledby="lab-review-title">
       <div class="q-lab-header">
-        <a class="q-lab-back" href="${route(lab.path,'s'+lab.term)}">مختبرات ${termLabel(lab.term)}</a>
+        <a class="q-lab-back" href="${unitRoute(lab)}">العودة إلى ${safeText(lab.chapter)}</a>
         <h3 id="lab-review-title" tabindex="-1">${lab.title}</h3>
-        <p class="q-lab-question">${lab.question}</p>
-        <p class="q-lab-task"><strong>المطلوب</strong> <span>${lab.instructions}</span></p>
+        <p class="q-lab-question">${labGlyph('question')}<span>${lab.question}</span></p>
+        <p class="q-lab-task">${labGlyph('hand')}<strong>ماذا أفعل؟</strong> <span>${lab.instructions}</span></p>
       </div>
-      <ol class="q-lab-steps" aria-hidden="true">${stages.map(label=>`<li>${label}</li>`).join('')}</ol>
+      <ol class="q-lab-steps" aria-label="مراحل المختبر">${stages.map((label,i)=>`
+        <li data-phase="${i}"><button type="button" data-phase-target="${i}" aria-label="مرحلة ${label}">${labGlyph(['hand','light','check'][i])}<span>${label}</span><span data-done aria-label="مكتملة" hidden>${labGlyph('check')}</span></button></li>`).join('')}</ol>
       <p class="q-lab-stage" aria-live="polite" data-stage></p>
-      <section data-panel="0">
-        <label for="lab-prediction">سجّل توقّعك قبل التجربة (اختياري)</label>
-        <textarea id="lab-prediction" rows="2" maxlength="200" placeholder="أتوقّع أن…"></textarea>
-        <button type="button" class="btn primary" data-go="1">ابدأ التجربة</button>
-      </section>
-      <section data-panel="1" hidden>
+      <section data-panel="1">
+        <details class="q-lab-prediction" data-prediction><summary>اكتب توقّعك (اختياري)</summary>
+          <label for="lab-prediction">ماذا تتوقّع أن يحدث؟</label>
+          <textarea id="lab-prediction" rows="2" maxlength="200" placeholder="أتوقّع أن…"></textarea>
+        </details>
+
         <div class="q-lab-workspace">
           <figure class="q-lab-surface">
             <div data-spatial-host hidden></div>
-            <div data-visual></div>
+            <div data-visual>${lab.id==='water'?waterMarkup():''}</div>
             ${lab.id==='body-systems'?`<details data-oxygen-route><summary>تتبّع الأكسجين من الهواء إلى الجسم</summary>
               <ol></ol><p data-oxygen-readout role="status" tabindex="-1"></p>
               <div class="q-lab-spatial-actions" data-oxygen-options></div>
               <button type="button" class="btn secondary" data-oxygen-reset>أعد تتبّع المسار</button></details>`:''}
-            <figcaption class="q-lab-result" data-reading aria-live="polite"></figcaption>
+            ${motionMarkup(lab.id)}
+            ${specimenTools(lab.id)}
+            ${lab.id==='probability-bag'?'<div class="q-lab-draw" data-bag><button type="button" class="btn secondary">اسحب كرة ثم أعدها</button><p data-bag-result role="status"></p></div>':''}
+            <figcaption class="q-lab-result q-lab-observation"><strong>${labGlyph('eye')} ماذا ألاحظ؟</strong><span data-reading aria-live="polite" dir="auto"></span></figcaption>
           </figure>
           <div class="q-lab-instruments">
-            <div class="q-lab-controls">${spec.map(([name,min,max,step,value],i)=>`
-              <label><span>${name}</span><output for="lab-control-${i}"></output>
-              <input id="lab-control-${i}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join('')}</div>
-            ${lab.id==='wave'?`<details data-wave-ruler><summary>مسطرة القمم</summary>
+            <div class="q-lab-controls">${spec.map((control,i)=>controlMarkup(lab.id,control,i)).join('')}</div>
+            ${lab.id==='wave'?`<button type="button" class="btn secondary" data-wave-play aria-pressed="false">شغّل الموجة</button><details data-wave-ruler><summary>مسطرة القمم</summary>
               <p>حرّك العلامتين إلى قمتين متتاليتين.</p>
               <label>العلامة الأولى <input type="range" min="0" max="24" step="0.1" value="1" data-wave-range></label>
               <label>العلامة الثانية <input type="range" min="0" max="24" step="0.1" value="9" data-wave-range></label>
               <p data-wave-readout aria-live="polite"></p></details>`:''}
             ${lab.id==='work-energy'?'<p class="q-lab-tool-note">اسحب الصندوق أو غيّر الإزاحة بالمؤشر.</p>':''}
             <div class="q-lab-actions">
-              <button type="button" class="btn primary" data-capture>سجّل الملاحظة</button>
-              <button type="button" class="btn secondary" data-go="2" disabled>لاحظ وقارن</button>
+              <button type="button" class="btn primary" data-capture${automatic?' hidden':''}>سجّل الملاحظة</button>
+              ${automatic?'<p class="q-lab-autonote">تُسجّل القراءة تلقائيًا بعد تغيير الإعداد.</p>':''}
+              <button type="button" class="btn secondary" data-go="2" disabled>اكتشف من ملاحظاتك</button>
             </div>
           </div>
         </div>
@@ -152,18 +236,15 @@ function showExperiment(container,lab,adapter) {
           </div>
           <ul data-comparison-output aria-live="polite"></ul>
         </details>
-        <div class="q-lab-actions"><button type="button" class="btn secondary" data-go="1">جرّب قيمة أخرى</button>
-        <button type="button" class="btn primary" data-go="3">استنتج</button></div>
-      </section>
-      <section data-panel="3" hidden>
+        <h4>ما الذي تستنتجه؟</h4>
         <label for="lab-conclusion">ما العلاقة التي تدعمها ملاحظاتك؟</label>
         <textarea id="lab-conclusion" rows="2" maxlength="200" placeholder="لاحظت أن…"></textarea>
         <details><summary>تلميح للاستنتاج</summary><p>اختر قراءتين تغيّرت فيهما قيمة واحدة. اذكر ما تغيّر في النتيجة وما بقي ثابتًا.</p></details>
-        <div class="q-lab-actions"><button type="button" class="btn secondary" data-go="2">راجع الملاحظات</button>
+        <div class="q-lab-actions"><button type="button" class="btn secondary" data-go="1">جرّب قيمة أخرى</button>
         <button type="button" class="btn primary" data-go="4">تعلّم من التجربة</button></div>
       </section>
       <section data-panel="4" class="q-lab-learn" hidden>
-        <h4>تعلّم وافهم</h4>
+        <h4 class="q-lab-section-title">${labGlyph('light')} ماذا تعلّمت؟</h4>
         <div class="q-lab-explanation">
           <p><strong>ماذا لاحظنا؟</strong> ${observed}</p>
           <p><strong>لماذا؟</strong> ${reason}</p>
@@ -176,11 +257,12 @@ function showExperiment(container,lab,adapter) {
         <button type="button" class="btn primary" data-go="5">تحقّق من فهمك</button>
       </section>
       <section data-panel="5" hidden>
+        <h4 class="q-lab-section-title q-lab-check-title">${labGlyph('check')} تحقّق من فهمك</h4>
         <form data-verify>
           <fieldset><legend>${retryQuestion}</legend>
           ${choiceCards(retryAnswers,'answer')}
           </fieldset>
-          <button class="btn primary" type="submit">تحقّق</button>
+          <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
         </form>
         <button type="button" class="btn secondary" data-go="2">راجع الملاحظات</button>
         <p data-learning-result role="status"></p>
@@ -189,16 +271,16 @@ function showExperiment(container,lab,adapter) {
           <summary>جرّب سؤالًا مكافئًا</summary>
           <form data-retry>
             <fieldset><legend>${lab.check}</legend>${choiceCards(lab.answers,'retry-answer')}</fieldset>
-            <button type="submit" class="btn primary">تحقّق من السؤال الإضافي</button>
+            <button type="submit" class="btn primary">${QabasQuestionView.confirmAnswerLabel}</button>
           </form>
           <p data-retry-result role="status"></p>
         </details>
       </section>
       <div class="q-lab-tools">
-      <details data-help><summary>طريقة الاستخدام</summary><p>غيّر قيمة وسجّل النتيجة. كرّر بقيمة أخرى وقارن القراءتين. استخدم مفاتيح الأسهم لتحريك المؤشر.</p></details>
+      <details data-help><summary>طريقة الاستخدام</summary><p>غيّر قيمة وسجّل النتيجة. كرّر بقيمة أخرى وقارن القراءتين. استخدم مفاتيح الأسهم لتحريك المؤشر.</p><button type="button" class="btn secondary" data-lab-sound aria-pressed="false" hidden>فعّل صوت تسجيل الملاحظة</button></details>
       <button type="button" class="btn secondary" data-full hidden>ملء الشاشة</button>
-      ${adapter.teacher?`<details><summary>للمعلم</summary>
-        <p>${lab.teacher}</p><p>مجال التحقق: ${lab.domain}.</p><p>${lab.feedback}</p>
+      ${adapter.teacher?`<details data-teacher-guide><summary>للمعلم</summary>
+        <div data-curriculum-note></div><p>${lab.teacher}</p><p>مجال التحقق: ${lab.domain}.</p><p>${lab.feedback}</p>
       </details>`:''}
       <button type="button" class="btn secondary q-lab-reset" data-reset>${QabasIcons.action('restart')} أعد التجربة</button>
       </div>
@@ -206,7 +288,7 @@ function showExperiment(container,lab,adapter) {
       ${adapter.reportPanel()}
     </article>`;
   const find=selector=>container.querySelector(selector);
-  const variables=[...container.querySelectorAll('input[id^="lab-control-"]')];
+  const variables=[...container.querySelectorAll('[data-lab-setting]')];
   const observations=new Map();
   const rulerReadings=new Map();
   const conclusionField=find('#lab-conclusion');
@@ -216,21 +298,90 @@ function showExperiment(container,lab,adapter) {
     adapter.preview(find('[data-lab-report-preview]'),lab.id,reportData());
   }
   conclusionField.addEventListener('input',refreshReport);
+  const teacherGuide=find('[data-teacher-guide]');
+  if(teacherGuide)teacherGuide.addEventListener('toggle',async()=>{
+    if(!teacherGuide.open||teacherGuide.dataset.loaded)return;
+    teacherGuide.dataset.loaded='true';
+    const note=find('[data-curriculum-note]');
+    try{
+      const {alignment,editions}=await import('./curriculum-alignment.mjs');
+      const [lesson,bookLesson,goal,vocabulary,key,bookPages,guidePages]=alignment[lab.id];
+      const [bookEdition,guideEdition]=editions[key];
+      const doc=note.ownerDocument;
+      const add=text=>{const p=doc.createElement('p');p.textContent=text;note.append(p);return p;};
+      const refs=(label,edition,pages)=>{
+        const paragraph=add(label+' · '+edition);
+        if(!pages.length){paragraph.append(' · لم تثبت مطابقة صفحة الدليل لهذا النشاط.');return;}
+        for(const [page,url] of pages){
+          const a=doc.createElement('a');a.href=url;a.textContent=page;
+          a.target='_blank';a.rel='noopener noreferrer';paragraph.append(' · ',a);
+        }
+      };
+      add(lab.chapter+' · '+lesson+' · '+termLabel(lab.term));
+      if(bookLesson!==lesson)add('في مرجع المواءمة · '+bookLesson);
+      add('الهدف · '+goal);
+      add('مفردات النشاط · '+vocabulary.join('، '));
+      refs('كتاب الطالب',bookEdition,bookPages);
+      refs('دليل المعلم',guideEdition,guidePages);
+    }catch{
+      note.textContent='تعذّر تحميل بيانات المواءمة.';
+      delete teacherGuide.dataset.loaded;
+    }
+  });
+  const bag=find('[data-bag]');
+  let bagTotal=0,bagRed=0,bagMixture;
+  function clearDraws(){
+    bagTotal=0;
+    bagRed=0;
+    if(bag)bag.querySelector('[data-bag-result]').textContent='';
+  }
+  if(bag)bag.querySelector('button').onclick=()=>{
+    const [red]=read();
+    const isRed=Math.random()*8<red;
+    bagTotal++;
+    bagRed+=Number(isRed);
+    bag.querySelector('[data-bag-result]').textContent=
+      (isRed?'كرة حمراء':'كرة زرقاء')+' · حمراء '+num(bagRed)+' من '+num(bagTotal)+' سحبة';
+  };
+  const sound=wireLabSound(find('[data-lab-sound]'));
+  wireDirectTools(find('[data-visual]'),variables,spec,update);
+  const water=lab.id==='water'?mountWater(find('[data-visual]'),spec[0][4],num,sample=>{
+    const temperature=Math.round(sample.temperature);
+    variables[0].value=temperature;
+    variables[0].setAttribute('aria-valuetext',num(temperature)+' °س');
+    variables[0].parentElement.querySelector('output').textContent=num(temperature);
+    find('[data-reading]').textContent=water.reading(sample);
+  }):null;
+  const specimen=find('[data-specimen-experiment]');
+  const living=specimen?mountSpecimenTools(specimen,lab.id):null;
   const oxygenRoute=find('[data-oxygen-route]');
   const resetOxygen=oxygenRoute?wireOxygenJourney(oxygenRoute):null;
+  const timeline=find('[data-motion-timeline]');
+  const motion=timeline?mountMotion(timeline,lab.id,num):null;
   const ruler=find('[data-wave-ruler]');
+  const waveform=ruler?mountWave(find('[data-visual]'),find('[data-wave-play]'),update):null;
   const marks=ruler?[...ruler.querySelectorAll('input')]:[];
   const prismView={rotation:2,separated:false};
   const form=find('[data-verify]');
   const retryForm=find('[data-retry]');
   const retryBox=find('[data-retry-box]');
   const steps=[...container.querySelectorAll('.q-lab-steps li')];
-  let spatial,mountPending=false;
+  let spatial,mountPending=false,panelNumber=1,discoverPanel=2,hasLearned=false,visit=0,autoPending;
   let started=performance.now(),date=null,checks=0,firstCorrect=null,sessionOrdinal=0;
   function showStage(step,focus=true) {
+    panelNumber=step;
+    if(step===4){discoverPanel=4;hasLearned=true;}
     const activePanel=find(`[data-panel="${step}"]`);
     for(const panel of container.querySelectorAll('[data-panel]')) panel.hidden=panel!==activePanel;
-    steps.forEach((item,index)=>item.dataset.state=index===step?'current':index<step?'done':'upcoming');
+    const phase=phaseByPanel[step];
+    visit=Math.max(visit,phase);
+    refreshPhases();
+    find('.q-lab-task').hidden=step!==1;
+    find('.q-lab-question').hidden=step!==1;
+    water?.setActive(step===1);
+    motion?.setActive(step===1);
+    waveform?.setActive(step===1);
+    if(step!==1)spatial?.pause();
     if(step===1) {
       ensureSpatial();
       try {
@@ -250,15 +401,29 @@ function showExperiment(container,lab,adapter) {
         return reading;
       }));
     }
-    find('[data-stage]').textContent=`${stages[step]} · ${num(step+1)} من ${num(stages.length)}`;
+    find('[data-stage]').textContent=`المرحلة ${num(phase+1)} من ${num(stages.length)}`;
     if(focus) {
       activePanel.tabIndex=-1;
       activePanel.focus({preventScroll:true});
       find('.q-lab-steps').scrollIntoView({block:'nearest',behavior:'instant'});
     }
   }
+  function refreshPhases(){
+    const phase=phaseByPanel[panelNumber];
+    steps.forEach((item,index)=>{
+      const button=item.querySelector('button');
+      item.dataset.state=index===phase?'current':index<visit||index===2&&checks?'done':'upcoming';
+      item.querySelector('[data-done]').hidden=item.dataset.state!=='done';
+      button.disabled=index===1?observations.size<2:index===2&&!hasLearned;
+      if(index===phase)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+    });
+  }
+  steps.forEach((item,i)=>item.querySelector('button').onclick=()=>{
+    const target=[1,discoverPanel,5][i];
+    if(target!==panelNumber)showStage(target);
+  });
   const read=()=>variables.map(input=>Number(input.value));
-  const optionValue=(i,value)=>lab.id==='place'&&i===1?places[value]:spec[i][5]?.[value]??num(value);
+  const optionValue=(i,value)=>controlNames(lab.id,i,spec[i][5])?.[value]??num(value);
   const compareChoices=['[data-comparison-first]','[data-comparison-second]'].map(find);
   function compare(){
     const entries=[...observations.values()];
@@ -272,11 +437,16 @@ function showExperiment(container,lab,adapter) {
       return;
     }
     first.forEach((value,i)=>{
-      if(value===last[i])return;
+      if(i>=spec.length||value===last[i])return;
       const row=document.createElement('li');
       row.textContent=`${spec[i][0]} تغيّر من ${optionValue(i,value)} إلى ${optionValue(i,last[i])}.`;
       list.append(row);
     });
+    if(water&&first[0]===last[0]&&first[1]!==last[1]){
+      const row=document.createElement('li');
+      row.textContent='الحرارة ثابتة تقريبًا مع تغيّر كمية كل حالة.';
+      list.append(row);
+    }
     if(list.children.length>1){
       const tip=document.createElement('li');
       tip.textContent='لمعرفة أثر عامل واحد، ثبّت القيم الأخرى وسجّل قراءة جديدة.';
@@ -313,28 +483,49 @@ function showExperiment(container,lab,adapter) {
   }
   function update() {
     const values=read();
+    if(water){water.setTemperature(values[0]);return;}
     const result=evaluate(lab.id,values);
     if(!result) return;
+    if(bag&&bagMixture!==values[0]){
+      bagMixture=values[0];
+      clearDraws();
+    }
     for(const [i,input] of variables.entries()) {
       const value=optionValue(i,values[i]);
-      input.setAttribute('aria-valuetext',lab.id==='planets'?`${value} · ${result.name}`:value);
-      input.parentElement.querySelector('output').textContent=value;
+      if(input.type==='range'){
+        input.setAttribute('aria-valuetext',value);
+        input.parentElement.querySelector('output').textContent=value;
+      }
     }
     const visualPanel=find('[data-visual]');
-    const detail=visualPanel.querySelector('[data-visual-details]');
-    const expanded=detail?.open;
     const positions=ruler?.open?marks.map(mark=>Number(mark.value)):null;
-    visualPanel.innerHTML=visual(lab.id,result,positions?{ruler:positions}:prismView);
+    if(waveform)waveform.setWavelength(result.wavelength);
+    const view=waveform?{ruler:positions,offset:waveform.offset()}:prismView;
+    updateScene(visualPanel,visual(lab.id,result,view));
     if(positions) {
       const distance=Math.abs(positions[1]-positions[0]);
       marks.forEach((mark,index)=>mark.setAttribute('aria-valuetext',`${num(positions[index])} م`));
       find('[data-wave-readout]').textContent=`المسافة على المسطرة ${num(distance)} م.`;
     }
-    if(expanded) visualPanel.querySelector('[data-visual-details]')?.setAttribute('open','');
+    living?.show(values[0]);
+    motion?.setState(result);
     spatial?.setState(result);
+    if(automatic&&panelNumber===1){
+      clearTimeout(autoPending);
+      autoPending=setTimeout(()=>{if(container.isConnected&&panelNumber===1)recordObservation(false);},180);
+    }
     find('[data-reading]').textContent=positions?`التردد ${num(result.frequency)} هرتز · سرعة الانتشار ${num(result.speed)} م/ث`:describe(lab.id,result);
   }
   find('[data-visual]').addEventListener('click',event=>{
+    const part=event.target.closest('[data-part]')?.dataset.part;
+    if(part!==undefined){variables[0].value=part;update();return;}
+    const dotValue=event.target.closest('[data-dot-value]')?.dataset.dotValue;
+    if(dotValue){
+      const index=read()[0]===0?0:1;
+      variables[index].value=dotValue;
+      update();
+      return;
+    }
     const prismAction=event.target.closest('button[data-prism]');
     if(prismAction) {
       const action=prismAction.dataset.prism;
@@ -375,7 +566,7 @@ function showExperiment(container,lab,adapter) {
     panel.addEventListener('lostpointercapture',()=>{dragging=null;});
   }
   if(ruler){
-    ruler.addEventListener('toggle',update);
+    ruler.addEventListener('toggle',()=>{waveform.ruler(ruler.open);update();});
     for(const marker of marks) marker.addEventListener('input',update);
   }
   if(ruler||lab.id==='work-energy'||lab.id==='lens-focus'){
@@ -396,21 +587,74 @@ function showExperiment(container,lab,adapter) {
       if(drag.start!==undefined) drag.offset=x-(drag.start+drag.scale*Number(variables[1].value));
       panel.setPointerCapture(event.pointerId);
     });
-    panel.addEventListener('pointermove',event=>{
+    const dragReading=event=>{
       if(!drag||!event.isPrimary)return;
       const x=coordinate(event);
       if(x===null)return;
       if(drag.index!==undefined) marks[drag.index].value=Math.max(0,Math.min(24,Math.round(240*(x-28)/266)/10));
       else variables[1].value=Math.max(drag.min,Math.min(drag.max,Math.round((x-drag.offset-drag.start)/drag.scale)));
       update();
-    });
+    };
+    panel.addEventListener('pointermove',dragReading);
+    panel.addEventListener('pointerup',dragReading);
+    panel.addEventListener('touchmove',event=>{
+      if(drag&&event.cancelable)event.preventDefault();
+    },{passive:false});
     panel.addEventListener('lostpointercapture',()=>{drag=null;});
+  }
+  const numberAxes=['points-number-line','fraction-numberline','decimal-line','sort-wholes','round-wholes','uniform-motion','constant-acceleration'];
+  if(lab.id==='area'||lab.id==='linear'||numberAxes.includes(lab.id)){
+    const panel=find('[data-visual]');
+    let start=null;
+    const position=event=>{
+      const matrix=panel.querySelector('svg')?.getScreenCTM();
+      return matrix?new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse()):null;
+    };
+    panel.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      const handle=event.target.closest('[data-math-drag]');
+      if(!handle)return;
+      const point=position(event);
+      if(!point)return;
+      start={id:event.pointerId,y:point.y,width:Number(variables[0].value)};
+      if(numberAxes.includes(lab.id)){
+        const index=Number(handle.dataset.mathDrag);
+        const [,min,max,step]=spec[index];
+        const state=evaluate(lab.id,read());
+        const range=state.fractionTicks?[0,state.d]:lab.id==='decimal-line'?[0,100]:[state.min,state.max];
+        start.axis=lab.id==='points-number-line'?[35,20,0]:state.kind==='graph'?[42,246/state.maxX,0]:
+          [40,240/(range[1]-range[0]),range[0]];
+        start.index=index;start.min=min;start.max=max;start.step=step;
+      }
+      panel.setPointerCapture(event.pointerId);
+    });
+    panel.addEventListener('pointermove',event=>{
+      if(start?.id!==event.pointerId)return;
+      const point=position(event);
+      if(!point)return;
+      if(start.axis){
+        const [zero,scale,minimum]=start.axis;
+        const raw=minimum+(point.x-zero)/scale;
+        const nearest=start.min+Math.round((raw-start.min)/start.step)*start.step;
+        const next=Math.min(start.max,Math.max(start.min,nearest));
+        if(Number(variables[start.index].value)!==next){variables[start.index].value=next;update();}
+      }else{
+        const raw=lab.id==='area'?start.width+(point.y-start.y)/10:(point.x-160)/38;
+        const [,min,max]=spec[0];
+        const next=Math.min(max,Math.max(min,Math.round(raw)));
+        if(Number(variables[0].value)!==next){variables[0].value=next;update();}
+      }
+    });
+    panel.addEventListener('lostpointercapture',()=>{start=null;});
   }
   for(const input of variables) input.addEventListener('input',update);
   for(const button of container.querySelectorAll('[data-go]')) button.onclick=()=>showStage(Number(button.dataset.go));
-  find('[data-capture]').onclick=()=>{
+  function recordObservation(manual){
+    clearTimeout(autoPending);
     const values=read();
     const result=evaluate(lab.id,values);
+    const sample=water?.sample();
+    if(sample)values.push(Math.round(sample.energy));
     const key=(lab.id==='cells'?values.slice(0,1):values).join(',');
     if(!result || observations.has(key)) return;
     if(observations.size>=12) {
@@ -419,16 +663,18 @@ function showExperiment(container,lab,adapter) {
     }
     observations.set(key,values);
     if(ruler?.open) rulerReadings.set(key,marks.map(mark=>Number(mark.value)));
+    if(manual)void sound();
     const row=document.createElement('li');
     const summary=document.createElement('span');
-    summary.textContent=describe(lab.id,result);
+    summary.textContent=sample?water.reading(sample):describe(lab.id,result);
     const restore=document.createElement('button');
     restore.type='button';
     restore.className='btn secondary';
     restore.textContent='أعد هذه الإعدادات';
     restore.onclick=()=>{
-      values.forEach((value,i)=>{ variables[i].value=value; });
-      update();
+      variables.forEach((input,i)=>{ input.value=values[i]; });
+      if(water)water.restore(values[1]);
+      else update();
       showStage(1);
     };
     row.append(summary,restore);
@@ -436,7 +682,9 @@ function showExperiment(container,lab,adapter) {
     find('[data-go="2"]').disabled=observations.size<2;
     QabasActionDialog.notify(find('[data-save]'),`ملاحظات مسجّلة: ${num(observations.size)}.`,'positive');
     refreshReport();
-  };
+    refreshPhases();
+  }
+  find('[data-capture]').onclick=()=>recordObservation(true);
   function saveResult(correct) {
     const saved=adapter.save({lab:lab.id,lesson:lab.lesson,date,sessionOrdinal,
       durationMs:Math.round(performance.now()-started),comparisons:observations.size,checks,correct,firstCorrect,
@@ -452,6 +700,7 @@ function showExperiment(container,lab,adapter) {
     if(answer===null || observations.size<2) return;
     firstCorrect=Number(answer)===retryCorrect;
     checks=1;
+    refreshPhases();
     date=Date.now();
     sessionOrdinal++;
     const result=find('[data-learning-result]');
@@ -532,6 +781,12 @@ function showExperiment(container,lab,adapter) {
     if(!container.isConnected) return;
     observations.clear();
     rulerReadings.clear();
+    clearTimeout(autoPending);
+    discoverPanel=2;hasLearned=false;visit=0;
+    clearDraws();
+    living?.reset();
+    motion?.reset();
+    waveform?.reset();
     if(oxygenRoute){oxygenRoute.open=false;resetOxygen();}
     find('[data-comparison]').open=false;
     compareChoices.forEach(select=>select.replaceChildren());
@@ -542,7 +797,8 @@ function showExperiment(container,lab,adapter) {
     date=null;
     checks=0;
     firstCorrect=null;
-    variables.forEach(input=>{input.value=input.defaultValue;});
+    variables.forEach((input,i)=>{input.value=spec[i][4];});
+    water?.reset(spec[0][4]);
     form.reset();
     retryForm.reset();
     retryBox.open=false;
@@ -551,10 +807,12 @@ function showExperiment(container,lab,adapter) {
     for(const control of container.querySelectorAll('[data-verify] input,[data-verify] button,[data-retry] input,[data-retry] button')) control.disabled=false;
     for(const selector of ['[data-log]','[data-learn-log]','[data-learning-result]','[data-misconception]','[data-retry-result]','[data-save]']) find(selector).textContent='';
     find('#lab-prediction').value='';
+    find('[data-prediction]').open=false;
     find('#lab-conclusion').value='';
     find('[data-go="2"]').disabled=true;
     update();
-    showStage(0);
+    showStage(1);
+    if(automatic)recordObservation(false);
     refreshReport();
   };
   for(const button of container.querySelectorAll('[data-lab-document]')) {
@@ -574,7 +832,8 @@ function showExperiment(container,lab,adapter) {
       }
     };
   }
-  showStage(0,false);
+  showStage(1,false);
   update();
   refreshReport();
+  if(automatic)recordObservation(false);
 }

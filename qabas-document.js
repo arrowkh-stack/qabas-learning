@@ -75,7 +75,13 @@
       [openLink,saveLink,browserPrint].forEach(control=>{control.hidden=true;control.removeAttribute('href');});
       previewBody.replaceChildren();
     }
-    openLink.onclick=saveLink.onclick=()=>{handedOff=true;};
+    openLink.onclick=()=>{handedOff=true;};
+    function rememberStudent(selected) {
+      if(identity && remember && globalThis.QabasRoles?.role!=='teacher') {
+        QabasPdfName.saveProfile(selected);
+        QabasPdfName.syncFields();
+      }
+    }
     function setBusy(value) {
       busy=value;
       el.setAttribute('aria-busy',String(value));
@@ -104,6 +110,12 @@
       if(filename) {
         saveLink.href=previewUrl;
         saveLink.download=QabasPdfName.filename(filename(selected));
+        saveLink.onclick=event=>{
+          if(busy||!el.open||!current()) { event.preventDefault(); return; }
+          handedOff=true;
+          rememberStudent(selected);
+          onDownload?.(file,selected);
+        };
         saveLink.hidden=false;
       }
       if(!saveOnly) {
@@ -129,6 +141,7 @@
     }
     async function runPrint(selected) {
       if(!current()) return;
+      rememberStudent(selected);
       if(!print||typeof window.print!=='function') {
         clearPreview();
         showHtml(selected);
@@ -186,10 +199,6 @@
       if(busy||!current()) return;
       const values=new FormData(form);
       const selected=selectedFrom(values);
-      if(identity && remember && globalThis.QabasRoles?.role!=='teacher') {
-        QabasPdfName.saveProfile(selected);
-        QabasPdfName.syncFields();
-      }
       if(isPrint) {
         await runPrint(selected);
         return;
@@ -199,12 +208,13 @@
       try {
         const file=await makePdf(selected);
         if(!el.open||!current()) return;
-        onDownload?.(file);
         if(navigator.userActivation?.isActive===false || !('download' in saveLink)) {
           showPdf(file,selected,true);
           QabasActionDialog.notify(status,'الملف جاهز للحفظ.','positive');
           return;
         }
+        rememberStudent(selected);
+        onDownload?.(file,selected);
         QabasPdfName.download(file,filename(selected));
         el.close();
       } catch(error) { recover(error,selected); }

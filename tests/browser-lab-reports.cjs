@@ -54,29 +54,38 @@ async function main(){
         const panel=lab.locator('[data-lab-report]');
         const report=panel.locator('.lab-report-content');
         await panel.locator('summary').click();
-        assert.match(await report.innerText(),/لم تُسجّل قراءات/);
-        assert.equal(await report.locator('table,[data-go],input,.lab-report-conclusion').count(),0);
-        await lab.locator('[data-go="1"]').first().click();
-        await lab.locator('[data-capture]').click();
-        const range=lab.locator('input[type=range]').first();
-        await range.evaluate(input=>{
-          const current=Number(input.value), step=Number(input.step);
-          input.value=String(current<Number(input.max)?current+step:current-step);
-          input.dispatchEvent(new Event('input',{bubbles:true}));
-        });
-        await lab.locator('[data-capture]').click();
+        const capture=lab.locator('[data-capture]');
+        const manual=await capture.isVisible();
+        if(manual){
+          assert.match(await report.innerText(),/لم تُسجّل قراءات/);
+          assert.equal(await report.locator('table,[data-go],input,.lab-report-conclusion').count(),0);
+          await capture.click();
+        }else{
+          await report.locator('tbody tr').first().waitFor();
+        }
+        if(labId==='plant-light') {
+          await lab.locator('.q-plant [data-lab-control="0"]').click();
+        } else {
+          const setting=lab.locator('[data-lab-setting]').first();
+          await setting.evaluate(input=>{
+            const current=Number(input.value), step=Number(input.step);
+            input.value=String(current<Number(input.max)?current+step:current-step);
+            input.dispatchEvent(new Event('input',{bubbles:true}));
+          });
+        }
+        if(manual) await capture.click();
+        await report.locator('tbody tr').nth(1).waitFor();
         assert.equal(await report.locator('tbody tr').count(),2);
         if(labId==='plant-light')
           assert.deepEqual(await report.locator('tbody tr td:last-child').allTextContents(),['متاحة','غير متاحة']);
         assert.match(await report.innerText(),/نتائج تجربتي/);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
         assert.equal(await page.getByText('ورقة الاستقصاء',{exact:false}).count(),0);
-        await lab.locator('[data-go="2"]').first().click();
-        await lab.locator('[data-go="3"]').click();
+        await lab.getByRole('button',{name:'اكتشف من ملاحظاتك'}).click();
         await lab.locator('#lab-conclusion').fill('استنتاج الطالب <نص تجريبي>');
         assert.equal(await report.locator('.lab-report-conclusion').textContent(),'استنتاج الطالب <نص تجريبي>');
-        await lab.locator('[data-go="4"]').click();
-        await lab.locator('[data-go="5"]').click();
+        await lab.getByRole('button',{name:'تعلّم من التجربة'}).click();
+        await lab.getByRole('button',{name:'تحقّق من فهمك',exact:true}).click();
         const answers=lab.locator('[data-verify] input');
         await answers.first().check();
         await lab.locator('[data-verify] button[type=submit]').click();

@@ -24,6 +24,11 @@ async function main(){
    await page.locator('[data-role-pick="'+role+'"]').click();
    await page.locator('[data-role-welcome="skip"]').waitFor();
  };
+ const startIsland=async page=>{
+   const help=page.locator('.game-help[open]');
+   if(await help.count()) await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+   await page.locator('.island').first().click();
+ };
  try {
    if(servePrevious){
      assert(!process.env.QABAS_RELEASE_URL,'Use an older local build to simulate an update');
@@ -116,6 +121,7 @@ async function main(){
        await cards.nth(1).focus();
        await page.keyboard.press('Enter');
        await page.waitForURL(/#training$/);
+       await detail.locator('.training-choice').first().waitFor();
        assert.equal(await detail.locator('.training-choice').count(),4);
        await page.goto(base+'index.html#guide');
        await guide.getByText('جرّب مثالًا مع ابنك',{exact:true}).click();
@@ -174,11 +180,12 @@ async function main(){
        assert.equal(await compactToggle.getAttribute('aria-expanded'),'false');
      }
      await page.goto(base+'index.html#timss4science');
-     const sources=detail.getByText('مواد المدرسة',{exact:true});
+     const sources=detail.locator('#pathResources summary');
+     const schoolLinks=detail.locator('#pathResources .qpath-school a');
      assert(await sources.isVisible());
-     assert.equal(await sources.locator('..').getByRole('link').first().isVisible(),false);
+     assert.equal(await schoolLinks.first().isVisible(),false);
      await sources.click();
-     assert(await sources.locator('..').getByRole('link').first().isVisible());
+     assert(await schoolLinks.first().isVisible());
      await page.getByRole('button',{name:/واجهت مشكلة/}).click();
      const typeField=page.locator('.qr-dialog [name="type"]');
      assert.equal(await typeField.isVisible(),false);
@@ -201,7 +208,7 @@ async function main(){
      for(const grade of ['4','8']){
        await page.goto(base+'index.html#timss'+grade);
        assert.equal(await page.locator('html').getAttribute('data-theme'),scheme);
-       const subjectCards=detail.locator('.grade-select button');
+       const subjectCards=detail.locator('.subject-picker a.home-card');
        assert.equal(await subjectCards.count(),2);
        assert.equal(await subjectCards.locator('img').count(),0);
        const sizes=await subjectCards.evaluateAll(cards=>cards.map(card=>{
@@ -216,14 +223,12 @@ async function main(){
          const subjectRoute='timss'+grade+subject;
          const bank='grade'+grade+'-'+subject+'-bank';
          const bankEntry='#'+bank+'~intent=worksheet';
-         const gradeLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي | '+name,exact:true}));
-         await gradeLink.waitFor();
-         assert.equal(await gradeLink.getAttribute('href'),bankEntry);
+         assert.equal(await detail.locator('a[href="'+bankEntry+'"]').count(),0);
          const card=subjectCards.filter({has:page.locator('[data-qabas-art="'+subject+'"]')});
          assert.match(await card.innerText(),new RegExp(name));
          await card.click();
          assert.equal(await page.evaluate(()=>location.hash),'#'+subjectRoute);
-         await detail.locator('.pathart img').waitFor({state:'attached'});
+         await detail.locator('.qpath-heading [data-qabas-art="'+subject+'"]').waitFor();
          const subjectLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
          await subjectLink.waitFor();
          assert.equal(await subjectLink.getAttribute('href'),bankEntry);
@@ -265,7 +270,7 @@ async function main(){
        await page.goto(base+'games/'+game+'.html');
        await page.locator('.role-switch').waitFor();
        assert.equal(await page.locator('.island').count(),6);
-       await page.locator('.island').first().click();
+       await startIsland(page);
        assert.equal(await page.locator('.role-switch [data-role-map]').isVisible(),false);
        assert.equal(await page.locator('#dive [data-role-choose]').isVisible(),true);
      }
@@ -379,7 +384,7 @@ async function main(){
    for(const [game,source] of [['number-treasures','pearls-v1:'],['bahrain-knowledge-drive','bahrain-drive-v1:']]){
      await standalone.goto(base+'games/'+game+'.html');
      const prior=await standalone.evaluate(()=>QabasRoles.realm);
-     await standalone.locator('.island').first().click();
+     await startIsland(standalone);
      await standalone.locator('#dive [data-role-choose]').click();
      const role=prior==='parent'?'student':'teacher';
      await standalone.locator('[data-role-pick="'+role+'"]').click();

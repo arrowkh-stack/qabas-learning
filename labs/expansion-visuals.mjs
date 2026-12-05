@@ -1,9 +1,11 @@
+import {organismScene,plantScene} from './living-lab.mjs';
 import {prismDiagram} from './prism.mjs';
 
 const put=(x,y,text)=>`<text x="${x}" y="${y}" text-anchor="middle">${text}</text>`;
 const line=(x1,y1,x2,y2,cls='axis')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
 const box=(x,y,w,h,cls)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`;
 const dot=(x,y,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" class="filled"/>`;
+const directDot=(x,y,attributes)=>`<g ${attributes}><circle cx="${x}" cy="${y}" r="13" class="q-direct-hit"/>${dot(x,y,5)}</g>`;
 const svg=body=>`<svg viewBox="0 0 320 190" class="q-lab-visual q-lab-expansion-svg" aria-hidden="true">${body}</svg>`;
 const seq=n=>Array.from({length:n},(_,i)=>i);
 const motionGraph=(r,n)=>{
@@ -16,7 +18,7 @@ const motionGraph=(r,n)=>{
     `<polyline class="trace" points="${points.map(([a,b])=>`${x(a)},${y(b)}`).join(' ')}"/>`+
     (r.second?`<polyline class="q-lab-second-line" points="${r.second.map(([a,b])=>`${x(a)},${y(b)}`).join(' ')}"/>`:'')+
     line(x(cursor[0]),y(0),x(cursor[0]),y(cursor[1]),'measure')+
-    line(x(0),y(cursor[1]),x(cursor[0]),y(cursor[1]),'measure')+dot(x(cursor[0]),y(cursor[1]),5)+
+    line(x(0),y(cursor[1]),x(cursor[0]),y(cursor[1]),'measure')+`<g data-math-drag="1">${dot(x(cursor[0]),y(cursor[1]),8)}</g>`+
     put(162,178,xUnit)+put(74,21,yUnit));
 };
 const grid=(width,height,cw)=>{
@@ -238,7 +240,9 @@ const builders={
     return svg(line(x(-6),y,x(6),y)+seq(13).map(i=>line(x(i-6),y-4,x(i-6),y+4)+
       (i%2===0?put(x(i-6),116,n(i-6)):'')).join('')+
       line(limit,y,edge,y,'trace')+`<path d="M${edge+tip} ${y-6} l${-tip} 6 ${tip} 6" class="trace"/>`+
-      `<circle cx="${limit}" cy="${y}" r="5" class="${r.closed?'filled':'q-lab-open-dot'}"/>`+
+      `<g data-direct-axis="${r.a?1:0}:x:161:18"><circle cx="${limit}" cy="${y}" r="13" class="q-direct-hit"/>
+        <circle cx="${limit}" cy="${y}" r="6" class="${r.closed?'filled':'q-lab-open-dot'}"/></g>`+
+      (r.a?put(160,24,`${n(-r.a)} × س ${r.closed?'≤':'&lt;'} ${n(r.right)}`):'')+
       put(160,44,`س ${r.symbol==='<'?'&lt;':r.symbol} ${n(r.limit)}`)+
       put(157,162,r.closed?'الحد مشمول':'الحد غير مشمول'));
   },
@@ -306,7 +310,7 @@ const builders={
     const x=i=>35+i*20;
     return svg(line(x(0),94,x(12),94)+seq(13).map(i=>line(x(i),90,x(i),101)+
       (i%2===0?put(x(i),122,n(i)):'')).join('')+line(x(0),146,x(r.number),146,'measure')+
-      dot(x(r.number),94,6)+put(x(r.number),71,n(r.number)));
+      `<g data-math-drag="0">${dot(x(r.number),94,8)}</g>`+put(x(r.number),71,n(r.number)));
   },
   'line-ray-segment':(r,n)=>{
     const a=97,b=a+15*r.length,left=r.type===0?31:a,right=r.type===1?b:285;
@@ -318,7 +322,8 @@ const builders={
   'mirror-fold':(r,n)=>{
     const u=18,x=160,y=77;
     const left=x-r.left*u,right=x+r.right*u;
-    return svg(line(x,24,x,139,'trace')+line(left,y,right,y,'measure')+dot(left,y,5)+dot(right,y,5)+
+    return svg(line(x,24,x,139,'trace')+line(left,y,right,y,'measure')+
+      directDot(left,y,'data-direct-axis="0:x:160:-18"')+directDot(right,y,'data-direct-axis="1:x:160:18"')+
       seq(13).map(i=>line(x+(i-6)*u,115,x+(i-6)*u,121)).join('')+
       put(left,61,n(r.left))+put(right,61,n(r.right))+put(161,169,r.symmetric?'النقطتان تتطابقان عند الطي':'النقطتان لا تتطابقان عند الطي'));
   },
@@ -329,6 +334,8 @@ const builders={
     const rightAngles=r.phase>0?`<path d="M${x+14} ${y} v-14 h-14" class="measure"/>`:'';
     return svg(ruler+line(x,y,x+dx,y,'trace')+(r.phase>0?line(x,y,x,y-dy,'trace'):'')+
       (r.phase===2?line(x,y-dy,x+dx,y-dy,'trace')+line(x+dx,y-dy,x+dx,y,'trace'):'')+rightAngles+
+      directDot(x+dx,y,'data-direct-axis="0:x:65:14"')+
+      (r.phase>0?directDot(x,y-dy,`data-direct-axis="${r.width===r.height?0:1}:y:143:-14"`):'')+
       put(228,50,`الطول ${n(r.width)} سم`)+put(228,71,`العرض ${n(r.height)} سم`));
   },
   'soil-infiltration':(r,n)=>{
@@ -417,7 +424,7 @@ const builders={
     return svg(seq(8).map(i=>line(x+i*u,y,x+i*u,y-7*u,'q-lab-guide')+
       line(x,y-i*u,x+7*u,y-i*u,'q-lab-guide')).join('')+
       line(x,y,tx,y)+line(tx,y,tx,ty)+line(x,y,tx,ty,'trace')+
-      dot(x,y)+dot(tx,ty)+put((x+tx)/2,166,n(r.dx))+put(tx+19,(ty+y)/2,n(r.dy))+
+      dot(x,y)+directDot(tx,ty,'data-direct-pair="58:146:16:-16"')+put((x+tx)/2,166,n(r.dx))+put(tx+19,(ty+y)/2,n(r.dy))+
       put(231,27,`المسافة ${n(r.distance)}`));
   },
   'polygon-similarity':(r,n)=>{
@@ -438,6 +445,7 @@ const builders={
       line(x(0),y(-9),x(0),y(9))+line(x(-11),y(0),x(11),y(0))+axis+
       r.original.map(([a,b],i)=>line(x(a),y(b),x(r.image[i][0]),y(r.image[i][1]),'measure')).join('')+
       polygon(r.original,'q-lab-unit')+polygon(r.image,'q-lab-added')+
+      (r.dx===undefined?'':directDot(x(r.image[0][0]),y(r.image[0][1]),'data-direct-pair="165.5:77.5:7.5:-7.5"'))+
       put(160,170,`صورة الرأس الأول (${r.image[0].map(n).join('، ')})`));
   },
   'line-angles':(r,n)=>{
@@ -473,7 +481,7 @@ const builders={
       const [a,b]=i?r.rounded:[r.a,r.b];
       return put(160,29+i*78,label)+box(49,40+i*78,222,38,i?'q-lab-added':'q-lab-unit')+
         put(160,64+i*78,`${n(a)} ${sign} ${n(b)} = ${n(i?r.approx:r.exact)}`);
-    }).join(''));
+    }).join('')+(r.usesExact===undefined?'':box(52,r.usesExact?77:155,216,4,'q-lab-base')));
   },
   'frequency-table':(r,n)=>{
     const marks=(count,x,y)=>seq(count).map(i=>line(x+i*9,y-16,x+i*9,y,'trace')).join('');
@@ -511,6 +519,8 @@ const builders={
     return svg(`<polygon points="${160-halfWidth},${y} 160,${y-upper} ${160+halfWidth},${y} 160,${y+lower}" class="q-lab-unit"/>`+
       line(160-halfWidth,y,160+halfWidth,y,'trace')+line(160,y-upper,160,y+lower,'measure')+
       '<path d="M160 59 h11 v11" class="axis" fill="none"/>'+
+      `<g data-direct-axis="0:x:160:7"><circle cx="${160+halfWidth}" cy="${y}" r="12" class="q-direct-hit"/>${dot(160+halfWidth,y,5)}</g>`+
+      `<g data-direct-axis="1:y:${y}:${r.shape?9:7}"><circle cx="160" cy="${y+lower}" r="12" class="q-direct-hit"/>${dot(160,y+lower,5)}</g>`+
       put(160,174,`المساحة ${n(r.area)} سم²`));
   },
   'composite-area':(r,n)=>{
@@ -637,7 +647,7 @@ const builders={
       (i?put(x(0)-17,y(i)+4,n(i)):'' )).join('')+
       line(x(0),y(0),x(8)+10,y(0))+line(x(0),y(0),x(0),y(8)-10)+
       line(x(0),y(0),x(r.column),y(0),'trace')+line(x(r.column),y(0),x(r.column),y(r.row),'measure')+
-      dot(x(r.column),y(r.row),5)+put(227,24,'الرأسي')+put(270,172,'الأفقي'));
+      directDot(x(r.column),y(r.row),'data-direct-pair="63:153:20:-15"')+put(227,24,'الرأسي')+put(270,172,'الأفقي'));
   },
   'line-construction':(r,n)=>{
     const left=38,right=282,baseline=128,pointX=r.parallel?150:left+25*r.position;
@@ -648,7 +658,8 @@ const builders={
         `<path d="M${pointX} ${baseline-17} h17 v17" class="trace" fill="none"/>`;
     }
     if(r.phase===2) aid+=r.parallel?line(left,pointY,right,pointY,'trace'):line(pointX,24,pointX,baseline+15,'trace');
-    return svg(line(left,baseline,right,baseline)+aid+dot(pointX,pointY,5)+put(154,176,
+    return svg(line(left,baseline,right,baseline)+aid+
+      directDot(pointX,pointY,r.parallel?'data-direct-axis="0:y:128:-16"':'data-direct-axis="0:x:38:25"')+put(154,176,
       r.parallel?`الفاصل الرأسي ${n(r.position)} وحدات`:'المستقيم المرجعي أفقي في هذا النموذج'));
   },
   'mixed-number':(r,n)=>{
@@ -711,9 +722,13 @@ const builders={
     const lung=(sign)=>`<path d="M${160+13*sign} 55 Q${160+(59+spread)*sign} 60 ${160+(61+spread)*sign} ${base-14}
       Q${160+40*sign} ${base+6} ${160+13*sign} ${base-6} Z" fill="#d38388" stroke="#934f61" stroke-width="2"/>`;
     const flow=r.expands?'M160 12 V43 m-6 -8 l6 8 6 -8':'M160 43 V12 m-6 8 l6 -8 6 8';
-    return svg(lung(-1)+lung(1)+
+    const width=r.expands?78:69;
+    return svg(`<path d="M139 47 Q${160-width} 44 ${160-width} ${base+1} M181 47 Q${160+width} 44 ${160+width} ${base+1}" class="measure" fill="none"/>`+
+      lung(-1)+lung(1)+
       '<path d="M160 36 V62 l-21 18 m21 -18 l21 18" fill="none" stroke="#743f51" stroke-width="6"/>'+
-      `<path d="M80 ${base+8} Q160 ${base-(r.expands?8:37)} 240 ${base+8}" class="trace" fill="none"/>`+
+      `<g data-direct-axis="0:y:146:-32"><path d="M80 ${base+8} Q160 ${base-(r.expands?8:37)} 240 ${base+8}" class="trace" fill="none"/>
+        <circle cx="160" cy="${r.expands?143:112}" r="13" class="q-direct-hit"/>
+        <circle cx="160" cy="${r.expands?143:112}" r="5" class="highlight"/></g>`+
       `<path d="${flow}" class="measure" fill="none"/>`+put(157,179,'الحجاب الحاجز'));
   },
   'arm-motion':(r,n)=>{
@@ -738,9 +753,15 @@ const builders={
   },
   'ratio-table':(r,n)=>{
     const fmt=value=>typeof value==='number'?n(Math.round(value*100)/100):value;
+    const columns=r.head.map((_,i)=>r.rows.map(row=>typeof row[i]==='number'?row[i]:0));
+    const span=columns.map(column=>Math.max(1,...column.map(Math.abs)));
+    const signed=columns.map(column=>column.some(v=>v<0));
     return svg(r.head.map((label,i)=>put(88+145*i,40,label)).join('')+
       r.rows.map((row,j)=>row.map((value,i)=>box(17+145*i,53+50*j,142,49,j===0?'q-lab-unit':'q-lab-added')+
-      put(88+145*i,84+50*j,fmt(value))).join('')).join(''));
+      put(88+145*i,76+50*j,fmt(value))+
+      (typeof value==='number'?box(32+145*i+(signed[i]?56:0)+
+        Math.min(0,value)/span[i]*56,88+50*j,Math.abs(value)/span[i]*(signed[i]?56:112),4,'q-lab-base'):'')).join('')).join('')+
+      put(160,174,'قارن الأطوال داخل كل عمود'));
   },
   'drawing-scale':(r,n)=>{
     const left=48, step=27, right=left+r.cm*step;
@@ -756,12 +777,14 @@ const builders={
       put(160,83+j*81,j?`${n(r.total)}س + ${n(r.c)}`:`${n(r.a)}س + ${n(r.b)}س + ${n(r.c)}`)).join(''));
   },
   algebra:(r,n)=>{
-    const equivalent=r.c?`${n(r.a-r.c)}س + ${n(r.b)} = ${n(r.d)}`:'';
-    const isolate=`${n(r.a-r.c)}س = ${n(r.d-r.b)}`;
-    const rows=[`${n(r.a)}س + ${n(r.b)} = ${r.c?n(r.c)+'س + ':''}${n(r.d)}`,
-      equivalent,isolate,`س = ${n(r.x)}`].filter(Boolean);
-    return svg(rows.map((row,i)=>box(38,17+i*42,243,35,i%2?'q-lab-unit':'q-lab-empty')+
-      put(160,39+i*42,row)).join(''));
+    const angle=Math.max(-13,Math.min(13,(r.left-r.right)*-.9));
+    const equation=`${n(r.a)}س + ${n(r.b)} = ${r.c?n(r.c)+'س + ':''}${n(r.d)}`;
+    return svg(put(160,30,equation)+'<path d="M141 144L160 106L179 144Z" class="q-lab-unit"/>'+
+      `<g transform="rotate(${angle} 160 109)">${line(55,109,265,109,'trace')}
+      ${box(59,71,65,37,'q-lab-added')}${box(196,71,65,37,'q-lab-unit')}
+      ${put(91,85,'الأول')}${put(91,102,n(r.left))}${put(228,85,'الثاني')}${put(228,102,n(r.right))}</g>`+
+      line(45,171,273,171)+directDot(45+22.8*r.trial,171,'data-direct-axis="3:x:45:22.8"')+
+      put(68,159,'صفر')+put(251,159,'عشرة'));
   },
   pie:(r,n)=>{
     const x=150,y=83,radius=58,angle=r.degrees*Math.PI/180;
@@ -789,7 +812,9 @@ const builders={
     const displays=r.operator==='+'?r.carry:r.adjusted;
     return svg(cols.map((label,i)=>{
       const x=218-i*66;
-      return put(x,25,label)+put(x,51,r.operator==='+'&&!displays[i]?'':n(displays[i]))+
+      const beads=seq(Math.min(19,displays[i])).map(j=>
+        dot(x-20+(j%10)*4.4,153+Math.floor(j/10)*6,1.55,'filled')).join('');
+      return put(x,25,label)+put(x,51,r.operator==='+'&&!displays[i]?'':n(displays[i]))+beads+
         put(x,76,n(r.top[i]))+put(x,105,n(r.bottom[i]));
     }).join('')+put(45,105,r.operator)+line(50,116,255,116)+put(151,146,n(r.total))+
     put(151,175,r.operator==='+'?'السطر العلوي وحدات مجمّعة':'السطر العلوي بعد إعادة التجميع'));
@@ -799,13 +824,16 @@ const builders={
     return svg(r.partsA.map((a,i)=>put(102+i*width,35,n(a))).join('')+
       r.partsB.map((b,j)=>put(35,78+j*height,n(b))+r.partsA.map((a,i)=>
         box(53+i*width,51+j*height,width,height,(i+j)%2?'q-lab-added':'q-lab-unit')+
-        put(102+i*width,77+j*height,n(a*b))).join('')).join('')+
+        put(102+i*width,73+j*height,n(a*b))+
+        box(63+i*width,82+j*height,80*a*b/Math.max(1,...r.partials),3,'q-lab-base')).join('')).join('')+
       put(153,172,`المجموع ${n(r.total)}`));
   },
   angle:(r,n)=>{
     const x=160,y=139,rad=Math.PI*r.angle/180;
     return svg(line(x,y,x+105,y)+line(x,y,x+105*Math.cos(rad),y-105*Math.sin(rad))+
       `<path d="M ${x+46} ${y} A46 46 0 0 0 ${x+46*Math.cos(rad)} ${y-46*Math.sin(rad)}" class="trace"/>`+
+      `<g data-direct-axis="0:angle:0:1"><circle cx="${x+105*Math.cos(rad)}" cy="${y-105*Math.sin(rad)}" r="15" class="q-direct-hit"/>
+        ${dot(x+105*Math.cos(rad),y-105*Math.sin(rad),6)}</g>`+
       put(160,175,`${n(r.angle)}° · ${r.type}`));
   },
   sides:(r,n)=>{
@@ -820,23 +848,31 @@ const builders={
     return svg(box(35,72,250,38,'q-lab-unit')+seq(121).map(i=>
       line(left+i*step,72,left+i*step,i%10===0?94:i%5===0?86:80)+
       (i%20===0?put(left+i*step,104,n(i/10)):'')
-    ).join('')+line(left,56,left+r.toUnit*step,56,'trace')+put(164,139,'التدريج بالسنتيمتر'));
+    ).join('')+line(left,56,left+r.toUnit*step,56,'trace')+
+      `<g data-direct-axis="0:x:40:20"><rect x="39" y="40" width="245" height="30" class="q-direct-hit"/>
+        ${dot(left+r.toUnit*step,56,7)}</g>`+put(164,139,'التدريج بالسنتيمتر'));
   },
   cylinder:(r,n)=>{
     const y=147-r.toUnit/20;
     return svg(box(126,y,58,147-y,'q-lab-base')+
       `<path class="axis" d="M125 36 V147 H185 V36"/>`+
       seq(5).map(i=>line(168,147-i*25,185,147-i*25)+put(221,151-i*25,n(i*500))).join('')+
-      put(218,30,'مل')+put(160,173,`${n(r.toUnit)} مل`));
+      `<g data-direct-axis="0:y:147:-12.5"><rect x="109" y="30" width="88" height="122" class="q-direct-hit"/>
+        ${line(129,y,181,y,'trace')}</g>`+put(218,30,'مل')+put(160,173,`${n(r.toUnit)} مل`));
   },
-  scale:(r,n)=>svg(box(74,45,173,39,'q-lab-unit')+box(60,87,200,56,'q-lab-empty')+
-    put(160,70,'منصّة الميزان')+put(160,123,`${n(r.value)} كجم`)),
+  scale:(r,n)=>svg(box(63,89,194,57,'q-lab-empty')+box(40,78,240,13,'q-lab-unit')+
+    `<g data-direct-axis="0:x:40:30"><rect x="39" y="43" width="242" height="45" class="q-direct-hit"/>
+    ${seq(8).map(i=>box(43+30*i,48,24,28,i<r.value*2?'q-lab-added':'q-lab-empty')).join('')}</g>`+
+    put(160,34,'كل قطعة نصف كيلوجرام')+put(160,124,`${n(r.value)} كجم`)),
   clocks:(r,n)=>{
     const dial=(center,minutes)=>{
       const hour=(minutes%720)/720*Math.PI*2, min=(minutes%60)/60*Math.PI*2,cy=80;
+      const endpoint=[center+36*Math.sin(min),cy-36*Math.cos(min)];
       return `<circle cx="${center}" cy="${cy}" r="46" class="q-lab-unit"/>`+
         seq(12).map(t=>{const a=t*Math.PI/6;return line(center+41*Math.sin(a),cy-41*Math.cos(a),center+46*Math.sin(a),cy-46*Math.cos(a));}).join('')+
-        line(center,cy,center+24*Math.sin(hour),cy-24*Math.cos(hour))+line(center,cy,center+36*Math.sin(min),cy-36*Math.cos(min),'trace');
+        line(center,cy,center+24*Math.sin(hour),cy-24*Math.cos(hour))+line(center,cy,...endpoint,'trace')+
+        (center===231?`<g data-direct-axis="0:clock:231:80"><circle cx="${endpoint[0]}" cy="${endpoint[1]}" r="13"
+          class="q-direct-hit"/>${dot(...endpoint,5)}</g>`:'');
     };
     return svg(dial(89,r.start)+dial(231,r.end)+put(89,148,'البداية')+put(231,148,'النهاية')+put(160,174,`المدة ${n(r.duration)} دقيقة`));
   },
@@ -853,7 +889,7 @@ const builders={
     return svg(line(40,135,280,135)+ticks.join('')+r.markers.map((v,i)=>{
       const y=117-i*31;
       const label=r.fractionTicks?`${n(r.n)}/${n(r.d)}`:n(v);
-      return line(x(v),135,x(v),y,'measure')+dot(x(v),y,4)+put(x(v),y-8,label);
+      return line(x(v),135,x(v),y,'measure')+`<g data-math-drag="${i}">${dot(x(v),y,7)}</g>`+put(x(v),y-8,label);
     }).join(''));
   },
   'place-strip':(r,n)=>{
@@ -891,9 +927,14 @@ const builders={
     [...String(value)].map((digit,i)=>box(62+50*i,25+row*72,45,48,i===r.changed?'highlight':'q-lab-empty')+
       put(84+50*i,54+row*72,n(Number(digit)))).join('')
   ).join('')+put(160,87,{'<':'&lt;','>':'&gt;','=':'='}[r.compare])),
-  dots:(r,n)=>svg(line(35,146,286,146)+r.counts.map((v,i)=>
-    seq(v).map(j=>dot(52+i*43,133-j*18,6)).join('')+put(52+i*43,166,n(i+1))
-  ).join('')),
+  dots:(r,n)=>svg(put(160,34,'عدد الكتب المقروءة')+line(35,146,286,146)+r.counts.map((v,i)=>{
+    const x=52+i*43;
+    return seq(v).map(j=>{
+      const y=132-j*18;
+      return `<path d="M${x-4} ${y-4}l8 8m0-8l-8 8" class="trace"/>`;
+    }).join('')+put(x,166,n(i+1))+
+      `<rect data-dot-value="${i+1}" x="${x-19}" y="43" width="38" height="133" class="q-direct-hit"/>`;
+  }).join('')),
   groups:(r,n)=>svg(r.groups.map((quantity,i)=>{
     const x=10+i*(300/r.groups.length), yy=29;
     return box(x,yy,280/r.groups.length,113,'q-lab-empty')+
@@ -932,15 +973,22 @@ const builders={
     return svg(`<circle cx="160" cy="86" r="${radius}" class="q-lab-unit"/>`+line(160,86,160+radius,86)+dot(160,86,2)+
       put(160,172,`نصف القطر ${n(r.radius)} سم`));
   },
-  ph:(r,n)=>svg(line(36,115,284,115)+seq(13).map(i=>{
+  ph:(r,n)=>svg('<path d="M58 27h45l-2 43q-20 10-41 0Z" class="q-lab-glass"/>'+
+    '<path d="M62 49h37l-1 19q-17 7-35 0Z" class="q-lab-glass-fill"/>'+
+    '<rect x="83" y="21" width="8" height="45" rx="2" class="q-lab-unit"/>'+
+    box(83,53,8,13,r.ph<7?'q-lab-acid':r.ph===7?'q-lab-neutral':'q-lab-base')+
+    put(179,54,'لون المؤشر في النموذج')+line(36,115,284,115)+seq(13).map(i=>{
     const x=38+20*i;
     return box(x-8,95,16,16,i<6?'q-lab-acid':i===6?'q-lab-neutral':'q-lab-base')+
       line(x,115,x,121)+put(x,135,n(i+1));
-  }).join('')+put(38+20*(r.ph-1),80,'▼')+put(160,158,'ألوان لتصنيف العينة في النموذج')),
+  }).join('')+`<g data-direct-axis="0:x:18:20"><rect x="29" y="77" width="259" height="65" class="q-direct-hit"/>
+     <circle cx="${38+20*(r.ph-1)}" cy="87" r="5" class="filled"/></g>`+put(160,158,'نموذج تصنيف عند ٢٥ °س')),
   pressure:(r,n)=>{
     const w=r.area*21,x=160-w/2;
+    const y=88-r.force*1.25;
     return svg(box(x,93,w,43,'q-lab-unit')+line(38,137,282,137)+
-      `<path d="M160 36 V85 m-7 -9 7 9 7 -9" class="trace"/>`+
+      `<g data-direct-axis="0:y:88:-1.25"><rect x="147" y="37" width="26" height="54" class="q-direct-hit"/>
+        <path d="M160 ${y} V89 m-7 -9 7 9 7 -9" class="trace"/></g>`+
       put(160,25,`${n(r.force)} نيوتن`)+put(160,163,`${n(r.area)} سم² · سطح التلامس`));
   }
 };
@@ -982,26 +1030,21 @@ export function expansionVisual(r,view,n) {
   }
   if(r.kind==='nutrient-role') return `<div class="q-lab-system"><div class="q-lab-chain"><strong>${r.values[0]}</strong>
     <span aria-hidden="true">←</span><span>${r.values[1]}</span></div><p>أمثلة غذائية تشمل ${r.values[2]}.</p></div>`;
-  if(r.kind==='kingdom-evidence'||r.kind==='habitat-adaptation'||(r.kind==='fossil-imprint'&&r.phase===2)){
-    const fallback=['turtle.webp','سلحفاة خضراء في الماء','David Vogel / USFWS','https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg'];
-    const photoMap=[
-      ['../cell-photos/leaf.webp','خلايا ورقة الإيلوديا تحت المجهر','~delta / CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Elodea_cells_under_microscope.jpg'],
-      fallback,
-      ['mushroom.webp','صورة عيش الغراب','Böhringer Friedrich / CC BY-SA 2.5 · صورة مصغرة','https://commons.wikimedia.org/wiki/File:Agaricus_bisporus_Zuchtchampignon_(cropped).JPG']
-    ];
-    const fossil=['fossil.webp','طبعة حفرية لحيوان ثلاثي الفصوص','Dario Crespi / CC BY-SA 4.0 · صورة مصغرة','https://commons.wikimedia.org/wiki/File:Trilobite_fossil.JPG'];
-    const [file,label,credit,source]=r.kind==='kingdom-evidence'?photoMap[r.index]:r.kind==='fossil-imprint'?fossil:fallback;
+  if(r.kind==='kingdom-evidence'||r.kind==='animal-groups')return organismScene(r.kind,r.index);
+  if(r.kind==='habitat-adaptation'||(r.kind==='fossil-imprint'&&r.phase===2)){
+    const [file,label,credit,source]=r.kind==='habitat-adaptation'
+      ?['turtle.webp','سلحفاة خضراء في الماء','Profmauri · CC BY-SA 3.0 · صورة مصغرة؛ تعديل ألوان Togabi','https://commons.wikimedia.org/wiki/File:Green_turtle_swimming.JPG']
+      :['fossil.webp','طبعة حفرية لحيوان ثلاثي الفصوص','Dario Crespi / CC BY-SA 4.0 · صورة مصغرة','https://commons.wikimedia.org/wiki/File:Trilobite_fossil.JPG'];
     const photo=new URL(`./science-photos/${file}`,import.meta.url).href;
+    const structure=r.kind==='habitat-adaptation'?svg(
+      '<path data-part="0" d="M148 47q-55-1-80 43-6 10 9 10l63-28zm24 0q55-1 80 43 6 10-9 10l-63-28z" class="'+(r.index===0?'q-lab-added':'q-lab-unit')+'"/>'+
+      '<path data-part="1" d="M140 100q-25 7-31 37 14 7 43-22zm40 0q25 7 31 37-14 7-43-22z" class="'+(r.index===1?'q-lab-added':'q-lab-unit')+'"/>'+
+      '<ellipse data-part="2" cx="160" cy="76" rx="36" ry="43" class="'+(r.index===2?'q-lab-added':'q-lab-unit')+'"/>'+
+      `<ellipse data-part="3" cx="160" cy="22" rx="12" ry="16" class="${r.index===3?'q-lab-added':'q-lab-unit'}"/>`+
+      put(160,166,r.part)):'';
     return `<figure class="q-lab-animal"><img src="${photo}" alt="${label}" width="600" height="400">
-      <figcaption><a href="${source}" target="_blank" rel="noopener noreferrer">${credit}</a></figcaption></figure>`;
-  }
-  if(r.kind==='animal-groups') {
-    const [file,label,credit,source]=r.vertebrate
-      ?['turtle','سلحفاة بحرية خضراء تسبح قرب القاع','David Vogel / USFWS','https://commons.wikimedia.org/wiki/File:Green-sea-turtle.jpg']
-      :['seastar','نجم بحر أرجواني على صخرة مبللة','D. Gordon E. Robertson / CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Ochre_sea_star.jpg'];
-    const image=new URL(`./science-photos/${file}.webp`,import.meta.url).href;
-    return `<figure class="q-lab-animal"><img src="${image}" alt="${label}" width="600" height="${r.vertebrate?394:450}">
-      <figcaption><a dir="ltr" href="${source}" target="_blank" rel="noopener noreferrer">${credit}</a>${r.vertebrate?'':' · صُغّر حجم الصورة'}</figcaption></figure>`;
+      ${structure}
+      <figcaption><details data-visual-details><summary>مصدر الصورة وحقوقها</summary><a href="${source}" target="_blank" rel="noopener noreferrer">${credit}</a></details></figcaption></figure>`;
   }
   if(r.kind==='earth-rotation') {
     const photo=new URL('./planet-photos/earth.webp',import.meta.url).href;
@@ -1010,9 +1053,6 @@ export function expansionVisual(r,view,n) {
         <figcaption>صورة الأرض · NASA</figcaption>
       </figure></div>`;
   }
-  if(r.kind==='plant') return `<div class="q-lab-system"><div class="q-lab-chain">
-    <button type="button" class="btn secondary" data-lab-control="0" data-value="${1-r.light}" aria-pressed="${Boolean(r.light)}">الضوء ${r.light?'متاح':'غائب'}</button>
-    <button type="button" class="btn secondary" data-lab-control="1" data-value="${1-r.materials}" aria-pressed="${Boolean(r.materials)}">الماء وثاني أكسيد الكربون ${r.materials?'متاحان':'عامل غائب'}</button>
-    </div><div class="q-lab-rule">الورقة الخضراء · ${r.possible?'يمكن حدوث البناء الضوئي':'البناء الضوئي يتوقف عند غياب عامل لازم'}</div></div>`;
+  if(r.kind==='plant')return plantScene(r);
   return builders[r.kind](r,n);
 }

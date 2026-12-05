@@ -21,9 +21,10 @@ test('uses the same learner prefix across worksheets, reports and games',()=>{
     'محمد أحمد علي - رابع ١ - اختبار ورقي - رياضيات - الكسور العشرية.pdf');
   for(const type of ['تقرير تشخيصي','تقرير اختبار إلكتروني','تقرير تدريبي','تقرير سباق المعرفة',
     'تقرير مغامرة كنوز الأعداد','رحلة التقدم التعليمي','تقرير إتقان المهارات','تقارير رحلة التقدم الكاملة']) {
-    assert.equal(filename({student,type,dated:true,date}),`محمد أحمد علي - رابع ١ - ${type} - ٢٠٢٦-١٢-٠٢.pdf`);
+    assert.equal(filename({student,type,date}),`محمد أحمد علي - رابع ١ - ${type} - ٢٠٢٦-١٢-٠٢.pdf`);
   }
   assert.equal(normalize({section:'الثاني الإعدادي - 2'}).section,'ثامن ٢');
+  assert.equal(normalize({section:'رابع۲'}).section,'رابع ٢');
 });
 
 test('handles incomplete, anonymous and general documents without repeating components',()=>{
@@ -35,8 +36,9 @@ test('handles incomplete, anonymous and general documents without repeating comp
   assert.equal(filename({...details,scope:'الرياضيات | الصف الرابع الابتدائي | الكسور العشرية',student:{section:'شعبة ٢'}}),
     'رابع ٢ - اختبار ورقي - الرياضيات - الكسور العشرية.pdf');
   assert.equal(filename({...details,student:{section:'٢'}}),'رابع ٢ - اختبار ورقي - الرياضيات.pdf');
+  assert.equal(filename({...details,student:{section:'شعبة هـ'}}),'رابع هـ - اختبار ورقي - الرياضيات.pdf');
   assert.equal(filename({type:'قَبَس للتعلّم'}),'مستند تعليمي.pdf');
-  assert.equal(filename({type:'نموذج إجابة',subject:'علوم',grade:'الصف الثامن'}),
+  assert.equal(filename({type:'نموذج إجابة',subject:'علوم',grade:'الصف الثامن',dated:true,date}),
     'نموذج إجابة - علوم - الصف الثامن.pdf');
 });
 
@@ -54,12 +56,15 @@ test('uses the selected family identity and opens general teacher documents with
 });
 
 test('cleans path separators, control characters and repeated extensions, keeping TIMSS 2027 intact',()=>{
-  assert.equal(filename({type:'  تقرير:  TIMSS ۲۰۲۷.pdf.PDF  ',scope:'  فرضية / تجربة | 9?\u2069  '}),
-    'تقرير TIMSS 2027 - فرضية تجربة - ٩.pdf');
+  assert.equal(filename({type:'  تقرير:  TIMSS ۲۰۲۷.pdf.PDF  ',scope:'  فرضية / تجربة | 9?\u2069  ',date}),
+    'تقرير TIMSS 2027 - فرضية تجربة - ٩ - ٢٠٢٦-١٢-٠٢.pdf');
   assert.equal(filename({type:'بلاغ قَبَس',scope:'QB-2AF5B6C1DEAD07B3'}),'بلاغ قَبَس - QB-2AF5B6C1DEAD07B3.pdf');
   const bounded=filename({type:'تقرير',student:{name:'ع'.repeat(60),section:'رابع ١'},scope:'ب'.repeat(300),dated:true,date});
   assert.ok(Buffer.byteLength(bounded)<=240);
   assert.ok(bounded.endsWith(' - ٢٠٢٦-١٢-٠٢.pdf'));
+  const longIdentity=filename({type:'تقرير تشخيصي',student:{name:'𝒜'.repeat(60),section:'ثامن ٣'},scope:'ب'.repeat(400),date});
+  assert.ok(Buffer.byteLength(longIdentity)<=240);
+  assert.match(longIdentity,/ - ثامن ٣ - تقرير تشخيصي(?: - .+)? - ٢٠٢٦-١٢-٠٢\.pdf$/u);
 });
 
 test('restores the original title after print or cancellation',()=>{
