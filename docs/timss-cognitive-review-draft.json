@@ -1,0 +1,708 @@
+{
+  "status": "partial-draft-not-deployed",
+  "framework": "TIMSS 2027 assessment frameworks",
+  "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed.",
+  "sourceRecordCount": 962,
+  "reviewedRecordCount": 84,
+  "counts": {
+    "timss4math": {
+      "total": 46,
+      "knowing": 28,
+      "applying": 11,
+      "reasoning": 7
+    },
+    "timss8math": {
+      "total": 17,
+      "knowing": 9,
+      "applying": 5,
+      "reasoning": 3
+    },
+    "timss4science": {
+      "total": 15,
+      "knowing": 11,
+      "applying": 3,
+      "reasoning": 1
+    },
+    "timss8science": {
+      "total": 6,
+      "knowing": 2,
+      "applying": 3,
+      "reasoning": 1
+    }
+  },
+  "items": [
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تكوين عدد وفق مجال ومنزلة معلومة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على رقمي العشرات والآلاف",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز الصيغة القياسية المكافئة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-4",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تقويم كتابة عدد وتبرير خطئها",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-5",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "عكس عملية التقريب لاختيار عدد يحقق شرطًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توليد عدد يحقق شرط التقريب والاستبعاد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-7",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل شروط مترابطة للمنازل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-8",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحقيق قيود متعددة وتعظيم العدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق القيمة المنزلية على عدد ناقص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد قيمة رقم في منزلة المئات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-11",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار الأرقام وترتيبها لبناء أصغر عدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد الجزء الناقص من الصيغة التحليلية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الترتيب التنازلي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على عدد من مكوناته المنزلية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تطبيق إجراء التقريب المباشر على البدائل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-16",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على الصيغة اللفظية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-17",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد رقم المئات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-18",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على قيمة العدد من مكوناته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-19",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "قراءة تمثيل القيمة المنزلية وفق مفتاح النموذج",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على تعبير مكافئ للعدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-21",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "حصر جميع الأعداد التي تحقق نهاية ومدى محددين",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-22",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تنظيم البطاقات لبناء أصغر عدد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-23",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "المقارنة المباشرة للأعداد",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-ch1-24",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز علاقة المقارنة الصحيحة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد قيمة رقم في منزلة المئات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد القيمة العددية للرقم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على عدد من مكوناته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على عدد من مكوناته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على قيمة العدد من مكوناته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-6",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحويل وصف العدد إلى الصيغة القياسية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-7",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز الصيغة القياسية مع منزلة صفرية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تكوين عدد يحقق قيود المنازل المحددة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-9",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل شروط مترابطة للمنازل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على التكافؤ بين تمثيلات عددية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "ترتيب الأعداد تصاعديًا",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تقويم تعميمات عن عدد المنازل باستخدام أمثلة مضادة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-13",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "إكمال أرقام مجهولة تحقق عدة متباينات متسلسلة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء التقريب المباشر رغم السياق اللفظي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تقريب عدد إلى أقرب مئة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تكوين عدد وفق مجال ومنزلة معلومة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-17",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء قاعدتي الزوجية والفردية وتصنيف أمثلة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "إيجاد مضاعف يحقق شرطي المدى والفردية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-19",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز عدد يحقق خاصيتي الزوجية والمضاعفات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز الأعداد التي تقبل القسمة على ٤",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توليد أمثلة وفق شروط المضاعفات والزوجية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4math",
+      "id": "timss4math-source-memo1-22",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "حساب قيم الفئات النقدية وتوظيف النتائج في المقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-002-01",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تحديد العمليات وحساب جزء من الباقي ثم المبلغ المتبقي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-003-02",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف الكسر لحساب مسافة في سياق",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-004-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب مجموع وتحويله إلى الصيغة العشرية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-005-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "مقارنة القيم العددية بعد توحيد التمثيل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-006-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "مقارنة الأعداد العشرية مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-007-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف التناسب في وصفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-008-07",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إجراء عكسي مباشر للقسمة على قوة عشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-009-08",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إكمال الكسور المتكافئة بإجراءات مألوفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-010-09",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استخلاص علاقة عامة بين ترتيب مربع ومساحته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-011-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "حساب قيمة قوة مباشرة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-013-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تمييز تمثيل عشري مكافئ لكسر",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-014-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على إجراء طرح كسرين",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-015-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "إكمال كسر مكافئ بإجراء مباشر",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-016-15",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استنتاج موقع حاصل ضرب كسرين من خصائصهما دون قيم دقيقة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-017-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "اختيار عملية لاسترجاع طول من جزء معلوم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-018-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف معلومات الجدول وقاعدة الأسس للوصول إلى تمثيل الناتج",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8math",
+      "id": "timss8math-source-g8-digital-019-18",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "استنباط وتعميم قاعدة نمط كسري",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-01",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على تركيب خلوي مميز واستدعاء وظيفته",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-02",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء الوحدة البنائية للمخلوقات الحية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-03",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة الغشاء الخلوي",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-04",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة البلاستيدات",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-05",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على النسيج المسؤول عن الحركة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-06",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف خاصية تركيبية لتمييز نوع خلية مجهولة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-07",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "المقارنة بين تراكيب الخلية النباتية والحيوانية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-08",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء وظيفة التركيب المشار إليه",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-09",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على تراكيب الخلية الحيوانية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد مثال لمخلوق وحيد الخلية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "مطابقة الأعضاء مع الأجهزة باستدعاء العلاقات",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-12",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بالتغير المتزامن للنبض والتنفس بعد الجري",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد مثال على مصدر للكالسيوم",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد مثال لطعام غني بالبروتين",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss4science",
+      "id": "timss4science-source-g4s-paper-01-15",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير انتقال العدوى دون ملامسة باستخدام مفهوم الرذاذ",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-2-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "وصف سلوك الجزيئات في عملية الذوبان المعروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-2-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تصنيف مواد إلى عناصر ومركبات ومخاليط وفق خصائصها",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-2-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "تحديد مثال لمخلوط متجانس",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-4-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير ملاحظة الكاشف باستخدام مفهوم التعادل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-5-1",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "دمج طرائق فصل متعددة وترتيبها وتبرير كل خطوة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-6-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تفسير تغير لون الكاشف لتحديد العملية",
+      "visualReviewPending": false
+    }
+  ]
+}
