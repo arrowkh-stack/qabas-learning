@@ -10961,7 +10961,7 @@ const math8OfficialActivities=(globalThis.qabasLocalAssessmentSources?.timss8mat
       {options:activity.answer.options.map(math4Display),answer:activity.answer.answer,type:'choice'};
     return math8Metadata({...reference,...answer,sourceReference:false,grade:8,version:1,
       prompt:math4Display(activity.prompt),skill:row.topic,explanation:activity.explanation,table:activity.table,
-      cognitive:cognitiveOrder[activity.cognitive],level:levelNames[activity.cognitive]},
+      cognitive:row.cognitive || cognitiveOrder[activity.cognitive],level:levelNames[activity.cognitive]},
     row.lessonId,'curriculum',row.sourceLabel);
   });
 const math8OfficialActivityById=new Map(math8OfficialActivities.map(q=>[q.id,q]));
