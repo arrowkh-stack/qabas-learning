@@ -2,9 +2,9 @@
   "status": "partial-draft-not-deployed",
   "framework": "TIMSS 2027 assessment frameworks",
   "reference": "https://www.iea.nl/publications/assessment-framework/timss-2027-assessment-frameworks",
-  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation. Sixth pass: grade 8 enrichment mathematics item-specific draft classification from available prompts; incomplete prompts and official metadata remain pending.",
+  "method": "Reviewed transcribed prompts, options, answer keys and compound parts in index.html; assigned primary cognitive domain as local expert judgment, not official item metadata. Visual-dependent records require direct visual confirmation. No other items are considered reviewed. No runtime or browser tests performed. Additional review: decimal and fraction source questions with available transcriptions; two verified translations deferred pending retrieval of their official cognitive classification. Image-dependent records remain provisional. Third pass: additional grade 4 mathematics items reviewed using transcribed prompt/compound demands, not an automated keyword classifier. Visual-dependent items remain provisional, and published translated items require official cognition check. Fourth pass: additional grade 4 science records classified from prompt/compound excerpts, with visual-dependent items provisional; verified original translations deferred to source metadata checks. Fifth pass: grade 8 digital mathematics question excerpts classified individually; incomplete excerpts and visual-dependent material remain pending confirmation. Sixth pass: grade 8 enrichment mathematics item-specific draft classification from available prompts; incomplete prompts and official metadata remain pending. Seventh pass: grade 8 science source questions classified provisionally from transcribed prompts and known compound demands; direct visual/source checks and official metadata still required.",
   "sourceRecordCount": 962,
-  "reviewedRecordCount": 737,
+  "reviewedRecordCount": 925,
   "counts": {
     "timss4math": {
       "total": 266,
@@ -25,10 +25,10 @@
       "reasoning": 25
     },
     "timss8science": {
-      "total": 6,
-      "knowing": 2,
-      "applying": 3,
-      "reasoning": 1
+      "total": 194,
+      "knowing": 88,
+      "applying": 82,
+      "reasoning": 24
     }
   },
   "items": [
@@ -5926,6 +5926,1510 @@
       "cognitive": "الاستدلال",
       "cognitiveDomain": "reasoning",
       "reason": "تحليل علاقات مترابطة أو تعميم نمط أو تقييم ادعاء أو مقارنة بيانات مع الاستدلال",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-15-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-15-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-16-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-17-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-17-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-18-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-18-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-19-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-19-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-19-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-21-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-21-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-21-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-22-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-23-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-23-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-24-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-24-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-26-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-26-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-26-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-27-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-27-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-27-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-28-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-29-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-30-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-30-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-30-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-31-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-31-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-31-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-32-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-32-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-33-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-33-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-33-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-34-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-34-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-35-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-35-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-36-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-37-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-39-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-39-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-40-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-40-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-41-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-43-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "استدعاء حقائق أو وظائف أو أسماء أو مفاهيم علمية معروفة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-5-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-8-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-9-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-10-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-11-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-12-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-18-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-20-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-20-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-22-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-22-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-23-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-23-4",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-24-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-25-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-25-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-28-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-29-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-29-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-34-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-35-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-36-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-37-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-37-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-39-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-40-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-42-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-42-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-42-3",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-43-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-44-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-44-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-45-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-45-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-46-1",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-46-2",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "توظيف مفهوم علمي أو نموذج أو بيانات في تفسير حالة أو تصنيف ومقارنة",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-6-2",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-13-1",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-14-1",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-16-2",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-17-2",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-32-3",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-36-3",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-38-1",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-38-2",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-41-2",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-paper-44-3",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "التنبؤ بنتيجة تجربة أو تقييم الأدلة أو تصميم إجراء أو اقتراح تفسير محتمل",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-6-3",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-6-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-7-7",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-8-8",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-12-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-31-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-31-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-33-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-33-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-38-23",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-52-43",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-54-48",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-54-49",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-54-50",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-61-1",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-61-2",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-62-4",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-63-5",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-64-8",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-64-9",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-64-10",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-65-11",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-65-12",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-66-13",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-66-14",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-66-15",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-68-20",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-68-21",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-69-22",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-92-8",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-98-23",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-100-27",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-101-31",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-103-36",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-103-37",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-104-40",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-106-44",
+      "cognitive": "المعرفة",
+      "cognitiveDomain": "knowing",
+      "reason": "التعرف على حقائق أو مصطلحات أو خواص أو وظيفة علمية",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-7-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-12-14",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-12-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-13-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-20-31",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-29-6",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-29-7",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-30-8",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-31-10",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-32-12",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-32-13",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-33-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-35-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-36-20",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-36-21",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-37-22",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-38-24",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-39-25",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-39-26",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-40-27",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-40-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-41-29",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-42-30",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-43-31",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-43-32",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-44-33",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-44-34",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-50-39",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-52-44",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-52-45",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-53-46",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-67-16",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-67-17",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-67-18",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-79-40",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-79-42",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-92-9",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-97-19",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-101-28",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-101-29",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-103-34",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-104-39",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-105-41",
+      "cognitive": "التطبيق",
+      "cognitiveDomain": "applying",
+      "reason": "تطبيق مفهوم أو استخدام نموذج أو تفسير معلومات ومقارنة خصائص",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-8-9",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-11-13",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-34-17",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-53-47",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-55-51",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-56-52",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-63-6",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-63-7",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-82-49",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": false
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-99-24",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-102-32",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
+      "visualReviewPending": true
+    },
+    {
+      "bank": "timss8science",
+      "id": "timss8science-source-guide-105-42",
+      "cognitive": "الاستدلال",
+      "cognitiveDomain": "reasoning",
+      "reason": "تحليل أدلة أو ترتيب نتائج أو استنتاج أو تصميم إجراء أو تقييم توقع",
       "visualReviewPending": false
     }
   ]
