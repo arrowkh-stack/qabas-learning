@@ -139,6 +139,7 @@ async function main(){
             date:Date.now(),phase:paperResult?'اختبار ورقي مصحّح':'خط الأساس',skills:['الكسور'],students:[{name,values:['correct']}]
           }]}]);qbTeacherDraw();
         },{name,paperResult:settings.paperResult});
+        await page.locator('#qbClassManagement > summary').click();
         await page.locator('.qb-class-report summary').click();
       }
       if(settings.finish) {
