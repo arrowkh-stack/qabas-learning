@@ -104,12 +104,11 @@
 }
 
 /* Journey achievements share the same card treatment in the student and family logs. */
-.qprogress-labs { grid-column: 1 / -1; }
-.qprogress-lab-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,15.5rem),1fr));
-  gap: .9rem;
-}
+.qprogress-labs { grid-column: 1 / -1; container: progress-labs / inline-size; }
+.qprogress-lab-grid { --q-balanced-gap: .9rem; }
+@container progress-labs (min-width: 32rem) { .qprogress-lab-grid { --q-balanced-cols: 2; } }
+@container progress-labs (min-width: 49rem) { .qprogress-lab-grid { --q-balanced-cols: 3; } }
+@container progress-labs (min-width: 65rem) { .qprogress-lab-grid { --q-balanced-cols: 4; } }
 .qprogress-lab-more { margin-block-start: .85rem; }
 .qprogress-lab-more > .qprogress-lab-grid { margin-block-start: .75rem; }
 .qprogress-lab-card {
@@ -124,7 +123,7 @@
 .qprogress-lab-title {
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
-  align-items: center;
+  align-items: start;
   gap: .65rem;
 }
 .qprogress-lab-title h4 {

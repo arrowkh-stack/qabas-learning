@@ -29,6 +29,8 @@
   --q-card-hover: #fffdf5;
   --q-card-shadow: 0 8px 18px #153d501c, 0 2px 6px #153d500a;
   --q-card-duration: .2s;
+  --q-game-card-surface: #e8f3ee;
+  --q-game-card-hover: #d7ebe3;
   --q-card-radius: .85rem;
   --q-card-gap: clamp(.45rem, 1.2vw, .8rem);
 }
@@ -141,11 +143,69 @@
 }
 #detailView .game-card-grid {
   grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  align-items: stretch;
   inline-size: 100%;
   max-inline-size: 52rem;
   margin-inline: auto;
 }
 #detailView .game-card-grid:has(> :only-child) { max-inline-size: 26rem; }
+#detailView .qabas-game-card {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: var(--q-ui-gap);
+  margin: 0;
+  padding: var(--q-ui-space);
+  min-inline-size: 0;
+  border: 1px solid var(--q-ui-line);
+  border-radius: var(--q-ui-panel-radius);
+  background: var(--q-game-card-surface);
+  color: var(--q-ui-ink);
+  text-decoration: none;
+}
+#detailView .qabas-game-card:hover { background: var(--q-game-card-hover); }
+.qabas-game-card-icon { --q-icon-size: clamp(2rem,5vw,2.75rem); }
+.qabas-game-card-title {
+  display: block;
+  font: 750 var(--q-ui-section-title)/1.5 var(--q-ui-heading);
+  overflow-wrap: break-word;
+}
+.qabas-game-card-copy {
+  display: block;
+  font-size: var(--q-ui-copy);
+  color: var(--q-ui-muted);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.qabas-game-card-arrow { font-size: 1.12em; line-height: 1; }
+@supports (grid-template-rows: subgrid) {
+  #detailView .game-card-grid > .qabas-game-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: .22rem;
+  }
+  .qabas-game-card > .qabas-game-card-text { display: contents; }
+  .qabas-game-card-icon { grid-area: 1 / 1 / span 2; }
+  .qabas-game-card-title { grid-area: 1 / 2; align-self: start; }
+  .qabas-game-card-copy { grid-area: 2 / 2; align-self: start; }
+  .qabas-game-card-arrow { grid-area: 1 / 3 / span 2; }
+}
+/* Center partial rows and keep each card at its column width. */
+@media screen {
+  .qabas-balanced-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--q-balanced-gap,var(--q-card-gap));
+    min-inline-size: 0;
+  }
+  .qabas-balanced-cards > * {
+    flex: 0 0 calc((100% - (var(--q-balanced-cols,1) - 1) * var(--q-balanced-gap,var(--q-card-gap))) / var(--q-balanced-cols,1));
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+}
 #detailView .game-terms { justify-content: center; }
 #detailView .game-terms [aria-current="page"] { border-color: currentColor; font-weight: 750; }
 :root[data-theme="dark"] {
@@ -161,6 +221,8 @@
   --q-ui-icon-surface: linear-gradient(145deg,var(--q-night-raised),var(--q-night-field));
   --q-ui-icon-shadow: 0 7px 0 var(--q-night-warning-bg),var(--q-ui-shadow);
   --q-card-hover: #27454d;
+  --q-game-card-surface: var(--q-ui-paper);
+  --q-game-card-hover: var(--q-ui-hover);
   --q-card-outline: #b3945a;
   --q-card-shadow: 0 8px 18px #0005, 0 2px 6px #0003;
 }
@@ -345,7 +407,7 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     border-radius: var(--q-ui-panel-radius);
     border-color: var(--q-ui-line);
   }
-  #detailView .learning-grid { align-items:start; }
+  #detailView .learning-grid:not(.game-card-grid) { align-items:start; }
   #detailView :is(.learning-grid,.training-choices,.qb-dashboard-grid) {
     gap: var(--q-ui-gap);
   }

@@ -67,6 +67,16 @@ async function main(){
       assert.ok(ordered.every((section,i)=>!i||section.top>=ordered[i-1].bottom));
       assert.ok(ordered.every(section=>Math.abs(section.width-ordered[0].width)<1));
       assert.ok(await journey.locator('[data-performance] .qperf-domain').count()===3);
+      const domains=journey.locator('.qperf-domain > summary');
+      const domainRows=await domains.evaluateAll(nodes=>nodes.map(node=>{
+        const {top,width,height}=node.getBoundingClientRect();
+        return {top,width,height};
+      }));
+      for(const first of domainRows)for(const second of domainRows){
+        if(Math.abs(first.top-second.top)<2){
+          assert.ok(Math.abs(first.width-second.width)<2 && Math.abs(first.height-second.height)<2);
+        }
+      }
       const mastery=journey.getByRole('link',{name:'خطواتي نحو الإتقان',exact:true});
       assert.ok(await mastery.locator('.qabas-icon-tile').isVisible());
       assert.ok(await mastery.evaluate(node=>node.getBoundingClientRect().height>=44));

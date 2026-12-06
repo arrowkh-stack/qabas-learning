@@ -71,7 +71,7 @@ export function show(container,path,token,adapter) {
     if (lab.id===legacy?.id && lab.id!=='area') groups.get(number).labs.push({...lab,title:legacy.title,classic:true});
   }
   const completed=new Set(adapter.history().map(row=>row.lab));
-  const renderCards=labs=>`<div class="q-lab-cards">${labs.map(lab=>labCard({
+  const renderCards=labs=>`<div class="q-lab-cards qabas-balanced-cards">${labs.map(lab=>labCard({
     title:lab.directoryTitle||lab.title,icon:experimentIcon(lab),
     art:labArtwork(lab),
     href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
@@ -88,7 +88,7 @@ export function show(container,path,token,adapter) {
       <input type="search" autocomplete="off" placeholder="ابحث عن تجربة أو درس">
     </label>
     <p class="q-lab-visually-hidden" data-lab-search-note role="status"></p>
-    <div class="q-lab-unit-grid" role="group" aria-label="الفصول في الكتاب">
+    <div class="q-lab-unit-grid qabas-balanced-cards" role="group" aria-label="الفصول في الكتاب">
       ${[...groups.values()].map(group=>labCard({
         title:group.title,icon:unitIcon(path,group.number),
         attributes:`data-lab-unit="${group.number}" aria-expanded="false" aria-controls="qLabExperiments"`,

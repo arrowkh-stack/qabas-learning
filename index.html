@@ -879,16 +879,6 @@ body:not(.entry-mode) .interior-brand {
     margin-inline:.1em; font-size:.86em; line-height:1.05; }
   .math4-fraction span:first-child { border-bottom:1px solid currentColor; padding-inline:.15em; }
   .math4-mixed { white-space:nowrap; unicode-bidi:isolate; }
-  .detail a.qabas-game-card { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; align-self: start;
-    gap: clamp(.7rem,2vw,1.15rem); padding: clamp(.9rem,2.5vw,1.35rem); margin-block: 0 .85rem;
-    background: #e8f3ee; border: 2px solid #17665d; border-radius: 1rem; color: #143e45; text-decoration: none; }
-  .detail a.qabas-game-card:hover { background: #d7ebe3; }
-  .detail a.qabas-game-card:focus-visible { outline: 3px solid #17665d; outline-offset: 3px; }
-  .detail .qabas-game-card strong, .detail .qabas-game-card small { display: block; }
-  .detail .qabas-game-card strong { font: 750 clamp(1rem,2vw,1.18rem)/1.6 var(--font-heading); }
-  .detail .qabas-game-card small { font-size: .9rem; line-height: 1.55; }
-  .detail .qabas-game-card-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-    border-radius: .75rem; background: #fff6df; font-size: 1.35rem; }
   .science4-filter-controls { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .7rem; }
   .science4-filter-controls label { flex: 1 1 14rem; min-width: 0; font-weight: 700; }
   .lesson-picker { position: relative; min-width: 0; }
@@ -973,9 +963,16 @@ body:not(.entry-mode) .interior-brand {
   #science4Questions h3 { margin-block:0 .2rem; scroll-margin-block:1rem 4rem; }
   #science4Questions > :is(section,details) { min-inline-size:0; margin:0; }
   #science4Questions > [hidden] { display:none; }
-  .assessment-curriculum-grid {
-    display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));
-    gap:clamp(.55rem,1.4vw,.9rem); min-inline-size:0;
+  #science4Questions { container: assessment-cards / inline-size; }
+  .assessment-curriculum-grid { --q-balanced-gap: clamp(.55rem,1.4vw,.9rem); }
+  @container assessment-cards (min-width:35rem) {
+    .assessment-curriculum-grid { --q-balanced-cols:2; }
+  }
+  @container assessment-cards (min-width:53rem) {
+    .assessment-curriculum-grid { --q-balanced-cols:3; }
+  }
+  @container assessment-cards (min-width:69rem) {
+    .assessment-curriculum-grid { --q-balanced-cols:4; }
   }
   #science4LessonCards > .assessment-curriculum-grid { margin-block-start:.55rem; }
   .assessment-curriculum-card {
@@ -1413,18 +1410,6 @@ body:not(.entry-mode) .interior-brand {
   .detail .qb-dashboard-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 23%)), 1fr));
   }
-  .detail .qabas-game-card {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--q-fluid-space);
-    padding: var(--q-fluid-space);
-  }
-  .detail .qabas-game-card-icon {
-    inline-size: clamp(1.95rem, 4vw, 2.75rem);
-    block-size: clamp(1.95rem, 4vw, 2.75rem);
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-  }
-  .detail .qabas-game-card strong { font-size: var(--q-fluid-title); overflow-wrap: break-word; }
-  .detail .qabas-game-card small { font-size: var(--q-fluid-copy); overflow-wrap: break-word; }
   .detail .float-symbol {
     inline-size: clamp(2.1rem, 5.5vw, 4rem);
     block-size: clamp(2.1rem, 5.5vw, 4rem);
@@ -1475,7 +1460,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=balanced-cards">
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=progress-layout"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
@@ -1496,7 +1481,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=balanced-cards"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1505,8 +1490,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
 <script src="./qabas-family.js?v=journey-report"></script>
-<script src="./qabas-progress-report.js?v=progress-layout"></script>
-<link rel="stylesheet" href="./qabas-family.css?v=progress-layout">
+<script src="./qabas-progress-report.js?v=balanced-cards"></script>
+<link rel="stylesheet" href="./qabas-family.css?v=balanced-cards">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
 <script src="./qabas-report.js?v=footer-report"></script>
@@ -11364,10 +11349,10 @@ function renderQbLabReview(path,token) {
     const style=document.createElement('link');
     style.id='qabasLabReviewStyle';
     style.rel='stylesheet';
-    style.href='./labs/review.css?v=live-labs';
+    style.href='./labs/review.css?v=balanced-cards';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?v=class-reports'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  Promise.all([import('./labs/review.mjs?v=balanced-cards'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
@@ -12641,8 +12626,8 @@ const fourthMathGames = [
 ];
 const gameCard = (href, icon, title, description) => `<a class="qabas-game-card" href="${href}">
   <span class="qabas-game-card-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
-  <span><strong>${title}</strong><small>${description}</small></span>
-  <span aria-hidden="true">←</span></a>`;
+  <span class="qabas-game-card-text"><strong class="qabas-game-card-title">${title}</strong><small class="qabas-game-card-copy">${description}</small></span>
+  <span class="qabas-game-card-arrow" aria-hidden="true">←</span></a>`;
 const resource = (url, label) => `<a class="resource-link secondary" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const schoolBooksUrl='https://www.edunet.bh/Econtent/Eduecontent_P';
 const lessonRowIcons={intro:'◈',exploration:'⌕',play:'♟',review:'✓',cumulative:'✓'};
@@ -13431,14 +13416,14 @@ function renderAssessmentBankHierarchy(scope,pool) {
   const extra=pool.filter(q=>!known.has(q.lessonId));
   const enrichment=assessmentEnrichmentItems(pool);
   area.innerHTML=`<h3>فصول الكتاب</h3>
-    <div class="assessment-curriculum-grid">${chapters.map(item=>{
+    <div class="assessment-curriculum-grid qabas-balanced-cards">${chapters.map(item=>{
       const id=String(item.id);
       return assessmentBankCurriculumCard('chapter',{...item,lessonCount:lessonsByChapter.get(id)?.length||0},
         assessmentChapterIcons[path][item.id-1],assessmentAvailable(byChapter.get(id)||[]),id===chapter);
     }).join('')}</div>
     <section id="science4LessonCards" aria-labelledby="assessmentBankLessonsHeading"${chapter?'':' hidden'}>
       <h3 id="assessmentBankLessonsHeading" tabindex="-1">الدروس</h3>
-      <div class="assessment-curriculum-grid">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
+      <div class="assessment-curriculum-grid qabas-balanced-cards">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
         assessmentBankLessonArt[path]?.[item.id]||assessmentLessonIcons[path]?.get(item.id),
         assessmentAvailable(byLesson.get(item.id)||[]),item.id===lesson)).join('')}</div>
     </section>

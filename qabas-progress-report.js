@@ -58,10 +58,10 @@
     if(!rows.length) return '';
     const sorted=chronological(rows), limit=4;
     return '<section class="learning-box qprogress-labs" aria-labelledby="qprogress-lab-title">'+
-      '<h3 id="qprogress-lab-title">إنجازات المختبرات</h3><div class="qprogress-lab-grid">'+
+      '<h3 id="qprogress-lab-title">إنجازات المختبرات</h3><div class="qprogress-lab-grid qabas-balanced-cards">'+
       sorted.slice(0,limit).map(labCard).join('')+'</div>'+
       (sorted.length>limit?'<details class="qprogress-lab-more"><summary>عرض الإنجازات السابقة</summary>'+
-        '<div class="qprogress-lab-grid">'+sorted.slice(limit).map(labCard).join('')+'</div></details>':'')+'</section>';
+        '<div class="qprogress-lab-grid qabas-balanced-cards">'+sorted.slice(limit).map(labCard).join('')+'</div></details>':'')+'</section>';
   }
 
   function activityTable(heading,rows) {

@@ -128,10 +128,13 @@ function geometry(){
   const width=document.documentElement.clientWidth;
   const overflow=document.scrollingElement.scrollWidth-width;
   if(overflow>2) failures.push('page overflow '+overflow+'px');
-  const selector='.qabas-route-cards,.role-grid,.home-card-grid,.game-card-grid';
+  const selector='.qabas-route-cards,.role-grid,.home-card-grid,.game-card-grid,.training-choices,'+
+    '.qabas-balanced-cards,.q-lab-terms,.qdoc-grid';
+  const cardSelector='.home-card,.role-card,.qabas-game-card,.training-choice,.assessment-curriculum-card,'+
+    '.q-lab-card,.qprogress-lab-card,.qdoc-card';
   let inspectedCards=0, inspectedGrids=0,maxGridWidth=0,minCardWidth=Infinity,maxTitleLines=0;
   for(const grid of query(selector)){
-    const cards=[...grid.children].filter(card=>card.matches('.home-card,.role-card,.qabas-game-card')&&card.getClientRects().length);
+    const cards=[...grid.children].filter(card=>card.matches(cardSelector)&&card.getClientRects().length);
     if(!cards.length)continue;
     const region=bounds(grid), available=bounds(grid.parentElement);
     inspectedGrids++;
@@ -150,8 +153,35 @@ function geometry(){
         if(title.height>line*5.25)failures.push('vertical title '+heading.textContent);
         if(heading.scrollWidth>heading.clientWidth+3)failures.push('title clipping '+heading.textContent);
       }
+      for(const copy of card.querySelectorAll(':scope > p,:scope > small,.qabas-game-card-copy,.assessment-curriculum-label')){
+        const text=bounds(copy);
+        if(copy.scrollWidth>copy.clientWidth+3||text.bottom>box.bottom+2)failures.push('card text clipping '+heading?.textContent);
+      }
       return box;
     });
+    const rows=[];
+    for(const box of measured){
+      const row=rows.find(row=>Math.abs(row[0].top-box.top)<2);
+      if(row)row.push(box); else rows.push([box]);
+    }
+    for(const row of rows){
+      if(row.some(box=>Math.abs(box.width-row[0].width)>2||Math.abs(box.height-row[0].height)>2)) {
+        failures.push('unequal card row '+grid.className);
+      }
+      if(grid.classList.contains('qabas-balanced-cards')){
+        const start=Math.min(...row.map(box=>box.left)),end=Math.max(...row.map(box=>box.right));
+        if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center card row '+grid.className);
+      }
+    }
+    if(grid.matches('.game-card-grid')&&cards.every(card=>card.matches('.qabas-game-card'))){
+      const [first,second]=cards;
+      if(second&&Math.abs(measured[0].top-measured[1].top)<2){
+        for(const child of ['.qabas-game-card-icon','.qabas-game-card-title','.qabas-game-card-copy','.qabas-game-card-arrow']){
+          if(Math.abs(bounds(first.querySelector(child)).top-bounds(second.querySelector(child)).top)>2)
+            failures.push('game card content is misaligned '+child);
+        }
+      }
+    }
     if(grid.parentElement.id==='familyGuide'&&measured.length===4){
       const firstRow=measured.filter(box=>Math.abs(box.top-measured[0].top)<3).length;
       if(![2,4].includes(firstRow))failures.push('unbalanced family card rows');
@@ -218,10 +248,20 @@ async function inspectRole(browser,base,role,theme){
           const selected=width===390||(width===768&&theme==='dark')||(width===1280&&theme==='light');
           const snapshot=!screen.route||screen.route==='guide'||(selected&&[
             'timss4','timss8','timss4math','timss8science','qb-lessons-timss4math','grade4-math-bank',
-            'qb-games-timss8math','science-games-timss4science-s2','qb-labs-timss4math~review=area',
+            'qb-games-timss8math','fourth-math-games','science-games-timss4science-s2','qb-labs-timss4math','qb-labs-timss4math~review=area',
             'qb-diagnostic-timss8science','worksheet-timss4math','progress~family-timss4math','qb-teacher','install'
           ].includes(screen.route));
           await record(width,height,screen.route,snapshot||(width===390&&Boolean(screen.file)));
+          if(selected&&/^grade[48]-(math|science)-bank$/.test(screen.route)){
+            await page.locator('[data-bank-chapter]').first().click();
+            await page.locator('#science4LessonCards .assessment-curriculum-grid').waitFor();
+            await record(width,height,screen.route+'~chapter',screen.route==='grade4-math-bank');
+          }
+          if(selected&&screen.route.startsWith('qb-labs-')&&!screen.route.includes('~')){
+            await page.locator('[data-lab-unit]').first().click();
+            await page.locator('#qLabExperiments .q-lab-cards').waitFor();
+            await record(width,height,screen.route+'~chapter',screen.route==='qb-labs-timss4math');
+          }
           if(screen.route==='install')await page.getByRole('button',{name:'إغلاق دليل التثبيت',exact:true}).click();
         }catch(error){
           const screenshot=out?[role,theme,width+'x'+height,regexSafe(screen.route||'home'),'error'].join('-')+'.png':null;

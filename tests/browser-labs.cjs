@@ -33,14 +33,26 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
       const units=content.locator('[data-lab-unit]');
       assert.equal(await units.count(),Object.keys(expectedByChapter).length);
       assert.equal(await page.locator('.qb-page button').filter({hasText:/طباعة|تنزيل PDF/}).count(),0);
-      const layout=await units.first().evaluate(button=>({
-        columns:getComputedStyle(button.parentElement).gridTemplateColumns.split(' ').length,
-        width:button.closest('.q-lab-directory').clientWidth,
-        textDecoration:getComputedStyle(button).textDecorationLine,
-        selection:getComputedStyle(button).userSelect,
-        tile:button.querySelector('.qabas-icon-tile').getBoundingClientRect().width,
-      }));
-      assert.equal(layout.columns,layout.width>=864?3:layout.width>=336?2:1);
+      const layout=await units.evaluateAll(buttons=>{
+        const [button]=buttons;
+        const group=button.parentElement.getBoundingClientRect();
+        const rects=buttons.map(item=>item.getBoundingClientRect());
+        const rows=[];
+        for(const rect of rects){
+          const row=rows.find(items=>Math.abs(items[0].top-rect.top)<1);
+          if(row)row.push(rect);else rows.push([rect]);
+        }
+        return {columns:Math.max(...rows.map(row=>row.length)),
+          centered:rows.every(row=>Math.abs(Math.min(...row.map(rect=>rect.left))+
+            Math.max(...row.map(rect=>rect.right))-group.left-group.right)<2),
+          equal:rows.every(row=>row.every(rect=>Math.abs(rect.height-row[0].height)<1&&Math.abs(rect.width-row[0].width)<1)),
+          width:button.closest('.q-lab-directory').clientWidth,
+          textDecoration:getComputedStyle(button).textDecorationLine,
+          selection:getComputedStyle(button).userSelect,
+          tile:button.querySelector('.qabas-icon-tile').getBoundingClientRect().width};
+      });
+      assert.equal(layout.columns,Math.min(await units.count(),layout.width>=864?3:layout.width>=336?2:1));
+      assert.ok(layout.centered&&layout.equal);
       assert.equal(layout.textDecoration,'none');
       assert.equal(layout.selection,'none');
       assert.ok(layout.tile>=45);

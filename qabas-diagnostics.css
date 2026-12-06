@@ -21,6 +21,10 @@
 .qperf h3 { margin-block:0 .25rem; }
 .qperf-scope { margin-block:.15rem .85rem; color:var(--muted); }
 .qperf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); align-items:start; gap:.75rem; }
+@media screen {
+  .qperf-grid:not(:has(> [open])) { align-items:stretch; }
+  .qperf-grid:not(:has(> [open])) > .qperf-domain > summary { box-sizing:border-box; block-size:100%; }
+}
 .qperf-domain { --domain:#34717e; --surface:#edf7f6; }
 .qperf-domain-1 { --domain:#8f6024; --surface:#fff6df; }
 .qperf-domain-2 { --domain:#5d5592; --surface:#f2eef9; }
