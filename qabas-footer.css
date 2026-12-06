@@ -46,7 +46,6 @@
   }
   /* These blocks are centered with auto inline margins in the standalone layouts. */
   .qabas-footer-layout > .container { inline-size: 100%; margin-block: 0; }
-  .qabas-footer-layout > .qr-page-trigger { padding-block-end: 1rem; }
   html[data-qabas-standalone] .qabas-footer-layout > main,
   html[data-qabas-standalone="utility"] .qabas-footer-layout > header {
     box-sizing: border-box;

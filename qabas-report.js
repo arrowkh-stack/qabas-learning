@@ -15,7 +15,7 @@
   const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
   const formButton=(action,label,extra='')=>`<button type="button" data-qr-action="${action}" ${extra}>${label}</button>`;
-  let dialog, form, opener, context, scope, pageTrigger, reference, created, selectedImage, previewReport, pdf, busy=false, adapter;
+  let dialog, form, opener, context, scope, footerButton, reference, created, selectedImage, previewReport, pdf, busy=false, adapter;
   function referenceId() {
     const values=crypto.getRandomValues(new Uint8Array(8));
     return 'QB-'+Array.from(values,n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -321,18 +321,22 @@
       }
     });
   }
-  function mountPageTrigger() {
-    if (pageTrigger?.isConnected) return;
-    pageTrigger=document.createElement('div');
-    pageTrigger.className='qr-page-trigger qb-no-print';
-    pageTrigger.innerHTML=`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport>${icon} واجهت مشكلة؟ أبلغنا</button>`;
-    const button=pageTrigger.firstElementChild;
-    button.addEventListener('click',()=>open(button));
+  function mountFooterTrigger() {
+    if (footerButton?.isConnected) return footerButton;
+    const section=document.createElement('div');
+    section.className='qr-page-trigger qb-no-print';
+    section.innerHTML=`<button type="button" class="qr-trigger" aria-haspopup="dialog" data-qreport>${icon} واجهت مشكلة؟ أبلغنا</button>`;
+    footerButton=section.firstElementChild;
+    footerButton.addEventListener('click',()=>open(footerButton));
     const footer=document.querySelector('body > .qabas-site-footer');
-    if (footer) footer.before(pageTrigger);
-    else document.body.append(pageTrigger);
+    if (footer) footer.before(section);
+    else document.body.append(section);
+    return footerButton;
   }
-  document.addEventListener('DOMContentLoaded',mountPageTrigger,{once:true});
+  function openFromFooter() {
+    open(mountFooterTrigger());
+  }
+  document.addEventListener('DOMContentLoaded',mountFooterTrigger,{once:true});
   function configureGame({id,title,snapshot}) {
     adapter=()=>{
       const {question,questions=[],stage,stageFor,reveal,pause,resume,save,scope}=snapshot();
@@ -359,5 +363,5 @@
       return {targets,current:question?0:undefined,resolve,pause,resume};
     };
   }
-  globalThis.QabasReport=Object.freeze({configure:fn=>{adapter=fn;},configureGame,base:root,escape});
+  globalThis.QabasReport=Object.freeze({configure:fn=>{adapter=fn;},configureGame,openFromFooter,base:root,escape});
 })();

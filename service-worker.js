@@ -1,8 +1,8 @@
-const version='2026-12-06-qabas-class-reports-r1';
+const version='2026-12-06-qabas-footer-report-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
-  './qabas-question-source.css','./qabas-question-source.js?v=verified-items','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js?v=actions','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-mastery.js?v=exam-finish','./qabas-mastery.js?v=training-plan','./qabas-diagnostics.js?v=actions','./qabas-diagnostics.css?v=training-plan','./qabas-print.css?v=table-colors','./qabas-print.css?v=training-plan','./qabas-footer.css','./qabas-footer.js?v=educational-output','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.js?v=20261203-navigation','./qabas-roles.js?v=learning-hub','./qabas-role-ui.js?v=actions','./qabas-roles.css?v=ux','./qabas-roles.css?v=mastery-card','./qabas-cards.css','./qabas-cards.css?v=vision-page','./qabas-pdf-name.js?v=filenames','./qabas-document.js?v=actions','./qabas-document.css?v=documents','./qabas-print-game.js?v=table-colors','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-print-mark.svg','./games/number-treasures.html','./games/play-runtime.js','./games/play-runtime.css','./qabas-science-games.js?v=play-repair','./games/science.css?v=play-repair',
+  './qabas-question-source.css','./qabas-question-source.js?v=verified-items','./qabas-question-view.css','./qabas-question-view.js','./qabas-question-instructions.js','./qabas-question-visuals.css','./qabas-question-visuals.js?v=actions','./qabas-media-layout.js','./qabas-question-display-marks.js','./qabas-mastery.js?v=exam-finish','./qabas-mastery.js?v=training-plan','./qabas-diagnostics.js?v=actions','./qabas-diagnostics.css?v=training-plan','./qabas-print.css?v=table-colors','./qabas-print.css?v=training-plan','./qabas-footer.js?v=educational-output','./qabas-theme.js?v=role-home','./qabas-theme.css','./qabas-text.js','./qabas-text.js?v=numeric-grading','./qabas-practice-cycle.js','./qabas-roles.css?v=ux','./qabas-roles.css?v=mastery-card','./qabas-cards.css','./qabas-cards.css?v=vision-page','./qabas-pdf-name.js?v=filenames','./qabas-document.js?v=actions','./qabas-document.css?v=documents','./qabas-print-game.js?v=table-colors','./icons/timss-2027.webp','./offline.html','./manifest.webmanifest','./icons/qabas-print-mark.svg','./games/number-treasures.html','./games/play-runtime.js','./games/play-runtime.css','./qabas-science-games.js?v=play-repair','./games/science.css?v=play-repair',
   './icons/pwa/favicon-16.png','./icons/pwa/favicon-32.png','./icons/pwa/qabas-app-180.png','./icons/pwa/qabas-app-192.png','./icons/pwa/qabas-app-512.png','./icons/pwa/qabas-app-maskable-512.png',
   './icons/role-teacher.svg','./icons/role-parent.svg','./icons/role-student.svg','./icons/learning-companion.svg',
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
@@ -13,7 +13,7 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './labs/science-photos/meniscus.webp','./labs/science-photos/indicator.webp','./labs/science-photos/convex.webp',
   './labs/planet-photos/sun.webp','./labs/planet-photos/mercury.webp','./labs/planet-photos/venus.webp','./labs/planet-photos/earth.webp','./labs/planet-photos/mars.webp','./labs/planet-photos/jupiter.webp','./labs/planet-photos/saturn.webp','./labs/planet-photos/uranus.webp','./labs/planet-photos/neptune.webp',
   './qabas-progress-data.js?v=live-labs','./qabas-progress-view.js?v=actions','./qabas-progress.css','./qabas-family.js?v=actions','./qabas-science-games.js?v=actions','./games/science-bank.js?v=science-games','./games/science.css?v=science-games','./qabas-family.css?v=table-colors','./icons/qabas-curriculum-units.webp',
-  './qabas-report.js?v=actions','./qabas-report-pdf.js?v=documents','./qabas-report-pdf.js?v=training-plan','./qabas-report.css?v=page-trigger','./qabas-print.js?v=documents',
+  './qabas-report-pdf.js?v=documents','./qabas-report-pdf.js?v=training-plan','./qabas-print.js?v=documents',
   './qabas-question-source.js','./qabas-mastery.js?v=cognitive-performance','./qabas-progress-data.js?v=cognitive-performance',
   './qabas-vector-pdf.js?v=documents','./vendor/educational-pdf/pdfkit.js','./vendor/educational-pdf/bidi.js',
   './vendor/educational-pdf/svg-to-pdfkit.js','./fonts/NotoSansSymbols2-PDF.ttf',
@@ -22,6 +22,8 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './qabas-privacy-data.js?v=mastery','./qabas-privacy.js?v=actions','./qabas-privacy.css?v=simple-privacy',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 paths.push(
+  './qabas-report.js?v=footer-report','./qabas-report.css?v=footer-report','./qabas-roles.js?v=footer-report',
+  './qabas-role-ui.js?v=footer-report','./qabas-footer.css?v=footer-report',
   './labs/card-icons.mjs','./labs/curriculum-alignment.mjs','./labs/direct-tools.mjs','./labs/lab-identity.mjs',
   './labs/lab-sound.mjs','./labs/living-lab.mjs','./labs/motion-timeline.mjs','./labs/report.mjs?v=live-labs','./labs/inference-domain.mjs','./labs/review.css?v=live-labs',
   './labs/review.mjs','./labs/scene-update.mjs','./labs/science-photos/elodea-water.webp','./labs/water-lab.mjs',
@@ -34,8 +36,7 @@ paths.push(
   './qabas-cards.css?v=card-layout','./qabas-document.js?v=pdf-names','./qabas-educational-sources.js','./qabas-family.js?v=path-priorities',
   './qabas-g4-algebra-reference-items.js','./qabas-g4-data-reference-items.js','./qabas-g4-multiplication-reference-items.js','./qabas-g4-science-reference-items.js',
   './qabas-g7-reference-items.js','./qabas-icons.css?v=lab-cards','./qabas-icons.js?v=lab-cards','./qabas-pdf-name.js?v=pdf-names',
-  './qabas-question-source.css?v=unified-sources','./qabas-question-source.js?v=unified-sources','./qabas-report-pdf.js?v=unified-sources','./qabas-reviewed-source-items.js',
-  './qabas-role-ui.js?v=path-priorities','./qabas-roles.js?v=merged-navigation'
+  './qabas-question-source.css?v=unified-sources','./qabas-question-source.js?v=unified-sources','./qabas-report-pdf.js?v=unified-sources','./qabas-reviewed-source-items.js'
 );
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{

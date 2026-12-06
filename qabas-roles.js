@@ -73,8 +73,7 @@
     ['qb-teacher-worksheet','إعداد الاختبار الورقي','paper','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
     ['privacy','الخصوصية والأمان','privacy','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
     ['qb-settings','إعدادات القراءة','settings','services','tps','full','تكبير النص وتقليل الحركة.'],
-    ['install','تثبيت تطبيق قَبَس','install','services','tps','full','دليل التثبيت حسب الجهاز.'],
-    ['issue','الإبلاغ عن مشكلة','issue','services','tps','full','معاينة البلاغ ومشاركته باختيارك.']
+    ['install','تثبيت تطبيق قَبَس','install','services','tps','full','دليل التثبيت حسب الجهاز.']
   ];
   const learningCompanion=Object.freeze({
     title:'رفيق التعلّم',

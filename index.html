@@ -815,9 +815,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .detail .training-choice-icon { font-size: 1.6rem; font-size: clamp(1.35rem,5.2cqi,2.1rem); line-height: 1.2; }
   .detail .training-choice-grade { font-size: .9rem; font-size: clamp(.8rem,3.2cqi,1rem); line-height: 1.45; }
   .teacher-guide-grid .learning-box { container-type: inline-size; }
+  .teacher-guide-grid > .learning-box:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .teacher-guide-references, .teacher-guide-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .teacher-guide-grid .teacher-guide-references > .resource-link { margin-block: 0; }
   .teacher-guide-grid .learning-box :is(p,li) { font-size: clamp(.9rem,4.1cqi,1.1rem); text-align: start; }
-  .teacher-guide-grid .learning-box > .btn {
-    font-size: clamp(.85rem,3.8cqi,1rem); max-inline-size: 100%; white-space: normal;
+  .teacher-guide-actions > .btn {
+    display: inline-flex; font-size: clamp(.85rem,3.8cqi,1rem); max-inline-size: 100%; white-space: normal;
   }
   .math4-actions, .math4-filters { display:flex; flex-wrap:wrap; gap:.6rem; align-items:end; }
   .math4-filters { margin-bottom:1rem; }
@@ -1556,9 +1559,9 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-question-source.js?v=unified-sources"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
 <script src="./qabas-mastery.js?v=training-plan"></script><script src="./qabas-diagnostics.js?v=actions"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css"><script src="./qabas-footer.js?v=educational-output"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=merged-navigation"></script><script src="./qabas-role-ui.js?v=path-priorities"></script>
+<script src="./qabas-roles.js?v=footer-report"></script><script src="./qabas-role-ui.js?v=footer-report"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
 <script src="./qabas-pdf-name.js?v=pdf-names"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=pdf-names"></script>
@@ -1585,8 +1588,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-family.js?v=class-reports"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=table-colors">
 <script src="./qabas-privacy.js?v=actions"></script>
-<link rel="stylesheet" href="./qabas-report.css?v=page-trigger">
-<script src="./qabas-report.js?v=actions"></script>
+<link rel="stylesheet" href="./qabas-report.css?v=footer-report">
+<script src="./qabas-report.js?v=footer-report"></script>
 <script src="./qabas-report-transfer.js?v=class-reports"></script>
 <script src="./qabas-report-export.js?v=class-reports"></script>
 <script src="./qabas-class-reports.js?v=class-reports"></script>
@@ -1661,7 +1664,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   body:not(.entry-mode) .interior-brand,
   body:not(.entry-mode) #interiorCompactNav:not(.is-expanded) { display: none; }
   body:not(.entry-mode) .compact-nav-toggle { display: flex; margin: .5rem auto; }
-  #detailView.active { padding-block-end: min(94px, 20vw); }
+  #detailView.active { padding-block-end: 1rem; }
 }
 </style>
 </head>
@@ -13048,11 +13051,10 @@ function renderTeachers() {
         <li>وجّه الطلبة إلى رفيق التعلّم للحل الفردي ومراجعة التغذية الراجعة، ثم ناقش معهم طرائق الحل.</li>
         <li>اطلب التقرير المدرسي عبر قناة التسليم المعتمدة في مدرستك عند الحاجة.</li></ol>${subjectChoices('',true)}`)}
       ${learningBox('قراءة النتيجة', `<p>توضح الدرجة أداء الطلبة في الأسئلة التي اختارها المعلم. استخدم التغذية الراجعة لاختيار مهارات المراجعة.</p>
-        ${actionButton('timss-about','عن الدراسة والجاهزية الرقمية')}<a class="btn secondary" href="#privacy~teacher">خصوصية التقارير</a>`)}
-      ${learningBox('مراجع للمعلم', resource(nationalResources.ministry,'الموارد التعليمية للوزارة') +
+        <div class="teacher-guide-actions">${actionButton('timss-about','عن الدراسة والجاهزية الرقمية')}<a class="btn secondary" href="#privacy~teacher">خصوصية التقارير</a></div>`)}
+      ${learningBox('مراجع للمعلم', '<div class="teacher-guide-references">' + resource(nationalResources.ministry,'الموارد التعليمية للوزارة') +
         resource(nationalResources.digitalLibrary,'مكتبتي الرقمية') + resource(releasedUrl,'الأسئلة الدولية المنشورة') +
-        resource(frameworkUrl,'إطار '+QabasStudyName.name+' الرسمي'))}
-      ${learningBox('أبلغ عن سؤال أو رابط', '<p>أرسل الملاحظة إلى منسّق المبادرة في مدرستك، مع اسم المسار ورقم السؤال أو اسم الرابط. صف المشكلة دون إرفاق أسماء الطلبة أو نتائجهم.</p>')}
+        resource(frameworkUrl,'إطار '+QabasStudyName.markup()+' الرسمي') + '</div>')}
     </div>`);
 }
 
@@ -17910,7 +17912,7 @@ function handleRoleServiceRoute() {
   if (!QabasRoles.initial) return;
   const hash=location.hash;
   if (hash==='#install') document.querySelector('[data-qabas-install]')?.click();
-  if (hash==='#issue') document.querySelector('.qr-page-trigger [data-qreport]')?.click();
+  if (hash==='#issue') QabasReport.openFromFooter();
   if (hash==='#qabas-roles' || hash==='#install' || hash==='#issue') history.replaceState(history.state,'','#');
 }
 window.addEventListener('beforeprint', () => {

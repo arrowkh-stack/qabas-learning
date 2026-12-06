@@ -134,7 +134,6 @@
         if(tool==='institution') location.assign(new URL('./institution.html',platformScript));
         else if(!showHome) location.assign(new URL('#'+route,platformHome));
         else if(tool==='install') document.querySelector('[data-qabas-install]')?.click();
-        else if(tool==='issue') document.querySelector('.qr-page-trigger [data-qreport]')?.click();
         else location.hash=route;
       }
     });
