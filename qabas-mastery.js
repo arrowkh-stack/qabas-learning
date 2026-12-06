@@ -21,6 +21,7 @@
   function comparison(first,last) {
     if(!first?.signature||first.signature!==last?.signature||first.date>=last.date
         ||!Number.isFinite(first.date)||!Number.isFinite(last.date)||first.source!==last.source
+        ||(first.blueprint&&last.blueprint&&first.blueprint!==last.blueprint)
         ||!Array.isArray(first.keys)||!Array.isArray(last.keys)||!first.keys.length||!last.keys.length||!(first.possible>0)||!(last.possible>0)
         ||!Number.isFinite(first.points)||!Number.isFinite(last.points)||first.points<0||last.points<0
         ||first.points>first.possible||last.points>last.possible||first.keys.some(key=>last.keys.includes(key))) return null;
@@ -35,22 +36,25 @@
   }
   const canonicalDomain=value=>['الهندسة','القياس والهندسة'].includes(value)?'الهندسة والقياس':value;
   function session(rows,{path,term=0,source,date}={}) {
-    if(!framework[path]||!Number.isFinite(date)||!['skills','diagnostic','short','full','filtered','practice'].includes(source)) return null;
+    if(!framework[path]||!Number.isFinite(date)||!['skills','diagnostic','short','full','filtered','practice','classroom','paper'].includes(source)) return null;
     if(rows.length<minimum||rows.some(row=>!qualified(row)||!row.skill||!framework[path].content.some(([domain])=>domain===canonicalDomain(row.domain))||!levels.includes(row.cognitive)||
         !row.difficulty||!row.type||!(row.max>0)||!Number.isFinite(row.points)||row.points<0||row.points>row.max)) return null;
     if(distinct(rows).length!==rows.length) return null;
     const {points,possible}=weighted(rows);
     const distribution=rows.map(row=>[row.skill,canonicalDomain(row.domain),row.cognitive,row.difficulty,row.type,row.max].join('|')).sort();
-    const signature=promptKey({prompt:JSON.stringify([path,term,source,distribution])});
+    const blueprint=JSON.stringify([path,term,source,distribution]);
+    const signature=promptKey({prompt:blueprint});
     const keys=[...new Set(rows.flatMap(row=>['id:'+row.item,...(row.aliases||[])]).map(key=>promptKey({prompt:key})))].sort();
-    const scopes={content:framework[path].content.map(([domain])=>domain),cognition:levels,skill:[...new Set(rows.map(row=>row.skill))]};
+    const values=key=>[...new Set(rows.map(row=>row[key]).filter(Boolean))];
+    const scopes={content:framework[path].content.map(([domain])=>domain),cognition:levels,
+      skill:values('skill'),unit:values('unit'),lesson:values('lesson')};
     const profile=Object.entries(scopes).flatMap(([axis,labels])=>labels.flatMap(label=>{
-      const selected=rows.filter(row=>(axis==='content'?canonicalDomain(row.domain):axis==='skill'?row.skill:row.cognitive)===label);
+      const selected=rows.filter(row=>(axis==='content'?canonicalDomain(row.domain):axis==='cognition'?row.cognitive:row[axis])===label);
       if(!selected.length) return [];
       const {points,possible}=weighted(selected);
-      return [{axis,label,points,possible}];
+      return [{axis,label,points,possible,n:selected.length}];
     }));
-    return {signature,keys,date,points,possible,source,profile};
+    return {signature,blueprint,keys,date,points,possible,source,profile};
   }
   function trend(records) {
     const usable=records.filter(Boolean).slice().sort((a,b)=>a.date-b.date);

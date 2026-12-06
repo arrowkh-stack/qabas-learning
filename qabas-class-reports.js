@@ -2,7 +2,6 @@
 ((root)=>{
   const {canonical,attempt,digest,identity,maxFile,b64,bytes}=QabasReportTransfer;
   const dbName='qabas-teacher-reports-v1';
-  const verdicts=new Set(['correct','wrong','partial']);
   const grade=value=>{const normalized=canonical(value);return /الثامن|ثامن|(?:^|\s)8(?:\s|$)/u.test(normalized)?8:
     /الرابع|رابع|(?:^|\s)4(?:\s|$)/u.test(normalized)?4:null;};
   const sectionKey=value=>canonical(globalThis.QabasPdfName?.normalize({section:value}).section||value)
@@ -32,7 +31,7 @@
   function sameContent(a,b){
     const disagrees=(x,y)=>x!=null&&x!==''&&y!=null&&y!==''&&JSON.stringify(x)!==JSON.stringify(y);
     const left=new Map(a.items.filter(row=>row.id).map(row=>[row.id,row]));
-    if(['path','kind','term','correct','wrong'].some(key=>disagrees(a[key],b[key])))return false;
+    if(['path','kind','term','phase','correct','wrong'].some(key=>disagrees(a[key],b[key])))return false;
     if(a.possible===b.possible&&disagrees(a.points,b.points))return false;
     return !b.items.some(item=>{
       const prior=left.get(item.id);
@@ -154,62 +153,6 @@
       request.onerror=()=>reject(request.error);
     });
   }
-  function evidence(rows,lookup){
-    const latest=new Map();
-    for(const {attempt:row} of rows){
-      if(!row)continue;
-      for(const [index,item] of row.items.entries()){
-        if(!verdicts.has(item.status)||item.hints||!item.possible||item.points===null)continue;
-        const question=item.id&&row.path?lookup(row.path,item.id,row.activity,item.promptKey):null;
-        const labels={path:row.path,unit:question?.unit||item.unit||row.unit,lesson:question?.lesson||item.lesson||row.lesson,
-          skill:question?.skill||item.skill,content:question?.content||'',cognition:question?.cognition||''};
-        const key=[row.path,question?.canonical||item.id||row.id+'-'+index].join('|');
-        const previous=latest.get(key);
-        if(!previous||(row.date??0)>=(previous.date??0))
-          latest.set(key,{...labels,points:item.points,possible:item.possible,date:row.date,attemptId:row.id});
-      }
-    }
-    return [...latest.values()];
-  }
-  function indicators(rows,axis,lookup){
-    const perStudent=new Map();
-    for(const row of rows)if(row.student){
-      if(!perStudent.has(row.student))perStudent.set(row.student,[]);
-      perStudent.get(row.student).push(row);
-    }
-    const groups=new Map();
-    for(const studentRows of perStudent.values()){
-      const stats=new Map();
-      for(const item of evidence(studentRows,lookup)){
-        const label=item[axis];
-        if(!label)continue;
-        const key=item.path+'|'+label;
-        if(!stats.has(key))stats.set(key,{key,path:item.path,label,points:0,possible:0,questions:0,attempts:new Set()});
-        const statsRow=stats.get(key);
-        statsRow.points+=item.points;statsRow.possible+=item.possible;statsRow.questions++;
-        statsRow.attempts.add(item.attemptId);
-      }
-      for(const [key,item] of stats){
-        if(!groups.has(key))groups.set(key,{key,path:item.path,label:item.label,sum:0,students:0,questions:0,attempts:0});
-        const value=groups.get(key);
-        value.sum+=item.points/item.possible;value.students++;value.questions+=item.questions;value.attempts+=item.attempts.size;
-      }
-    }
-    return [...groups.values()].map(({sum,...row})=>({...row,rate:row.questions>=3?Math.round(sum*100/row.students):null}));
-  }
-  function trends(rows){
-    const result=new Map();
-    for(const entry of rows){
-      const row=entry.attempt;
-      const possible=row?.comparisonPossible??row?.possible,points=row?.comparisonPoints??row?.points;
-      if(!entry.student||!row?.date||!row.path||!row.comparable||!possible||points===null)continue;
-      const key=[row.path,row.term,row.kind,row.comparable].join('|');
-      if(!result.has(key))result.set(key,{title:row.title,points:[]});
-      result.get(key).points.push({date:row.date,student:entry.student,rate:Math.round(points*100/possible)});
-    }
-    return [...result.values()].filter(series=>series.points.length>=2).map(series=>({...series,
-      points:series.points.sort((a,b)=>a.date-b.date)}));
-  }
   const maxBackup=125*1024*1024;
   async function exportBackup(groups){
     const classes=[];
@@ -248,7 +191,10 @@
       }
       function validSession(session){
         return session&&typeof session.phase==='string'&&Array.isArray(session.skills)&&session.skills.length<=20&&
-          session.skills.every(skill=>typeof skill==='string'&&skill.length<=80);
+          session.skills.every(skill=>typeof skill==='string'&&skill.length<=80)&&
+          (session.measurement==null||QabasReportTransfer.paths.includes(session.measurement.path)&&
+            Array.isArray(session.measurement.ids)&&session.measurement.ids.length===session.skills.length&&
+            session.measurement.ids.every(id=>typeof id==='string'&&id.length<=140));
       }
       const statuses=['correct','wrong','unassessed','absent'];
       const values=list=>Array.isArray(list)&&list.length<=20&&list.every(mark=>statuses.includes(mark));
@@ -295,7 +241,7 @@
     return prepared.map(value=>value.group);
   }
   const api=Object.freeze({get,add,assign,undo,remove,removeStudent,removeClass,section,file,unique,
-    match,sameContent,processFile,indicators,trends,evidence,exportBackup,restoreBackup});
+    match,sameContent,processFile,exportBackup,restoreBackup});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.QabasClassReports=api;
 })(globalThis);

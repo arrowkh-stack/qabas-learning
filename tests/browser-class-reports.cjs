@@ -23,6 +23,98 @@ const attempt=(id,kind='exam',name=roster.students[0].name,fields={})=>({id,kind
 const file=(name,attempts)=>({name:name+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({
   format:'qabas-education-report',schema:1,id:name,attempts
 }))});
+const mathPaths=['timss4math','timss8math','timss4science','timss8science'];
+const fixtureStudents=[
+  ['up','أمل فهد علي'],['flat','نورة حسن سالم'],['down','مها محمد يوسف'],['no-diagnosis','هند فؤاد سامي'],
+  ['single','هدى صالح أحمد'],['different','سارة فارس سعيد'],['activities','منى عباس خالد'],
+  ['none','ريم أحمد حسين'],['unknown','ندى علي محمد'],['intervention','علي ماهر حسن'],['repeat','رشا ناصر سعيد']
+].map(([id,name])=>({id,name}));
+async function sampleReports(page,subject){
+  return page.evaluate(async ({subject,students})=>{
+    const path=subject,term=1;
+    const candidates=qbCatalog(path).filter(q=>q.semester===term&&Number.isInteger(q.answer)&&q.options?.length>1);
+    const buckets=new Map(), selected=[];
+    for(const question of candidates){
+      const known=qbImportedQuestion(path,question.id);
+      if(!known?.content||!known?.cognition||!known.skillKey||!known.difficulty||!known.type||!known.max)continue;
+      const key=JSON.stringify([known.skillKey,known.content,known.cognition,known.difficulty,known.type,known.max]);
+      if(!buckets.has(key))buckets.set(key,[]);
+      buckets.get(key).push({question,known});
+    }
+    const used=new Set();
+    for(const cognition of QabasMastery.levels){
+      let count=0;
+      for(const list of buckets.values()){
+        if(list[0].known.cognition!==cognition)continue;
+        const next=list.filter(row=>row.known.aliases.every(key=>!used.has(key)));
+        for(const first of next){
+          if(count>=3)break;
+          if(first.known.aliases.some(key=>used.has(key)))continue;
+          const second=next.find(other=>other.known.aliases.every(key=>!used.has(key)&&!first.known.aliases.includes(key)));
+          if(!second)continue;
+          selected.push([first.question,second.question]);
+          [...first.known.aliases,...second.known.aliases].forEach(key=>used.add(key));
+          count++;
+        }
+        if(count>=3)break;
+      }
+    }
+    if(selected.length<3)throw Error('Fewer than three verified pairs in '+path);
+    const forms=[selected.map(pair=>pair[0]),selected.map(pair=>pair[1])];
+    const independent=QabasMastery.aliases(forms[0][0]);
+    const alternate=candidates.find(q=>{
+      const info=qbImportedQuestion(path,q.id);
+      const reference=qbImportedQuestion(path,forms[0][0].id);
+      return info?.content&&info.cognition&&info.skillKey&&info.max&&info.difficulty!==reference.difficulty&&
+        info.aliases.every(key=>!used.has(key)&&!independent.includes(key));
+    });
+    if(!alternate)throw Error('Missing alternate difficulty in '+path);
+    const days=[Date.UTC(2026,8,17),Date.UTC(2026,9,22)];
+    const student=id=>students.find(row=>row.id===id);
+    function assess(id,day,correct,{repeat=false,different=false,unknown=false,kind='short',activity}={}){
+      const questions=repeat?forms[0]:different?[alternate,...forms[1].slice(1)]:forms[day],date=days[day];
+      const state={id:path,mode:'simulation',semester:term,kind,questions,completedAt:date,startedAt:date-60000,hints:{}};
+      const rows=questions.map((q,i)=>diagItem(q,correct?q.answer:(q.answer+1)%q.options.length,i));
+      const attempt=QabasReportExport.assessment(state,rows,'قياس '+student(id).name,qabasAssessmentSession(state,rows));
+      attempt.student={name:student(id).name};
+      if(unknown)attempt.items[0].id='unrecognized-fixture-question';
+      if(activity){
+        attempt.kind='classroom';attempt.activity='classroom:fixture';attempt.phase=activity;
+        attempt.id+='/classroom';
+      }
+      return attempt;
+    }
+    const first=[assess('up',0,false),assess('flat',0,false),assess('down',0,true),assess('no-diagnosis',0,false),
+      assess('single',0,true),assess('different',0,false),assess('unknown',0,false),assess('repeat',0,false),
+      assess('intervention',0,false,{activity:'خط أساس'})];
+    const game=QabasReportExport.game({activity:'stars',path,term,title:'جولة النجوم',date:days[0]+2000,total:1,
+      log:[{id:forms[0][0].id,ok:true,hints:0}]});
+    game.student={name:student('activities').name};
+    first.push(game);
+    const labRef=Object.entries(QabasLabIdentity).find(([,item])=>item.path===path);
+    if(!labRef)throw Error('Missing lab '+path);
+    const [labId,info]=labRef;
+    const lab=QabasReportExport.lab({lab:labId,path,term,title:info.title,date:days[1]-2000,responses:[0],firstCorrect:0,sessionOrdinal:1});
+    lab.student={name:student('activities').name};
+    const later=[assess('up',1,true),assess('flat',1,false),assess('down',1,false),
+      assess('no-diagnosis',1,true),assess('different',1,true,{different:true}),assess('repeat',1,true,{repeat:true}),
+      assess('unknown',1,true,{unknown:true}),
+      assess('intervention',1,true,{activity:'بعد التدخل'}),lab];
+    const documents=[];
+    for(const [name,attempts] of [
+      ['baseline',first],['follow-up',later],['aggregate-overlap',[first[0],later[0],later[6]]]
+    ]){
+      const title='تقارير تجريبية · '+subjectTitle(path)+' · '+name;
+      const source=document.createElement('article');
+      source.innerHTML='<h2>'+QabasPrint.escape(title)+'</h2>'+QabasPrint.table('محاولات خيالية للاختبار',
+        ['الاسم','النشاط','النتيجة','عدد البنود'],attempts.map(row=>[QabasPrint.escape(row.student.name),QabasPrint.escape(row.title),
+          arNum(row.points)+' من '+arNum(row.possible),arNum(row.total)]));
+      const blob=await QabasReportPdf.documentPdf(source,{title,reportData:{attempts}});
+      documents.push({name:path+'-'+name+'.pdf',bytes:Array.from(new Uint8Array(await blob.arrayBuffer()))});
+    }
+    return {documents,questions:forms.map(group=>group.map(q=>q.id))};
+  },{subject,students:fixtureStudents});
+}
 async function main(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const origin='http://127.0.0.1:'+server.address().port, base=origin+mount;
@@ -55,7 +147,115 @@ async function main(){
     await close(page);
     return counts;
   }
+  async function verifyProgress(){
+    const expected={};
+    const output=process.env.QABAS_PROGRESS_ARTIFACTS;
+    for(const [index,pathName] of mathPaths.entries()){
+      const group={id:'results-'+pathName,name:'صف المقارنة التجريبي',students:fixtureStudents,archives:[],current:null};
+      const run=await open('teacher',[390,1280,768,390][index],index%2?'light':'dark',group);
+      const {page}=run;
+      const fixture=await sampleReports(page,pathName);
+      const docs=fixture.documents.map(row=>({name:row.name,mimeType:'application/pdf',buffer:Buffer.from(row.bytes)}));
+      if(output)for(const doc of docs)fs.writeFileSync(path.join(output,doc.name),doc.buffer);
+      await importCard(page).click();
+      assert.deepEqual(await upload(page,[...docs,{...docs[0],name:'copy.pdf'}]),['١٩','٤','٠','٠']);
+      const measured=await page.evaluate(pathName=>{
+        const lookup=(path,id,activity,key)=>qbImportedQuestion(path,id,undefined,activity,key);
+        return QabasClassReports.get('results-'+pathName).then(({entries})=>{
+          const profiles=QabasClassProgress.classView(entries,qbClass().students.map(student=>student.id),lookup,QabasMastery);
+          return {summary:{count:profiles.primary.participants.length,change:profiles.primary.change,
+            participants:profiles.primary.participants.map(row=>row.id),intervention:profiles.intervention.change,
+            scored:profiles.scored,comparable:profiles.comparable},
+            individuals:Object.fromEntries([...profiles.students].map(([id,data])=>
+              [id,{direction:data.direction,change:data.primary?.change??null,unclassified:data.unclassified.questions}])),
+            subjects:QabasClassProgress.summaries(profiles,'content',pathName,QabasMastery)};
+        });
+      },pathName);
+      assert.deepEqual(measured.summary,{count:4,change:25,participants:['up','flat','down','no-diagnosis'],
+        intervention:100,scored:10,comparable:5});
+      assert.deepEqual(Object.fromEntries(Object.entries(measured.individuals).map(([id,row])=>[id,row.change])),
+        {up:100,flat:0,down:-100,'no-diagnosis':100,single:null,different:null,activities:null,none:null,unknown:null,intervention:100,repeat:null});
+      assert.equal(measured.individuals.unknown.unclassified,1);
+      assert.equal(measured.subjects.length,pathName==='timss8math'||pathName==='timss8science'?4:3);
+      assert.equal(new Set(fixture.questions.flat()).size,fixture.questions.flat().length);
+      expected[pathName]={...measured,questions:fixture.questions};
+      await page.locator('[data-panel="class"]').click();
+      await page.locator('[data-cr-content] svg polyline').waitFor();
+      assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٢٥/u);
+      assert.match(await page.locator('[data-cr-content] .qcp-scope').first().innerText(),/٤ من الطلبة/u);
+      const low=page.locator('.qcp-directions details').filter({hasText:'انخفاض الأداء المقاس'});
+      await low.locator('summary').click();
+      await low.getByRole('button',{name:'مها محمد يوسف'}).click();
+      const points=page.locator('[data-qcp-point]');
+      assert.equal(await points.count(),2);
+      await points.last().press('Enter');
+      assert.match(await page.locator('[data-qcp-point-info]').textContent(),/٠٪/u);
+      if(output)await page.screenshot({path:path.join(output,pathName+'-student.png'),fullPage:true});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+      if(index<2){
+        await page.locator('[data-cr-format]').selectOption(index?'full':'brief');
+        const waiting=page.waitForEvent('download');
+        await page.locator('[data-cr="pdf"]').click();
+        const dialog=page.locator('.qdoc-dialog[open]');
+        await dialog.locator('[type=submit]').click();
+        const save=dialog.locator('[data-preview-save]');
+        await Promise.race([waiting,save.waitFor({state:'visible'})]);
+        if(await save.isVisible())await save.click();
+        const download=await waiting;
+        const bytes=fs.readFileSync(await download.path());
+        assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+        if(output)fs.writeFileSync(path.join(output,pathName+'-progress.pdf'),bytes);
+      }
+      if(index===0){
+        await page.locator('[data-panel="class"]').click();
+        await page.evaluate(()=>window.print=()=>{window.testPrint=true;});
+        await page.locator('[data-cr="print"]').click();
+        await page.locator('.qdoc-dialog[open] [type=submit]').click();
+        await page.waitForFunction(()=>window.testPrint===true);
+        assert.ok(await page.locator('.qprint-generic .qcp-chart').count()>=2);
+        if(output)await page.pdf({path:path.join(output,'class-progress-native-a4.pdf'),preferCSSPageSize:true,printBackground:true});
+        await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
+        await page.getByText('سجل الأنشطة والتقارير',{exact:true}).click();
+        const followUp=page.locator('.qcr-log li').filter({hasText:'قياس أمل فهد علي'}).first();
+        await followUp.locator('[data-cr="remove"]').click();
+        await dialog(page).getByRole('button',{name:'حذف التقرير',exact:true}).click();
+        await page.waitForFunction(()=>document.querySelector('.qcp-scope').textContent.includes('٣ من الطلبة'));
+        assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٠ نقطة مئوية/u);
+        await page.locator('[data-panel="students"]').click();
+        await page.locator('[data-qcp-search]').fill('مها');
+        await page.locator('[data-qcp-sort]').selectOption('direction');
+        assert.equal(await page.locator('.qcp-students [data-cr="student"]').count(),1);
+        assert.match(await page.locator('.qcp-students').innerText(),/انخفاض الأداء المقاس/u);
+        const manual=await open('teacher',768,'light',{...group,id:'manual-class',students:[fixtureStudents[0]]});
+        const manualPage=manual.page, setup=manualPage.locator('form[onsubmit="qbOpenClassSession(event)"]');
+        const manage=manualPage.getByText('إدارة الصف والتقويم الصفي',{exact:true});
+        if(!await setup.isVisible())await manage.click();
+        for(const [i,ids] of fixture.questions.entries()){
+          await setup.getByText('ربط الأسئلة بالبنك للمقارنة (اختياري)',{exact:true}).click();
+          await setup.locator('[name=count]').fill(String(ids.length));
+          await setup.locator('[name=path]').selectOption(pathName);
+          await setup.locator('[name=questionIds]').fill(ids.join(' '));
+          await setup.locator('[name=phase]').selectOption(i?'بعد التدخل':'خط أساس');
+          await setup.getByRole('button',{name:'ابدأ جلسة',exact:true}).click();
+          const marks=manualPage.locator('.qb-scroll select[data-mark]');
+          assert.equal(await marks.count(),ids.length);
+          for(const mark of await marks.all())await mark.selectOption(i?'correct':'wrong');
+          await manualPage.getByRole('button',{name:'إنهاء الجلسة وحفظ التقرير',exact:true}).click();
+          await dialog(manualPage).getByRole('button',{name:'إنهاء وحفظ النتائج',exact:true}).click();
+          await setup.waitFor();
+        }
+        await manualPage.locator('[data-panel="class"]').click();
+        await manualPage.getByText('التغير المرصود بعد التدخّل',{exact:false}).waitFor();
+        assert.match(await manualPage.locator('[data-cr-content] .qcr-counts').first().innerText(),/١٠٠ نقطة مئوية/u);
+        await manual.context.close();
+      }
+      console.log(pathName+': authentic parallel forms, 19 imported attempts, four paired learners, +25 group points.');
+      await run.context.close();
+    }
+    if(output)fs.writeFileSync(path.join(output,'expected-results.json'),JSON.stringify(expected,null,2));
+  }
   try{
+    if(process.env.QABAS_PROGRESS_ONLY){await verifyProgress();assert.deepEqual(errors,[]);return;}
     const {context,page,outside}=await open('teacher',390,'light',roster);
     await importCard(page).click();
     await page.getByText('النسخ الاحتياطي وإعدادات التقارير',{exact:true}).click();

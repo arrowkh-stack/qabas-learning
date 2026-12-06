@@ -265,10 +265,27 @@
     drawImage(image,x,y,width,height) {
       if(image.svg) {
         const graphic=image.svg.cloneNode(true);
+        const labels=graphic.hasAttribute('data-pdf-shaped-labels')?[...graphic.querySelectorAll('text')]:[];
+        const labelColor=graphic.getAttribute('fill')||this.fillStyle;
+        const labelSize=Number(graphic.getAttribute('font-size'))||13;
+        labels.forEach(label=>label.remove());
         graphic.setAttribute('width',String(width));
         graphic.setAttribute('height',String(height));
         SVGtoPDF(this.doc,graphic,x,y,{width,height,assumePt:true,fontCallback:(family,bold)=>
           /Kufi/i.test(family)?'heading':bold?'strong':'body'});
+        if(labels.length){
+          const scale=width/image.naturalWidth;
+          this.save();
+          this.font='400 '+labelSize*scale+'px "IBM Plex Sans Arabic"';
+          this.textBaseline='alphabetic';
+          for(const label of labels){
+            this.direction=label.dataset.labelDirection||'rtl';
+            this.fillStyle=label.getAttribute('fill')||labelColor;
+            this.textAlign={middle:'center',end:'right'}[label.getAttribute('text-anchor')]||'left';
+            this.fillText(label.textContent,x+Number(label.getAttribute('x'))*scale,y+Number(label.getAttribute('y'))*scale);
+          }
+          this.restore();
+        }
       } else {
         this.doc.image(image.png,x,y,{width,height});
       }

@@ -240,7 +240,7 @@
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=class-reports')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=qualified-progress')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }

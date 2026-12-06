@@ -9,7 +9,6 @@ const roster={name:'رابع ١',section:'رابع ١',students:[
 const base={id:'exam-1',kind:'exam',activity:'exam',path:'timss4math',term:1,date:now,total:3,student};
 const question=(id,points,hints=0)=>({id,points,possible:1,status:points?'correct':'wrong',hints});
 const report=(attempts,profile)=>transfer.packet({attempts,student:profile});
-const lookup=(path,id)=>id==='unknown'?null:{canonical:id,content:'العدد',cognition:'المعرفة',skill:'المقارنة'};
 
 test('round-trips report instances without fabricating scores or invalid curriculum fields',async()=>{
   const encoded=await transfer.encode({attempts:transfer.kinds.map((kind,i)=>({...base,kind,id:'try-'+i,
@@ -53,17 +52,4 @@ test('distinguishes identical uploads, aggregate duplicates, new attempts and co
   assert.equal(state.entries[2].reason,'correction');
   assert.equal(state.entries[2].replaces,state.entries[0].id);
   assert.equal(add([{...first,id:'',student:{name:'زائر غير مسجل'}}],'unregistered').review,1);
-});
-
-test('weights each learner equally, excludes assisted and uncategorized work, and keeps comparable trends separate',()=>{
-  const make=(student,id,items,extra={})=>({student,attempt:transfer.attempt({...base,id,items,...extra})});
-  const rows=[make('a','a',[question('1',1),question('2',1),question('3',1),question('4',1),question('unknown',0),
-    question('assisted',0,1)],{comparable:'p',points:4,possible:4}),
-  make('b','b',[question('1',0)],{comparable:'p',points:0,possible:1,date:now+86400000}),
-  make('a','c',[question('1',1)],{comparable:'p',points:1,possible:1,path:'timss8science'})];
-  const indicators=model.indicators(rows,'cognition',lookup);
-  assert.deepEqual(indicators.map(({rate,questions,students})=>({rate,questions,students})),
-    [{rate:50,questions:5,students:2},{rate:null,questions:1,students:1}]);
-  assert.equal(model.trends(rows).length,1);
-  assert.equal(model.trends(rows)[0].points.length,2);
 });

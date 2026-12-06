@@ -2,6 +2,7 @@
 ((root)=>{
   const format='qabas-education-report',schema=1;
   const kinds=['diagnostic','exam','paper','game','lab','practice','classroom'];
+  const phases=['خط أساس','تقويم تكويني','بعد التدخل','متابعة'];
   const paths=['timss4math','timss4science','timss8math','timss8science'];
   const maxFile=25*1024*1024,maxAttempts=5000,maxQuestions=500;
   const marker='QABAS_REPORT_V1:';
@@ -40,6 +41,7 @@
     const total=number(row.total,10000),possible=number(row.possible),points=number(row.points,possible??0);
     const activity=clean(row.activity,180),path=paths.includes(row.path)?row.path:'';
     return {id:clean(row.id,320),activity,title:clean(row.title),kind:row.kind,path,
+      phase:phases.includes(row.phase)?row.phase:'',
       term:[1,2].includes(row.term)?row.term:null,date:timestamp(row.date),durationMs:number(row.durationMs,604800000),
       unit:clean(row.unit),lesson:clean(row.lesson),ordinal:number(row.ordinal,10000),student:identity(row.student),
       total,correct:number(row.correct,total??10000),wrong:number(row.wrong,total??10000),empty:number(row.empty,total??10000),

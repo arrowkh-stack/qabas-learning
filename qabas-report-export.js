@@ -16,7 +16,9 @@
       items:usable.map(row=>({id:row.question.id,skill:row.skill,unit:row.chapter,
         lesson:row.lesson,content:row.domain,cognition:row.cognitive,
         origin:globalThis.QabasQuestionSources?.matches(row.question,'original')?'original':'practice',
-        answer:row.studentAnswer,status:row.status,points:row.points,possible:row.max,
+        answer:row.studentAnswer,status:row.parts?.some(part=>part.status==='unverified')?'unverified':row.status,
+        points:row.points,possible:row.max,
+        promptKey:globalThis.QabasMastery?.promptKey(row.question),
         hints:state.hints?.[row.number-1]||0}))};
   }
   function saved(row,evidence=[]){
@@ -27,9 +29,11 @@
       durationMs:row.durationMs,total:row.presented??row.total,correct:row.score,
       points:row.pointsEarned??row.points??row.score,possible:row.pointsPossible??row.evaluatedTotal??row.total,
       comparable:row.comparisonSession?.signature,comparisonPoints:row.comparisonSession?.points,comparisonPossible:row.comparisonSession?.possible,
-      items:evidence.map(item=>({id:item.item,
-        status:item.correct?'correct':'wrong',points:item.points??Number(item.correct),possible:item.max??1,
-        hints:item.hints??Number(!!item.hint)}))};
+      items:evidence.map(item=>{
+        const points=item.points??Number(item.correct),possible=item.max??1;
+        return {id:item.item,status:item.correct?'correct':points>0?'partial':'wrong',points,possible,
+          hints:item.hints??Number(!!item.hint)};
+      })};
   }
   function game({activity,path,term,title,started,date,durationMs,total,log=[]}){
     const rows=[...new Map(log.map(row=>[row.id,row])).values()].filter(row=>typeof row.ok==='boolean');
@@ -61,8 +65,8 @@
       index.get(key).push(entry);
     }
     const attempts=(data.attempts||[]).filter(row=>matches(row.id)).map(row=>{
-      const relevant=(index.get(row.id+'|'+row.date)||[]).filter(item=>item.origin===row.mode||
-        row.mode==='simulation'&&['exam','diagnostic'].includes(item.origin));
+      const relevant=(index.get(row.id+'|'+row.date)||[]).filter(item=>item.origin===row.mode||item.origin===row.kind||
+        row.mode==='simulation'&&['exam','diagnostic','short'].includes(item.origin));
       relevant.forEach(item=>consumed.add(item));
       return saved(row,relevant);
     });
