@@ -114,7 +114,7 @@ function figureFor({lab,samples},labels) {
     caption:readout+' · مثلث بأطوال وزوايا مشتقة من إعدادات البناء المسجّلة'};
   if(lab.id==='volume'||state.kind==='prism') return {kind:'prism',state,
     caption:readout+' · نموذج منشور أبعاده '+[state.length,state.width,state.height].map(num).join(' × ')};
-  if(lab.id==='hundredths') return {kind:'hundredths',count:state.count,caption:readout+' · الجزء الملوّن من شبكة المئة'};
+  if(lab.id==='hundredths') return {kind:'hundredths',count:state.count,caption:readout+' · الجزء الملوّن من شبكة أجزاء المئة'};
   if(state.kind==='polygon-similarity') {
     const points=([a,b])=>[[0,0],[a,0],[0,b]];
     return {kind:'transform',before:points(state.original),after:points(state.scaled),

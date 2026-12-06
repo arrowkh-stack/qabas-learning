@@ -143,7 +143,11 @@ async function main(){
         const hint=page.locator('.qabas-science-hints button');
         for(let i=0;i<3;i++) await hint.click();
         assert(await hint.isDisabled());
-        assert.notEqual(await page.locator('.qabas-science-hints [role=status]').innerText(),'');
+        const thirdHint=await page.locator('.qabas-science-hints [role=status]').innerText();
+        assert.notEqual(thirdHint,'');
+        const explanation=await page.evaluate(()=>queue[i].e);
+        assert.equal(thirdHint.includes(explanation),false);
+        assert.doesNotMatch(thirdHint,/دليل الحل|الإجابة الصحيحة/);
         await page.reload();
         await closeGuide(page);
         await page.locator('#resume').click();

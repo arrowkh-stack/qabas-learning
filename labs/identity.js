@@ -667,7 +667,7 @@ globalThis.QabasLabIdentity=Object.freeze({
   "percent-models": {
     "path": "timss8math",
     "lesson": "5-1",
-    "title": "أكتب قراءة شبكة المئة بثلاث صيغ"
+    "title": "أكتب الجزء الملوّن بثلاث صيغ"
   },
   "kingdom-evidence": {
     "path": "timss4science",

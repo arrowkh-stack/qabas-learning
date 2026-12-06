@@ -110,16 +110,10 @@
     } catch { /* The guide remains available when session storage is disabled. */ }
     QabasActionDialog.present(dialog);
   }
-  function hintText(q,step) {
-    if(step===0) return 'ركّز على هذه المهارة: '+(q.competency || q.skill)+'.';
-    if(step===2) return 'دليل الحل: '+q.e;
-    if(q.v?.html?.includes('<table')) return 'اقرأ عناوين الأعمدة أولًا، ثم قارن القيم التي يطلبها السؤال فقط.';
-    if(q.v) return 'تتبّع التسميات والإشارات في الرسم، ثم اربطها بالحالة التي يصفها السؤال.';
-    if(q.skill==='الاستدلال') return 'حدّد الملاحظة أو العامل الذي تغيّر، واستبعد كل تفسير لا تدعمه الأدلة المعطاة.';
-    if(q.skill==='المعرفة') return 'استرجع تعريف المفهوم أو وظيفة الجزء المذكور، ثم طابق الوصف مع الاختيارات.';
-    return 'استخرج المعطيات من الموقف ثم طبّق العلاقة أو القاعدة العلمية التي درستها.';
+  function hintText(q,step,grade) {
+    return QabasLearningFeedback.guidance(q,{step,grade});
   }
-  function question(config,q,onSave) {
+  function question(config,q,onSave,{independent=false}={}) {
     if(config?.invalid) return;
     if(config) {
       document.getElementById('skill').textContent=q.competency+' · '+q.skill;
@@ -127,6 +121,7 @@
     }
     const body=document.getElementById('qbody');
     body.querySelector('.qabas-science-hints')?.remove();
+    if (independent) return;
     const panel=document.createElement('div');
     panel.className='qabas-science-hints';
     const button=append('button','',panel);
@@ -137,7 +132,7 @@
       const used=q.hintsUsed||0;
       button.disabled=used>=3;
       button.textContent=used===3?'عُرضت التلميحات الثلاثة':'اعرض التلميح '+localNumber(used+1)+' من ٣';
-      message.textContent=used?hintText(q,used-1):'';
+      message.textContent=used?hintText(q,used-1,config?.path==='timss8science'?8:4):'';
     };
     button.onclick=()=>{if(button.disabled)return;q.hintsUsed=(q.hintsUsed||0)+1;refresh();onSave();};
     refresh();

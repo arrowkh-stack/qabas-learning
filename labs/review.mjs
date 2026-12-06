@@ -240,14 +240,15 @@ function showExperiment(container,lab,adapter) {
           </div>
           <ul data-comparison-output aria-live="polite"></ul>
         </details>
-        <form data-verify>
+        <form data-verify novalidate>
           <fieldset><legend>${lab.check}</legend>${choiceCards(lab.answers,'answer')}</fieldset>
           <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
         </form>
-        <form data-retry hidden>
+        <form data-retry novalidate hidden>
           <fieldset><legend>${retryQuestion}</legend>${choiceCards(retryAnswers,'retry-answer')}</fieldset>
           <button class="btn primary" type="submit">${QabasQuestionView.confirmAnswerLabel}</button>
         </form>
+        <p data-check-guidance role="status" hidden></p>
         <details><summary>أضف ملاحظة إلى التقرير (اختياري)</summary>
           <label for="lab-conclusion">ملاحظتي</label>
           <textarea id="lab-conclusion" rows="2" maxlength="200"></textarea>
@@ -678,18 +679,29 @@ function showExperiment(container,lab,adapter) {
     refreshReport();
   }
 
+  function checkGuidance(show) {
+    const notice=find('[data-check-guidance]');
+    notice.textContent=show?QabasLearningFeedback.result(lab,{status:'empty',lab:true}):'';
+    notice.hidden=!show;
+  }
+
   form.onsubmit=event=>{
     event.preventDefault();
     if(checks) return;
     const answer=new FormData(form).get('answer');
-    if(answer===null || observations.size<2) return;
+    if (observations.size<2) return;
+    checkGuidance(answer===null);
+    if (answer===null) return;
     const selected=Number(answer);
     firstCorrect=selected===lab.correct;
     responses.push(selected);
     checks=1;
     date=Date.now();
     sessionOrdinal++;
-    find('[data-learning-result]').textContent=(firstCorrect?'أحسنت. ':'راجع الفكرة. ')+lab.feedback;
+    find('[data-learning-result]').textContent=QabasLearningFeedback.result(lab,{
+      status:firstCorrect?'correct':'wrong',retry:!firstCorrect,lab:true
+    });
+    find('.q-lab-explanation').hidden=!firstCorrect;
     retryStart.hidden=firstCorrect;
     for(const control of form.querySelectorAll('input,button')) control.disabled=true;
     showStage(4);
@@ -706,12 +718,16 @@ function showExperiment(container,lab,adapter) {
     event.preventDefault();
     if(checks!==1 || firstCorrect) return;
     const answer=new FormData(retryForm).get('retry-answer');
-    if(answer===null) return;
+    checkGuidance(answer===null);
+    if (answer===null) return;
     const selected=Number(answer);
     checks=2;
     const correct=selected===retryCorrect;
     responses.push(selected);
-    find('[data-learning-result]').textContent=(correct?'أحسنت. ':'راجع الفكرة. ')+retryFeedback;
+    find('.q-lab-explanation').hidden=false;
+    find('[data-learning-result]').textContent=QabasLearningFeedback.result({...lab,feedback:retryFeedback},{
+      status:correct?'correct':'wrong'
+    });
     for(const control of retryForm.querySelectorAll('button,input')) control.disabled=true;
     showStage(4);
     saveResult(correct);
@@ -791,9 +807,11 @@ function showExperiment(container,lab,adapter) {
     water?.reset(spec[0][4]);
     form.reset();
     retryForm.reset();
+    checkGuidance(false);
     form.hidden=false;
     retryForm.hidden=true;
     workedExample?.removeAttribute('open');
+    find('.q-lab-explanation').hidden=false;
     retryStart.hidden=true;
     for(const control of container.querySelectorAll('[data-verify] input,[data-verify] button,[data-retry] input,[data-retry] button')) control.disabled=false;
     for(const selector of ['[data-log]','[data-learning-result]','[data-save]']) find(selector).textContent='';
