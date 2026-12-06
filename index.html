@@ -1458,14 +1458,14 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-question-source.js?v=unified-sources"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=training-plan">
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=actions"></script>
-<link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
+<link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=home-priorities"></script><script src="./qabas-role-ui.js?v=home-priorities"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=home-priorities">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=student-identity"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
 <script src="./qabas-practice-cycle.js"></script>
-<script src="./qabas-print.js?v=documents"></script>
+<script src="./qabas-print.js?v=journey-report"></script>
 <link rel="stylesheet" href="./labs/report.css?v=live-labs">
 <link rel="stylesheet" href="./qabas-question-view.css">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
@@ -1485,8 +1485,9 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=home-priorities"></script>
-<link rel="stylesheet" href="./qabas-family.css?v=role-journeys">
+<script src="./qabas-family.js?v=journey-report"></script>
+<script src="./qabas-progress-report.js"></script>
+<link rel="stylesheet" href="./qabas-family.css?v=journey-report">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
 <script src="./qabas-report.js?v=footer-report"></script>
@@ -1497,7 +1498,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
 <script src="./qabas-class-report-ui.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
-<script src="./qabas-report-pdf.js?v=qualified-progress"></script>
+<script src="./qabas-report-pdf.js?v=journey-report"></script>
 <style>
 .grade-select {
   display: grid;
@@ -11876,7 +11877,7 @@ function qbExport(mode,source=document.querySelector('#detailView'),options={}) 
   const title=options.title || heading || metadata.type;
   const filename=student=>QabasDocument.options(metadata,student);
   const documentOptions=student=>({...options,title,filename:filename(student),
-    context:[options.context,student?.name,student?.section].filter(Boolean).join(' | ')});
+    context:QabasPrint.reportContext(options.context,student)});
   QabasDocument.open(mode,{student:metadata.student,grade:metadata.grade,identity:options.identity??true,remember:options.remember??true,filename,
     pdf:student=>QabasReportPdf.documentPdf(source,{...options,title,student,allowMissingArtwork:true}),
     html:student=>QabasPrint.preview(source,documentOptions(student)),
@@ -17267,17 +17268,25 @@ function exportSavedAttempt(mode,index) {
   const attempt=attempts.find(item=>item.date===row.date&&item.activity===activity)||QabasReportExport.saved(row);
   qbExport(mode,source,{title,subject:subjectTitle(row.id),filename:resultPdfOptions(row),reportData:{attempts:[attempt]}});
 }
+let currentProgressScope='';
+function progressReportOptions() {
+  const page=document.querySelector('#detailView.active [data-student-progress]');
+  if (!page || !QabasRoles.allowed('progress') || QabasRoles.role==='parent') return null;
+  const path=currentProgressScope;
+  const paths=path?[path]:Object.keys(routesData);
+  const data=studentProgressData();
+  const full=page.querySelector('[data-progress-report-format]').value==='full';
+  const issued=Date.now();
+  const options={title:QabasProgressReport.title,
+    subject:[path?subjectTitle(path):'',full?'تقرير مفصّل':'تقرير مختصر'].filter(Boolean).join(' | '),
+    context:'تاريخ الإصدار: '+QabasPrint.date(issued),
+    filename:{...pdfPathParts(path),type:QabasProgressReport.title,dated:true,date:issued},
+    reportData:QabasReportExport.progress(data,path)};
+  return {source:QabasProgressReport.source(data,paths,progressViewAdapter,full),options};
+}
 function exportProgressReports(mode) {
-  if (!QabasRoles.allowed('progress')) return;
-  const source=document.getElementById('detailView').cloneNode(true);
-  source.querySelectorAll('.progress-attempts').forEach(element=>element.remove());
-  if (visibleProgressAttempts.length) {
-    const reports=document.createElement('section');
-    reports.innerHTML='<h3>التقارير بالترتيب الزمني</h3>'+visibleProgressAttempts.map(row=>
-      '<section><h4>'+modes[row.mode].title+' | '+subjectTitle(row.id)+'</h4>'+savedAttemptMarkup(row)+'</section>').join('');
-    source.append(reports);
-  }
-  qbExport(mode,source,{reportData:QabasReportExport.progress(QabasProgress.collect().data)});
+  const report=progressReportOptions();
+  if (report) qbExport(mode,report.source,report.options);
 }
 let scienceRounds=[];
 function scienceProgressMarkup(games) {
@@ -17330,8 +17339,7 @@ function exportScienceRound(mode,index) {
     reportData:{attempts:[attempt]},
     filename:{...pdfPathParts(config.path),scope:math4Term(config.term),type:'تقرير '+config.name,dated:true}});
 }
-function renderFamilyProgress(path='') {
-  QabasFamily.show(path,{
+const progressViewAdapter={
     show:(body,title)=>showLearningPage('progress',body,title),
     masteryBook:qbMasteryBook,
     subject:key=>routesData[key].subject,
@@ -17361,7 +17369,13 @@ function renderFamilyProgress(path='') {
       qbExport(mode,source,{title,subject:key?subjectTitle(key):'',context:scope,remember,reportData,
         filename:{...(key?pdfPathParts(key):{}),student,type,scope,dated:true}});
     }
-  });
+};
+function renderFamilyProgress(path='') {
+  QabasFamily.show(path,progressViewAdapter);
+}
+function studentProgressData() {
+  try { return QabasProgress.collect().data; }
+  catch { return {attempts:readAttempts()||[],evidence:qbStoredEvidence(),games:{},labs:{},labHistory:[]}; }
 }
 function studentProgressPlan(path) {
   if (!Object.hasOwn(banks,path)) return '';
@@ -17371,6 +17385,7 @@ function studentProgressPlan(path) {
 }
 function renderProgress(diagnosticPath='',subjectPath='') {
   if(QabasRoles.role==='parent') return renderFamilyProgress(diagnosticPath);
+  currentProgressScope=subjectPath||diagnosticPath;
   const attempts=readAttempts()?.filter(row=>!subjectPath || row.id===subjectPath).sort((a,b)=>b.date-a.date);
   visibleProgressAttempts=attempts||[];
   const policy = 'يُحفظ سجل محاولاتك المكتملة في هذا المتصفح. يمكنك نقل تقدّمك باستخدام نسخة احتياطية، أو مشاركة تقريرك يدويًا عبر القناة المعتمدة في مدرستك.';
@@ -17394,8 +17409,8 @@ function renderProgress(diagnosticPath='',subjectPath='') {
       </ul></details>${actionButton(id,'مراجعة المسار')}`;
     return learningBox(subjectTitle(id), summary);
   }).join('');
-  let games={},labHistory=[];
-  try { ({games,labHistory}=QabasProgress.collect().data); } catch { /* Keep saved attempts visible if game storage is unavailable. */ }
+  const data=studentProgressData();
+  let games=data.games;
   const latestGames=Object.entries(games).flatMap(([id,data])=>{
     const path=qbGameEvidenceIdentity(id)?.path;
     const recent=data.history?.reduce((latest,round)=>round.date>(latest?.date||0)?round:latest,null);
@@ -17409,31 +17424,36 @@ function renderProgress(diagnosticPath='',subjectPath='') {
   const gameStats=Object.entries(games).filter(([id])=>id==='treasures'||id==='drive').map(([id,data])=>learningBox(
     id==='treasures'?'مغامرة كنوز الأعداد':'سباق المعرفة – طرق البحرين',
     '<p>المراحل المكتملة: '+arNum(Object.values(data.stages).filter(stage=>stage.done).length)+' من ٦.</p>'));
-  const labs=(labHistory||[]).filter(row=>row.lab&&(!(subjectPath||diagnosticPath)||row.path===(subjectPath||diagnosticPath)));
+  const relevantPaths=currentProgressScope?[currentProgressScope]:Object.keys(routesData);
+  const labs=relevantPaths.flatMap(path=>QabasFamily.labRows(data,path,progressViewAdapter));
   const due=subjectPath?qbReviewRows(subjectPath).filter(row=>!row.resolved && row.due<=Date.now()).length:0;
-  const labSummary=labs.length?learningBox('إنجازات المختبرات',`<ul>${labs.slice(0,20).map(row=>`<li>
-    ${qbEscape(QabasLabIdentity[row.lab].title)} · ${formatDate.format(row.date)} · ${QabasPrint.duration(row.durationMs)} ·
-    ${row.correct?(row.firstCorrect?'تحقّق صحيح من المحاولة الأولى':'تحقّق صحيح بعد المراجعة'):'أُكمل النشاط مع عرض التفسير'}
-    <a class="btn secondary qb-no-print" href="${labReportUrl(row.path,row)}">عرض تقرير التجربة</a></li>`).join('')}</ul>`):'';
-  showLearningPage('progress', `<div class="learning-grid">
-    ${attempts?.length?'':learningBox('رحلة تقدّمي',empty+
+  const hasActivity=Boolean(attempts?.length||labs.length||gameStats.length||
+    data.evidence.some(row=>relevantPaths.includes(row.path)));
+  showLearningPage('progress', `<div class="qprogress-page" data-student-progress><div class="learning-grid">
+    ${hasActivity?'':learningBox('رحلة تقدّمي',empty+
       actionButton('training','اختر مسارك')+actionButton('daily','تحدي اليوم'))}
     ${subjectPath?subjectLinks([
         ['qb-map-'+subjectPath,'خريطة أدائي','map'],
         ['qb-mistakes-'+subjectPath,due?'مراجعة الأخطاء ('+arNum(due)+' مستحقة)':'مراجعة الأخطاء','review'],
         ['progress','تقدّمي في جميع المواد','progress'],[subjectPath,'مسار المادة','library']
       ]):''}
-    ${studentProgressPlan(planPath)}<div class="qb-toolbar">${actionButton('mastery','خطواتي نحو الإتقان')}</div>${summaries}${labSummary}${gameStats.join('')}${scienceProgressMarkup(games)}
+    ${studentProgressPlan(planPath)}<div class="qb-toolbar">${actionButton('mastery','خطواتي نحو الإتقان')}</div>${summaries}${QabasProgressReport.labSection(labs)}${gameStats.join('')}${scienceProgressMarkup(games)}
     ${diagnosticPath?`<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
       (subjectPath?[subjectPath]:QabasDiagnostics.subjects).map(QabasDiagnostics.progress).join('')}
   </div><details class="learning-box qb-no-print" data-progress-files><summary>ملفات تقاريري ونقل التقدّم</summary>
-    ${documentReportCards("exportProgressReports('MODE')",'طباعة جميع التقارير','تنزيل جميع التقارير PDF')}
-    <a class="btn secondary" href="#progress-transfer">${QabasIcons.html('transfer')} ${QabasRoles.title(QabasRoles.entry('progress-transfer'))}</a>
+    <div class="qdoc-grid qprogress-actions">
+      ${QabasDocument.pair('طباعة جميع التقارير','تنزيل جميع التقارير PDF',"exportProgressReports('MODE')")}
+      ${QabasDocument.card('transfer','نقل تقدّمي التعليمي','href="#progress-transfer"')}
+    </div>
+    <label class="family-report-format">تنسيق التقرير <select data-progress-report-format>
+      <option value="brief">مختصر</option><option value="full">مفصّل</option>
+    </select></label>
     </details><details class="learning-box"><summary>عن السجل المحلي</summary><p>${policy}</p>
       <div class="qb-toolbar qb-no-print"><a class="btn secondary" href="#privacy~data">إدارة البيانات ومسح السجل</a>
         ${actionButton('privacy','خصوصيتك')}${attempts?.length?actionButton('training','اختر مسارك')+actionButton('daily','تحدي اليوم'):''}
-      </div></details>`,subjectPath?'رحلة تقدّمي • '+subjectTitle(subjectPath):'رحلة تقدمي');
+      </div></details></div>`,subjectPath?'رحلة تقدّمي • '+subjectTitle(subjectPath):QabasProgressReport.title);
+  QabasProgressReport.mountLabIcons(document.getElementById('detailView'));
 }
 
 function renderProgressTransfer(openGuide=false) {
@@ -17872,6 +17892,15 @@ window.addEventListener('beforeprint', () => {
   if(lab) {
     const {report,saved}=lab;
     QabasPrint.prepare(report.source,labReportOptions(report.options,saved));
+    QabasPrint.suggestPreparedName();
+    return;
+  }
+  const progressReport=progressReportOptions();
+  if (progressReport) {
+    const student=QabasPdfName.documentStudent();
+    const {source,options}=progressReport;
+    QabasPrint.prepare(source,{...options,filename:{...options.filename,student},
+      context:QabasPrint.reportContext(options.context,student)});
     QabasPrint.suggestPreparedName();
     return;
   }

@@ -52,10 +52,12 @@
     {label:'الزمن المستغرق',value:duration(durationMs),icon:'duration',ltr:Number.isFinite(durationMs)&&durationMs>=0}
   ];
   function metrics(entries,kind='') {
-    const layout={timing:' qreport-timing',criteria:' qreport-criteria'}[kind]||'';
-    return '<dl class="qreport-metrics'+layout+'">'+entries.map(
-      ({label,value,tone:color,ltr,icon})=>'<div data-report-tone="'+tone(color)+'"><dt><span aria-hidden="true">'+
-        (glyphs[icon||tone(color)]||glyphs.info)+'</span> '+escape(label)+'</dt><dd>'+direction(value,ltr)+'</dd></div>').join('')+'</dl>';
+    const layout={timing:' qreport-timing',criteria:' qreport-criteria',domains:' qreport-domains'}[kind]||'';
+    return '<dl class="qreport-metrics'+layout+'">'+entries.map(({label,value,tone:color,ltr,icon,note})=>{
+      const glyph=kind==='domains'&&!icon?'':'<span aria-hidden="true">'+(glyphs[icon||tone(color)]||glyphs.info)+'</span> ';
+      return '<div data-report-tone="'+tone(color)+'"><dt>'+glyph+escape(label)+'</dt><dd>'+direction(value,ltr)+'</dd>'+
+        (note?'<dd class="qreport-metric-note">'+escape(note)+'</dd>':'')+'</div>';
+    }).join('')+'</dl>';
   }
   function ring(value,color=performance(value),label='نسبة الأداء') {
     const amount=rate(value), valueText=percent(value), appearance=tone(color);
@@ -123,22 +125,28 @@
   }
   let generic;
   const printDetails=new WeakMap();
+  const reportContext=(context,student)=>[context,student?.name&&'اسم الطالب: '+student.name,
+    student?.section&&'الصف والشعبة: '+student.section].filter(Boolean).join(' | ');
+  function documentContent(source) {
+    const copy=source.cloneNode(true);
+    const originals=source.querySelectorAll('textarea');
+    copy.querySelectorAll('textarea').forEach((field,index)=>{
+      const text=document.createElement('p');
+      text.className='qprint-preserve-space';
+      text.textContent=originals[index].value;
+      if (!field.hidden && !field.closest('.qb-no-print, [hidden]')) field.replaceWith(text);
+    });
+    copy.querySelectorAll('button,form,input,textarea,select,dialog,nav,.btn,.noprint,.no-print,.app-only,.qb-no-print,.qdoc-grid,.qprint-header,.qprint-footer,.qprint-credit-fallback,.detail-head,.qd-running,.qprint-legacy-title,.result-report-fallback,[hidden]').forEach(node=>node.remove());
+    return copy;
+  }
   function preview(source,options) {
     if (!source) return;
     const sheet=document.createElement('article');
     sheet.lang='ar';sheet.dir='rtl';
     sheet.innerHTML=header(options);
-    const content=source.cloneNode(true);
+    const content=documentContent(source);
     content.querySelectorAll('details').forEach(item=>item.open=true);
     if (content.tagName==='DETAILS') content.open=true;
-    const sourceFields=source.querySelectorAll('textarea');
-    content.querySelectorAll('textarea').forEach((field,index)=>{
-      const text=document.createElement('p');
-      text.className='qprint-preserve-space';
-      text.textContent=sourceFields[index].value;
-      field.replaceWith(text);
-    });
-    content.querySelectorAll('.qprint-legacy-title').forEach(element=>element.remove());
     sheet.append(content);
     sheet.insertAdjacentHTML('beforeend',QabasFooter.printFallback());
     return sheet;
@@ -173,5 +181,5 @@
   window.addEventListener('afterprint',clear);
   globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,logo,timssLogo,escape,digits,
     date,time,duration,elapsed,isolated,percent,performance,timing,metrics,ring,table,tone,glyphs,
-    header,footer,setPageNumbers,status,ready,preview,prepare,print,clear,suggestPreparedName});
+    header,footer,setPageNumbers,status,ready,reportContext,documentContent,preview,prepare,print,clear,suggestPreparedName});
 })();

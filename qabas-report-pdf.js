@@ -109,8 +109,9 @@
         flush();
         blocks.push({metrics:[...node.children].map(cell=>({
           label:cell.querySelector('dt')?.textContent.trim()||'',
-          value:composedText(cell.querySelector('dd')).trim(),tone:cell.dataset.reportTone})),
-          columns:node.classList.contains('qreport-criteria')?2:node.classList.contains('qreport-timing')?3:4});
+          value:composedText(cell.querySelector('dd')).trim(),
+          note:cell.querySelector('.qreport-metric-note')?.textContent.trim(),tone:cell.dataset.reportTone})),
+          columns:node.classList.contains('qreport-criteria')?2:node.matches('.qreport-timing,.qreport-domains')?3:4});
       } else if (node.classList?.contains('qd-group-head')||node.classList?.contains('qd-qhead')) {
         flush();
         blocks.push({text:[...node.children].map(composedText).join(' · '),bold:true,
@@ -145,7 +146,7 @@
         const rows=[...node.rows];
         blocks.push({table:rows.map(row=>[...row.cells].map(tableCellText)),
           cellTones:rows.map(row=>[...row.cells].map(cell=>cell.dataset.reportTone)),
-          skills:node.classList.contains('qreport-skills'),plan:node.classList.contains('qd-plan-table')});
+          skills:node.classList.contains('qreport-skills'),plan:node.classList.contains('qd-plan-table'),journey:node.classList.contains('qprogress-report-table')});
       } else if (tag==='img'||tag==='svg') {
         flush();blocks.push({node});
       } else if (node.matches?.('.qd-strip,.qd-steps,.qreport-legend')) {
@@ -274,18 +275,9 @@
       groups,report,notes:footer});
   }
   async function documentPdf(source,{title:heading,subject='',context='',student,timss=true,allowMissingArtwork=false,reportData}={}) {
-    const copy=source.cloneNode(true);
-    const originals=source.querySelectorAll('textarea');
-    copy.querySelectorAll('textarea').forEach((field,index)=>{
-      if (field.closest('.qb-no-print')) return;
-      const paragraph=document.createElement('p');
-      paragraph.textContent=originals[index].value;
-      field.replaceWith(paragraph);
-    });
-    copy.querySelectorAll('button,form,input,textarea,select,dialog,nav,.qb-no-print,.qdoc-grid,.qprint-header,.qprint-footer,.qprint-credit-fallback,.detail-head,.qd-running,.qprint-legacy-title,.result-report-fallback,[hidden]').forEach(node=>node.remove());
+    const copy=QabasPrint.documentContent(source);
     const blocks=await prepareBlocks(contentBlocks(copy),allowMissingArtwork);
-    const details=[subject,context,student?.name && 'اسم الطالب: '+student.name,
-      student?.section && 'الصف والشعبة: '+student.section].filter(Boolean).join(' | ');
+    const details=[subject,QabasPrint.reportContext(context,student)].filter(Boolean).join(' | ');
     const machineData=reportData?await QabasReportTransfer.encode({...reportData,title:heading},student):'';
     return renderPdf({heading,details,groups:[['',blocks]],timss,machineData});
   }
@@ -361,10 +353,11 @@
       }
       return rows;
     }
-    function tableLayout({table:rows,matching,skills,plan}) {
+    function tableLayout({table:rows,matching,skills,plan,journey}) {
       const columns=Math.max(...rows.map(row=>row.length)),gap=matching?140:0;
       const widths=skills&&columns===8?[.24,.08,.09,.11,.07,.10,.21,.10].map(part=>body*part):
         plan&&columns===4?[.15,.22,.35,.28].map(part=>body*part):
+        journey&&columns===4?[.36,.22,.14,.28].map(part=>body*part):
         Array(columns).fill((body-gap)/columns);
       const measured=rows.map((row,index)=>row.map((value,c)=>lines(value,22,widths[c]-20,index===0)));
       const heights=measured.map(row=>Math.max(1,...row.map(item=>item.length))*30+14);
@@ -467,7 +460,7 @@
     }
     function blockHeight(block) {
       if(block.sourceBadge) return 38*sourceTitleRows(block).length;
-      if(block.metrics) return 75*Math.ceil(block.metrics.length/block.columns)+8;
+      if(block.metrics) return metricLayout(block).reduce((height,row)=>height+row.height+9,8);
       if(block.ring) return ringHeight(block.ring);
       if(block.division) return 70;
       if(block.table) return 12+tableLayout(block).heights.reduce((sum,height)=>sum+height,0);
@@ -488,17 +481,35 @@
       text(letter,x,top+3,{size:23,color:correct?palette.correct:palette.ink,bold:true,align:'center'});
     }
     const color=key=>palette[QabasPrint.tone(key)];
-    function metricCells(block) {
+    function metricLayout(block) {
       const gap=9, cell=(body-gap*(block.columns-1))/block.columns;
-      for(const [index,row] of block.metrics.entries()) {
-        const column=index%block.columns;
-        if(!column) ensure(75);
-        const x=right-column*(cell+gap);
-        rect(x-cell,y,cell,66,palette[row.tone+'Bg']||palette.infoBg);
-        rect(x-3,y,3,66,color(row.tone));
-        text(row.label,x-11,y+5,{size:19,color:color(row.tone)});
-        text(row.value,x-11,y+31,{size:26,bold:true,color:color(row.tone)});
-        if(column===block.columns-1||index===block.metrics.length-1)y+=75;
+      const rows=[];
+      for(let i=0;i<block.metrics.length;i+=block.columns) {
+        const cells=block.metrics.slice(i,i+block.columns).map(metric=>({
+          tone:metric.tone,label:lines(metric.label,19,cell-23),value:lines(metric.value,26,cell-23,true),
+          note:metric.note?lines(metric.note,18,cell-23):[]
+        }));
+        const height=Math.max(66,...cells.map(row=>12+row.label.length*24+row.value.length*31+row.note.length*23));
+        rows.push({cell,gap,cells,height});
+      }
+      return rows;
+    }
+    function metricCells(block) {
+      for(const row of metricLayout(block)) {
+        ensure(row.height+9);
+        row.cells.forEach((item,column)=>{
+          const x=right-column*(row.cell+row.gap);
+          rect(x-row.cell,y,row.cell,row.height,palette[item.tone+'Bg']||palette.infoBg);
+          rect(x-3,y,3,row.height,color(item.tone));
+          let offset=y+5;
+          for(const [parts,size,step,bold] of [[item.label,19,24,false],[item.value,26,31,true],[item.note,18,23,false]]) {
+            for(const part of parts) {
+              text(part,x-11,offset,{size,bold,color:color(item.tone)});
+              offset+=step;
+            }
+          }
+        });
+        y+=row.height+9;
       }
       y+=8;
     }
@@ -534,7 +545,7 @@
     function firstHeight(block) {
       if(!block) return 0;
       if(block.table) return blockHeight({...block,table:block.table.slice(0,2)});
-      if(block.metrics) return 75;
+      if(block.metrics) return (metricLayout(block)[0]?.height??0)+9;
       if(block.options) return optionRows(block)[0]?.height||0;
       if(block.chips) return 41;
       return block.image||block.ring?blockHeight(block):Math.min(110,blockHeight(block));

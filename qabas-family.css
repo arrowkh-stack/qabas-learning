@@ -51,3 +51,67 @@
 @media print {
   .qprint-generic .family-activity { break-inside:avoid; }
 }
+
+/* Journey achievements share the same card treatment in the student and family logs. */
+.qprogress-labs { grid-column: 1 / -1; }
+.qprogress-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15.5rem),1fr));
+  gap: .9rem;
+}
+.qprogress-lab-more { margin-block-start: .85rem; }
+.qprogress-lab-more > .qprogress-lab-grid { margin-block-start: .75rem; }
+.qprogress-lab-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 0;
+  padding: clamp(.7rem,2vw,1.05rem);
+  gap: .65rem;
+  text-align: start;
+}
+.qprogress-lab-title {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: .65rem;
+}
+.qprogress-lab-title h4 {
+  margin: 0;
+  font-size: 1.08em;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.qprogress-lab-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+.qprogress-lab-icon .q-lab-tile {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: .75rem;
+  background: var(--interior-ivory,#fff8e7);
+}
+.qprogress-lab-icon svg { display: block; inline-size: 100%; block-size: 100%; }
+.qprogress-lab-facts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .45rem .7rem;
+  margin: 0;
+}
+.qprogress-lab-result { grid-column: 1 / -1; }
+.qprogress-lab-facts dt { color: var(--muted,#526671); font-size: .85em; }
+.qprogress-lab-facts dd { margin: .12rem 0 0; overflow-wrap: anywhere; }
+.qprogress-lab-action {
+  margin-block-start: auto;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--border,#cbdadc);
+}
+.qprogress-lab-action .btn { display: flex; gap: .5rem; inline-size: fit-content; max-inline-size: 100%; white-space: normal; }
+.qprogress-actions { grid-template-columns: repeat(3,minmax(0,1fr)); }
+:root[data-theme="dark"] .qprogress-actions a.qdoc-card { color: var(--q-ink); }
+@media (max-width: 39rem) {
+  .qprogress-actions { grid-template-columns: minmax(0,1fr); }
+}

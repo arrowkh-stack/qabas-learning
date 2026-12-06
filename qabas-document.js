@@ -10,7 +10,7 @@
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
   };
   const icon=key=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
-  const cardIcons={print:'print',download:'download',edit:'settings',renew:'paper'};
+  const cardIcons={print:'print',download:'download',edit:'settings',renew:'paper',transfer:'transfer'};
   function card(key,label,attrs) {
     const anchor=attrs.startsWith('href=');
     const tag=anchor?'a':'button';
@@ -156,7 +156,7 @@
       catch(error) {
         console.error(error);
         if(!current()) return;
-        open(mode,{documentName,identity,student:selected,remember,pdf,filename,print,html,onDownload});
+        open(mode,{documentName,identity,student:selected,grade,remember,pdf,filename,print,html,onDownload});
         if(dialog) QabasActionDialog.notify(dialog.querySelector('[role="status"]'),'تعذّر فتح واجهة الطباعة. يمكنك معاينة المستند وتنزيله.','danger');
       }
     }

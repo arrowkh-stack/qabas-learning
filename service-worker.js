@@ -1,4 +1,4 @@
-const version='2026-12-06-qabas-learning-feedback-r1';
+const version='2026-12-06-qabas-journey-report-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -42,6 +42,8 @@ paths.push(
   './qabas-g7-reference-items.js','./qabas-icons.css?v=lab-cards','./qabas-icons.js?v=lab-cards','./qabas-pdf-name.js?v=student-identity',
   './qabas-question-source.css?v=unified-sources','./qabas-question-source.js?v=unified-sources','./qabas-report-pdf.js?v=unified-sources','./qabas-reviewed-source-items.js'
 );
+paths.push('./qabas-progress-report.js','./qabas-print.js?v=journey-report','./qabas-print.css?v=journey-report',
+  './qabas-report-pdf.js?v=journey-report','./qabas-document.js?v=journey-report','./qabas-family.js?v=journey-report','./qabas-family.css?v=journey-report');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

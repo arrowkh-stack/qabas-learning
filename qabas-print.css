@@ -358,3 +358,22 @@
   }
   body:has(.qr-document) .qr-document-footer .qabas-credit { display: none; }
 }
+
+.qreport-metrics .qreport-metric-note {
+  margin-block-start: .25rem;
+  font-size: .8em;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.qreport-domains { grid-template-columns: repeat(auto-fit,minmax(min(9.2rem,100%),1fr)); }
+.qprogress-report-table { table-layout: fixed; }
+.qprogress-report-table th:first-child { inline-size: 36%; }
+.qprogress-report-table th:nth-child(2):nth-last-child(3) { inline-size: 22%; }
+.qprogress-report-table th:nth-child(3):nth-last-child(2) { inline-size: 14%; }
+.qprogress-report-subject { margin-block-start: 1rem; }
+@media print {
+  .qprint-generic .qreport-domains { break-inside: avoid; }
+  .qprogress-report :is(.qprint-section, .qreport-keep) { break-after: avoid; }
+  .qprogress-report .qprint-table tr { break-inside: avoid; }
+}
