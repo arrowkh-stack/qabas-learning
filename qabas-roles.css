@@ -141,6 +141,9 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 :is(#homeView,.qabas-route-cards) .home-card .role-artwork { display: block; inline-size: 87%; block-size: 87%; object-fit: contain; }
 
 .qabas-guide { min-inline-size: 0; text-align: center; }
+#homeView:has(.qabas-guide) .entry-layout { gap:clamp(1rem,2vw,1.65rem); padding-block-start:clamp(.8rem,2vw,1.5rem); }
+#homeView:has(.qabas-guide) .entry-emblem { height:clamp(6rem,13vw,9rem); }
+#homeView:has(.qabas-guide) .entry-brand h1 { font-size:clamp(2.15rem,5vw,3.4rem); }
 .qabas-guide > h2 { inline-size: fit-content; margin: 0 auto .6rem; padding-inline:.3rem; }
 .qabas-guide > h2:focus-visible { outline:2px solid var(--q-green,#23776e); outline-offset:4px; border-radius:.3rem; }
 #homeView .qabas-guide .home-card-grid:has(> .home-card:only-child) > .home-card { flex-basis: 100%; }
@@ -151,8 +154,4 @@ body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; 
 .qabas-journey-subjects > section { min-inline-size: 0; }
 @media (min-width: 1001px) {
   #homeView .qabas-guide .home-card-grid:has(> :nth-child(4)) { --home-cols:4; }
-}
-@media (max-width: 650px) {
-  #homeView:has(.qabas-guide) .entry-emblem { height:105px; }
-  #homeView:has(.qabas-guide) .entry-layout { gap:1rem; }
 }
