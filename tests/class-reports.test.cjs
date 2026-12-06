@@ -53,3 +53,43 @@ test('distinguishes identical uploads, aggregate duplicates, new attempts and co
   assert.equal(state.entries[2].replaces,state.entries[0].id);
   assert.equal(add([{...first,id:'',student:{name:'زائر غير مسجل'}}],'unregistered').review,1);
 });
+
+test('recognizes equivalent fourth-grade sections, NFKC names, and foreign local identifiers',()=>{
+  const group={name:'صف تجريبي',section:'الصف الرابع، الشعبة الأولى',
+    students:[{id:'pupil-a',name:'إبراهيمُ عبد اللّٰه سالم ١'},{id:'pupil-b',name:'إبراهيم عبد الله صالح'}]};
+  for(const section of ['رابع ١','رابع/١','رابع١','الرابع الابتدائي / ١','الصف الرابع، الشعبة الأولى','٤ب١','4B1']){
+    const row={...base,student:{name:'ﺇﺑﺮﺍﻫﻴﻢ\u200f، عبد اللّٰه  سالم 1',
+      section,id:'legacy-other-device',idScope:'local'}};
+    assert.equal(model.match(row,group).student,'pupil-a',section);
+  }
+  const reportFor=(name,section,id='remote')=>({...base,student:{name,section,id,idScope:'local'}});
+  assert.equal(model.match(reportFor(group.students[0].name,'4B2'),group).reason,'different-class');
+  assert.equal(model.match(reportFor(group.students[0].name,'8B1'),group).reason,'different-class');
+  assert.equal(model.match(reportFor(group.students[0].name,''),group).reason,'missing-data');
+  assert.equal(model.match(reportFor('اسم مختلف تمامًا','4B1','pupil-a'),group).reason,'identity-conflict');
+  assert.equal(model.match(reportFor('إبراهيم سالم','4B1',''),group).reason,'missing-data');
+  const generic={...group,name:'رابع مجموعة التقويم',section:''};
+  assert.equal(model.match(reportFor(group.students[0].name,'4B1',''),generic).student,'pupil-a');
+});
+
+test('performs safe idempotent rematching, preserves undo lineage and archives duplicate attempts',()=>{
+  const state={entries:[],latest:'batch-1',section:'رابع ١'};
+  const group={...roster,students:[]};
+  const row=transfer.attempt({...base,student:{name:'أحمد علي يوسف',section:'4B1'}});
+  const file=(tag,attempt)=>({fingerprint:tag,provenance:'confirmed',report:report([attempt])});
+  assert.deepEqual(model.processFile(state,file('new',row),group,'batch-1','original-a',()=> 'a'),{added:0,duplicate:0,review:1});
+  assert.equal(state.entries[0].reason,'no-roster');
+  const legacyCopy={...state.entries[0],id:'b',fingerprint:'copy',fileKey:'original-b'};
+  const corrected={...state.entries[0],id:'c',fingerprint:'correction',fileKey:'original-c',
+    attempt:{...row,possible:1,points:0,correct:0}};
+  state.entries[0].attempt=transfer.attempt({...row,possible:1,points:1,correct:1});
+  legacyCopy.attempt=state.entries[0].attempt;
+  state.entries.push(legacyCopy,corrected);
+  assert.deepEqual(model.rematchState(state,roster),{matched:1,duplicate:1,review:1,reasons:{correction:1}});
+  assert.equal(state.entries[0].student,'a');
+  assert.equal(state.entries[0].batch,'batch-1');
+  assert.equal(state.entries[1].fileKey,'original-b');
+  assert.equal(state.entries[1].reason,'duplicate');
+  assert.equal(state.entries[2].reason,'correction');
+  assert.deepEqual(model.rematchState(state,roster),{matched:0,duplicate:0,review:1,reasons:{correction:1}});
+});

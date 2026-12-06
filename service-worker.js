@@ -1,4 +1,4 @@
-const version='2026-12-06-qabas-qualified-progress-r1';
+const version='2026-12-06-qabas-pending-match-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -29,8 +29,8 @@ paths.push(
   './labs/review.mjs','./labs/scene-update.mjs','./labs/science-photos/elodea-water.webp','./labs/water-lab.mjs',
   './labs/water-state.mjs','./labs/wave-motion.mjs','./qabas-approved-extra-math-items.js','./qabas-approved-textbook-science-items.js',
   './qabas-mastery.js?v=qualified-progress','./qabas-class-progress.js?v=qualified-progress','./qabas-class-progress-view.js?v=qualified-progress',
-  './qabas-report-transfer.js?v=qualified-progress','./qabas-report-export.js?v=qualified-progress',
-  './qabas-class-reports.js?v=qualified-progress','./qabas-class-report-ui.js?v=qualified-progress','./qabas-class-reports.css?v=qualified-progress',
+  './qabas-report-transfer.js?v=pending-match','./qabas-report-export.js?v=qualified-progress',
+  './qabas-class-reports.js?v=pending-match','./qabas-class-report-ui.js?v=pending-match','./qabas-class-reports.css?v=qualified-progress',
   './vendor/pdf-reader/pdf.min.mjs','./vendor/pdf-reader/pdf.worker.min.mjs','./qabas-report-pdf.js?v=class-reports',
   './qabas-report-transfer.js?v=class-reports','./qabas-report-export.js?v=class-reports',
   './qabas-report-pdf.js?v=qualified-progress','./qabas-vector-pdf.js?v=qualified-progress','./qabas-vector-pdf.js?v=class-reports','./qabas-print-game.js?v=class-reports','./qabas-family.js?v=class-reports',

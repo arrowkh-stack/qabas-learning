@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
+const {crc32}=require('node:zlib');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'..'), mount='/qabas-learning/';
 const mime={html:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',wasm:'application/wasm',
@@ -29,6 +30,40 @@ const fixtureStudents=[
   ['single','هدى صالح أحمد'],['different','سارة فارس سعيد'],['activities','منى عباس خالد'],
   ['none','ريم أحمد حسين'],['unknown','ندى علي محمد'],['intervention','علي ماهر حسن'],['repeat','رشا ناصر سعيد']
 ].map(([id,name])=>({id,name}));
+function rosterWorkbook(names){
+  const xml=s=>s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'})[c]);
+  const sheet='<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+
+    ['اسم الطالب',...names].map((name,i)=>'<row r="'+(i+1)+'"><c r="A'+(i+1)+'" t="inlineStr"><is><t>'+
+      xml(name)+'</t></is></c></row>').join('')+'</sheetData></worksheet>';
+  const files={'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="xml" ContentType="application/xml"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+    '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="الطلبة" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml':sheet};
+  const local=[],central=[];
+  let offset=0;
+  for(const [name,text] of Object.entries(files)){
+    const label=Buffer.from(name),bytes=Buffer.from(text),header=Buffer.alloc(30),entry=Buffer.alloc(46);
+    header.writeUInt32LE(0x04034b50);header.writeUInt16LE(20,4);
+    header.writeUInt32LE(crc32(bytes),14);header.writeUInt32LE(bytes.length,18);header.writeUInt32LE(bytes.length,22);
+    header.writeUInt16LE(label.length,26);local.push(header,label,bytes);
+    entry.writeUInt32LE(0x02014b50);entry.writeUInt16LE(20,4);entry.writeUInt16LE(20,6);
+    entry.writeUInt32LE(crc32(bytes),16);entry.writeUInt32LE(bytes.length,20);entry.writeUInt32LE(bytes.length,24);
+    entry.writeUInt16LE(label.length,28);entry.writeUInt32LE(offset,42);central.push(entry,label);
+    offset+=header.length+label.length+bytes.length;
+  }
+  const end=Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50);end.writeUInt16LE(Object.keys(files).length,8);
+  end.writeUInt16LE(Object.keys(files).length,10);end.writeUInt32LE(Buffer.concat(central).length,12);
+  end.writeUInt32LE(offset,16);
+  return Buffer.concat([...local,...central,end]);
+}
 async function sampleReports(page,subject){
   return page.evaluate(async ({subject,students})=>{
     const path=subject,term=1;
@@ -147,6 +182,170 @@ async function main(){
     await close(page);
     return counts;
   }
+  async function verifyPending(){
+    const group={id:'pending-matching',name:'الرابع الابتدائي / ١',students:[],archives:[],current:null};
+    const run=await open('teacher',390,'dark',group);
+    const {page}=run;
+    const active=fixtureStudents.slice(0,8);
+    const names=[...active.map(row=>row.name),...Array.from({length:29},(_,i)=>'طالب محاكاة رقم '+(i+1))];
+    // Excel keeps this compatibility-form spelling while the reports use the ordinary spelling.
+    names[0]='ﺃﻣﻞ\u200f فهد علي';
+    const workbook={name:'roster-37.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buffer:rosterWorkbook(names)};
+    const sample=await sampleReports(page,'timss4math');
+    const generated=await page.evaluate(async ({students,forms})=>{
+      const variants=['رابع ١','رابع/١','الرابع الابتدائي / ١','الصف الرابع، الشعبة الأولى','٤ب١','4B1'];
+      const attempts=[], reports=[];
+      for(const [i,student] of students.entries())for(const [wave,ids] of forms.entries()){
+        const questions=ids.map(id=>qbQuestion('timss4math',id));
+        const won=wave?[true,false,false,true,false,true,false,false][i]:i===2;
+        const completedAt=Date.UTC(2026,8+wave,17);
+        const state={id:'timss4math',mode:'simulation',kind:'short',semester:1,questions,completedAt,startedAt:completedAt-60000,hints:{}};
+        const rows=questions.map((q,j)=>diagItem(q,won?q.answer:(q.answer+1)%q.options.length,j));
+        const attempt=QabasReportExport.assessment(state,rows,'قياس '+student.name,qabasAssessmentSession(state,rows));
+        attempt.student={name:i===0?'أَمَل فَهْد علي':student.name,section:variants[(i+wave)%variants.length],
+          ...(i%2?{id:'another-device-'+i,idScope:'local'}:{})};
+        attempts.push(attempt);
+        const source=document.createElement('article');
+        source.innerHTML='<h2>'+QabasPrint.escape(attempt.title)+'</h2><p>'+arNum(attempt.points)+' من '+arNum(attempt.possible)+'</p>';
+        const pdf=await QabasReportPdf.documentPdf(source,{title:attempt.title,reportData:{attempts:[attempt]}});
+        reports.push({name:'pupil-'+i+'-wave-'+wave+'.pdf',bytes:Array.from(new Uint8Array(await pdf.arrayBuffer()))});
+      }
+      return {reports,attempts};
+    },{students:active,forms:sample.questions});
+    const pdfs=generated.reports.map(row=>({name:row.name,mimeType:'application/pdf',buffer:Buffer.from(row.bytes)}));
+    const state=()=>page.evaluate(id=>QabasClassReports.get(id),group.id);
+    await importCard(page).click();
+    await page.locator('[data-cr-files]').setInputFiles(pdfs);
+    await dialog(page).getByText('ملخّص الاستيراد',{exact:true}).waitFor();
+    assert.deepEqual(await dialog(page).locator('.qcr-counts b').allTextContents(),['٠','٠','١٦','٠']);
+    await dialog(page).getByRole('button',{name:'إضافة قائمة الطلبة',exact:true}).click();
+    assert.equal(await page.locator('#qbClassManagement').evaluate(el=>el.open),true);
+    assert.equal((await state()).entries.filter(row=>row.reason==='no-roster').length,16);
+
+    // Save exactly the pending state and originals, then simulate old stored reason labels.
+    await page.evaluate(id=>new Promise((resolve,reject)=>{
+      const request=indexedDB.open('qabas-teacher-reports-v1',1);
+      request.onerror=()=>reject(request.error);
+      request.onsuccess=()=>{
+        const db=request.result,tx=db.transaction('classes','readwrite'),classes=tx.objectStore('classes'),read=classes.get(id);
+        read.onsuccess=()=>{
+          delete read.result.bindings;
+          read.result.entries.forEach(entry=>{entry.reason='unknown';});
+          classes.put(read.result,id);
+        };
+        tx.oncomplete=()=>{db.close();resolve();};
+        tx.onabort=()=>{db.close();reject(tx.error);};
+      };
+    }),group.id);
+    const oldBackup=await page.evaluate(async group=>{
+      const saved=JSON.parse(await (await QabasClassReports.exportBackup([group])).text());
+      saved.classes[0].group.students=Array.from({length:37},(_,i)=>({id:'backup-pupil-'+i,name:group.roster[i]}));
+      delete saved.classes[0].group.roster;
+      return JSON.stringify(saved);
+    },{...group,roster:names});
+    await page.locator('#qbRosterFile').setInputFiles(workbook);
+    await page.getByRole('button',{name:'أضف الأسماء إلى الصف',exact:true}).click();
+    await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.every(row=>row.student),group.id);
+    assert.equal(await page.evaluate(()=>qbClass().students.length),37);
+    assert.match(await page.locator('[data-qcp-card="import"]').innerText(),/١٦.+٠ معلّقة/u);
+    await page.locator('[data-panel="class"]').click();
+    assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٣٧[\s\S]*٨[\s\S]*٢٥ نقطة مئوية/u);
+    assert.match(await page.locator('[data-cr-content]').innerText(),/بلا نتائج ٢٩/u);
+    assert.ok(await page.locator('.qcp-domain svg rect').count()>0);
+    assert.equal(await page.evaluate(()=>qbClass().students[0].name),names[0]);
+    assert.equal((await state()).entries.every(row=>row.batch&&row.fileKey),true);
+    await page.reload();
+    await importCard(page).click();
+    assert.deepEqual(await upload(page,pdfs),['٠','١٦','٠','٠']);
+    await page.locator('[data-cr="undo"]').click();
+    await dialog(page).getByRole('button',{name:'التراجع',exact:true}).click();
+    await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.length===0,group.id);
+    assert.match(await page.locator('[data-qcp-card="students"]').innerText(),/٠ لديهم نتائج/u);
+
+    const externalStudent={name:active[0].name,section:'4B1',id:'school-external-08',idScope:'external'};
+    const unresolved=generated.attempts.slice(0,2).map(row=>({...row,student:externalStudent}));
+    assert.deepEqual(await upload(page,[file('external-pair',unresolved)]),['٠','٠','٢','٠']);
+    const bundle=page.locator('.qcr-review-group');
+    await bundle.locator('summary').click();
+    const firstId=await page.evaluate(()=>qbClass().students[0].id);
+    await bundle.locator('select').selectOption(firstId);
+    await bundle.locator('[data-cr="assign-group"]').click();
+    await dialog(page).getByRole('button',{name:'اعتماد المجموعة',exact:true}).click();
+    await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.every(row=>row.student),group.id);
+    const newAttempt={...unresolved[0],id:'recognized-external-id-new-attempt'};
+    assert.deepEqual(await upload(page,[file('enrolled-id',[newAttempt])]),['١','٠','٠','٠']);
+    assert.equal((await state()).bindings.length,1);
+    const wrong={...newAttempt,id:'outside-section',student:{...externalStudent,section:'4B2'}};
+    const conflict={...newAttempt,id:'wrong-person',student:{...externalStudent,name:active[1].name}};
+    assert.deepEqual(await upload(page,[file('untrusted',[wrong,conflict])]),['٠','٠','٢','٠']);
+    await page.locator('[data-cr="rematch"]').click();
+    await page.getByText('اكتملت إعادة المطابقة.',{exact:true}).waitFor();
+    assert.deepEqual((await state()).entries.filter(row=>!row.student).map(row=>row.reason),['different-class','identity-conflict']);
+
+    const fresh=await open('teacher',768,'light',{...group,id:'before-restore'});
+    await fresh.page.getByText('النسخ الاحتياطي وإعدادات التقارير',{exact:true}).click();
+    await fresh.page.locator('[data-cr-restore]').setInputFiles({name:'older-pending-backup.json',mimeType:'application/json',buffer:Buffer.from(oldBackup)});
+    await dialog(fresh.page).getByRole('button',{name:'استعادة',exact:true}).click();
+    await fresh.page.waitForFunction(async id=>qbTeacherData().some(row=>row.id===id)&&
+      (await QabasClassReports.get(id)).entries.filter(row=>row.student).length===16,group.id);
+    await fresh.page.getByLabel('الصف الحالي').selectOption(group.id);
+    await fresh.page.locator('[data-panel="class"]').click();
+    assert.match(await fresh.page.locator('[data-cr-content] .qcp-scope').first().textContent(),/٨ من الطلبة/u);
+    const edits=await open('teacher',1366,'light',{...group,id:'identity-edits',name:'رابع ٢',
+      students:[{id:'name-edit',name:'أمل فهد حسن'},{id:'id-edit',name:active[1].name},
+        {id:'identical-a',name:'آمنة سعود يوسف'},{id:'identical-b',name:'امنة سعود يوسف'}]});
+    const editPage=edits.page;
+    const readEdits=()=>editPage.evaluate(()=>QabasClassReports.get('identity-edits'));
+    await importCard(editPage).click();
+    const editFiles=[
+      {...generated.attempts[0],id:'name-change',student:{name:active[0].name,section:'رابع ١'}},
+      {...generated.attempts[0],id:'id-change',student:{name:active[1].name,section:'رابع ١',id:'School-ID-31',idScope:'external'}},
+      {...generated.attempts[0],id:'same-name',student:{name:'أَمِنة سعود يوسف',section:'رابع ١'}}
+    ];
+    assert.deepEqual(await upload(editPage,[file('identity-edits',editFiles)]),['٠','٠','٣','٠']);
+    await editPage.getByText('النسخ الاحتياطي وإعدادات التقارير',{exact:true}).click();
+    await editPage.locator('[data-cr-section] [name=section]').fill('الصف الرابع، الشعبة الأولى');
+    await editPage.locator('[data-cr-section]').getByRole('button',{name:'حفظ',exact:true}).click();
+    await editPage.getByText('حُفظت بيانات الصف والشعبة.',{exact:true}).waitFor();
+    assert.deepEqual((await readEdits()).entries.map(row=>row.reason),['unknown','identity-conflict','ambiguous']);
+    const rosterPanel=editPage.locator('#qbClassManagement');
+    if(!await rosterPanel.evaluate(el=>el.open))await rosterPanel.locator(':scope > summary').click();
+    const changeStudent=async (id,label,value)=>{
+      await rosterPanel.locator('li[data-sid="'+id+'"]').getByRole('button',{name:'تعديل',exact:true}).click();
+      const form=dialog(editPage);
+      await form.getByLabel(label,{exact:true}).fill(value);
+      await form.getByRole('button',{name:'حفظ البيانات',exact:true}).click();
+      await form.waitFor({state:'hidden'});
+      await editPage.waitForFunction(async student=>(await QabasClassReports.get('identity-edits')).entries.some(row=>row.student===student),id);
+    };
+    await changeStudent('name-edit','اسم الطالب',active[0].name);
+    await changeStudent('id-edit','معرّف الطالب في التقارير (اختياري)','School-ID-31');
+    assert.equal((await readEdits()).entries.find(row=>row.reason==='ambiguous').student,'');
+    const added={...editFiles[0],id:'manual-add',student:{name:'أروى خالد محمود',section:'4B1'}};
+    assert.deepEqual(await upload(editPage,[file('new-pupil',[added])]),['٠','٠','١','٠']);
+    await rosterPanel.locator('form[onsubmit="qbAddStudent(event)"] [name=name]').fill('أروى خالد محمود');
+    await rosterPanel.getByRole('button',{name:'أضف اسمًا',exact:true}).click();
+    await editPage.waitForFunction(async ()=>(await QabasClassReports.get('identity-edits')).entries.find(row=>row.attempt.id==='manual-add')?.student);
+    const concurrent=await open('teacher',390,'light',{...group,id:'concurrent-match'});
+    await importCard(concurrent.page).click();
+    await concurrent.page.locator('[data-cr-files]').setInputFiles(pdfs.slice(0,4));
+    await concurrent.page.evaluate(pupils=>{
+      const current=qbClass();
+      qbWrite('classes',[{...current,students:pupils}]);
+      qbTeacherDraw();
+    },active.slice(0,2));
+    await concurrent.page.waitForFunction(async ()=>{
+      const rows=(await QabasClassReports.get('concurrent-match')).entries;
+      return rows.length===4&&rows.every(row=>row.student);
+    });
+    assert.deepEqual(errors,[]);
+    await concurrent.context.close();
+    await edits.context.close();
+    await fresh.context.close();
+    await run.context.close();
+    console.log('16 genuine PDFs, 37 XLSX names, 8 pupils with results, 29 without, no pending; reload, duplicates, undo, group identity and legacy backup passed.');
+  }
   async function verifyProgress(){
     const expected={};
     const output=process.env.QABAS_PROGRESS_ARTIFACTS;
@@ -255,6 +454,7 @@ async function main(){
     if(output)fs.writeFileSync(path.join(output,'expected-results.json'),JSON.stringify(expected,null,2));
   }
   try{
+    if(process.env.QABAS_MATCH_ONLY){await verifyPending();return;}
     if(process.env.QABAS_PROGRESS_ONLY){await verifyProgress();assert.deepEqual(errors,[]);return;}
     const {context,page,outside}=await open('teacher',390,'light',roster);
     await importCard(page).click();
@@ -300,6 +500,7 @@ async function main(){
     await dialog(page).getByRole('button',{name:'التراجع',exact:true}).click();
     await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.length===5,roster.id);
     const pending=page.locator('.qcr-log li').filter({hasText:'نشاط unknown'});
+    await page.locator('summary').filter({hasText:'نقص بيانات الهوية'}).click();
     await pending.locator('select').selectOption('learner2');
     await pending.locator('[data-cr="assign"]').click();
     await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.some(row=>row.attempt?.id==='unknown'&&row.student==='learner2'),roster.id);

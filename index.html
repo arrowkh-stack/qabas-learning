@@ -1590,12 +1590,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
 <script src="./qabas-report.js?v=footer-report"></script>
-<script src="./qabas-report-transfer.js?v=qualified-progress"></script>
+<script src="./qabas-report-transfer.js?v=pending-match"></script>
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
-<script src="./qabas-class-reports.js?v=qualified-progress"></script>
+<script src="./qabas-class-reports.js?v=pending-match"></script>
 <script src="./qabas-class-progress.js?v=qualified-progress"></script>
 <script src="./qabas-class-progress-view.js?v=qualified-progress"></script>
-<script src="./qabas-class-report-ui.js?v=qualified-progress"></script>
+<script src="./qabas-class-report-ui.js?v=pending-match"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=qualified-progress">
 <script src="./qabas-report-pdf.js?v=qualified-progress"></script>
 <style>
@@ -12132,6 +12132,10 @@ function qbTeacherDraw() {
   const rows=qbTeacherData();
   const group=rows.find(c=>c.id===qbClassId) || rows[0];
   qbClassId=group?.id || '';
+  const oldDashboard=document.getElementById('qbClassReports');
+  const sameClass=oldDashboard?.dataset.classId===group?.id;
+  const startPanel=sameClass?oldDashboard?.querySelector('[data-panel][aria-expanded="true"]')?.dataset.panel:'';
+  const rosterOpen=sameClass&&document.querySelector('#qbClassManagement')?.open;
   const statuses=Object.entries(qbTeacherStatus).map(([key,label])=>[key,label]);
   const select=(value,i,j)=>`<select aria-label="حالة الطالب ${arNum(i+1)} في السؤال ${arNum(j+1)}"
       data-mark="${Object.hasOwn(qbTeacherStatus,value)?value:'unassessed'}"
@@ -12144,11 +12148,11 @@ function qbTeacherDraw() {
     ${rows.length?`<label>الصف الحالي <select onchange="qbClassId=this.value;qbNamePreview=[];qbTeacherDraw()">
       ${rows.map(c=>`<option value="${qbEscape(c.id)}"${c.id===qbClassId?' selected':''}>${qbEscape(c.name)}</option>`).join('')}</select></label>`:''}
     </section>
-    ${group?`<div id="qbClassReports"></div><details class="learning-box"${session||group.archives.length?' open':''}><summary>إدارة الصف والتقويم الصفي</summary>
+    ${group?`<div id="qbClassReports" data-class-id="${qbEscape(group.id)}"></div><details id="qbClassManagement" class="learning-box"${rosterOpen||session||group.archives.length?' open':''}><summary>إدارة الصف والتقويم الصفي</summary>
       <div class="qb-cards qb-no-print"><section class="learning-box"><h3>قائمة الطلبة</h3>
       <form class="qb-toolbar" onsubmit="qbAddStudent(event)"><label>اسم الطالب <input name="name" required maxlength="80"></label>
       <button class="btn secondary" type="submit">أضف اسمًا</button></form>
-      <label>استورد أسماء من ملف Word أو Excel أو CSV <input type="file" accept=".docx,.xlsx,.csv,.tsv,.txt" onchange="qbImportRoster(this.files[0])"></label>
+      <label>استورد أسماء من ملف Word أو Excel أو CSV <input id="qbRosterFile" type="file" accept=".docx,.xlsx,.csv,.tsv,.txt" onchange="qbImportRoster(this.files[0])"></label>
       <label>أو الصق عمود الأسماء من Word أو Excel <textarea id="qbImportNames" rows="3" maxlength="20000"></textarea></label>
       <button class="btn secondary" type="button" onclick="qbPreviewNames(document.getElementById('qbImportNames').value)">معاينة الأسماء</button>
       ${qbLegacyRosters().length?`<label>صف من الأداة السابقة <select id="qbPreviousRoster">
@@ -12211,7 +12215,12 @@ function qbTeacherDraw() {
       return questions.get(key);
     };
     QabasClassReportUI.mount(reportDashboard,{
-    group,groups:qbTeacherData,subject:subjectTitle,exportDocument:qbExport,
+    group,startPanel,groups:qbTeacherData,subject:subjectTitle,exportDocument:qbExport,
+    currentGroup:()=>QabasRoles.role==='teacher'?qbTeacherData().find(row=>row.id===group.id):null,
+    openRoster(){
+      const management=document.getElementById('qbClassManagement'), input=document.getElementById('qbRosterFile');
+      if(management&&input){management.open=true;input.focus();input.scrollIntoView({block:'center'});}
+    },
     classroom:group.archives.flatMap(archive=>archive.students.flatMap((row,i)=>{
       const exact=group.students.filter(student=>student.name===row.name);
       const student=row.id?group.students.find(student=>student.id===row.id):exact.length===1?exact[0]:null;
@@ -12494,7 +12503,7 @@ function qbClassExportAttempt(group,archive,row,index) {
   return {kind:archive.phase==='اختبار ورقي مصحّح'?'paper':'classroom',id:['classroom',group.id,archive.date,row.id||index].join(':'),
     activity:'classroom:'+group.id,title:archive.phase,phase:archive.phase,path,date:archive.date,total:row.values.length,items,
     correct:score.correct,wrong:score.n-score.correct,points:score.correct,possible:score.n,
-    student:{id:row.reportId,name:row.name,section:group.name}};
+    student:{id:row.reportId||row.id,name:row.name,section:group.name,idScope:row.reportId?'external':row.id?'local':''}};
 }
 function qbPrintClass(mode,index) {
   const report=document.querySelectorAll('.qb-class-report')[index];

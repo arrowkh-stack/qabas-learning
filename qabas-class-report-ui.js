@@ -2,16 +2,26 @@
 (()=>{
   const store=QabasClassReports, transfer=QabasReportTransfer;
   const model=QabasClassProgress, charts=QabasClassProgressView, mastery=QabasMastery;
+  const activeImports=new Set();
   const num=new Intl.NumberFormat('ar-BH-u-nu-arab'), dates=new Intl.DateTimeFormat('ar-BH',{dateStyle:'medium',timeZone:'Asia/Bahrain'});
   const n=value=>num.format(value);
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const date=value=>value?dates.format(value):'التاريخ غير متاح';
   const types={exam:'اختبار إلكتروني',diagnostic:'اختبار تشخيصي',paper:'اختبار ورقي مصحّح',game:'لعبة تعليمية',
     lab:'مختبر تفاعلي',practice:'تدريب أو نشاط',classroom:'تقويم صفي'};
-  const issues={'different-class':'الصف أو الشعبة يختلفان عن الصف الحالي.',ambiguous:'يتطابق الاسم مع أكثر من طالب.',
-    'identity-conflict':'معرّف الطالب يتعارض مع قائمة الصف.',unknown:'تعذّر تأكيد هوية الطالب.',legacy:'استُخرجت بياناته من نص تقرير سابق. تحقّق منها.',
-    aggregate:'لا تتوفّر محاولات منفصلة قابلة للاستخراج.',correction:'تختلف البيانات عن نسخة محفوظة من المحاولة.',
-    'missing-attempt':'تعذّر تحديد معرّف المحاولة.'};
+  const issues={
+    'no-roster':['لا توجد قائمة طلبة مسجلة','teacher-tools','أضف قائمة الصف لتبدأ المطابقة.'],
+    unknown:['الطالب غير موجود في القائمة','family','أضف الطالب أو راجع الأسماء المقترحة.'],
+    ambiguous:['أسماء متشابهة','family','تحقّق من معرّف الطالب قبل اعتماد التقرير.'],
+    'different-class':['اختلاف الصف أو الشعبة','map','راجِع إعداد الصف والشعبة أو ارفع الملف في صفّه الصحيح.'],
+    'identity-conflict':['تعارض معرّف الطالب','privacy','راجِع المعرّف والاسم ثم أكّد الربط عند التحقق.'],
+    'missing-data':['نقص بيانات الهوية','report','أكمل بيانات الصف والشعبة أو تحقّق من صاحب التقرير.'],
+    legacy:['تقرير نصي سابق','report','راجِع البيانات المستخرجة من المصدر قبل الربط.'],
+    aggregate:['محاولات غير قابلة للاستخراج','report','استخدم نسخة تتضمن المحاولات الفردية.'],
+    'missing-attempt':['تعذّر تحديد المحاولة','report','راجِع الأصل قبل ربطه يدويًا.'],
+    correction:['نسخة مختلفة من محاولة سابقة','review','قارِن النسخة بالأصل قبل اعتماد التصحيح.']
+  };
+  const noRoster='تمت قراءة التقارير بنجاح. أضف قائمة طلبة الصف لتتولى قَبَس ربط التقارير بأصحابها تلقائيًا.';
   const failures={size:'حجم الملف خارج النطاق المتاح.',schema:'بنية التقرير غير مدعومة.',pages:'يتجاوز الملف حد صفحات قراءة التقارير السابقة.',
     unsupported:'تعذّر التعرف على التقرير.',storage:'تعذّر الحفظ المحلي.',QuotaExceededError:'مساحة التخزين المحلية غير كافية.'};
   const btn=(action,label,extra='',style='secondary')=>`<button type="button" class="btn ${style}" data-cr="${action}" ${extra}>${label}</button>`;
@@ -30,14 +40,15 @@
   function mount(shell,adapter){
     const {group,subject,lookup,exportDocument}=adapter;
     const students=new Map(group.students.map(row=>[row.id,row]));
-    let state={entries:[],latest:'',section:''},panel='',studentId='',busy=false,summary=null;
+    let state={entries:[],latest:'',section:''},panel=['import','students','class'].includes(adapter.startPanel)?adapter.startPanel:'',
+      studentId='',busy=false,summary=null,matchSummary=null;
     let filters={},selected=new Set(),currentRows=[],listQuery='',listSort='name',classAnalysis;
     shell.innerHTML=`<div class="qabas-route-cards qcr-home" role="group" aria-label="أدوات الصف">
       ${card('import','transfer','الاستيراد الذكي للتقارير','ارفع تقارير طلبتك، وستتولى قَبَس تصنيفها وتحليلها تلقائيًا.')}
       ${card('students','family-progress','ملفات الطلبة')}
       ${card('class','map','رحلة تقدّم الصف')}</div>
       <p data-cr-message role="status"></p><section data-cr-content hidden></section>
-      <details class="qcr-secondary"><summary>النسخ الاحتياطي وإعدادات التقارير</summary>
+      <details class="qcr-secondary" data-cr-settings><summary>النسخ الاحتياطي وإعدادات التقارير</summary>
         <p>تُحفظ التقارير على هذا الجهاز وفي هذا المتصفح. قد يؤدي حذف بيانات المتصفح إلى فقدانها.</p>
         <form data-cr-section class="qb-toolbar"><label>اسم الصف والشعبة في التقارير <input name="section" maxlength="80"
           placeholder="مثال: رابع ١"></label><button class="btn secondary">حفظ</button></form>
@@ -66,12 +77,46 @@
         (!filters.to||(a.date&&a.date<Date.parse(filters.to+'T00:00:00+03:00')+86400000)));
     }
     const summaryTiles=rows=>{
-      const counters=[['added','المضافة'],['duplicate','المكررة'],['review','تحتاج إلى مراجعة'],['failed','تعذّر استيرادها']];
+      const counters=[['added','التقارير المعتمدة'],['duplicate','التقارير المكررة'],['review','تحتاج إلى مراجعة'],['failed','تعذّر استيرادها']];
       return `<div class="report-metrics qcr-counts">${counters.map(([key,label])=>
         `<div><b>${n(rows[key])}</b><span>${label}</span></div>`).join('')}</div>`;
     };
+    function reviewRows(pending){
+      const groups=Map.groupBy(pending,row=>row.reason);
+      const originals=entry=>btn('preview','معاينة البيانات',dataId(entry.id))+btn('view','فتح الأصل',dataId(entry.id))+
+        btn('original','تنزيل الأصل',dataId(entry.id))+btn('remove','حذف',dataId(entry.id));
+      const choose=(entry,group=false)=>{
+        if(!entry.attempt||entry.reason==='different-class'||!students.size)return '';
+        const options=[...students].map(([id,row])=>[id,row.name+(entry.candidates.includes(id)?' · اسم محتمل':'')]);
+        return `<label>الطالب <select data-cr-student>${select([['','اختر الطالب'],...options])}</select></label>
+          ${btn(group?'assign-group':'assign',group?'تأكيد ارتباط المجموعة':'حفظ الارتباط',dataId(entry.id))}`;
+      };
+      const item=(entry,assign=true)=>{
+        const contact=entry.attempt?.student;
+        return `<li><strong>${esc(entry.title)}</strong><p>${esc(contact?.name||'اسم الطالب غير متاح')}
+          ${contact?.section?'· '+esc(contact.section):''}</p>${assign?choose(entry):''}${originals(entry)}</li>`;
+      };
+      return [...groups].map(([reason,entries])=>{
+        const [title,icon,hint]=issues[reason]||issues.unknown;
+        const batches=Map.groupBy(entries,entry=>store.pendingGroup(entry)||entry.id);
+        const batchMarkup=[...batches.values()].map(batch=>{
+          const [first]=batch;
+          if(batch.length===1)return '<ul class="qcr-log">'+item(first)+'</ul>';
+          return `<details class="qcr-review-group"><summary>${esc(first.attempt.student.name)} · ${n(batch.length)} تقارير</summary>
+            <div class="qb-toolbar">${choose(first,true)}</div><ul class="qcr-log">${batch.map(row=>item(row,false)).join('')}</ul></details>`;
+        }).join('');
+        const fix=reason==='no-roster'?btn('roster','إضافة قائمة الطلبة'):reason==='different-class'?btn('settings','إعداد الصف والشعبة'):'';
+        return details(QabasIcons.html(icon)+' '+title+' · '+n(entries.length),'<p>'+hint+'</p>'+fix+batchMarkup,groups.size===1);
+      }).join('');
+    }
+    function rematchResult(counts){
+      return `<p>طوبقت ${n(counts.matched)} · تكررت ${n(counts.duplicate)} · بقيت للمراجعة ${n(counts.review)}.</p>
+        ${Object.keys(counts.reasons).length?'<ul>'+Object.entries(counts.reasons).map(([key,value])=>
+          '<li>'+esc((issues[key]||issues.unknown)[0])+' · '+n(value)+'</li>').join('')+'</ul>':''}`;
+    }
     function showImport(){
-      const pending=state.entries.filter(row=>!row.student);
+      const pending=state.entries.filter(store.pending);
+      const duplicates=state.entries.filter(row=>row.reason==='duplicate');
       return `<h3>الاستيراد الذكي للتقارير</h3>
         <div class="qcr-drop" data-cr-drop>${QabasIcons.html('transfer')}
           <p>اسحب ملفات PDF أو JSON إلى هنا، أو اخترها من جهازك.</p>
@@ -79,16 +124,13 @@
           <input type="file" accept=".pdf,.json,application/pdf,application/json" data-cr-files multiple hidden></div>
         <div class="qb-toolbar">${state.latest?btn('undo','التراجع عن آخر استيراد'):''}</div>
         ${summary?details('ملخّص آخر استيراد',summaryTiles(summary)+`<ul>${summary.messages.map(text=>'<li>'+esc(text)+'</li>').join('')}</ul>`):''}
-        ${details('تقارير تحتاج إلى مراجعة · '+n(pending.length),pending.length?`<ul class="qcr-log">${pending.map(entry=>{
-          const contact=entry.attempt?.student;
-          const choices=[...students].map(([id,row])=>[id,row.name+(entry.candidates.includes(id)?' · اسم محتمل':'')]);
-          return `<li><strong>${esc(entry.title)}</strong><p>${esc(contact?.name||'اسم الطالب غير متاح')} ${contact?.section?'· '+esc(contact.section):''}</p>
-            <p>${esc(issues[entry.reason]||issues.unknown)}</p>
-            ${entry.attempt&&entry.reason!=='different-class'&&choices.length?`<label>الطالب <select data-cr-student>${select([['','اختر الطالب'],...choices])}</select></label>
-              ${btn('assign','حفظ الارتباط',dataId(entry.id))}`:''}
-            ${btn('preview','معاينة البيانات',dataId(entry.id))}${btn('view','فتح الأصل',dataId(entry.id))}${btn('original','تنزيل الأصل',dataId(entry.id))}
-            ${btn('remove','حذف',dataId(entry.id))}</li>`;
-        }).join('')}</ul>`:'<p>لا توجد تقارير معلّقة.</p>',pending.length>0)}`;
+        ${details('تقارير تحتاج إلى مراجعة · '+n(pending.length),
+          (!students.size&&pending.length?'<p>'+noRoster+'</p>':'')+
+          (pending.length?btn('rematch','إعادة المطابقة تلقائيًا')+reviewRows(pending):'<p>لا توجد تقارير معلّقة.</p>')+
+          (matchSummary?'<div class="qcr-rematch-summary" role="status">'+rematchResult(matchSummary)+'</div>':''),
+          pending.length>0||!!matchSummary)}
+        ${duplicates.length?details('النسخ المكررة المحفوظة · '+n(duplicates.length),'<ul class="qcr-log">'+duplicates.map(entry=>
+          '<li>'+esc(entry.title)+' '+btn('original','تنزيل الأصل',dataId(entry.id))+btn('remove','حذف',dataId(entry.id))+'</li>').join('')+'</ul>'):''}`;
     }
     function controls(rows){
       const paths=[...new Set(rows.map(row=>row.attempt.path).filter(Boolean))];
@@ -156,10 +198,10 @@
         '<option value="full">مفصّل</option></select></label>'+btn('print','طباعة التقرير')+btn('pdf','تنزيل PDF')+'</div>';
     }
     function metrics(){
-      const imported=state.entries.filter(row=>row.student),pending=state.entries.length-imported.length;
+      const imported=state.entries.filter(row=>row.student),pending=state.entries.filter(store.pending);
       const approved=new Set(imported.map(row=>row.fileKey)).size;
-      const waiting=new Set(state.entries.filter(row=>!row.student).map(row=>row.fileKey)).size;
-      const values={import:n(approved)+' تقريرًا مستوردًا'+(pending?' · '+n(waiting)+' للمراجعة':''),
+      const waiting=new Set(pending.map(row=>row.fileKey)).size;
+      const values={import:n(approved)+' تقريرًا معتمدًا · '+n(waiting)+' معلّقة',
         students:n(students.size)+' مسجلون · '+n(classAnalysis?.scored||0)+' لديهم نتائج',
         class:classAnalysis?.primary?charts.change(classAnalysis.primary.change)+' · '+n(classAnalysis.primary.participants.length)+' من الطلبة':
           'يلزم قياسان متكافئان'};
@@ -213,25 +255,34 @@
       }
       shell.querySelector('[data-cr-section] input').value=state.section;
     }
-    async function refresh(){
-      state=await store.get(group.id);
+    function update(next){
+      state=next;
       classAnalysis=analyze(rowsFor(''),true);
       show();
     }
+    async function refresh(){update(await store.get(group.id));}
+    async function rematch(showSummary=false){
+      const {state:updated,counts}=await store.rematch(group);
+      if(showSummary||counts.matched||counts.duplicate)matchSummary=counts;
+      update(updated);
+      return counts;
+    }
     async function importFiles(files){
-      if(busy||!available()||!files.length)return;
+      if(busy||!available()||!files.length||activeImports.has(group.id))return;
       busy=true;
+      activeImports.add(group.id);
       const batch=store.unique(), result={added:0,duplicate:0,review:0,failed:0,messages:[]};
       panel='import';show();
       try{
         for(const [i,file] of files.entries()){
-          if(!available())break;
+          if(!adapter.currentGroup())break;
           notice(`معالجة الملف ${n(i+1)} من ${n(files.length)}`);
           await new Promise(resolve=>setTimeout(resolve,0));
           try{
             const data=await transfer.read(file);
-            if(!available())break;
-            const counts=await store.add(group,file,data,batch);
+            const current=adapter.currentGroup();
+            if(!current)break;
+            const counts=await store.add(current,file,data,batch);
             for(const key of ['added','duplicate','review'])result[key]+=counts[key];
           }catch(error){
             result.failed++;
@@ -239,11 +290,27 @@
           }
         }
         summary=result;
+        if(!available()){
+          const mounted=document.getElementById('qbClassReports');
+          if(mounted?.dataset.classId===group.id)mounted.dispatchEvent(new CustomEvent('qabas-import-finished',{detail:result}));
+          return;
+        }
         await refresh();
-        notice('اكتملت معالجة الملفات.');
-        if(available())QabasActionDialog.open({title:'ملخّص الاستيراد',body:htmlNode(summaryTiles(result)),
-          safe:'إغلاق',accept:'عرض تقدّم الصف',onAccept(){panel='class';studentId='';filters={};selected.clear();show();}});
-      }finally{busy=false;}
+        const message=result.added?'اكتمل استيراد التقارير.':
+          result.review?(!students.size?noRoster:'قُرئت التقارير. راجع الهويات المعلّقة أو أعد المطابقة.'):
+          result.duplicate?'المحاولات المرفوعة موجودة بالفعل.':'تعذّرت قراءة الملفات المختارة.';
+        notice(message);
+        const toRoster=result.review&&!students.size;
+        const label=toRoster?'إضافة قائمة الطلبة':result.added?'عرض تقدّم الصف':
+          result.review?'مراجعة التقارير المعلّقة':'عرض التفاصيل';
+        if(available())QabasActionDialog.open({title:'ملخّص الاستيراد',body:htmlNode('<p>'+message+'</p>'+summaryTiles(result)),
+          safe:'إغلاق',accept:label,onClose(accepted){
+            if(!accepted||!available())return;
+            if(toRoster){adapter.openRoster();return;}
+            if(result.added){panel='class';studentId='';filters={};selected.clear();show();return;}
+            target.querySelector('details')?.setAttribute('open','');
+          }});
+      }finally{busy=false;activeImports.delete(group.id);}
     }
     function htmlNode(html){
       const node=document.createElement('section');
@@ -256,8 +323,8 @@
     async function assign(entry,to,replace=false,fromDialog=false){
       if(!students.has(to)){notice('اختر الطالب أولًا.');return false;}
       try{
-        const result=await store.assign(group.id,entry.id,to,replace);
-        await refresh();notice(result==='duplicate'?'المحاولة محفوظة بالفعل في ملف الطالب.':'حُفظ ارتباط التقرير.');
+        const result=await store.assign(group.id,entry.id,to,replace,group);
+        await rematch();notice(result==='duplicate'?'المحاولة محفوظة بالفعل في ملف الطالب.':'حُفظ ارتباط التقرير.');
       }catch(error){
         if(error.message!=='correction'||fromDialog)throw error;
         confirm('استبدال نسخة المحاولة','تختلف هذه النسخة عن التقرير المحفوظ للمحاولة نفسها.',
@@ -334,9 +401,11 @@
         dashboard(rows,view,aggregate,true,detail));
       exportDocument(mode,source,{title,timss:false,identity:false,remember:false,subject:group.name,
         filename:{type:title,student:student?{name:student.name,section:state.section||group.name}:undefined,scope:group.name,dated:true},
-        reportData:{attempts:rows.map(entry=>({...entry.attempt,student:{
-          id:students.get(entry.student)?.reportId||entry.attempt.student.id,name:students.get(entry.student)?.name,
-          section:entry.attempt.student.section||state.section}}))}});
+        reportData:{attempts:rows.map(entry=>{
+          const pupil=students.get(entry.student),original=entry.attempt.student;
+          return {...entry.attempt,student:{id:pupil?.reportId||original.id||pupil?.id,name:pupil?.name,
+            idScope:pupil?.reportId?'external':original.id?original.idScope:'local',section:original.section||state.section}};
+        })}});
     }
     shell.addEventListener('click',async event=>{
       const point=event.target.closest('[data-qcp-point]');
@@ -355,7 +424,17 @@
         if(action==='reset'){filters={};selected.clear();show();return;}
         if(action==='choose'){target.querySelector('[data-cr-files]').click();return;}
         if(action==='choose-restore'){shell.querySelector('[data-cr-restore]').click();return;}
+        if(action==='roster'){adapter.openRoster();return;}
+        if(action==='settings'){
+          const settings=shell.querySelector('[data-cr-settings]');
+          settings.open=true;settings.querySelector('[name=section]').focus();return;
+        }
         if(busy)return;
+        if(action==='rematch'){
+          busy=true;
+          try{await rematch(true);notice('اكتملت إعادة المطابقة.');}finally{busy=false;}
+          return;
+        }
         if(action==='backup'){
           busy=true;
           try{
@@ -364,13 +443,25 @@
           }finally{busy=false;}
           return;
         }
+        if(action==='undo'&&activeImports.has(group.id)){notice('انتظر اكتمال الدفعة قبل التراجع عنها.');return;}
         if(action==='undo'){confirm('التراجع عن الاستيراد','تُزال التقارير التي أضافتها الدفعة الأخيرة، ثم تُحدّث المؤشرات.',
-          'التراجع',async()=>{await store.undo(group.id);summary=null;await refresh();});return;}
+          'التراجع',async()=>{await store.undo(group.id);summary=matchSummary=null;await refresh();});return;}
         if(action==='print'||action==='pdf'){exportCurrent(action==='pdf'?'download':'print');return;}
         if(!entry)return;
         if(action==='remove'){confirm('حذف التقرير','يُحذف التقرير من سجل الاستيراد وتُحدّث المؤشرات.',
           'حذف التقرير',async()=>{await store.remove(group.id,entry.id);await refresh();});return;}
         if(action==='assign'){await assign(entry,button.closest('li').querySelector('select').value);return;}
+        if(action==='assign-group'){
+          const to=button.closest('.qcr-review-group').querySelector('select').value;
+          if(!students.has(to)){notice('اختر الطالب أولًا.');return;}
+          QabasActionDialog.open({title:'تأكيد هوية الطالب',message:'تحقّق من أن جميع التقارير في المجموعة تخص '+students.get(to).name+' في هذا الصف.',
+            safe:'رجوع',accept:'اعتماد المجموعة',async onAccept(){
+              const results=await store.assignGroup(group,entry.id,to);
+              await rematch();
+              notice('حُفظ ارتباط '+n(results.filter(result=>result==='assigned').length)+' من التقارير بالمجموعة.');
+            }});
+          return;
+        }
         if(action==='reassign'){
           const field=htmlNode(`<label>اختر الطالب <select>${select([['','اختر الطالب'],...students.entries()].map(([id,row])=>
             [id,typeof row==='string'?row:row.name]),entry.student)}</select></label>`);
@@ -398,7 +489,11 @@
         selected.clear();show();return;
       }
       if(event.target.matches('[data-cr-section]')){
-        try{await store.section(group.id,event.target.elements.section.value);await refresh();notice('حُفظت بيانات الصف والشعبة.');}
+        try{
+          const result=await store.section(group,event.target.elements.section.value);
+          if(result.counts.matched||result.counts.duplicate)matchSummary=result.counts;
+          update(result.state);notice('حُفظت بيانات الصف والشعبة.');
+        }
         catch{notice('تعذّر حفظ بيانات الصف.');}
       }
     });
@@ -438,7 +533,11 @@
       event.preventDefault();
       importFiles([...event.dataTransfer.files]).catch(()=>notice('تعذّر إكمال الاستيراد.'));
     });
-    refresh().catch(()=>notice('التخزين المحلي للتقارير غير متاح في هذا المتصفح.'));
+    shell.addEventListener('qabas-import-finished',event=>{
+      summary=event.detail;
+      rematch().catch(()=>notice('تعذّر تحديث ملخّص الاستيراد.'));
+    });
+    rematch().catch(()=>notice('التخزين المحلي للتقارير غير متاح في هذا المتصفح.'));
   }
   globalThis.QabasClassReportUI=Object.freeze({mount});
 })();

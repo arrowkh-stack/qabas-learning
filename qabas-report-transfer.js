@@ -7,13 +7,43 @@
   const maxFile=25*1024*1024,maxAttempts=5000,maxQuestions=500;
   const marker='QABAS_REPORT_V1:';
   const scriptUrl=root.document?.currentScript?.src;
-  const clean=(s,max=200)=>typeof s==='string'?s.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,' ').trim().slice(0,max):'';
+  const clean=(s,max=200)=>typeof s==='string'?s.replace(/\p{Cf}/gu,'').replace(/[\u0000-\u001f\u007f]/gu,' ').trim().slice(0,max):'';
   const number=(n,max=1e6)=>Number.isFinite(n)&&n>=0&&n<=max?n:null;
   const timestamp=n=>Number.isSafeInteger(n)&&n>=Date.UTC(2000,0,1)&&n<=Date.UTC(2100,0,1)?n:null;
   const digits=s=>String(s).replace(/[٠-٩۰-۹]/gu,c=>String('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(c)%10));
-  const canonical=s=>digits(clean(s,240)).normalize('NFKC').replace(/[\u0640\u064b-\u065f\u0670]/gu,'')
-    .replace(/[أإآٱ]/gu,'ا').replace(/ى/gu,'ي').replace(/\s+/gu,' ').trim();
-  const identity=s=>({id:clean(s?.id,100),name:clean(s?.name),section:clean(s?.section)});
+  const normalized=s=>digits(String(s??'').normalize('NFKC')).replace(/\p{Cf}/gu,'');
+  const canonical=s=>normalized(s).slice(0,240).replace(/[\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/gu,'')
+    .replace(/[أإآٱ]/gu,'ا').replace(/ى/gu,'ي').replace(/[\p{P}\p{S}\s]+/gu,' ').trim();
+  const uuid=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/iu;
+  const idKey=value=>{
+    const key=normalized(value).trim().slice(0,100);
+    return uuid.test(key)?key.toLowerCase():key;
+  };
+  const idScope=(value,key)=>['local','external'].includes(value)?value:uuid.test(key)?'local':'';
+  const identity=s=>{
+    const id=clean(s?.id,100);
+    const profile={id,name:clean(s?.name),section:clean(s?.section)};
+    if(s?.idScope==='local'||s?.idScope==='external')profile.idScope=s.idScope;
+    return profile;
+  };
+  const grades=['اول','ثاني','ثالث','رابع','خامس','سادس','سابع','ثامن','تاسع','عاشر','حادي عشر','ثاني عشر'];
+  const ordinals=['اولي','ثانية','ثالثة','رابعة','خامسة','سادسة','سابعة','ثامنة','تاسعة','عاشرة'];
+  function sectionKey(value){
+    const input=canonical(value).toLowerCase().replace(/^(?:الصف|صف)\s+/u,'').replace(/([ا-ي])(?=\d)/gu,'$1 ');
+    if(!input)return {grade:null,section:'',key:''};
+    const compact=/^(\d{1,2})(?:\s*[bب]\s*(\d+)|\s*([a-fا-ي]))$/u.exec(input);
+    const spaced=/^(\d{1,2})(?:\s+(.*))?$/u.exec(input);
+    const prefix=grades.findIndex(label=>input===label||input==='ال'+label||input.startsWith(label+' ')||input.startsWith('ال'+label+' '));
+    const preparatory=/^(?:الثاني|ثاني)\s+(?:الاعدادي|اعدادي)(?:\s+|$)/u.exec(input);
+    const grade=compact?Number(compact[1]):spaced?Number(spaced[1]):preparatory?8:prefix>=0?prefix+1:null;
+    const remainder=compact?(compact[2]||compact[3]):spaced?(spaced[2]||''):preparatory?input.slice(preparatory[0].length):
+      prefix>=0?input.replace(new RegExp('^(?:ال)?'+grades[prefix]+'(?:\\s+|$)','u'),''):input;
+    const text=remainder.replace(/(?:^|\s)(?:الابتدائي|ابتدائي|الاعدادي|اعدادي|الشعبة|شعبة)(?=\s|$)/gu,' ').trim();
+    const ordinal=ordinals.indexOf(text.replace(/^ال/u,''));
+    const letters={a:'ا',b:'ب',c:'ج',d:'د',e:'ه',f:'و'};
+    const section=ordinal>=0?String(ordinal+1):/^\d+$/u.test(text)?String(Number(text)):Object.hasOwn(letters,text)?letters[text]:text;
+    return {grade,section,key:(grade??'')+'|'+section};
+  }
   const b64=bytes=>{
     let binary='';
     for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
@@ -57,7 +87,8 @@
     const attempts=data.attempts.map(v=>{
       const row=attempt(v);
       if(!row)return null;
-      row.student={id:row.student.id||profile.id,name:row.student.name||profile.name,section:row.student.section||profile.section};
+      row.student={id:row.student.id||profile.id,name:row.student.name||profile.name,section:row.student.section||profile.section,
+        ...((row.student.id?row.student.idScope:profile.idScope)&&{idScope:row.student.id?row.student.idScope:profile.idScope})};
       return row;
     });
     if(attempts.some(row=>!row))return null;
@@ -171,7 +202,7 @@
     const filenameHint=candidate&&candidate!==file.name&&canonical(candidate).split(' ').length>=3?candidate:'';
     return {...result,fingerprint,filenameHint};
   }
-  const api=Object.freeze({format,schema,kinds,paths,maxFile,canonical,identity,attempt,packet,encode,decode,legacy,read,openPdf,digest,b64,bytes});
+  const api=Object.freeze({format,schema,kinds,paths,maxFile,canonical,idKey,idScope,sectionKey,identity,attempt,packet,encode,decode,legacy,read,openPdf,digest,b64,bytes});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.QabasReportTransfer=api;
 })(globalThis);
