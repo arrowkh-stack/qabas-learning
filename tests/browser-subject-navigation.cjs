@@ -129,8 +129,8 @@ async function main(){
           await page.locator('.qpath').waitFor();
           assert.equal(await page.locator('.qb-journey-card').count(),0);
           await go('timss4science');
-          await page.locator('.qb-journey-card').getByRole('link',{name:'استأنف الاختبار الإلكتروني'}).click();
-          await page.getByRole('button',{name:'استئناف',exact:true}).click();
+          await page.locator('.qb-journey-card').getByRole('button',{name:'استأنف الاختبار الإلكتروني'}).click();
+          await page.locator('#challengeBody .challenge-counter').waitFor();
           assert.equal(await page.locator('#challengeBody .challenge-counter').textContent(),saved);
           await go('timss-about');
           await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();

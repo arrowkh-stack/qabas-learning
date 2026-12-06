@@ -22,7 +22,7 @@ async function main(){
  const errors=[];
  const pick=async(page,role)=>{
    await page.locator('[data-role-pick="'+role+'"]').click();
-   await page.locator('[data-role-welcome="skip"]').waitFor();
+   await page.locator('[data-role-start]').waitFor();
  };
  const startIsland=async page=>{
    const help=page.locator('.game-help[open]');
@@ -41,8 +41,8 @@ async function main(){
      assert(oldCaches.length);
      assert.equal(await page.locator('.qabas-guide').count(),0);
      if(await page.locator('[data-role-pick="student"]').isVisible()){
-       await pick(page,'student');
-       await page.locator('[data-role-welcome="skip"]').click();
+       await page.locator('[data-role-pick="student"]').click();
+       await page.locator('[data-role-start], [data-role-welcome="skip"]').click();
      }
      const progressKey='qabas-learning-attempts-v1';
      const saved=JSON.stringify([{id:'timss4math',mode:'simulation',date:Date.UTC(2026,11,5),score:2,total:6,missed:[]}]);
@@ -53,6 +53,7 @@ async function main(){
      await page.locator('.qabas-guide').waitFor();
      assert.equal(await page.evaluate(key=>localStorage.getItem(key),progressKey),saved);
      await page.locator('.qabas-guide nav a[href="#progress"]').click();
+     await page.locator('#detailView.active').getByText(/محاولات مكتملة: ١/u).waitFor();
      assert.match(await page.locator('#detailView').innerText(),/محاولات مكتملة: ١/u);
      const newCaches=await page.evaluate(()=>caches.keys());
      const worker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
@@ -68,7 +69,7 @@ async function main(){
      const page=await ctx.newPage();
      await page.addInitScript(mode=>localStorage.setItem('qabas-appearance',mode),width===320?'system':scheme);
      page.on('pageerror',e=>errors.push(role+': '+e.stack));
-     await page.goto(base);
+     await page.goto(base+(role==='teacher'?'#teachers':''));
      const chooser=page.locator('.role-dialog[open]');
      await chooser.getByRole('heading',{name:'ما دورك في تحقيق طموح البحرين؟'}).waitFor();
      assert.equal(await chooser.locator('input').count(),0);
@@ -76,12 +77,23 @@ async function main(){
      assert.equal(await chooser.count(),1);
      await pick(page,role);
      assert.match(await chooser.locator('h2').innerText(),{student:/بطل المستقبل/,parent:/شريك النجاح/,teacher:/صانع التميز/}[role]);
-     await page.locator('[data-role-welcome="map"]').click();
+     const start=chooser.getByRole('button',{name:'ابدأ رحلتك في قَبَس',exact:true});
+     assert.equal(await chooser.getByRole('button').count(),1);
+     assert.equal(await start.locator('svg').count(),1);
+     await page.keyboard.press('Escape');
+     assert.equal(await chooser.count(),1);
+     if(process.env.QABAS_WELCOME_OUT)await chooser.screenshot({path:path.join(process.env.QABAS_WELCOME_OUT,role+'-welcome.png')});
+     await start.press('Enter');
      const roleGuide=page.locator('#homeView .qabas-guide');
      await roleGuide.waitFor();
      assert.equal(await roleGuide.locator('nav a').count(),{student:4,parent:1,teacher:3}[role]);
      assert.equal(await roleGuide.locator('nav a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
      assert.equal(await roleGuide.locator('nav a[href="#progress"]').count(),role==='teacher'?0:1);
+     assert.equal(await chooser.count(),0);
+     assert.equal(new URL(page.url()).hash,'');
+     assert.equal(await page.evaluate(()=>QabasRoles.settings().welcomePending),false);
+     await page.reload();
+     await roleGuide.waitFor();
      assert.equal(await chooser.count(),0);
      assert.equal(await page.evaluate(()=>document.dir),'rtl');
      await page.locator('[data-role-choose]').waitFor();
@@ -301,9 +313,10 @@ async function main(){
          overlays:document.querySelectorAll('dialog[open]').length,
          search:document.getElementById('qabasSearchInput').value
        })),{href:'',y:0,marker:402,role:to,saved:to,details:0,overlays:1,search:''});
-       await page.locator('[data-role-welcome="map"]').click();
+       await page.locator('[data-role-start]').click();
        await page.locator('#qabasGuideTitle:visible').waitFor();
        assert.equal(await welcome.count(),0);
+       assert.equal(new URL(page.url()).hash,'');
        assert.equal(await page.locator('#homeView .home-card[href="#qb-teacher"]:visible').count(),to==='teacher'?1:0);
        assert.equal(await page.locator('#homeView .home-card[href="#guide"]').count(),0);
        const progress=page.locator('#homeView .home-card[href="#progress"]:visible h3');
@@ -331,19 +344,19 @@ async function main(){
      assert.equal(await page.locator('#challengeBody').count(),1);
      await welcome.locator('[data-role-close]').click();
      await closeWarning(true);
-     await page.locator('[data-role-welcome="skip"]').click();
+     await page.locator('[data-role-start]').click();
      assert.equal(await page.evaluate(()=>QabasRoles.role),'parent');
      assert.equal(await page.locator('#challengeBody').count(),0);
      assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(key=>key.startsWith('qabas-next-v1-draft-timss4science'))),true);
      await choose().click();
      await pick(page,'student');
-     await page.locator('[data-role-welcome="skip"]').click();
+     await page.locator('[data-role-start]').click();
      const resume=page.locator('#qabasGuideResume').getByText('استأنف الاختبار الإلكتروني');
      await resume.click();
      await page.locator('#challengeBody .challenge-counter').waitFor();
      assert.equal(await page.evaluate(()=>challengeState.i),1);
      await closeWarning(true);
-     await page.locator('[data-role-welcome="skip"]').click();
+     await page.locator('[data-role-start]').click();
      if(width===1366) {
        await page.evaluate(async()=>{
          const key='qabas-pdf-student-v1';
@@ -358,7 +371,7 @@ async function main(){
        });
        await choose().click();
        await pick(page,'teacher');
-       await page.locator('[data-role-welcome="skip"]').click();
+       await page.locator('[data-role-start]').click();
        await page.evaluate(()=>{window.releaseRoleTestLock();});
        assert.equal(await page.evaluate(()=>window.roleClearResult),true);
        assert.deepEqual(await page.evaluate(()=>{
@@ -380,7 +393,7 @@ async function main(){
    await standalone.locator('.role-switch [data-role-choose]').click();
    await standalone.locator('[data-role-pick="parent"]').click();
    await standalone.locator('.qabas-action-dialog[open] [data-accept]').click();
-   await standalone.locator('[data-role-welcome="skip"]').click();
+   await standalone.locator('[data-role-start]').click();
    assert.equal(new URL(standalone.url()).pathname,new URL('index.html',base).pathname);
    for(const [game,source] of [['number-treasures','pearls-v1:'],['bahrain-knowledge-drive','bahrain-drive-v1:']]){
      await standalone.goto(base+'games/'+game+'.html');
@@ -390,7 +403,7 @@ async function main(){
      const role=prior==='parent'?'student':'teacher';
      await standalone.locator('[data-role-pick="'+role+'"]').click();
      await standalone.locator('.qabas-action-dialog[open] [data-accept]').click();
-     await standalone.locator('[data-role-welcome="skip"]').click();
+     await standalone.locator('[data-role-start]').click();
      assert.equal(new URL(standalone.url()).pathname,new URL('index.html',base).pathname);
      assert.equal(await standalone.evaluate(()=>QabasRoles.role),role);
      assert.equal(await standalone.evaluate(({source,prior})=>{
@@ -406,7 +419,7 @@ async function main(){
    page.on('pageerror',e=>errors.push(e.stack));
    await page.goto(base+'index.html#progress');
    await pick(page,'student');
-   await page.locator('[data-role-welcome="skip"]').click();
+   await page.locator('[data-role-start]').click();
    await page.goto(base+'index.html#progress');
    await page.evaluate(()=>{
       QabasRoles.storage.setItem('qabas-pdf-student-v1','learner profile test');
@@ -425,12 +438,12 @@ async function main(){
    await page.evaluate(()=>QabasRoles.storage.setItem('qabas-pdf-student-v1','learner profile test'));
    await page.locator('.role-switch [data-role-choose]').click();
    await pick(page,'teacher');
-   await page.locator('[data-role-welcome="skip"]').click();
+   await page.locator('[data-role-start]').click();
    assert.equal(await page.evaluate(()=>QabasRoles.storage.getItem('qabas-pdf-student-v1')),null);
    await page.evaluate(()=>QabasRoles.storage.setItem('qabas-pdf-student-v1','teacher profile test'));
    await page.locator('.role-switch [data-role-choose]').click();
    await pick(page,'parent');
-   await page.locator('[data-role-welcome="skip"]').click();
+   await page.locator('[data-role-start]').click();
    assert.equal(await page.evaluate(()=>QabasRoles.storage.getItem('qabas-pdf-student-v1')),null);
    await page.goto(base+'index.html#progress');
    await page.locator('.family-path-picker summary').click();

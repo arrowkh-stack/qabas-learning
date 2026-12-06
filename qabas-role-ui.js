@@ -34,8 +34,7 @@
   }
   function choose() {
     const first=!R.initial;
-    const page=show('لكلٍّ منا دور في صناعة مستقبل البحرين',
-      '<h3>ما دورك في تحقيق طموح البحرين؟</h3>'+
+    const page=show('ما دورك في تحقيق طموح البحرين؟',
       '<div class="role-grid">'+Object.entries(R.roles).map(([id,data])=>
         card(QabasIcons.html(id),data.card,'<b>'+data.motto+'</b> · '+data.mission,'data-role-pick="'+id+'"')).join('')+'</div>'+
       '<p>يخصّص الدور واجهة المنصة على هذا الجهاز.</p><p role="status"></p>',!first);
@@ -65,15 +64,19 @@
     control.querySelector('[data-role-choose]').textContent='مسار '+R.roles[R.role].label;
     if(R.settings().welcomePending) welcome();
   }
-  function welcomed(next) {
+  function welcomed() {
     R.save({welcomePending:false});
-    if(next==='map') map(); else close();
+    if(showHome) dialog.addEventListener('close',()=>{
+      document.getElementById('qabasGuideTitle')?.focus({preventScroll:true});
+    },{once:true});
+    if(!showHome||location.hash) returnToRoleHome();
+    else close();
   }
   function welcome() {
     show(QabasIcons.html(R.role)+' '+R.roles[R.role].welcome,
       '<p>اختر وجهتك من «دليلك في قَبَس».</p><div class="role-actions">'+
-      '<button class="btn primary" type="button" data-role-welcome="map">افتح دليلك في قَبَس</button>'+
-      '<button class="btn secondary" type="button" data-role-welcome="skip">تخطَّ وانتقل إلى المنصة</button></div>',false);
+      '<button class="btn primary" type="button" data-role-start>'+QabasIcons.action('resume')+' ابدأ رحلتك في قَبَس</button>'+
+      '</div>',false);
   }
   function map() {
     close();
@@ -93,8 +96,7 @@
       if(event.target.closest('[data-role-close]')) close();
       if(event.target.closest('[data-role-choose]')) choose();
       if(event.target.closest('[data-role-map]')) map();
-      const next=event.target.closest('[data-role-welcome]')?.dataset.roleWelcome;
-      if(next) welcomed(next);
+      if(event.target.closest('[data-role-start]')) welcomed();
     });
     if(!R.initial || location.hash==='#qabas-roles') choose();
     else if(R.settings().welcomePending) welcome();

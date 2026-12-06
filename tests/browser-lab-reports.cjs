@@ -129,7 +129,7 @@ async function main(){
         }
         if(labId==='plant-light'&&role==='student'){
           await page.evaluate(()=>QabasRoleUI.switchTo('parent'));
-          await page.locator('[data-role-welcome=skip]').click();
+          await page.locator('[data-role-start]').click();
           await page.goto(base+'#progress~family-'+pathId);
           await page.locator('.family-log > summary').click();
           const activity=page.locator('.family-log-row').filter({hasText:'أغيّر عوامل البناء الضوئي'}).first();

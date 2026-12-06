@@ -1,4 +1,4 @@
-const version='2026-12-06-qabas-role-journeys-r2';
+const version='2026-12-06-qabas-single-welcome-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -22,7 +22,7 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './qabas-privacy-data.js?v=mastery','./qabas-privacy.js?v=actions','./qabas-privacy.css?v=simple-privacy',
   "./fonts/fonts.css","./fonts/ibm-plex-sans-arabic-arabic-400.woff2","./fonts/ibm-plex-sans-arabic-arabic-500.woff2","./fonts/ibm-plex-sans-arabic-arabic-600.woff2","./fonts/ibm-plex-sans-arabic-arabic-700.woff2","./fonts/ibm-plex-sans-arabic-latin-400.woff2","./fonts/ibm-plex-sans-arabic-latin-500.woff2","./fonts/ibm-plex-sans-arabic-latin-600.woff2","./fonts/ibm-plex-sans-arabic-latin-700.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-400.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-500.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-600.woff2","./fonts/ibm-plex-sans-arabic-latin-ext-700.woff2","./fonts/ibm-plex-sans-latin-400.woff2","./fonts/ibm-plex-sans-latin-ext-400.woff2","./fonts/noto-kufi-arabic-arabic-600.woff2","./fonts/noto-kufi-arabic-latin-600.woff2","./fonts/noto-kufi-arabic-latin-ext-600.woff2"];
 paths.push(
-  './qabas-roles.js?v=role-journeys','./qabas-role-ui.js?v=role-journeys','./qabas-roles.css?v=role-journeys',
+  './qabas-roles.js?v=role-journeys','./qabas-role-ui.js?v=single-welcome','./qabas-roles.css?v=role-journeys',
   './qabas-family.js?v=role-journeys','./qabas-family.css?v=role-journeys','./qabas-class-report-ui.js?v=role-journeys','./qabas-class-reports.css?v=role-journeys',
   './qabas-report.js?v=footer-report','./qabas-report.css?v=footer-report','./qabas-roles.js?v=footer-report',
   './qabas-role-ui.js?v=footer-report','./qabas-footer.css?v=footer-report',

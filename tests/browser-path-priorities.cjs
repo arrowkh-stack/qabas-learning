@@ -118,8 +118,7 @@ async function main(){
     await page.locator('.exam-finish-trigger').waitFor();
     await page.goto(local+'#timss4math');
     await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
-    await page.locator('.qb-journey-card').getByRole('link',{name:'استأنف الاختبار الإلكتروني'}).click();
-    await page.locator('#challengeBody').getByRole('button',{name:'استئناف',exact:true}).click();
+    await page.locator('.qb-journey-card').getByRole('button',{name:'استأنف الاختبار الإلكتروني'}).click();
     await page.locator('.exam-finish-trigger').waitFor();
     await page.goto(local+'#timss8science');
     await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
