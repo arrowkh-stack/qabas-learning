@@ -172,8 +172,18 @@
         (rows.length?'':'<li>لا يوجد طلبة في هذه الفئة.</li>')+'</ul></details>';
     }).join('')+'</div><p>الاتجاه يصف الفرق الحسابي بين القياسين المؤهلين.</p>';
   }
-  function intervention(p,view){
-    if(!p)return '<p>اربط أسئلة خط الأساس والقياس اللاحق بالبنك لتظهر المقارنة عند تكافؤ الأدلة.</p>';
+  function intervention(view,subject,detailed){
+    const p=view.intervention;
+    if(!p)return view.interventionPending?'<p>بانتظار القياس بعد التدخل</p>':'';
+    const labels=['قبل التدخل','بعد التدخل'];
+    const graph=svg(400,198,'الأداء قبل التدخل '+fmt(p.initial)+'، وبعد التدخل '+fmt(p.current),axis(55,379)+
+      [p.initial,p.current].map((value,i)=>{
+        const x=i?300:135,y=axisY(value);
+        return '<rect x="'+(x-29)+'" y="'+Math.min(y,158)+'" width="58" height="'+Math.max(160-y,2)+
+          '" rx="2" fill="'+(i?lastColor:firstColor)+'"/>'+
+          '<text x="'+x+'" y="'+(y-9)+'" text-anchor="middle" font-size="16" data-label-direction="ltr">'+fmt(value)+'</text>'+
+          '<text x="'+x+'" y="185" text-anchor="middle" font-size="17">'+labels[i]+'</text>';
+      }).join(''));
     const matches=p.participants?p.participants.map(({id,pair})=>({profile:view.students.get(id),pair})):[{profile:view,pair:p}];
     const skills=new Map();
     for(const {profile,pair} of matches)for(const item of pair.breakdown.filter(item=>item.axis==='skill')){
@@ -185,10 +195,11 @@
     const mean=(rows,fn)=>rows.reduce((sum,row)=>sum+fn(row),0)/rows.length;
     const stats=[...skills.values()].map(({label,rows})=>[escape(label),fmt(mean(rows,row=>row.from)),fmt(mean(rows,row=>row.to)),
       delta(mean(rows,row=>row.to-row.from)),n(rows.length)]);
-    return '<p>التغير المرصود بعد التدخّل '+change(p.change)+' · '+datePeriod(p)+
+    return graph+'<p>التغير المرصود بعد التدخّل '+change(p.change)+' · '+escape(subject(p.path))+' · '+datePeriod(p)+
       (p.participants?' · '+n(p.participants.length)+' من الطلبة':'')+'</p>'+
-      '<p>لا يكفي الفرق وحده لتحديد أثر التدخّل سببيًا.</p>'+
-      table(['المهارة','قبل التدخّل','القياس اللاحق','التغيّر بالنقاط المئوية','الطلبة المقارنون'],stats);
+      '<p>لا يكفي الفرق وحده لتحديد أثر التدخّل سببيًا.</p>'+(detailed&&stats.length?
+        '<div class="qcp-table">'+table(['المهارة',...labels,'التغيّر بالنقاط المئوية',
+          ...(p.participants?['الطلبة المقارنون']:[])],p.participants?stats:stats.map(row=>row.slice(0,-1)))+'</div>':'');
   }
   globalThis.QabasClassProgressView=Object.freeze({summary,status,timeline,activatePoint,domains,skills,support,direction,directionChart,
     intervention,delta,change,fmt,date,disclaimer});

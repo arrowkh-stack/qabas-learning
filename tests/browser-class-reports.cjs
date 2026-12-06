@@ -356,6 +356,11 @@ async function main(){
       const fixture=await sampleReports(page,pathName);
       const docs=fixture.documents.map(row=>({name:row.name,mimeType:'application/pdf',buffer:Buffer.from(row.bytes)}));
       if(output)for(const doc of docs)fs.writeFileSync(path.join(output,doc.name),doc.buffer);
+      const intervention=page.locator('[data-cr-content] .qcp-intervention');
+      const classCard=page.locator('[data-panel="class"]');
+      await classCard.click();
+      await page.getByRole('heading',{name:'التقدّم التعليمي العام'}).waitFor();
+      assert.equal(await intervention.count(),0);
       await importCard(page).click();
       assert.deepEqual(await upload(page,[...docs,{...docs[0],name:'copy.pdf'}]),['١٩','٤','٠','٠']);
       const measured=await page.evaluate(pathName=>{
@@ -378,13 +383,26 @@ async function main(){
       assert.equal(measured.subjects.length,pathName==='timss8math'||pathName==='timss8science'?4:3);
       assert.equal(new Set(fixture.questions.flat()).size,fixture.questions.flat().length);
       expected[pathName]={...measured,questions:fixture.questions};
-      await page.locator('[data-panel="class"]').click();
+      await classCard.click();
       await page.locator('[data-cr-content] svg polyline').waitFor();
       assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٢٥/u);
       assert.match(await page.locator('[data-cr-content] .qcp-scope').first().innerText(),/٤ من الطلبة/u);
+      assert.equal(await intervention.getByRole('heading').textContent(),'متابعة التدخلات التعليمية');
+      assert.match(await intervention.innerText(),/١٠٠ نقطة مئوية.*١ من الطلبة/u);
+      assert.equal(await intervention.locator('svg rect').count(),2);
+      assert.match(await intervention.innerText(),/تحديد أثر التدخّل سببيًا/u);
+      await page.getByText('تصفية القياسات',{exact:true}).click();
+      await page.locator('[data-cr-filters] [name="to"]').fill('2026-09-30');
+      await page.getByRole('button',{name:'تطبيق التصفية'}).click();
+      await intervention.getByText('بانتظار القياس بعد التدخل',{exact:true}).waitFor();
+      assert.equal(await intervention.locator('svg').count(),0);
+      await page.getByText('تصفية القياسات',{exact:true}).click();
+      await page.getByRole('button',{name:'إعادة ضبط التصفية'}).click();
+      await intervention.locator('svg').waitFor();
       const low=page.locator('.qcp-directions details').filter({hasText:'انخفاض الأداء المقاس'});
       await low.locator('summary').click();
       await low.getByRole('button',{name:'مها محمد يوسف'}).click();
+      assert.equal(await intervention.count(),0);
       const points=page.locator('[data-qcp-point]');
       assert.equal(await points.count(),2);
       await points.last().press('Enter');
@@ -392,6 +410,10 @@ async function main(){
       if(output)await page.screenshot({path:path.join(output,pathName+'-student.png'),fullPage:true});
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       if(index<2){
+        await page.locator('[data-cr="students-back"]').click();
+        await page.getByRole('button',{name:/علي ماهر حسن/}).click();
+        await intervention.locator('svg').waitFor();
+        if(output)await intervention.screenshot({path:path.join(output,pathName+'-intervention.png')});
         await page.locator('[data-cr-format]').selectOption(index?'full':'brief');
         const waiting=page.waitForEvent('download');
         await page.locator('[data-cr="pdf"]').click();
@@ -403,6 +425,17 @@ async function main(){
         const download=await waiting;
         const bytes=fs.readFileSync(await download.path());
         assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+        const pdfPages=await page.evaluate(async(bytes)=>{
+          const task=await QabasReportTransfer.openPdf(Uint8Array.from(bytes));
+          try{
+            const doc=await task.promise;
+            return await Promise.all(Array.from({length:doc.numPages},async(_,i)=>
+              (await (await doc.getPage(i+1)).getTextContent()).items.map(item=>item.str).join(' ')));
+          }finally{await task.destroy();}
+        },Array.from(bytes));
+        const text=pdfPages.join(' ');
+        assert.match(text,/TIMSS 2027/u);
+        assert.match(text.replace(/\s/gu,''),/متابعةالتدخلاتالتعليمية.*قبلالتدخل.*بعدالتدخل/u);
         if(output)fs.writeFileSync(path.join(output,pathName+'-progress.pdf'),bytes);
       }
       if(index===0){
@@ -412,6 +445,7 @@ async function main(){
         await page.locator('.qdoc-dialog[open] [type=submit]').click();
         await page.waitForFunction(()=>window.testPrint===true);
         assert.ok(await page.locator('.qprint-generic .qcp-chart').count()>=2);
+        assert.equal(await page.locator('.qprint-generic .qcp-intervention svg rect').count(),2);
         if(output)await page.pdf({path:path.join(output,'class-progress-native-a4.pdf'),preferCSSPageSize:true,printBackground:true});
         await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
         await page.getByText('سجل الأنشطة والتقارير',{exact:true}).click();
@@ -442,6 +476,11 @@ async function main(){
           await manualPage.getByRole('button',{name:'إنهاء الجلسة وحفظ التقرير',exact:true}).click();
           await dialog(manualPage).getByRole('button',{name:'إنهاء وحفظ النتائج',exact:true}).click();
           await setup.waitFor();
+          if(!i){
+            await manualPage.locator('[data-panel="class"]').click();
+            await manualPage.getByText('بانتظار القياس بعد التدخل',{exact:true}).waitFor();
+            await manualPage.locator('[data-panel="class"]').click();
+          }
         }
         await manualPage.locator('[data-panel="class"]').click();
         await manualPage.getByText('التغير المرصود بعد التدخّل',{exact:false}).waitFor();

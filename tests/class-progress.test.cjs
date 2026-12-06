@@ -90,3 +90,24 @@ test('games and labs remain observational, missing domains stay empty, and class
   assert.equal(view([baseline,classRow(1,'A',ones,'بعد التدخل')]).intervention,null);
   assert.equal(view([baseline,classRow(1,'B',ones,'تقويم تكويني')]).intervention,null);
 });
+
+test('intervention status distinguishes pending, unavailable and comparable evidence',()=>{
+  const before=make('s',0,'A',zeros,{phase:'خط أساس'});
+  const after=make('s',2,'C',ones,{phase:'بعد التدخل'});
+  const repeated=make('s',2,'A',ones,{phase:'بعد التدخل'});
+  const formative=make('s',1,'B',mix,{phase:'تقويم تكويني'});
+  for(const [rows,pending,change] of [
+    [[],false,null],[[after],false,null],[[before],true,null],[[before,formative],true,null],
+    [[before,repeated],false,null],[[before,after],false,100],
+    [[before,make('s',2,'C',ones,{phase:'متابعة'})],false,100],
+    [[before,make('s',2,'C',ones,{path:'timss8math',phase:'بعد التدخل'})],true,null],
+    [[make('s',0,'unknown',zeros,{phase:'خط أساس'})],false,null],
+    [[before,make('other',2,'C',ones,{phase:'بعد التدخل'})],true,null],
+  ]){
+    for(const profile of [view(rows.filter(row=>row.student==='s')),engine.classView(rows,['s','other'],get,mastery)]){
+      assert.equal(profile.interventionPending,pending);
+      assert.equal(profile.intervention?.change??null,change);
+    }
+  }
+  assert.equal(view([before,formative]).primary.change,100*6/9);
+});

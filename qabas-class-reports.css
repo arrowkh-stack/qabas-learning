@@ -34,6 +34,7 @@
 .qcp-scope,.qcp-limit { font-size:.92rem; }
 .qcp-figure,.qcp-domain,.qcp-directions { min-inline-size:0; }
 .qcp-chart { display:block; width:min(100%,43rem); height:auto; margin-inline:auto; direction:ltr; }
+.qcp-intervention .qcp-chart { width:min(100%,28rem); }
 .qcp-chart [data-qcp-point] { cursor:pointer; }
 .qcp-chart [data-qcp-point]:is(:focus-visible,[aria-pressed="true"]) { stroke:#153d50; stroke-width:3; outline:none; }
 .qcp-point-info { padding:.55rem .75rem; border-inline-start:3px solid var(--q-ui-gold,#c99c48); }

@@ -1,7 +1,7 @@
 /* Reconstruct comparable measures from reviewed questions, never from an imported comparison code. */
 ((root)=>{
   const results=new Set(['correct','wrong','partial']);
-  const phases=['خط أساس','تقويم تكويني','بعد التدخل','متابعة'];
+  const isFollowUp=row=>row.phase==='بعد التدخل'||row.phase==='متابعة';
   const average=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
   const day=value=>Math.floor((value+10800000)/86400000);
   const year=value=>{
@@ -17,9 +17,9 @@
     if(row.kind==='exam'&&/^simulation:(?:short|full|filtered)$/u.test(row.activity))return row.activity.split(':')[1];
     return '';
   }
-  function evidence(row,lookup){
-    return (row.items||[]).map(item=>{
-      const question=item.id&&row.path&&lookup(row.path,item.id,row.activity,item.promptKey);
+  function evidence(row,questions){
+    return (row.items||[]).map((item,index)=>{
+      const question=questions[index];
       const allowed=question&&question.max>0&&item.possible===question.max&&(!question.term||!row.term||question.term===row.term);
       if(!allowed||!results.has(item.status)||!Number.isFinite(item.points)||!(item.possible>0)||item.points<0||item.points>item.possible||
         item.status==='correct'&&item.points!==item.possible||item.status==='wrong'&&item.points!==0||
@@ -78,14 +78,15 @@
     const measures=new Map(),observed=[],unclassified={questions:0,assisted:0,unusable:0},skillMeta=new Map();
     let scored=0;
     for(const entry of ordered){
-      const row=entry.attempt,items=evidence(row,lookup);
+      const row=entry.attempt;
+      const questions=(row.items||[]).map(item=>row.path&&item.id&&lookup(row.path,item.id,row.activity,item.promptKey));
+      const items=evidence(row,questions);
       if(score(row)!==null||items.some(Boolean))scored++;
       for(const [index,item] of items.entries()){
         const original=row.items[index];
         if(!item){
           if(results.has(original.status)){
-            const found=original.id&&row.path&&lookup(row.path,original.id,row.activity,original.promptKey);
-            if(!found)unclassified.questions++;else unclassified.unusable++;
+            if(!questions[index])unclassified.questions++;else unclassified.unusable++;
           }
           continue;
         }
@@ -104,7 +105,7 @@
     const series=[...measures.values()].map(group=>bestPair(group,mastery)).filter(Boolean)
       .sort((a,b)=>b.currentDate-a.currentDate||b.first.count-a.first.count);
     const intervention=[...measures.values()].flatMap(group=>{
-      const follow=group.filter(item=>item.row.phase==='بعد التدخل'||item.row.phase==='متابعة');
+      const follow=group.filter(item=>isFollowUp(item.row));
       const baseline=group.filter(item=>item.row.phase==='خط أساس');
       for(const last of follow.slice().reverse()){
         for(const first of baseline){
@@ -114,9 +115,13 @@
       }
       return [];
     }).sort((a,b)=>b.currentDate-a.currentDate)[0]||null;
+    const followUps=ordered.map(({attempt})=>attempt).filter(row=>row.date&&isFollowUp(row));
+    const interventionPending=!intervention&&[...measures.values()].some(group=>group.some(baseline=>
+      baseline.row.phase==='خط أساس'&&!followUps.some(row=>row.path===baseline.path&&
+        (!row.term||row.term===baseline.term)&&row.date>baseline.date&&year(row.date)===year(baseline.date))));
     const primary=series[0]||null;
     const latestResult=ordered.findLast(entry=>score(entry.attempt)!==null)||null;
-    return {entries:ordered,latest:ordered.at(-1)?.attempt||null,latestResult,scored,primary,series,intervention,
+    return {entries:ordered,latest:ordered.at(-1)?.attempt||null,latestResult,scored,primary,series,intervention,interventionPending,
       direction:primary?direction(primary):scored?'insufficient':'none',observed,unclassified,skillMeta};
   }
   function cohort(pairs){
@@ -143,6 +148,7 @@
     const eligible=[...students].flatMap(([id,student])=>student.series.map(pair=>({id,pair})));
     const intervention=[...students].flatMap(([id,student])=>student.intervention?[{id,pair:student.intervention}]:[]);
     return {students,primary:cohort(eligible),intervention:cohort(intervention),
+      interventionPending:!intervention.length&&[...students.values()].some(student=>student.interventionPending),
       comparable:new Set(eligible.map(row=>row.id)).size,scored:[...students.values()].filter(row=>row.scored).length};
   }
   const names=(axis,path,mastery)=>axis==='cognition'?mastery.levels:

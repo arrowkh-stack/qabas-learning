@@ -22,6 +22,7 @@
     correction:['نسخة مختلفة من محاولة سابقة','review','قارِن النسخة بالأصل قبل اعتماد التصحيح.']
   };
   const noRoster='تمت قراءة التقارير بنجاح. أضف قائمة طلبة الصف لتتولى قَبَس ربط التقارير بأصحابها تلقائيًا.';
+  const interventionTitle='متابعة التدخلات التعليمية';
   const failures={size:'حجم الملف خارج النطاق المتاح.',schema:'بنية التقرير غير مدعومة.',pages:'يتجاوز الملف حد صفحات قراءة التقارير السابقة.',
     unsupported:'تعذّر التعرف على التقرير.',storage:'تعذّر الحفظ المحلي.',QuotaExceededError:'مساحة التخزين المحلية غير كافية.'};
   const btn=(action,label,extra='',style='secondary')=>`<button type="button" class="btn ${style}" data-cr="${action}" ${extra}>${label}</button>`;
@@ -70,9 +71,10 @@
       return [...rows.values()];
     };
     const analyze=(rows,aggregate)=>aggregate?model.classView(rows,[...students.keys()],lookup,mastery):model.learner(rows,lookup,mastery);
+    const questionUnit=(attempt,item)=>item.unit||lookup(attempt.path,item.id,attempt.activity,item.promptKey)?.unit;
     function filtered(rows){
       return rows.filter(({attempt:a})=>(!filters.path||a.path===filters.path)&&(!filters.kind||a.kind===filters.kind)&&
-        (!filters.unit||a.unit===filters.unit||a.items.some(q=>q.unit===filters.unit||lookup(a.path,q.id)?.unit===filters.unit))&&
+        (!filters.unit||a.unit===filters.unit||a.items.some(q=>questionUnit(a,q)===filters.unit))&&
         (!filters.from||(a.date&&a.date>=Date.parse(filters.from+'T00:00:00+03:00')))&&
         (!filters.to||(a.date&&a.date<Date.parse(filters.to+'T00:00:00+03:00')+86400000)));
     }
@@ -134,7 +136,7 @@
     }
     function controls(rows){
       const paths=[...new Set(rows.map(row=>row.attempt.path).filter(Boolean))];
-      const units=[...new Set(rows.flatMap(({attempt:a})=>[a.unit,...a.items.map(q=>q.unit||lookup(a.path,q.id)?.unit)]).filter(Boolean))].sort();
+      const units=[...new Set(rows.flatMap(({attempt:a})=>[a.unit,...a.items.map(q=>questionUnit(a,q))]).filter(Boolean))].sort();
       return `<form data-cr-filters class="qb-toolbar qcr-filters">
         <label>من تاريخ <input type="date" name="from" value="${esc(filters.from)}"></label>
         <label>إلى تاريخ <input type="date" name="to" value="${esc(filters.to)}"></label>
@@ -166,16 +168,16 @@
       const support=path?charts.support(view,path,adapter.practice,{print}):'';
       const scope=path?charts.domains(view,path,'content',print):'';
       const skill=path?charts.skills(view,path,print):'';
-      const intervention=charts.intervention(view.intervention,view);
+      const intervention=charts.intervention(view,subject,!print||detailed);
+      const interventionSection=intervention?'<section class="learning-box qcp-intervention"><h3>'+interventionTitle+'</h3>'+intervention+'</section>':'';
       function classDirections(){
         if(print)return '';
         return '<section class="learning-box"><h3>اتجاه تقدّم الطلبة</h3>'+charts.directionChart(view,students)+'</section>';
       }
-      const brief=comparison+time+cognition+(aggregate?classDirections():'')+
+      const brief='<h3>التقدّم التعليمي العام</h3>'+comparison+time+cognition+(aggregate?classDirections():'')+interventionSection+
         (!aggregate||print?'<section class="learning-box"><h3>أولوية الدعم</h3>'+support+'</section>':'')+
         '<p class="qcp-limit">'+charts.disclaimer+'</p>';
       if(print)return brief+(detailed?'<h3>مجالات المحتوى</h3>'+scope+'<h3>المهارات والوحدات والدروس</h3>'+skill+
-        '<h3>القياسات قبل التدخّل وبعده</h3>'+intervention+
         '<h3>سجل الأنشطة</h3>'+table(['الطالب','النشاط','التاريخ'],rows.map(entry=>[esc(students.get(entry.student)?.name),
           esc(entry.attempt.title||entry.title),date(entry.attempt.date)])):'');
       const unclassified=aggregate?[...view.students.values()].map(row=>row.unclassified):[view.unclassified];
@@ -190,10 +192,10 @@
         return [[esc(students.get(id)?.name),kind==='extend'?'فرصة إثراء في المهارات المقاسة':'قد يستفيد من مراجعة موجّهة']];
       }):[];
       return brief+details('الأداء حسب مجالات المحتوى',scope)+details('المهارات والوحدات والدروس',skill)+
-        details('القياسات قبل التدخّل وبعده',intervention,!!view.intervention)+
         (aggregate?details('أولويات الدعم والتطوير',support+table(['الطالب','مقترح المتابعة'],supportNames)):'')+
-        details('سجل الأنشطة والتقارير',log(rows)+
-          '<p>'+n(excluded)+' بندًا تعذّرت مطابقة معرّفه أو تصنيفه. '+n(assisted)+' بمساعدة. '+n(invalid)+' تعذّر التحقق من تصحيحه.</p>')+
+        details('سجل الأنشطة والتقارير',log(rows)+(excluded||assisted||invalid?
+          '<p>'+[excluded&&n(excluded)+' بندًا بلا تصنيف موثوق',assisted&&n(assisted)+' بندًا أُجيب عنه بمساعدة',
+            invalid&&n(invalid)+' بندًا تعذّر التحقق من نتيجته'].filter(Boolean).join(' · ')+'</p>':''))+
         '<div class="qb-toolbar"><label>صيغة التقرير <select data-cr-format><option value="brief">مختصر</option>'+
         '<option value="full">مفصّل</option></select></label>'+btn('print','طباعة التقرير')+btn('pdf','تنزيل PDF')+'</div>';
     }
