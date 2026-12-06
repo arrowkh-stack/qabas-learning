@@ -267,11 +267,17 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
 /* Shared screen components use the palette and geometry of the home cards.
    Printed reports retain their own A4 layout and semantic colors. */
 @media screen {
+  :is(#familyGuide,.qabas-route-cards) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
   #familyGuide {
     display: grid;
     gap: var(--q-ui-gap);
     max-inline-size: 62rem;
     margin-inline: auto;
+    container: family-guide / inline-size;
   }
   .qabas-route-cards {
     display: grid;
@@ -281,6 +287,9 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     grid-template-columns: repeat(auto-fit,minmax(min(100%,11.5rem),1fr));
     gap: var(--q-ui-gap);
   }
+  /* A role may leave a single card in an otherwise multi-column route list. */
+  .qabas-route-cards:has(> .home-card:only-child) { max-inline-size: 26rem; }
+  .qabas-route-cards > .home-card:only-child { grid-column: 1 / -1; }
   .qabas-route-cards .home-card { padding: var(--q-ui-space) .65rem 1.65rem; }
   .qabas-route-cards .home-card .icon {
     inline-size: clamp(2.85rem,8.2cqi,4.25rem);
@@ -317,6 +326,9 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   .family-guide-details .quiz-feedback:empty { display: none; }
   @media (max-width: 38rem) {
     .qabas-route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @container family-guide (max-width: 50rem) {
+    #familyGuide > .qabas-route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
 
   #detailView .detail-head h2 {

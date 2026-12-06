@@ -168,7 +168,7 @@
     dialog.innerHTML=`<div class="qi-shell">
       <header class="qi-header">${miniLogo()}<div><h2 id="qi-heading" tabindex="-1">${title}</h2>
       ${path==='devices'?'<p>اختر نوع جهازك، واتبع الخطوات لتثبيت تطبيق قَبَس بكل سهولة.</p>':''}</div>
-      ${button('close',icon('close'),'class="qi-close" aria-label="إغلاق دليل التثبيت"')}</header>
+      ${button('close',icon('close'),'class="qi-close" data-action-ready aria-label="إغلاق دليل التثبيت"')}</header>
       <div class="qi-main">
       <div class="qi-native">${button('native',QabasIcons.html('install')+' تثبيت الآن','class="qi-primary" hidden')}<p class="qi-status" role="status"></p></div>
       ${picking?choices(path==='devices'?devices:computers):`
