@@ -323,6 +323,11 @@
     return {
       page(width,height) { doc.addPage({size:'A4',margin:0}).scale(doc.page.width/width,doc.page.height/height);return context; },
       switchToPage(index) { doc.switchToPage(index);return context; },
+      setReport(value) {
+        if(value)doc.file(new TextEncoder().encode(value).buffer,{
+          name:'qabas-report-v1.txt',type:'text/plain',description:'Qabas educational report data',relationship:'Data'
+        });
+      },
       finish() { doc.end();return result; }
     };
   }

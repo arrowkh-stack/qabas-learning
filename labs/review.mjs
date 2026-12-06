@@ -284,7 +284,7 @@ function showExperiment(container,lab,adapter) {
   const conclusionField=find('#lab-conclusion');
   const reportPanel=find('[data-lab-report]');
   const responses=[];
-  const reportData=()=>({date,conclusion:conclusionField.value.trim(),responses:[...responses],
+  const reportData=()=>({date,openedAt,sessionOrdinal,durationMs:Math.round(performance.now()-started),conclusion:conclusionField.value.trim(),responses:[...responses],
     readings:[...observations].map(([key,values])=>({values,...(rulerReadings.has(key)?{marks:rulerReadings.get(key)}:{})}))});
   function refreshReport(force=false) {
     if(force||reportPanel.open)
@@ -363,7 +363,7 @@ function showExperiment(container,lab,adapter) {
   const retryStart=find('[data-retry-start]');
   const steps=[...container.querySelectorAll('.q-lab-steps li')];
   let spatial,mountPending=false,panelNumber=1,autoPending;
-  let started=performance.now(),date=null,checks=0,firstCorrect=null,sessionOrdinal=0;
+  let started=performance.now(),openedAt=Date.now(),date=null,checks=0,firstCorrect=null,sessionOrdinal=0;
   function showStage(step,focus=true) {
     panelNumber=step;
     const activePanel=find(`[data-panel="${step}"]`);
@@ -783,6 +783,7 @@ function showExperiment(container,lab,adapter) {
     Object.assign(prismView,{rotation:2,separated:false});
     spatial?.reset();
     started=performance.now();
+    openedAt=Date.now();
     date=null;
     checks=0;
     firstCorrect=null;

@@ -26,6 +26,7 @@ const scenarios=[
   {route:'#simulation-timss4math~term=0&count=5',id:'result-brief',width:390,fields:['',''],finish:true,domains:false,print:'طباعة التقرير',save:'تنزيل PDF',noViewer:true},
   {route:'#simulation-timss8science~term=0&count=5',id:'result-full',width:1366,theme:'dark',fields:[name,'رابع 1'],finish:true,full:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#simulation-timss8math~term=0&count=5',id:'result-math8',width:768,fields:['رحّال',''],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
+  {route:'#simulation-timss4science~term=1&count=5',id:'result-science4',width:768,fields:[name,'رابع 1'],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#progress',id:'progress',width:768,fields:[name,''],print:'طباعة جميع التقارير',save:'تنزيل جميع التقارير PDF'},
   {route:'#progress~family-timss4math',id:'family',width:768,theme:'dark',fields:[name,'رابع 1'],print:'طباعة تقرير التقدّم',save:'تنزيل تقرير التقدّم PDF'},
   ...[1,3].map(answers=>({route:'#timss4science',id:'plan-'+answers,width:answers===1?390:1366,
@@ -33,6 +34,7 @@ const scenarios=[
   {route:'#qb-labs-timss4science~review=cells',id:'lab',width:768,fields:[name,'رابع 1'],print:'طباعة التقرير',save:'تنزيل التقرير PDF'},
   {route:'#qb-teacher',id:'class-individual',role:'teacher',width:1366,fields:[name,'رابع 1'],print:'طباعة تقرير الطالب',save:'تنزيل PDF'},
   {route:'#qb-teacher',id:'class-aggregate',role:'teacher',width:768,print:'طباعة تقرير الجلسة',save:'تنزيل PDF'},
+  {route:'#qb-teacher',id:'class-paper',role:'teacher',width:768,paperResult:true,print:'طباعة تقرير الجلسة',save:'تنزيل PDF'},
   {route:'institution.html',id:'institution',role:'teacher',width:1366,print:'طباعة التقرير',save:'تنزيل PDF'},
   ...['number-treasures','bahrain-knowledge-drive'].map(id=>({
     route:'games/'+id+'.html',id,width:390,theme:'dark',fields:[name,'رابع 1'],game:true,print:'طباعة التقرير',save:'تنزيل PDF'
@@ -132,11 +134,11 @@ async function main(){
       }
       if(settings.id.startsWith('class')){
         await page.locator('#qbTeachContent').waitFor();
-        await page.evaluate(name=>{
+        await page.evaluate(({name,paperResult})=>{
           qbWrite('classes',[{id:'test-class',name:'رابع ١',students:[],current:null,archives:[{
-            date:Date.now(),phase:'خط الأساس',skills:['الكسور'],students:[{name,values:['correct']}]
+            date:Date.now(),phase:paperResult?'اختبار ورقي مصحّح':'خط الأساس',skills:['الكسور'],students:[{name,values:['correct']}]
           }]}]);qbTeacherDraw();
-        },name);
+        },{name,paperResult:settings.paperResult});
         await page.locator('.qb-class-report summary').click();
       }
       if(settings.finish) {
@@ -190,7 +192,7 @@ async function main(){
       const savedAttempts=()=>page.evaluate(()=>typeof readAttempts==='function'?JSON.stringify(readAttempts()):null);
       const before=await savedAttempts();
       const sectionForActions=settings.game?'#gameDocumentActions':settings.finish?'.result-report':
-        settings.id==='class-individual'?'.qb-class-report ul':settings.id==='class-aggregate'?'.qb-class-report > .qdoc-grid':'body';
+        settings.id==='class-individual'?'.qb-class-report ul':settings.id.startsWith('class-')?'.qb-class-report > .qdoc-grid':'body';
       const actions=page.locator(sectionForActions);
       const trigger=async label=>{
         const control=actions.locator('button').filter({has:page.getByText(label,{exact:true})}).first();
@@ -272,6 +274,20 @@ async function main(){
       if(await save.isVisible()) await save.click();
       const file=await download;
       checkPdf(fs.readFileSync(await file.path()));
+      if(out)await file.saveAs(path.join(out,settings.id+'-download.pdf'));
+      if(!process.env.QABAS_DOCUMENT_URL&&/^(?:result-|progress$|family$|lab$|class-|number-treasures$|bahrain-knowledge-drive$)/u.test(settings.id)){
+        const extracted=await page.evaluate(async()=>{
+          const buffer=await window.testPdf;
+          if(!buffer)throw Error('The PDF renderer did not expose its output');
+          const {report,provenance}=await QabasReportTransfer.read(new Blob([buffer]));
+          return {provenance,attempts:report.attempts};
+        });
+        assert.equal(extracted.provenance,'confirmed',settings.id);
+        assert.ok(extracted.attempts.length,settings.id);
+        assert.ok(extracted.attempts.every(attempt=>attempt.id),settings.id);
+        if(settings.paperResult)assert.equal(extracted.attempts[0].kind,'paper');
+        console.log(settings.id,'round-tripped its machine-readable PDF data');
+      }
       if(settings.fields?.[0]) assert.ok(file.suggestedFilename().startsWith(settings.fields[0]));
       if(settings.id==='result-math8') assert.ok(file.suggestedFilename().startsWith('رحّال - ثامن - تقرير اختبار إلكتروني - '));
       assert.ok(file.suggestedFilename().endsWith('.pdf'));
@@ -366,6 +382,23 @@ async function main(){
         const cache=await caches.open(key);
         return !!await cache.match(new URL('./vendor/educational-pdf/harfbuzz-module.js?defer=1',location.href));
       },release),true);
+      const transferFixture=await page.evaluate(async()=>{
+        const source=document.createElement('article');
+        source.textContent='تقرير تقويم تجريبي';
+        const blob=await QabasReportPdf.documentPdf(source,{title:'تقرير تقويم',reportData:{attempts:[
+          {id:'offline-probe',kind:'exam',path:'timss4math',total:1,points:1,possible:1}
+        ]}});
+        return Array.from(new Uint8Array(await blob.arrayBuffer()));
+      });
+      localNetworkDisabled=true;
+      const offline=await context.newPage();
+      await offline.goto(base+'#qb-teacher');
+      assert.equal(await offline.evaluate(async data=>{
+        const {report}=await QabasReportTransfer.read(new Blob([Uint8Array.from(data)]));
+        return report.attempts[0]?.id;
+      },transferFixture),'offline-probe');
+      await offline.close();
+      localNetworkDisabled=false;
       await page.goto(base+'institution.html');
       assert.equal(await page.evaluate(()=>!!navigator.serviceWorker.controller),true);
       localNetworkDisabled=true;
@@ -378,7 +411,7 @@ async function main(){
       const [file]=await Promise.all([page.waitForEvent('download'),dialog.locator('[data-preview-save]').click()]);
       checkPdf(fs.readFileSync(await file.path()));
       await context.close();
-      console.log('Offline PWA cache loaded the complete PDF engine in a fresh document');
+      console.log('Offline PWA cache loaded the complete PDF writer and reader in fresh documents');
     }
   }finally{await browser.close();server.close();}
 }

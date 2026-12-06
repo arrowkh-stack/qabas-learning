@@ -6,7 +6,7 @@ const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 require('../games/science-bank.js');
 const decks=globalThis.QabasScienceDecks;
 const root=path.resolve(__dirname,'..'), prefix='/qabas-learning/';
-const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml',
+const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.svg':'image/svg+xml',
   '.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
   const {pathname}=new URL(req.url,'http://localhost');
@@ -56,14 +56,27 @@ async function main(){
   };
   const progressRounds=(page)=>page.evaluate(()=>Object.fromEntries(Object.entries(QabasProgress.collect().data.games)
     .filter(([key])=>key.startsWith('science-')).map(([key,entry])=>[key,entry.history||[]])));
-  const choosePDF=async(page,button,target)=>{
+  const choosePDF=async(page,button,target,scope)=>{
     await button.click();
     const dialog=page.locator('.qdoc-dialog[open]');
     const waiting=page.waitForEvent('download');
     await dialog.locator('[type=submit]').click();
     const pdf=await waiting;
     assert.match(pdf.suggestedFilename(),/تقرير.+علوم.+ - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}\.pdf$/u);
-    assert.equal(fs.readFileSync(await pdf.path()).subarray(0,5).toString(),'%PDF-');
+    const bytes=fs.readFileSync(await pdf.path());
+    assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+    if(!process.env.QABAS_RELEASE_URL){
+      const {report,provenance}=await page.evaluate(data=>QabasReportTransfer.read(new Blob([Uint8Array.from(data)])),Array.from(bytes));
+      assert.equal(provenance,'confirmed');
+      assert.equal(report.attempts.length,1);
+      const [attempt]=report.attempts;
+      assert.equal(attempt.kind,'game');
+      assert.equal(attempt.items.length,4);
+      if(scope){
+        assert.equal(attempt.path,scope.slice(0,-2));
+        assert.equal(attempt.term,Number(scope.at(-1)));
+      }
+    }
     if(target&&process.env.QABAS_SCIENCE_PDF_DIR) await pdf.saveAs(path.join(process.env.QABAS_SCIENCE_PDF_DIR,target+'.pdf'));
     await dialog.waitFor({state:'hidden'});
   };
@@ -152,8 +165,9 @@ async function main(){
         assert.equal(saved[0].score,wrong?3:4);
         assert.equal(saved[0].items.filter(item=>item.ok&&item.hints===0).length,3);
         assert.equal(saved[0].items.filter(item=>item.hints===3).length,1);
+        if(!process.env.QABAS_RELEASE_URL||scope==='timss4science-1'&&kind==='treasures')
+          await choosePDF(page,page.locator('#gameDocumentActions button').last(),'science-game-'+scope+'-'+kind,scope);
         if(scope==='timss4science-1'&&kind==='treasures'){
-          await choosePDF(page,page.locator('#gameDocumentActions button').last(),'science-game');
           await page.getByRole('button',{name:'راجع الأخطاء'}).click();
           await page.locator('#play:not(.hidden)').waitFor();
           await page.reload();

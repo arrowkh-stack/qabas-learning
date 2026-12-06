@@ -240,7 +240,7 @@
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=documents')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=class-reports')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
@@ -273,7 +273,7 @@
     return renderPdf({heading:title,details:'الرقم المرجعي '+ltr(report.reference)+'  |  '+report.created,
       groups,report,notes:footer});
   }
-  async function documentPdf(source,{title:heading,subject='',context='',student,timss=true,allowMissingArtwork=false}={}) {
+  async function documentPdf(source,{title:heading,subject='',context='',student,timss=true,allowMissingArtwork=false,reportData}={}) {
     const copy=source.cloneNode(true);
     const originals=source.querySelectorAll('textarea');
     copy.querySelectorAll('textarea').forEach((field,index)=>{
@@ -286,9 +286,10 @@
     const blocks=await prepareBlocks(contentBlocks(copy),allowMissingArtwork);
     const details=[subject,context,student?.name && 'اسم الطالب: '+student.name,
       student?.section && 'الصف والشعبة: '+student.section].filter(Boolean).join(' | ');
-    return renderPdf({heading,details,groups:[['',blocks]],timss});
+    const machineData=reportData?await QabasReportTransfer.encode({...reportData,title:heading},student):'';
+    return renderPdf({heading,details,groups:[['',blocks]],timss,machineData});
   }
-  async function renderPdf({heading:pageTitle,details,groups,report,notes='',timss:showTimss=true}) {
+  async function renderPdf({heading:pageTitle,details,groups,report,notes='',timss:showTimss=true,machineData=''}) {
     const {fonts,palette,institution,logo,timssLogo}=QabasPrint;
     const vector=await vectorEngine();
     const [brand,timss,pdf]=await Promise.all([vector.svgAsset(logo),showTimss?vector.bitmap(timssLogo):null,vector.create(pageTitle)]);
@@ -642,6 +643,7 @@
         width,height,margin,index,count:pageCount,note:notes,ink:palette.ink,gold:palette.gold
       });
     }
+    if(machineData)pdf.setReport(machineData);
     return pdf.finish();
   }
   function filenameOptions(report) {

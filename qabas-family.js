@@ -317,7 +317,7 @@
       QabasDiagnostics.nextActivity(path,model.all,true,true)+(detailed?skillReport(model):'')):'')+
       (single||detailed?rows.map(activity).join(''):filtered?'<ul>'+rows.map(row=>'<li>'+content(row.title)+' · '+scoreText(row)+'</li>').join('')+'</ul>':'');
     const scope=filters.from||filters.to?[filters.from&&dateText(Date.parse(filters.from)),filters.to&&dateText(Date.parse(filters.to))].filter(Boolean).join(' إلى '):'';
-    adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope);
+    adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope,rows);
   }
 
   globalThis.QabasFamily=Object.freeze({title,build,matchRows,show,unitIcon,export:exportReport});

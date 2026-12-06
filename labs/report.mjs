@@ -212,6 +212,10 @@ export function createLabReport(id,readings,format='brief') {
     (conclusion?section('ملاحظتي','<p class="lab-report-conclusion">'+escape(conclusion)+'</p>','partial'):'')+
     evidence+
     (responses.length||!Array.isArray(readings?.responses)?section('ماذا تعلّمت؟','<p>'+escape(principle)+'</p>','correct'):'');
+  const attempt=globalThis.QabasReportExport?.lab({lab:id,path:lab.path,term:lab.term,title:lab.title,
+    lesson:lab.lesson,unit:lab.chapter,date,openedAt:readings?.openedAt,sessionOrdinal:readings?.sessionOrdinal,durationMs:readings?.durationMs,
+    responses,firstCorrect:lab.correct,retryCorrect,cognition:inferenceDomain(lab)});
   return {source,model,options:{title:reportTitle,subject:[subject,grade,term].join(' | '),
+    ...(attempt&&{reportData:{attempts:[attempt]}}),
     filename:{type:reportTitle,subject,grade,scope:lab.title,dated:true}}};
 }

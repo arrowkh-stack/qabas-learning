@@ -7,7 +7,8 @@
   const metricTones={'الإجابات الصحيحة':'correct','إجابات صحيحة مستقلة':'correct','الإجابات غير الصحيحة':'wrong',
     'إجابات صحيحة بمساعدة':'correct','تلميحات مستخدمة':'info','الجواهر':'info','نقاط المغامرة':'info'};
   const gamePdf=report=>QabasReportPdf.documentPdf(gamePrintContent(report),{
-    title,subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name
+    title,subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name,
+    reportData:report.reportData&&{...report.reportData,student:{name:report.name,section:report.section}}
   });
   function gamePrintContent(report) {
     const section=document.createElement('section');

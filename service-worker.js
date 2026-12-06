@@ -1,4 +1,4 @@
-const version='2026-12-06-qabas-card-layout-r1';
+const version='2026-12-06-qabas-class-reports-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -26,6 +26,11 @@ paths.push(
   './labs/lab-sound.mjs','./labs/living-lab.mjs','./labs/motion-timeline.mjs','./labs/report.mjs?v=live-labs','./labs/inference-domain.mjs','./labs/review.css?v=live-labs',
   './labs/review.mjs','./labs/scene-update.mjs','./labs/science-photos/elodea-water.webp','./labs/water-lab.mjs',
   './labs/water-state.mjs','./labs/wave-motion.mjs','./qabas-approved-extra-math-items.js','./qabas-approved-textbook-science-items.js',
+  './qabas-report-transfer.js?v=class-reports','./qabas-report-export.js?v=class-reports',
+  './qabas-class-reports.js?v=class-reports','./qabas-class-report-ui.js?v=class-reports','./qabas-class-reports.css?v=class-reports',
+  './vendor/pdf-reader/pdf.min.mjs','./vendor/pdf-reader/pdf.worker.min.mjs','./qabas-report-pdf.js?v=class-reports',
+  './qabas-vector-pdf.js?v=class-reports','./qabas-print-game.js?v=class-reports','./qabas-family.js?v=class-reports',
+  './labs/review.mjs?v=class-reports','./labs/report.mjs?v=class-reports',
   './qabas-cards.css?v=card-layout','./qabas-document.js?v=pdf-names','./qabas-educational-sources.js','./qabas-family.js?v=path-priorities',
   './qabas-g4-algebra-reference-items.js','./qabas-g4-data-reference-items.js','./qabas-g4-multiplication-reference-items.js','./qabas-g4-science-reference-items.js',
   './qabas-g7-reference-items.js','./qabas-icons.css?v=lab-cards','./qabas-icons.js?v=lab-cards','./qabas-pdf-name.js?v=pdf-names',
