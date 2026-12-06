@@ -57,9 +57,31 @@ async function main(){
         renderProgress();
       },{labs,date});
 
+      const ordered=await journey.evaluate(node=>[...node.children].slice(0,4).map(section=>{
+        const box=section.getBoundingClientRect();
+        return {title:section.querySelector('h3,.qabas-mastery-title').textContent.trim(),top:box.top,bottom:box.bottom,width:box.width};
+      }));
+      assert.deepEqual(ordered.map(section=>section.title),[
+        'أدائي في المجالات المعرفية','خطوتي القادمة','سجل المحاولات والتقارير','خطواتي نحو الإتقان'
+      ]);
+      assert.ok(ordered.every((section,i)=>!i||section.top>=ordered[i-1].bottom));
+      assert.ok(ordered.every(section=>Math.abs(section.width-ordered[0].width)<1));
+      assert.ok(await journey.locator('[data-performance] .qperf-domain').count()===3);
+      const mastery=journey.getByRole('link',{name:'خطواتي نحو الإتقان',exact:true});
+      assert.ok(await mastery.locator('.qabas-icon-tile').isVisible());
+      assert.ok(await mastery.evaluate(node=>node.getBoundingClientRect().height>=44));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      if(out)await journey.screenshot({path:path.join(out,'journey-'+width+'.png'),animations:'disabled'});
+
       const cards=journey.locator('.qprogress-lab-card');
       assert.equal(await cards.count(),labs);
+      assert.equal(await journey.locator('.qprogress-lab-card:visible').count(),Math.min(labs,4));
       if(labs){
+        const next=journey.locator('.qperf-next');
+        assert.ok(await next.evaluate(node=>{
+          const title=node.querySelector('h3').getBoundingClientRect(),button=node.querySelector('.btn').getBoundingClientRect();
+          return button.left<title.left&&button.top<node.getBoundingClientRect().bottom;
+        }));
         await cards.first().locator('[data-progress-lab-icon] [data-lab-symbol]').waitFor();
         assert.match(await cards.first().innerText(),/أبني العدد[\s\S]*٠١:١٥[\s\S]*المحاولة الأولى/);
         assert.ok((await cards.first().locator('a').getAttribute('href')).includes('~report=place.'));
@@ -152,6 +174,12 @@ async function main(){
         assert.ok(await longCard.getByRole('link',{name:'عرض تقرير التجربة'}).isVisible());
         if(out) await longCard.screenshot({path:path.join(out,'journey-lab-long-mobile.png')});
       }
+      await mastery.press('Enter');
+      await page.waitForURL('**/#mastery');
+      await page.goBack();
+      await journey.waitFor();
+      assert.equal(await cards.count(),labs);
+      if(await controls.getAttribute('open')===null)await controls.locator('summary').click();
       await controls.getByRole('link',{name:'نقل تقدّمي التعليمي'}).click();
       await page.waitForURL('**/#progress-transfer');
       assert.equal(await page.evaluate(()=>QabasProgress.collect().data.labHistory.length),labs);

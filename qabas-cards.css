@@ -329,6 +329,11 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   }
   @container family-guide (max-width: 50rem) {
     #familyGuide > .qabas-route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #familyGuide > .qabas-route-cards > .home-card:last-child:nth-child(odd):not(:only-child) {
+      grid-column:1 / -1;
+      justify-self:center;
+      inline-size:calc((100% - var(--q-ui-gap)) / 2);
+    }
   }
 
   #detailView .detail-head h2 {
@@ -341,6 +346,7 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     border-radius: var(--q-ui-panel-radius);
     border-color: var(--q-ui-line);
   }
+  #detailView .learning-grid { align-items:start; }
   #detailView :is(.learning-grid,.training-choices,.qb-dashboard-grid) {
     gap: var(--q-ui-gap);
   }

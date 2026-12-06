@@ -156,6 +156,11 @@ function geometry(){
       const firstRow=measured.filter(box=>Math.abs(box.top-measured[0].top)<3).length;
       if(![2,4].includes(firstRow))failures.push('unbalanced family card rows');
     }
+    if(grid.parentElement.id==='familyGuide'&&measured.length===3){
+      const [first,,last]=measured;
+      if(last.top>first.bottom && (Math.abs(last.left+last.right-region.left-region.right)>4 ||
+        Math.abs(last.width-first.width)>3)) failures.push('isolated family card is not centered');
+    }
     for(let i=0;i<measured.length;i++)for(const b of measured.slice(i+1)){
       const a=measured[i];
       if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3)

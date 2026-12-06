@@ -56,7 +56,7 @@
 
   function labSection(rows) {
     if(!rows.length) return '';
-    const sorted=chronological(rows), limit=12;
+    const sorted=chronological(rows), limit=4;
     return '<section class="learning-box qprogress-labs" aria-labelledby="qprogress-lab-title">'+
       '<h3 id="qprogress-lab-title">إنجازات المختبرات</h3><div class="qprogress-lab-grid">'+
       sorted.slice(0,limit).map(labCard).join('')+'</div>'+

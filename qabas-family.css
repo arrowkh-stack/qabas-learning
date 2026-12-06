@@ -4,7 +4,7 @@
 .family-actions, .family-grade h3, .family-badge { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
 .family-grade { display:grid; gap:.65rem; }
 .family-cards, .family-filters, .family-metrics { display:grid; gap:.85rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.family-panels { display:grid; gap:.85rem; min-inline-size:0; }
+.family-panels { display:grid; align-items:start; gap:.85rem; min-inline-size:0; }
 .family-panels > section,.family-progress > details { min-inline-size:0; }
 .family-path-picker .family-grade { margin-block:.7rem; }
 .family-log > summary { min-block-size:2.75rem; }
@@ -50,6 +50,57 @@
 .qabas-family-art > .qabas-art + .qabas-art { inset:auto 0 0 auto; inline-size:58%; block-size:58%; filter:drop-shadow(0 1px 1px #153d5055); }
 @media print {
   .qprint-generic .family-activity { break-inside:avoid; }
+}
+
+/* Keep each part of the journey in reading order and at its natural height. */
+.qprogress-page,.qprogress-history {
+  display:grid;
+  align-items:start;
+  gap:clamp(.75rem,1.8vw,1.125rem);
+  min-inline-size:0;
+}
+.qprogress-page > *,.qprogress-history > * { min-inline-size:0; margin-block:0; }
+.qprogress-history > h3,.qprogress-history > p,.qprogress-page > .qperf-next > h3 { margin:0; }
+.qprogress-page > .qabas-mastery-card { inline-size:100%; margin-block:0; }
+.qprogress-history > [data-progress-files] {
+  border:1px solid var(--interior-line);
+  border-radius:.85rem;
+  padding-inline:.85rem;
+}
+.qprogress-history > [data-progress-files] > summary {
+  cursor:pointer;
+  padding-block:.65rem;
+}
+@media screen and (min-width:42rem) {
+  .qprogress-page > .qperf-next:has(> .btn) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:.25rem 1rem;
+    align-items:center;
+  }
+  .qprogress-page > .qperf-next > :is(h3,p) { grid-column:1; margin:0; }
+  .qprogress-page > .qperf-next > p > br { display:none; }
+  .qprogress-page > .qperf-next > p > strong { margin-inline-end:.5rem; }
+  .qprogress-page > .qperf-next > .btn { grid-area:1 / 2 / span 3; margin:0; }
+}
+@media screen and (max-width:36rem) {
+  .qprogress-page .qperf-grid { grid-template-columns:minmax(0,1fr); gap:.5rem; }
+  .qprogress-page .qperf-domain > summary {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    place-items:center start;
+    min-block-size:0;
+    text-align:start;
+    padding:.5rem .65rem;
+    gap:.2rem .65rem;
+  }
+  .qprogress-page .qperf-domain > summary .qabas-icon-tile {
+    --q-icon-size:2.35rem;
+    inline-size:var(--q-icon-size);
+    block-size:var(--q-icon-size);
+    grid-row:1 / span 3;
+  }
+  .qprogress-page .qperf-domain > summary :is(bdi,small) { grid-column:2; }
+  .qprogress-page .qperf-domain > summary > span:last-child { grid-area:1 / 3 / span 3; }
 }
 
 /* Journey achievements share the same card treatment in the student and family logs. */

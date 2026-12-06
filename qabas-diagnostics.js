@@ -327,18 +327,18 @@
     const data=QabasMastery.performance(rows,path,settings);
     const term=settings.history?'أحدث إجابة مسجّلة لكل سؤال أو مجموعة متكافئة':'هذه المحاولة';
     const heading=settings.parent?'أداء ابني في المجالات المعرفية':'أدائي في المجالات المعرفية';
-    return `<section class="learning-box qperf" data-performance><h3>${heading}</h3><p class="qperf-scope">${term}</p>
+    return `<section class="learning-box qperf" data-performance><h3>${heading}</h3><p class="qperf-scope">${esc(settings.scopeLabel||term)}</p>
       <div class="qperf-grid">${data.cognition.map((row,index)=>
         `<details class="qperf-domain qperf-domain-${index}"><summary>${QabasIcons.tile(cognitiveIcons[index])}
           <strong>${row.label}</strong><bdi>${rateText(row)}</bdi>
           ${row.rate===null?'':'<small>'+scoreText(row)+'</small>'}<span aria-hidden="true">⌄</span></summary>
           <div>${facts(row)}</div></details>`).join('')}</div>
       ${data.unclassified.observed?`<p class="qperf-scope" data-cognitive-unclassified>إجابات بلا تصنيف معرفي موثّق: ${arNum(data.unclassified.count)}. تُحتسب درجاتها في نتيجة النشاط.</p>`:''}
-      <details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>تفاصيل أدائي</strong> <span aria-hidden="true">⌄</span></summary>
+      ${path?`<details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>تفاصيل أدائي</strong> <span aria-hidden="true">⌄</span></summary>
         <div><h4>مجالات المحتوى</h4><dl class="qperf-content">${data.content.map(row=>
           `<div><dt>${row.label}</dt><dd class="qreport-data" data-report-tone="${QabasPrint.performance(row.rate)}">${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
         ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+detailSkills(skills,path,settings):''}
-        ${link(path,[],'setup','اختر مهارات لتقييمها',{per:minimum})}</div></details>
+        ${link(path,[],'setup','اختر مهارات لتقييمها',{per:minimum})}</div></details>`:''}
     </section>`;
   }
   function reportDomains(data) {
