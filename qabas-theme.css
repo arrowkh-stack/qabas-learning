@@ -239,7 +239,7 @@
     body > header,.interior-brand,.topnav .navbox,.entry-tab,.home-card,.learning-box,.info-panel,
     .card,.competition-card,.result-report,.result-report-fields,.qmd-box,.qb-class,
     .qb-skill,.qb-journey-card,.qb-intro,.qb-toolbar,.qb-report,.qb-attempt,
-    .assessment-bank,.assessment-topic-panel,.assessment-topic-tile,.worksheet-page,.worksheet-key,.worksheet-question,
+    .assessment-bank,.assessment-topic-panel,.assessment-curriculum-card,.worksheet-page,.worksheet-key,.worksheet-question,
     .pathhero,.training-banner,.challenge,
     .qabas-game-card,.panel,.dialog,.questionModal,.qabas-search-dialog,.qvisual-viewer,
     .stat,.sharebox,.guide,.guide-card,.footer-box,.modal .dialog,.session-card,.qprint-header,
@@ -271,7 +271,7 @@
     background:#235248; color:var(--q-night-title); border-color:var(--q-night-green);
   }
   :root[data-theme="dark"] :is(.btn,.resource-link,.qabas-confirm-answer,.qabas-float-action,.qvisual-zoom,
-    .lesson-picker-options button,.training-choice,.assessment-topic-tile):not(:disabled):hover {
+    .lesson-picker-options button,.training-choice,.assessment-curriculum-card):not(:disabled):hover {
     background:#2e505e; border-color:var(--q-night-green); color:var(--q-night-title);
   }
   :root[data-theme="dark"] :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="hidden"]),textarea,select) {

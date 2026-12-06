@@ -36,6 +36,9 @@ async function main(){
         await page.goto(url+'?source-check='+pathId+'#grade'+grade+'-'+subject+'-bank');
         const field=page.locator('[data-assessment-filter="origin"]');
         await field.waitFor({state:'attached',timeout:8000}).catch(error=>{ throw Error(pathId+': '+page.url()+' '+errors.join(' ')+' '+error.message); });
+        const options=page.locator('.assessment-customization');
+        assert.equal(await options.getAttribute('open'),null);
+        await options.locator('summary').click();
         assert.deepEqual(await field.locator('option').allTextContents(),['جميع الأسئلة','الأسئلة الأصلية','الأسئلة التدريبية']);
         for (const category of ['original','practice','']) {
           await field.selectOption(category);
@@ -107,7 +110,13 @@ async function main(){
             const pool=assessmentScopedPool(assessmentReadScope(0,'','timss8science'));
             return QabasQuestionSources.classify(pool.find(q=>q.id==='0-0'));
           }),'practice');
-          console.log('updated source classification loaded offline');
+          await page.locator('[data-bank-chapter]').first().click();
+          assert.ok(await page.locator('#science4LessonCards').isVisible());
+          const versionedAssets=['qabas-cards.css?v=bank-hierarchy','qabas-theme.css?v=bank-hierarchy'];
+          for(const asset of versionedAssets){
+            assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),new URL(asset,url).href));
+          }
+          console.log('updated source classification and bank hierarchy loaded offline');
         } finally {
           localNetworkDisabled=false;
         }

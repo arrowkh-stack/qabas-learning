@@ -211,8 +211,7 @@ body:not(.entry-mode) .interior-compact-nav > button .compact-nav-icon {
   transition: transform var(--q-card-duration) ease;
 }
 body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"],
-:root[data-theme="dark"] body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"],
-.assessment-topic-tile[aria-expanded="true"] {
+:root[data-theme="dark"] body:not(.entry-mode) .interior-compact-nav > button[aria-current="page"] {
   background: var(--q-card-navy);
   border-color: var(--q-card-gold);
   color: #fff9e9;

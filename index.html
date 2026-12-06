@@ -918,19 +918,27 @@ body:not(.entry-mode) .interior-brand {
   .science4-filter-controls :is(select,input), #science4Questions textarea { display: block; width: 100%; padding: .55rem;
     margin-top: .25rem; border: 1px solid #78a99b; border-radius: .55rem; background: #fff; color: #143e45; font: inherit; }
   .science4-filter-controls select { font-weight: 400; }
-  .assessment-bank :is(.assessment-bank-primary,.assessment-advanced-filters[open] > .science4-filter-controls) {
-    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  .assessment-bank .assessment-bank-primary {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end;
   }
-  .assessment-question-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:.65rem;}
-  @media (max-width:900px) {.assessment-question-fields {grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media (max-width:540px) {.assessment-question-fields {grid-template-columns:minmax(0,1fr);}}
+  .assessment-bank .assessment-question-fields {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end;
+  }
   .assessment-bank :is(select,input[type="search"]) {
-    box-sizing: border-box; block-size: 2.9rem; border-color: #78a99b;
+    box-sizing:border-box; min-inline-size:0; max-inline-size:100%; block-size:2.9rem;
   }
-  @media (max-width:540px) {
-    .assessment-bank :is(.assessment-bank-primary,.assessment-advanced-filters[open] > .science4-filter-controls) {
-      grid-template-columns: minmax(0,1fr);
-    }
+  .assessment-bank :is(.assessment-bank-primary,.assessment-question-fields) { gap:.5rem .75rem; margin-block:.3rem; }
+  .assessment-bank .assessment-customization { margin-block:.65rem; }
+  .assessment-bank .assessment-customization > summary { padding-block:.3rem; }
+  .assessment-bank .assessment-advanced-filters { margin-block:.5rem; }
+  @media (max-width:900px) {
+    .assessment-bank .assessment-bank-primary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width:600px) {
+    .assessment-bank .assessment-question-fields { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:430px) {
+    .assessment-bank .assessment-bank-primary { grid-template-columns:minmax(0,1fr); }
   }
   .assessment-advanced-filters { margin-block-start: .75rem; padding-block-start: .45rem; border-block-start: 1px solid var(--interior-line,#a4c3b9); }
   .assessment-advanced-filters:not([open]) > .science4-filter-controls { display: none; }
@@ -955,30 +963,58 @@ body:not(.entry-mode) .interior-brand {
   .assessment-action-icon { flex: 0 0 1.3em; display: inline-grid; place-items: center; font-size: 1.12em; line-height: 1; }
   @media (max-width:640px) {
     .grade4-scope-actions:not([hidden]) { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .grade4-scope-actions > .assessment-reset { grid-column: 1 / -1; }
   }
   @media (max-width:340px) { .grade4-scope-actions:not([hidden]) { grid-template-columns: minmax(0,1fr); } }
   .grade4-scope-actions p { grid-column: 1 / -1; margin: 0; }
+  .assessment-intent { color:var(--q-ui-muted); font-size:.9em; }
   .grade4-scope-actions button:disabled { opacity: .6; cursor: not-allowed; }
-  .assessment-bank-card { min-width: 0; border: 1px solid var(--interior-line,#a4c3b9);
-    border-radius: .85rem; background: var(--interior-paper,#fffdf7); }
-  .assessment-bank-card > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem;
-    min-height: 44px; padding: .55rem .85rem; cursor: pointer; color: var(--q-ink); font-weight: 700; list-style: none; }
-  .assessment-bank-card > summary::-webkit-details-marker { display: none; }
-  .assessment-bank-card > summary small { margin-inline-start: auto; color: var(--q-green); font-weight: 500; }
-  .assessment-bank-card > summary::after { content: ''; flex: 0 0 .5em; height: .5em; margin-inline-start: .2rem;
-    border-inline-end: 2px solid var(--q-green); border-block-end: 2px solid var(--q-green); transform: rotate(45deg); }
-  .assessment-bank-card[open] > summary::after { transform: rotate(225deg); }
-  .assessment-bank-card > summary:focus-visible { outline: 2px solid var(--q-green); outline-offset: 2px; border-radius: .85rem; }
-  .assessment-bank-content { padding: .6rem .85rem .85rem; border-top: 1px solid var(--interior-line,#a4c3b9); }
-  .assessment-bank-content > [data-bank-question] { padding-block: .4rem; }
-  .assessment-bank-content > [data-bank-question] + [data-bank-question] { border-top: 1px solid var(--interior-line,#a4c3b9); }
-  .assessment-bank-content summary { cursor: pointer; }
-  #science4Questions summary, #science4Questions label { cursor: pointer; }
-  .detail .assessment-tile-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,10rem),1fr)); gap: .65rem; }
-  .assessment-tile-grid > .assessment-topic-tile { justify-content: flex-start; gap: .35rem; text-align: center; }
-  .assessment-topic-tile > strong { color: var(--q-ink); line-height: 1.45; }
-  .assessment-topic-tile > small { color: var(--muted); font-weight: 400; }
+  #science4Questions summary { cursor:pointer; }
+  #science4Questions { display:grid; gap:.85rem; min-inline-size:0; margin-block:1.25rem; }
+  #science4Questions h3 { margin-block:0 .2rem; scroll-margin-block:1rem 4rem; }
+  #science4Questions > :is(section,details) { min-inline-size:0; margin:0; }
+  #science4Questions > [hidden] { display:none; }
+  .assessment-curriculum-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));
+    gap:clamp(.55rem,1.4vw,.9rem); min-inline-size:0;
+  }
+  #science4LessonCards > .assessment-curriculum-grid { margin-block-start:.55rem; }
+  .assessment-curriculum-card {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+    gap:.65rem; padding:.75rem; min-inline-size:0; min-block-size:3.5rem; text-align:start;
+    border:1px solid var(--q-ui-line); border-radius:var(--q-ui-control-radius);
+    background:var(--q-ui-paper); color:var(--q-ui-ink); font:inherit; cursor:pointer;
+  }
+  .assessment-curriculum-card[aria-expanded="true"] {
+    background:var(--q-ui-ivory); border-color:var(--q-ui-accent);
+  }
+  :root[data-theme="dark"] .assessment-curriculum-card[aria-expanded="true"] {
+    background:var(--q-night-raised); border-color:var(--q-night-green);
+  }
+  :root[data-theme="dark"] #science4Questions .qview-bank-number { color:inherit; }
+  .assessment-curriculum-card:focus-visible { outline:2px solid var(--q-ui-accent); outline-offset:2px; }
+  .assessment-curriculum-label { display:grid; gap:.16rem; line-height:1.5; min-inline-size:0; overflow-wrap:break-word; }
+  .assessment-curriculum-label small { color:var(--q-ui-muted); }
+  .assessment-curriculum-card > .assessment-curriculum-icon {
+    --q-icon-size:2.55rem; font-size:1.15rem; color:var(--q-card-navy);
+  }
+  .assessment-curriculum-chevron {
+    inline-size:.45rem; block-size:.45rem; border-right:2px solid currentColor;
+    border-bottom:2px solid currentColor; transform:rotate(45deg); margin-inline-end:.15rem;
+  }
+  .assessment-curriculum-card[aria-expanded="true"] .assessment-curriculum-chevron { transform:rotate(225deg); }
+  @media (prefers-reduced-motion:no-preference) {
+    .assessment-curriculum-card { transition:background-color .18s,border-color .18s,box-shadow .18s; }
+  }
+  @media (hover:hover) {
+    .assessment-curriculum-card:hover { border-color:var(--q-ui-accent); box-shadow:var(--q-ui-shadow); }
+  }
+  .assessment-curriculum-card:active { box-shadow:inset 0 0 0 1px var(--q-ui-accent); }
+  .assessment-bank-extra > summary { min-block-size:2.75rem; align-content:center; }
+  .assessment-bank .assessment-bank-tools {
+    display:flex; gap:.5rem; flex-wrap:wrap; margin-block:.55rem 0; padding:0; background:none; border:0;
+  }
+  .assessment-bank-tools > .btn { display:inline-flex; align-items:center; gap:.4rem; margin:0; min-block-size:2.75rem; }
+  .assessment-bank-tools .qabas-art { inline-size:1.35rem; block-size:1.35rem; flex:none; }
   .assessment-source-image { margin: .4rem auto .65rem; }
   .assessment-source-image img { display:block; margin-inline:auto; max-width:100%; height:auto; }
   .assessment-written-answer { display:grid; gap:.35rem; }
@@ -996,20 +1032,6 @@ body:not(.entry-mode) .interior-brand {
   .assessment-part .qb-choice-card:has(input:disabled:not(:checked)) { opacity:.55; cursor:default; }
   .assessment-mark-grid label { cursor:pointer; }
   .assessment-mark-grid label:has(input:checked) { outline:2px solid #17665d; background:#e5f1eb; }
-  .assessment-icon-venn { position: relative; font-size: 0 !important; }
-  .assessment-icon-venn::before, .assessment-icon-venn::after {
-    position: absolute; content: ''; top: 29%; width: 41%; height: 41%; box-sizing: border-box;
-    border: 1.5px solid #17665d; border-radius: 50%; background: #a4d1bb80;
-  }
-  .assessment-icon-venn::before { left: 19%; }
-  .assessment-icon-venn::after { left: 40%; border-color: #957022; background: #ead09d80; }
-  body:not(.entry-mode) .detail .assessment-tile-grid > .assessment-topic-tile[aria-expanded="true"] {
-    background: var(--interior-ivory); border-color: var(--q-green); }
-  .assessment-topic-tile[aria-expanded="true"] > .arrow { rotate: 180deg; }
-  body:not(.entry-mode) .detail .assessment-tile-grid:has(> .assessment-topic-panel:not([hidden])) {
-    grid-auto-rows: auto;
-  }
-  .assessment-tile-grid > .assessment-topic-panel { grid-column: 1 / -1; margin: 0; }
   .assessment-topic-panel[hidden] { display: none; }
   .assessment-topic-panel h3 { scroll-margin-block: 1rem 3rem; }
   .assessment-topic-items > details { border-block-start: 1px solid var(--interior-line); padding-block: .5rem; }
@@ -1391,9 +1413,6 @@ body:not(.entry-mode) .interior-brand {
   .detail .qb-dashboard-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 23%)), 1fr));
   }
-  .detail .assessment-tile-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-  }
   .detail .qabas-game-card {
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--q-fluid-space);
@@ -1477,7 +1496,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css"><link rel="stylesheet" href="./qabas-cards.css?v=progress-layout"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1551,7 +1570,6 @@ body:not(.entry-mode) .interior-brand {
 @media (prefers-reduced-motion: reduce) {
   .grade-select .qabas-icon-tile { transition: none; }
 }
-.assessment-intent { grid-column: 1 / -1; font-weight: 700; color: var(--q-ink); }
 .assessment-customization, .qb-lesson-options, [data-progress-files] { margin-block: .8rem; }
 .assessment-customization > summary, .challenge-session-options > summary, .learning-box > summary {
   cursor: pointer;
@@ -9158,29 +9176,12 @@ for (const row of reviewedSourceSupplement('timss4science')) {
     lesson:lesson?.title,curriculumScope:lesson?'curriculum':'cumulative'});
 }
 function science4ScopedPool(scope) {
+  const search=math4SearchText(scope.search);
   return [...science4Active(scope.semester),...science4SourceActivities.values()].filter(q=>!q.id.startsWith('practice-')
     && (!scope.semester || q.semester===scope.semester)
     && (!scope.chapter || String(q.chapterId)===scope.chapter) && (!scope.lesson || q.lessonId===scope.lesson)
     && (!scope.cognitive || q.cognitive===scope.cognitive) && matchesAssessmentAdvanced(q,scope)
-    && (!scope.search || [q.prompt,q.skill,q.lesson].some(value=>value?.includes(scope.search))));
-}
-function updateGrade4ScienceQuestions() {
-  const semester = Number(document.getElementById('science4Semester').value);
-  const chapter = document.getElementById('science4Chapter');
-  const lesson = document.getElementById('science4Lesson');
-  const selectedLesson = lesson.value;
-  const lessons = grade4ScienceLessons.filter(item => (!semester || item.semester === semester) && (!chapter.value || item.id.startsWith(chapter.value+'-')));
-  lesson.innerHTML = '<option value="">كل الدروس</option>' + lessons.map(item =>
-    `<option value="${item.id}">${item.title}</option>`).join('');
-  if (lessons.some(item => item.id === selectedLesson)) lesson.value = selectedLesson;
-  syncLessonPicker(lesson,'timss4science');
-  const scope=science4ScopeFromFields();
-  const pool=science4ScopedPool(scope);
-  refreshAssessmentBankTopics(scope.path,pool);
-  updateGrade4ScienceActions(scope,pool);
-}
-function updateGrade4ScienceActions(scope=science4ScopeFromFields(),pool=science4ScopedPool(scope)) {
-  updateAssessmentBankActions('science4Actions',scope,pool);
+    && (!search || math4SearchText([q.prompt,q.skill,q.lesson,q.chapter].join(' ')).includes(search)));
 }
 
 function assessmentQuestionDetails(q,prefix='',index=0) {
@@ -9231,33 +9232,8 @@ function gradeBankResponse(button) {
   if(evaluation.status!=='empty') card.dataset.solutionSeen='true';
 }
 
-function grade4ScienceChapterOptions(semester) {
-  return '<option value="">كل الفصول</option>' + grade4ScienceChapters.map(([title],i) =>
-    !semester || (i<5 ? 1 : 2) === semester ? `<option value="${i+1}">${arNum(i+1)}. ${title}</option>` : '').join('');
-}
-
 function renderGrade4ScienceBank(id,query='') {
-  const routeTerm=id === 'grade4-science-bank-s2'?2:id === 'grade4-science-bank-s1' || query?1:0;
-  const scope=assessmentReadScope(routeTerm,query);
-  const semester=scope.semester;
-  const pool=science4ScopedPool(scope);
-  const activeLessons = grade4ScienceLessons.filter(item => !semester || item.semester === semester);
-  const lessons = activeLessons.map(item => `<option value="${item.id}">${item.title}</option>`).join('');
-  showAssessmentBank(id || 'grade4-science-bank',scope,pool,{
-    prefix:'science4',actions:'science4Actions',update:'updateGrade4ScienceQuestions()',refreshCount:'updateGrade4ScienceActions()',
-    groupLabel:'الفصل في الكتاب',groupOptions:grade4ScienceChapterOptions(semester),lessonOptions:'<option value="">كل الدروس</option>'+lessons,
-    advancedItems:science4ScopedPool({semester}),
-  });
-  if (query) {
-    document.getElementById('science4Chapter').value=scope.chapter;
-    document.getElementById('science4Lesson').value=scope.lesson;
-    document.getElementById('science4Cognitive').value=scope.cognitive;
-    document.getElementById('science4Search').value=scope.search;
-    updateGrade4ScienceQuestions();
-  } else {
-    const lessonPicker=document.getElementById('science4Lesson');
-    if (lessonPicker) syncLessonPicker(lessonPicker,'timss4science');
-  }
+  showAssessmentBank(id,assessmentReadScope(id.endsWith('-s2')?2:id.endsWith('-s1')||query?1:0,query));
 }
 
 // Verified against both covers and the printed contents. IDs retain the original chapter/lesson numbering.
@@ -10150,49 +10126,16 @@ function math4ScopedPool(scope) {
   return search?pool.filter(q=>math4SearchText([q.prompt,q.lesson,q.chapter,q.skill,q.lessonId].join(' ')).includes(search)):pool;
 }
 function renderMath4Bank(routeId,query='') {
-  const routeTerm=routeId.endsWith('-s2')?2:routeId.endsWith('-s1') || query?1:0;
-  const scope = assessmentReadScope(routeTerm,query,'timss4math');
-  const term=scope.semester;
-  const chapters = grade4MathChapters.filter(chapter => !term || chapter.semester === term);
-  const pool=math4ScopedPool(scope);
-  showAssessmentBank(routeId,scope,pool,{
-    prefix:'math4',actions:'math4ScopeActions',update:'math4Filter()',changeGroup:'math4Filter(true)',refreshCount:'updateMath4ScopeActions()',
-    groupLabel:'الفصل في الكتاب',lessonOptions:'',advancedItems:math4AssessmentBank.filter(q=>!term || q.semester===term),
-    groupOptions:'<option value="">كل الفصول</option>'+chapters.map(chapter=>`<option value="${chapter.id}">${arNum(chapter.id)}. ${chapter.title}</option>`).join(''),
-  });
-  const chapter=document.getElementById('math4Chapter');
-  if ([...chapter.options].some(option=>option.value===scope.chapter)) chapter.value=scope.chapter;
-  document.getElementById('math4Search').value=scope.search;
-  math4Filter(true,scope.lesson);
+  const term=routeId.endsWith('-s2')?2:routeId.endsWith('-s1')||query?1:0;
+  showAssessmentBank(routeId,assessmentReadScope(term,query,'timss4math'));
 }
-
-function math4Filter(resetLessons = false, selectedLesson = '') {
-  const chapter = document.getElementById('math4Chapter').value;
-  const lessonPicker = document.getElementById('math4Lesson');
-  const term = Number(document.getElementById('math4Semester').value);
-  if (resetLessons) {
-    const lessons = grade4MathLessons.filter(l => (!term || l.semester === term) && (!chapter || String(l.chapterId) === chapter));
-    lessonPicker.innerHTML = '<option value="">كل الدروس</option>' + lessons.map(l =>
-      `<option value="${l.id}">${l.title}</option>`).join('');
-    if (lessons.some(l=>l.id===selectedLesson)) lessonPicker.value=selectedLesson;
-  }
-  syncLessonPicker(lessonPicker,'timss4math');
-  const scope=math4ScopeFromFields();
-  const pool=math4ScopedPool(scope);
-  updateMath4ScopeActions(scope,pool);
-  refreshAssessmentBankTopics(scope.path,pool);
-  renderMath4BrowseQuestion(pool,scope);
-}
-
 function showAnotherMath4Question() {
-  const topic=document.querySelector('#science4LessonCards [data-lesson][aria-expanded="true"]')?.dataset.lesson;
-  const filters=math4ScopeFromFields();
-  const pool=math4ScopedPool(filters);
-  const topicItems=topic && assessmentBankTopics(filters.path,pool).find(item=>item.id===topic)?.items;
-  if (renderMath4BrowseQuestion(topicItems || pool,filters,topic || '')) {
+  const scope=math4ScopeFromFields();
+  if (renderMath4BrowseQuestion(math4ScopedPool(scope),scope,scope.lesson)) {
     document.getElementById('math4QuestionTitle').focus();
   }
 }
+
 function renderMath4BrowseQuestion(pool,scope,topic='') {
   pool=pool.filter(q=>!assessmentRequiresReview(q));
   const question=document.getElementById('math4Question');
@@ -10224,9 +10167,6 @@ function renderMath4BrowseQuestion(pool,scope,topic='') {
   return true;
 }
 
-function updateMath4ScopeActions(scope=math4ScopeFromFields(),pool=math4ScopedPool(scope)) {
-  updateAssessmentBankActions('math4ScopeActions',scope,pool);
-}
 
 function math4BrowseSelect(button,i) {
   math4BrowseChoice = i;
@@ -12674,8 +12614,8 @@ const modes = {
   games: {title:'جولة النجوم', save:false},
 };
 const subjectTitle = id => `${routesData[id].subject} – الصف ${routesData[id].grade}`;
-const actionButton = (id, label) => QabasRoles.allowed(id)
-  ? `<button type="button" class="btn secondary" data-role-route="${qbEscape(id)}" onclick="goPage('${id}')">${['progress','progress-transfer'].includes(id)?QabasIcons.html(QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${id==='progress'&&QabasRoles.role==='parent'?'رحلة تقدّم ابني':label}</button>`:'';
+const actionButton = (id,label,icon='') => QabasRoles.allowed(id)
+  ? `<button type="button" class="btn secondary" data-role-route="${qbEscape(id)}" onclick="goPage('${id}')">${icon||['progress','progress-transfer'].includes(id)?QabasIcons.html(icon||QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${id==='progress'&&QabasRoles.role==='parent'?'رحلة تقدّم ابني':label}</button>`:'';
 function assessmentAction(mode,{route,onClick,submit=false,disabled=false,primary=false,label=assessmentDisplay[mode].title}={}) {
   const attributes=`class="btn ${primary?'primary':'secondary'} assessment-action" data-assessment-mode="${mode}"`;
   const content=`<span class="assessment-action-icon" aria-hidden="true">${QabasIcons.html(assessmentDisplay[mode].icon)}</span><span>${label}</span>`;
@@ -13149,10 +13089,7 @@ function assessmentScopeBankRoute(scope) {
     : 'grade8-'+(scope.path==='timss8math'?'math':'science')+'-bank';
   return bank+(suffix?'~'+suffix:'');
 }
-function goGrade4BankSemester(path,semester) {
-  goPage(assessmentBankEntry(assessmentScopeBankRoute({path,semester:Number(semester),origin:assessmentAdvancedFields().origin,
-    count:document.getElementById('grade4QuestionLimit').dataset.preferred}),assessmentBankIntent()));
-}
+
 function assessmentScopeLabel(scope) {
   if (scope.skills) return arNum(scope.skills.length)+' مهارة مختارة';
   const title=scope.path==='timss4math'
@@ -13255,12 +13192,12 @@ function assessmentScopedActions(scope,pool) {
     ? `المتاح للاختبار الإلكتروني ${arNum(electronic)} من الأسئلة المحددة. يتوفر الاختيار كاملًا في الاختبار الورقي.`:'';
   const intent=assessmentBankIntent();
   const modes=intent==='worksheet'?['worksheet','simulation']:['simulation','worksheet'];
-  return `${intent?'<p class="assessment-intent">اختيارك: '+assessmentDisplay[intent].title+'</p>':''}
-    ${modes.map(mode=>assessmentAction(mode,{primary:mode===intent,
+  return `
+    ${intent?'<p class="assessment-intent">اختيارك: '+assessmentDisplay[intent].title+'</p>':''}
+    ${modes.filter(mode=>QabasRoles.allowed(mode+'-'+scope.path)).map(mode=>assessmentAction(mode,{primary:mode===intent,
       onClick:`openAssessmentSelection('${scope.path}','${mode}')`,disabled:!(mode==='simulation'?electronic:count),
     })).join('')}
-    ${assessmentAction('worksheet',{label:'إنشاء ورقة عمل',onClick:`openAssessmentSelection('${scope.path}','practice')`,disabled:!count})}
-    <button type="button" class="btn secondary assessment-reset" onclick="goPage('${assessmentBankEntry(assessmentScopeBankRoute({path:scope.path,semester:0}),intent)}')">إعادة ضبط البحث</button>
+    ${QabasRoles.allowed('worksheet-'+scope.path)?assessmentAction('worksheet',{label:'إنشاء ورقة عمل',onClick:`openAssessmentSelection('${scope.path}','practice')`,disabled:!count}):''}
     ${hint?`<p role="status">${hint}</p>`:''}`;
 }
 const assessmentSelectionText=(count,pool)=>`الأسئلة المتاحة: ${arNum(assessmentAvailable(pool))} · الأسئلة المحددة: ${arNum(count)}`;
@@ -13296,11 +13233,11 @@ function assessmentAdvancedFields() {
     .map(field=>[field.dataset.assessmentFilter,field.value]));
 }
 function assessmentAdvancedPanel(prefix,scope,items,update) {
-  const levels=levelNames.filter(level=>items.some(q=>q.level===level));
+  const levels=levelNames.filter(level=>level===scope.level||items.some(q=>q.level===level));
   const types=new Set(items.map(assessmentQuestionType));
   const fields=[
     {key:'level',label:'الصعوبة',all:'كل المستويات',values:levels},
-    {key:'type',label:'نوع الإجابة',all:'كل الأنواع',values:Object.keys(assessmentTypeLabels).filter(type=>types.has(type)),labels:assessmentTypeLabels},
+    {key:'type',label:'نوع الإجابة',all:'كل الأنواع',values:Object.keys(assessmentTypeLabels).filter(type=>type===scope.type||types.has(type)),labels:assessmentTypeLabels},
   ];
   return `<details ${QabasRoles.advanced?'':'hidden'} id="${prefix}Advanced" class="assessment-advanced-filters"${scope.level || scope.type?' open':''}>
     <summary>مرشحات إضافية <small id="${prefix}AdvancedStatus" data-assessment-filter-status hidden></small></summary>
@@ -13323,41 +13260,101 @@ function updateAssessmentBankActions(actions,scope,pool) {
   status.hidden=!active;
   status.textContent=active?arNum(active)+' مفعّلة':'';
 }
-function assessmentBankHeader(scope,pool,config) {
-  const {prefix,actions,update,changeGroup,refreshCount,groupLabel,groupOptions,lessonOptions,lessonUpdate=update,
-    advancedItems=[],advancedPrefix=prefix}=config;
+const assessmentBankFields={
+  timss4math:['math4','math4ScopeActions','math4'],timss4science:['science4','science4Actions','science4'],
+  timss8math:['grade8','grade8Actions','math8'],timss8science:['grade8','grade8Actions','science8'],
+};
+function assessmentBankCurriculum(path) {
+  if (path==='timss4math') return {chapters:grade4MathChapters,lessons:grade4MathLessons};
+  if (path==='timss4science') return {chapters:grade4ScienceChapters.map(([title],i)=>({id:i+1,title,semester:i<5?1:2})),lessons:grade4ScienceLessons};
+  if (path==='timss8math') return {chapters:math8Units.map(([id,title])=>({id,title,printed:id<7?id:id-1,semester:id<7?1:2})),lessons:math8Lessons};
+  return {chapters:science8Curriculum.map(([title],i)=>({id:i+1,title,semester:i<5?1:2})),lessons:science8Lessons};
+}
+function assessmentBankChapters({path,semester}) {
+  return assessmentBankCurriculum(path).chapters.filter(chapter=>!semester||chapter.semester===semester);
+}
+function assessmentBankLessons({path,semester,chapter}) {
+  return assessmentBankCurriculum(path).lessons.filter(lesson=>(!semester||lesson.semester===semester)&&
+    (!chapter||String(lesson.chapterId)===chapter));
+}
+function assessmentNormalizeBankScope(scope) {
+  if (!assessmentBankChapters(scope).some(chapter=>String(chapter.id)===scope.chapter)) scope.chapter='';
+  const lesson=assessmentBankLessons(scope).find(item=>item.id===scope.lesson);
+  scope.lesson=lesson?.id||'';
+  if (lesson) scope.chapter=String(lesson.chapterId);
+  return scope;
+}
+function assessmentBankOptions(items,selected,all,label) {
+  return `<option value="">${all}</option>`+items.map(item=>`<option value="${math4Safe(item.id)}"
+    ${String(item.id)===selected?' selected':''}>${math4Safe(label(item))}</option>`).join('');
+}
+function assessmentBankLessonOptions(scope) {
+  return assessmentBankOptions(assessmentBankLessons(scope),scope.lesson,'كل الدروس',lesson=>lesson.title);
+}
+function assessmentBankHeader(scope,pool) {
+  const [prefix,actions,advancedPrefix]=assessmentBankFields[scope.path];
+  const update=`updateAssessmentBank('${scope.path}')`;
+  const change=field=>`updateAssessmentBank('${scope.path}','${field}')`;
+  const chapters=assessmentBankOptions(assessmentBankChapters(scope),scope.chapter,'كل الفصول',
+    chapter=>arNum(chapter.printed??chapter.id)+'. '+chapter.title);
   return `<section class="training-banner science4-filter assessment-bank" aria-label="خيارات بنك الأسئلة">
     <div class="science4-filter-controls assessment-bank-primary">
-      <label>الفصل الدراسي<select id="${prefix}Semester" onchange="goGrade4BankSemester('${scope.path}',this.value)">
-        ${['كل الأسئلة','الأول','الثاني'].map((label,term)=>`<option value="${term}"${term===scope.semester?' selected':''}>${label}</option>`).join('')}
+      <label>الفصل الدراسي<select id="${prefix}Semester" onchange="${change('semester')}">
+        ${['الفصلان الدراسيان','الأول','الثاني'].map((label,term)=>`<option value="${term}"${term===scope.semester?' selected':''}>${label}</option>`).join('')}
       </select></label>
-      <label>الدرس<select id="${prefix}Lesson" onchange="${lessonUpdate}">${lessonOptions}</select></label>
-      <label>بحث في الأسئلة<input id="${prefix}Search" type="search" maxlength="70" value="${math4Safe(scope.search)}" oninput="${update}"></label>
+      <label>الفصل في الكتاب<select id="${prefix}Chapter" onchange="${change('chapter')}">${chapters}</select></label>
+      <label>الدرس<select id="${prefix}Lesson" onchange="${change('lesson')}">${assessmentBankLessonOptions(scope)}</select></label>
+      <label>البحث في الأسئلة<input id="${prefix}Search" type="search" maxlength="70" value="${math4Safe(scope.search)}" oninput="${update}"></label>
     </div>
-    <details class="assessment-customization"${QabasRoles.advanced||scope.chapter||scope.cognitive||scope.origin||scope.count!==formLength?' open':''}>
-      <summary>تخصيص الأسئلة</summary>
+    <details class="assessment-customization"><summary>تخصيص الأسئلة</summary>
       <div class="science4-filter-controls assessment-question-fields">
-        <label>${groupLabel}<select id="${prefix}Chapter" onchange="${changeGroup || update}">${groupOptions}</select></label>
         <label>المجال المعرفي<select id="${prefix}Cognitive" onchange="${update}">
           <option value="">الكل</option>${cognitiveOrder.map(title=>`<option${title===scope.cognitive?' selected':''}>${title}</option>`).join('')}
         </select></label>
         ${QabasQuestionSources.field(prefix+'Origin',scope.origin,`data-assessment-filter="origin" onchange="${update}"`)}
-        ${assessmentCountPicker(scope.count,refreshCount || update,pool)}
+        ${assessmentCountPicker(scope.count,`updateAssessmentBank('${scope.path}','count')`,pool)}
       </div>
-      ${assessmentAdvancedPanel(advancedPrefix,scope,advancedItems,update)}
-    </details><p class="assessment-selection-count" data-assessment-selection-count role="status">${assessmentSelectionText(assessmentScopeCount(pool,scope.count),pool)}</p>
+    </details>
+    ${QabasRoles.advanced||scope.level||scope.type?assessmentAdvancedPanel(advancedPrefix,scope,assessmentScopedPool({path:scope.path,semester:scope.semester}),update):''}
+    <p class="assessment-selection-count" data-assessment-selection-count role="status">${assessmentSelectionText(assessmentScopeCount(pool,scope.count),pool)}</p>
     <div id="${actions}" class="grade4-scope-actions">${assessmentScopedActions(scope,pool)}</div>
-    ${actionButton('qb-diagnostic-'+scope.path,'تشخيص مهارة أو عدة مهارات')}
+    <div class="qb-toolbar assessment-bank-tools">
+      <button type="button" class="btn secondary assessment-reset" onclick="goPage('${assessmentBankEntry(assessmentScopeBankRoute({path:scope.path,semester:0}),assessmentBankIntent())}')">${QabasIcons.action('restart')} إعادة ضبط البحث</button>
+      ${actionButton('qb-diagnostic-'+scope.path,'تشخيص مهارة أو عدة مهارات','diagnostic')}
+    </div>
   </section>`;
 }
-
-function showAssessmentBank(id,scope,pool,controls) {
+function showAssessmentBank(id,scope) {
+  assessmentNormalizeBankScope(scope);
   const {subject,grade}=routesData[scope.path];
-  showLearningPage(id,`${assessmentBankHeader(scope,pool,controls)}
-    ${assessmentBankTopicBody(scope.path,pool)}
+  const pool=assessmentScopedPool(scope);
+  showLearningPage(id,`${assessmentBankHeader(scope,pool)}
+    <section id="science4Questions" aria-label="فصول الكتاب والدروس"></section>
     ${actionButton(scope.path,'العودة إلى مسار المادة')}`,`بنك أسئلة ${subject} الصف ${grade}`);
+  syncLessonPicker(document.getElementById(assessmentBankFields[scope.path][0]+'Lesson'),scope.path);
+  renderAssessmentBankHierarchy(scope,pool);
 }
-
+function updateAssessmentBank(path,changed='') {
+  const [prefix,actions]=assessmentBankFields[path];
+  const scope=assessmentScopeFromFields(path);
+  if (changed==='semester') {
+    if (scope.chapter&&!assessmentBankChapters(scope).some(chapter=>String(chapter.id)===scope.chapter)) scope.lesson='';
+    assessmentNormalizeBankScope(scope);
+    goPage(assessmentBankEntry(assessmentScopeBankRoute(scope),assessmentBankIntent()));
+    return;
+  }
+  if (changed==='chapter'&&!scope.chapter) scope.lesson='';
+  assessmentNormalizeBankScope(scope);
+  if (changed==='chapter'||changed==='lesson') {
+    document.getElementById(prefix+'Chapter').value=scope.chapter;
+    const lesson=document.getElementById(prefix+'Lesson');
+    lesson.innerHTML=assessmentBankLessonOptions(scope);
+    syncLessonPicker(lesson,path);
+  }
+  const pool=assessmentScopedPool(scope);
+  updateAssessmentBankActions(actions,scope,pool);
+  if (changed!=='count') renderAssessmentBankHierarchy(scope,pool);
+}
 function assessmentBankTopics(path,pool) {
   const groups=Map.groupBy(pool,q=>q.lessonId || q.skill);
   if (path.startsWith('timss8')) {
@@ -13369,126 +13366,129 @@ function assessmentBankTopics(path,pool) {
   const records=path==='timss4math'?grade4MathLessons:path==='timss4science'?grade4ScienceLessons:[...groups.keys()].map(key=>({id:key,title:key}));
   return records.filter(lesson=>groups.has(lesson.id)).map(lesson=>({...lesson,items:groups.get(lesson.id)}));
 }
-const grade8SkillIcons = {
-  timss8math:new Map([
-    ['حل المعادلة الخطية','🟰'],['الاحتمال البسيط','🎲'],['حساب نسبة الزيادة','📈'],
-    ['مقارنة الكسور','⚖️'],['الأعداد الصحيحة','🔢'],['النسبة المئوية','💯'],
-    ['التناسب','🔗'],['الكسور المتكافئة','🍕'],['مساحة المثلث','📐'],
-    ['تشابه المثلثات','🔺'],['التحويلات الهندسية','🔄'],
-  ]),
-  timss8science:new Map([
-    ['تمييز التغيّر الكيميائي','⚗️'],['العلاقة بين القوة والتسارع','🛹'],['تحديد المتغيّر المستقل','🧪'],
-    ['الرقم الهيدروجيني','💧'],['ضبط المتغيرات','🎚️'],['سرعة التفاعل','⏱️'],
-    ['ضغط الهواء','🎈'],['الدوائر الكهربائية','💡'],['وظائف الخلايا','🔬'],
-    ['تصنيف الحيوانات','🐾'],['انجراف التربة','🌧️'],
-  ]),
+const assessmentChapterIcons={
+  timss4math:['١٠ⁿ','±','▥','x','×','▦','÷','geometry','≅','ruler','fractions','٠٫١'],
+  timss4science:['cell','leaf','density','🪐','body','🌿','animal','motion','energy','earth'],
+  timss8math:['⊂','½','√','∝','%','geometry','ruler','🟰','f(x)','▥','🎲'],
+  timss8science:['🧪','🫀','body','🪐','density','〰','body','🧬','🌦️','motion'],
 };
-function assessmentTopicIcon(path,lesson) {
-  return assessmentLessonIcons[path]?.get(lesson.id) || grade8SkillIcons[path]?.get(lesson.id)
-    || '';
-}
-const assessmentLessonIcons={
-  timss4math:math4LessonIcons,timss4science:science4LessonIcons,
-  timss8math:math8LessonIcons,timss8science:science8LessonIcons,
+const assessmentLessonIcons={timss4math:math4LessonIcons,timss8math:math8LessonIcons};
+const assessmentBankLessonArt={
+  timss4math:{'1-1':'١٠³','3-3':'▦','3-5':'▥','3-6':'▥','3-7':'↗','3-8':'🌳','3-9':'🎲',
+    '4-4':'▦','4-5':'▤','4-7':'＝','4-9':'▦','6-6':'×','7-2':'÷','7-7':'÷','8-1':'🧊','8-3':'◇','8-5':'△',
+    '10-1':'ruler','10-3':'▦','11-1':'fractions','11-4':'＝'},
+  timss4science:{'1-1':'cell','1-2':'🗂️','2-1':'leaf','2-2':'animal','3-1':'density','3-2':'water-state',
+    '4-1':'earth','4-2':'🪐','5-1':'body','5-2':'🥗','6-1':'🌿','6-2':'🔗','7-1':'🐪','7-2':'🍂',
+    '8-1':'motion','8-2':'energy','9-1':'heat','9-2':'🔦','10-1':'water','10-2':'🐚'},
+  timss8math:{'1-5':'◉','2-6':'＝','2-7':'↗','3-5':'△','3-6':'⊥','4-2':'↗','4-5':'≅','4-7':'ruler',
+    '5-1':'fractions','5-6':'↗','6-3':'△','6-6':'🦋','7-9':'△','8-2':'＝','8-4':'⚖','9-2':'f(x)',
+    '9-3':'↗','9-4':'∠','10-2':'▥','10-3':'◔','10-6':'⊞','10-7':'🌿','10-8':'▥','11-1':'⁙','11-2':'🎲','11-3':'🪙'},
+  timss8science:{'1-1':'🧪','1-2':'pH','2-1':'🫀','2-2':'🛡️','3-1':'body','3-2':'🫁',
+    '4-1':'🪐','4-2':'🔭','5-1':'heat','5-2':'density','6-1':'〰','6-2':'🔦','7-1':'💪','7-2':'🦴',
+    '8-1':'🧬','8-2':'👣','9-1':'🌦️','9-2':'🏭','10-1':'motion','10-2':'↗'},
 };
-function assessmentTiles(path,pool) {
-  const tiles=assessmentBankTopics(path,pool).map(lesson=>assessmentTopicTile(lesson.title,assessmentTopicIcon(path,lesson),
-      `data-lesson="${math4Safe(lesson.id)}" aria-controls="science4LessonPanel" onclick="openAssessmentBankTopic(this,'${path}')"`,
-      lesson.items.length,path.endsWith('math')?'math':'science')).join('');
-  return (tiles || '<p role="status">لا توجد أسئلة تطابق الاختيار.</p>')+assessmentEnrichmentTile(assessmentEnrichmentItems(pool));
+function assessmentBankIcon(icon) {
+  return `<span class="qabas-icon-tile qabas-icon-small assessment-curriculum-icon" dir="ltr" aria-hidden="true">${QabasIcons.html(icon)||math4Safe(icon)}</span>`;
 }
-function assessmentBankTopicBody(path,pool) {
-  return `<section id="science4Questions" aria-label="دروس المادة">
-    <div id="science4LessonCards" class="grid qb-dashboard-grid assessment-tile-grid">${assessmentBankTopicGrid(path,pool)}</div>
+function assessmentBankCurriculumCard(kind,item,icon,count,active) {
+  const isChapter=kind==='chapter';
+  const attributes=isChapter?'data-bank-chapter':'data-bank-lesson';
+  const target=isChapter?'science4LessonCards':'science4LessonPanel';
+  const meta=(isChapter?'الدروس '+arNum(item.lessonCount)+' · ':'')+arNum(count)+' من الأسئلة';
+  return `<button type="button" class="assessment-curriculum-card" ${attributes}="${math4Safe(item.id)}"
+    aria-expanded="${active}" aria-controls="${target}">
+    ${assessmentBankIcon(icon)}
+    <span class="assessment-curriculum-label">${isChapter?`<small>الفصل ${arNum(item.printed??item.id)}</small>`:''}
+      <strong>${math4Safe(item.title)}</strong><small>${meta}</small></span>
+    <span class="assessment-curriculum-chevron" aria-hidden="true"></span>
+  </button>`;
+}
+function assessmentBankQuestionPanel(scope,lesson,items) {
+  const page=lesson?.start?arNum(lesson.start)+'–'+arNum(lesson.end):lesson?.page?arNum(lesson.page):'';
+  const playable=scope.path==='timss4math'&&items.some(q=>!assessmentRequiresReview(q));
+  return `<section id="science4LessonPanel" class="learning-box assessment-topic-panel" aria-labelledby="science4LessonHeading"${lesson?'':' hidden'}>
+    <div class="assessment-topic-heading"><h3 id="science4LessonHeading" tabindex="-1">${math4Safe(lesson?.title||'أسئلة الدرس')}</h3>
+      <button type="button" class="btn secondary" data-close-topic>إغلاق الدرس</button></div>
+    ${page?`<p><small>${math4Safe(lesson.chapter)} | كتاب الطالب، ص <bdi dir="ltr">${page}</bdi></small></p>`:''}
+    <div class="assessment-topic-items">${items.length?items.map((q,i)=>assessmentQuestionDetails(q,'',i)).join(''):'<p>لا توجد أسئلة تطابق الاختيار في هذا الدرس.</p>'}</div>
+    ${playable?'<div id="math4PlayableBrowse"><div id="math4Question"></div><button type="button" class="btn secondary" onclick="showAnotherMath4Question()">سؤال آخر</button><p id="math4BrowseStatus" class="qb-practice-status" role="status"></p></div>':''}
   </section>`;
 }
-function assessmentBankTopicGrid(path,pool) {
-  return `${assessmentTiles(path,pool)}
-    <section id="science4LessonPanel" class="learning-box assessment-topic-panel" aria-labelledby="science4LessonHeading" hidden>
-      <div id="assessmentTopicContents"></div>
-      ${path==='timss4math'?'<div id="math4PlayableBrowse"><div id="math4Question"></div><button type="button" class="btn secondary" onclick="showAnotherMath4Question()">سؤال آخر</button><p id="math4BrowseStatus" class="qb-practice-status" role="status"></p></div>':''}
+function renderAssessmentBankHierarchy(scope,pool) {
+  const {path,chapter,lesson}=scope;
+  const area=document.getElementById('science4Questions');
+  const expandedDetails=[...area.querySelectorAll('details[data-bank-extra][open]')].map(node=>node.dataset.bankExtra);
+  const chapters=assessmentBankChapters(scope);
+  const allLessons=assessmentBankLessons({...scope,chapter:''});
+  const selectedLessons=allLessons.filter(item=>String(item.chapterId)===chapter);
+  const selected=selectedLessons.find(item=>item.id===lesson);
+  // Compute facets over the active semester, search and customization. The chapter and lesson each apply their own filter.
+  const facetPool=chapter||lesson?assessmentScopedPool({...scope,chapter:'',lesson:''}):pool;
+  const byChapter=Map.groupBy(facetPool,q=>String(q.chapterId));
+  const byLesson=Map.groupBy(facetPool,q=>q.lessonId);
+  const lessonsByChapter=Map.groupBy(allLessons,item=>String(item.chapterId));
+  const known=new Set(allLessons.map(item=>item.id));
+  const extra=pool.filter(q=>!known.has(q.lessonId));
+  const enrichment=assessmentEnrichmentItems(pool);
+  area.innerHTML=`<h3>فصول الكتاب</h3>
+    <div class="assessment-curriculum-grid">${chapters.map(item=>{
+      const id=String(item.id);
+      return assessmentBankCurriculumCard('chapter',{...item,lessonCount:lessonsByChapter.get(id)?.length||0},
+        assessmentChapterIcons[path][item.id-1],assessmentAvailable(byChapter.get(id)||[]),id===chapter);
+    }).join('')}</div>
+    <section id="science4LessonCards" aria-labelledby="assessmentBankLessonsHeading"${chapter?'':' hidden'}>
+      <h3 id="assessmentBankLessonsHeading" tabindex="-1">الدروس</h3>
+      <div class="assessment-curriculum-grid">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
+        assessmentBankLessonArt[path]?.[item.id]||assessmentLessonIcons[path]?.get(item.id),
+        assessmentAvailable(byLesson.get(item.id)||[]),item.id===lesson)).join('')}</div>
     </section>
-    ${assessmentEnrichmentPanel(assessmentEnrichmentItems(pool))}`;
-}
-function refreshAssessmentBankTopics(path,pool) {
-  document.getElementById('science4LessonCards').innerHTML=assessmentBankTopicGrid(path,pool);
-}
-function setAssessmentTopicExpanded(button,panel,expanded) {
-  const grid=button.parentElement;
-  if (expanded) {
-    const active=grid.querySelector(':scope > .assessment-topic-tile[aria-expanded="true"]');
-    if (active) {
-      const activePanel=active.nextElementSibling;
-      active.setAttribute('aria-expanded','false');
-      if (activePanel!==panel) {
-        activePanel.hidden=true;
-        grid.append(activePanel);
-      }
+    ${assessmentBankQuestionPanel(scope,selected,selected?pool:[])}
+    ${assessmentBankExtra('unmapped','أسئلة غير مرتبطة بدرس من الكتاب',extra,expandedDetails)}
+    ${assessmentBankExtra('enrichment','إثراء '+QabasStudyName.markup(),enrichment,expandedDetails)}`;
+  for (const [key,items] of [['unmapped',extra],['enrichment',enrichment]]) {
+    const disclosure=area.querySelector('[data-bank-extra="'+key+'"]');
+    if (!disclosure) continue;
+    const content=disclosure.querySelector('.assessment-topic-items');
+    const fill=()=>{
+      if (disclosure.open&&!content.hasChildNodes()) content.innerHTML=items.map((q,i)=>assessmentQuestionDetails(q,key+'-',i)).join('');
+    };
+    disclosure.ontoggle=fill;
+    fill();
+  }
+  if (document.getElementById('math4Question')) renderMath4BrowseQuestion(pool,scope,lesson);
+  area.onclick=event=>{
+    const button=event.target.closest('button[data-bank-chapter],button[data-bank-lesson],button[data-close-topic]');
+    if (!button) return;
+    const chapterId=button.dataset.bankChapter;
+    const lessonId=button.dataset.bankLesson;
+    const [prefix]=assessmentBankFields[path];
+    const chapterField=document.getElementById(prefix+'Chapter');
+    const lessonField=document.getElementById(prefix+'Lesson');
+    const wasOpen=button.getAttribute('aria-expanded')==='true';
+    if (chapterId) {
+      chapterField.value=wasOpen?'':chapterId;
+      lessonField.value='';
+    } else {
+      lessonField.value=wasOpen||!lessonId?'':lessonId;
     }
-    button.after(panel);
-  } else {
-    grid.append(panel);
-  }
-  panel.hidden=!expanded;
-  button.setAttribute('aria-expanded',String(expanded));
-  if (expanded) panel.querySelector('h3').scrollIntoView({block:'nearest'});
+    updateAssessmentBank(path,chapterId?'chapter':'lesson');
+    const focus=chapterId?area.querySelector(`[data-bank-chapter="${chapterId}"]`):
+      [...area.querySelectorAll('[data-bank-lesson]')].find(card=>card.dataset.bankLesson===(lessonId||lesson));
+    focus?.focus({preventScroll:true});
+    if ((chapterId||lessonId)&&!wasOpen) {
+      document.getElementById(chapterId?'assessmentBankLessonsHeading':'science4LessonHeading').scrollIntoView({block:'nearest'});
+    }
+  };
 }
-function openAssessmentBankTopic(button,path) {
-  const panel=document.getElementById('science4LessonPanel');
-  const content=document.getElementById('assessmentTopicContents');
-  if (button.getAttribute('aria-expanded')==='true') {
-    setAssessmentTopicExpanded(button,panel,false);
-    content.replaceChildren();
-    return;
-  }
-  const scope=assessmentScopeFromFields(path);
-  const pool=assessmentScopedPool(scope);
-  const lesson=assessmentBankTopics(path,pool).find(item=>item.id===button.dataset.lesson);
-  if (!lesson) return;
-  const page=lesson.start?arNum(lesson.start)+'–'+arNum(lesson.end):lesson.page?arNum(lesson.page):'';
-  content.innerHTML=`<div class="assessment-topic-heading"><h3 id="science4LessonHeading">${math4Safe(lesson.title)}</h3>
-    <button type="button" class="btn secondary" data-close-topic>إغلاق البطاقة</button></div>
-    ${page?`<p><small>${math4Safe(lesson.chapter)} | كتاب الطالب، ص <bdi dir="ltr">${page}</bdi></small></p>`:''}
-    <div class="assessment-topic-items">${lesson.items.map((q,i)=>assessmentQuestionDetails(q,'',i)).join('')}</div>`;
-  content.querySelector('[data-close-topic]').addEventListener('click',()=>{
-    button.click();
-    button.focus({preventScroll:true});
-    button.scrollIntoView({block:'nearest'});
-  });
-  if (path==='timss4math') {
-    const playable=lesson.items.filter(q=>!assessmentRequiresReview(q));
-    document.getElementById('math4PlayableBrowse').hidden=!playable.length;
-    if (playable.length) renderMath4BrowseQuestion(playable,scope,lesson.id);
-  }
-  setAssessmentTopicExpanded(button,panel,true);
-}
-
-function assessmentTopicTile(title,icon,attributes,count,subject='') {
-  const artwork=QabasIcons.html(icon)|| (icon?QabasIcons.lesson(icon,subject):QabasIcons.html(subject));
-  const venn=icon==='◉'?' assessment-icon-venn':'';
-  const symbol=/^(?:[a-z][a-z()²]*|[٠-٩][٠-٩ⁿ⁶٫½×÷−]*)$/i.test(icon)?' assessment-icon-formula':'';
-  return `<button type="button" class="card assessment-topic-tile" ${attributes} aria-expanded="false">
-    <span class="icon qabas-icon-tile${venn}${symbol}" dir="ltr" aria-hidden="true">${artwork}</span><strong>${title}</strong>
-    ${count?`<small>${arNum(count)} من الأسئلة</small>`:''}<span class="arrow" aria-hidden="true">↓</span></button>`;
-}
-function assessmentEnrichmentTile(items) {
-  return items.length ? assessmentTopicTile('إثراء TIMSS','enrichment',
-    'id="assessmentEnrichmentTile" aria-controls="assessmentEnrichmentPanel" onclick="toggleAssessmentEnrichment(this)"') : '';
-}
-function toggleAssessmentEnrichment(button) {
-  const panel=document.getElementById('assessmentEnrichmentPanel');
-  setAssessmentTopicExpanded(button,panel,panel.hidden);
+function assessmentBankExtra(key,title,items,openPanels) {
+  if (!items.length) return '';
+  return `<details class="learning-box assessment-bank-extra" data-bank-extra="${key}"${openPanels.includes(key)?' open':''}>
+    <summary>${title}</summary><div class="assessment-topic-items"></div></details>`;
 }
 function assessmentEnrichmentItems(pool) {
   const reasoning=pool.filter(q=>q.cognitive===cognitiveOrder[2] && (q.grade!==8 || q.timss2027!==false));
   const byTopic=Map.groupBy(reasoning,q=>q.lessonId || q.skill);
   return [...byTopic.values()].map(rows=>rows[0]).slice(0,6);
-}
-function assessmentEnrichmentPanel(items) {
-  if (!items.length) return '';
-  const body='<p>أسئلة استدلال من نطاق الاختيار الحالي.</p>'+items.map((q,i)=>assessmentQuestionDetails(q,'enrichment-',i)).join('');
-  return `<section class="learning-box assessment-topic-panel" id="assessmentEnrichmentPanel" aria-labelledby="assessmentEnrichmentHeading" hidden>
-    <h3 id="assessmentEnrichmentHeading">إثراء TIMSS</h3><div class="assessment-topic-items">${body}</div></section>`;
 }
 
 function grade8ScopeFromFields(path) {
@@ -13508,45 +13508,11 @@ function grade8ScopedPool(scope) {
     && (!scope.scope || q.curriculumScope===scope.scope) && matchesAssessmentAdvanced(q,scope)
     && (!search || math4SearchText([q.prompt,q.skill,q.domain,q.lesson,q.chapter].join(' ')).includes(search)));
 }
-function updateGrade8Assessment(path,chapterChanged=false) {
-  const scope=grade8ScopeFromFields(path);
-  const lesson=document.getElementById('grade8Lesson');
-  if (chapterChanged) {
-    lesson.innerHTML=grade8LessonOptions(scope);
-    scope.lesson=lesson.value;
-  }
-  syncLessonPicker(lesson,path);
-  const pool=grade8ScopedPool(scope);
-  updateAssessmentBankActions('grade8Actions',scope,pool);
-  refreshAssessmentBankTopics(path,pool);
-}
-function grade8LessonOptions(scope) {
-  const lessons=scope.path==='timss8science'?science8Lessons:math8Lessons;
-  return '<option value="">كل الدروس</option>'+lessons.filter(l=>(!scope.semester || l.semester===scope.semester)
-    && (!scope.chapter || String(l.chapterId)===scope.chapter)).map(l=>
-    `<option value="${l.id}"${l.id===scope.lesson?' selected':''}>${math4Safe(l.title)}</option>`).join('');
-}
 function renderGrade8Assessment(id,query='') {
-  const science=id==='grade8-science-bank';
-  const path=science?'timss8science':'timss8math';
+  const path=id==='grade8-science-bank'?'timss8science':'timss8math';
   const scope=assessmentReadScope(0,query,path);
-  // Old assessment links can still use their saved filters. The bank only applies visible filters.
   scope.domain=scope.skill=scope.scope='';
-  if (scope.lesson && !(science?science8LessonById:math8LessonById).has(scope.lesson)) scope.lesson='';
-  const pool=grade8ScopedPool(scope);
-  const update=`updateGrade8Assessment('${path}')`;
-  const cascade=`updateGrade8Assessment('${path}',true)`;
-  const chapters=science?science8Curriculum.map(([title],i)=>({id:i+1,printed:i+1,semester:i<5?1:2,title})):
-    math8Units.map(([id,title])=>({id,printed:id<7?id:id-1,semester:id<7?1:2,title}));
-  showAssessmentBank(id,scope,pool,{
-    prefix:'grade8',actions:'grade8Actions',update,changeGroup:cascade,groupLabel:'الفصل في الكتاب',
-    groupOptions:'<option value="">كل الفصول</option>'+chapters.filter(ch=>!scope.semester || ch.semester===scope.semester)
-      .map(ch=>`<option value="${ch.id}"${scope.chapter===String(ch.id)?' selected':''}>${arNum(ch.printed)}. ${ch.title}</option>`).join(''),
-    lessonOptions:grade8LessonOptions(scope),advancedPrefix:science?'science8':'math8',
-    advancedItems:(science?[...formBank[path],...science8SourceActivities.values()]:math8AssessmentBank)
-      .filter(q=>!scope.semester || q.semester===scope.semester),
-  });
-  updateGrade8Assessment(path);
+  showAssessmentBank(id,scope);
 }
 
 function paperColumns(values,hasMedia=false) {
