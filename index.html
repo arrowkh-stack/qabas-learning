@@ -1084,12 +1084,9 @@ body:not(.entry-mode) .interior-brand {
   @page qabas-worksheet { size: A4; margin: 11mm; }
   @page qabas-result { size: A4; margin: 14mm; }
   @media print {
-    body.print-result-report, body.print-result-blocked { background: #fff !important; color: #111 !important; }
-    body.print-result-report > :not(#resultPrintSheet), body.print-result-blocked > *,
-    body.print-result-report::before, body.print-result-report::after, body.print-result-blocked::before { display: none !important; }
-    body.print-result-blocked::after { display: block !important; position: static !important;
-      content: 'أدخل اسم الطالب والصف / الشعبة قبل طباعة التقرير.'; padding: 12mm;
-      color: #111; opacity: 1 !important; font: bold 13pt/1.5 Tahoma, Arial, sans-serif; }
+    body.print-result-report { background: #fff !important; color: #111 !important; }
+    body.print-result-report > :not(#resultPrintSheet),
+    body.print-result-report::before, body.print-result-report::after { display: none !important; }
     body.print-result-report #resultPrintSheet { display: block !important; page: qabas-result;
       background: #fff; color: #172b30; padding: 0; font: 11pt/1.5 Tahoma, Arial, sans-serif; print-color-adjust: exact; }
     #resultPrintSheet .result-print-header { position: static; display: block; padding: 0; border: 0;
@@ -1465,8 +1462,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=home-priorities"></script><script src="./qabas-role-ui.js?v=home-priorities"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=home-priorities">
-<script src="./qabas-pdf-name.js?v=pdf-names"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=pdf-names"></script>
+<script src="./qabas-pdf-name.js?v=student-identity"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=student-identity"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=documents"></script>
 <link rel="stylesheet" href="./labs/report.css?v=live-labs">
@@ -1497,7 +1494,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-class-reports.js?v=pending-match"></script>
 <script src="./qabas-class-progress.js?v=intervention-followup"></script>
 <script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
-<script src="./qabas-class-report-ui.js?v=role-journeys"></script>
+<script src="./qabas-class-report-ui.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
 <script src="./qabas-report-pdf.js?v=qualified-progress"></script>
 <style>
@@ -11886,7 +11883,7 @@ function qbExport(mode,source=document.querySelector('#detailView'),options={}) 
   const filename=student=>QabasDocument.options(metadata,student);
   const documentOptions=student=>({...options,title,filename:filename(student),
     context:[options.context,student?.name,student?.section].filter(Boolean).join(' | ')});
-  QabasDocument.open(mode,{student:metadata.student,identity:options.identity??true,remember:options.remember??true,filename,
+  QabasDocument.open(mode,{student:metadata.student,grade:metadata.grade,identity:options.identity??true,remember:options.remember??true,filename,
     pdf:student=>QabasReportPdf.documentPdf(source,{...options,title,student,allowMissingArtwork:true}),
     html:student=>QabasPrint.preview(source,documentOptions(student)),
     print:student=>QabasPrint.print(source,documentOptions(student)),
@@ -11993,7 +11990,7 @@ function qbTeacherDraw() {
     </section>
     ${group?`<div id="qbClassReports" data-class-id="${qbEscape(group.id)}"></div><details id="qbClassManagement" class="learning-box"${rosterOpen||session?' open':''}><summary>إدارة الصف والتقويم الصفي</summary>
       <div class="qb-cards qb-no-print"><section class="learning-box"><h3>قائمة الطلبة</h3>
-      <form class="qb-toolbar" onsubmit="qbAddStudent(event)"><label>اسم الطالب <input name="name" required maxlength="80"></label>
+      <form class="qb-toolbar" onsubmit="qbAddStudent(event)">${QabasPdfName.studentField('name',{required:true})}
       <button class="btn secondary" type="submit">أضف اسمًا</button></form>
       <label>استورد أسماء من ملف Word أو Excel أو CSV <input id="qbRosterFile" type="file" accept=".docx,.xlsx,.csv,.tsv,.txt" onchange="qbImportRoster(this.files[0])"></label>
       <label>أو الصق عمود الأسماء من Word أو Excel <textarea id="qbImportNames" rows="3" maxlength="20000"></textarea></label>
@@ -12145,23 +12142,25 @@ function qbDeleteClass() {
 }
 function qbAddStudent(event) {
   event.preventDefault();
-  const name=event.target.elements.name.value.trim().slice(0,80);
+  const field=event.target.elements.name;
+  if (!QabasPdfName.validateStudentField(field)) return;
+  const name=field.value;
   if (name) qbMutateClass(c=>{if(c.students.length<100) c.students.push({id:qbNewId(),name});});
 }
 function qbEditStudent(i) {
   const group=qbClass(), student=group?.students[i];
   if(!student) return;
-  const field=document.createElement('label');
-  const input=document.createElement('input');
+  const field=document.createElement('div');
+  field.innerHTML=QabasPdfName.studentField('name',{required:true});
+  const input=field.querySelector('input');
   input.value=student.name;
-  input.maxLength=80;
-  field.append('اسم الطالب',input);
   const code=document.createElement('input'), label=document.createElement('label'), body=document.createElement('div');
   code.value=student.reportId||'';code.maxLength=100;
   label.append('معرّف الطالب في التقارير (اختياري)',code);body.append(field,label);
   QabasActionDialog.open({title:'تعديل بيانات الطالب',body,safe:'إلغاء التعديل',accept:'حفظ البيانات',icon:'save',
     onAccept(){
-      const name=input.value.trim();
+      if (!QabasPdfName.validateStudentField(input)) return false;
+      const name=input.value;
       if(name&&qbClass()?.id===group.id) qbMutateClass(c=>{
         const row=c.students.find(row=>row.id===student.id);
         if(row){ row.name=name;row.reportId=code.value.trim(); }
@@ -12200,7 +12199,7 @@ function qbStartStudentDrag(event,id) {
 function qbParseNames(text) {
   return [...new Set(text.replace(/^\ufeff/,'').split(/\r?\n/).map(line=>{
     const head=/^\s*"([^"]+(?:""[^"]*)*)"/.exec(line)?.[1] ?? line.split(/[\t,;]/)[0];
-    return head.trim().replace(/""/g,'"').slice(0,80);
+    return QabasPdfName.studentName(head.replace(/""/g,'"'));
   }).filter(name=>name && !/^(?:الاسم|اسم الطالب|name|student name)$/i.test(name)))].slice(0,100);
 }
 function qbLegacyRosters() {
@@ -13031,7 +13030,7 @@ function openWorksheetDocument(mode,key=false) {
   if (!source) return;
   const metadata=paperPdfOptions(key);
   const filename=student=>QabasDocument.options(metadata,key?undefined:student);
-  QabasDocument.open(mode,{documentName:key?'نموذج الإجابة':metadata.type==='ورقة عمل'?'ورقة العمل':'الاختبار',identity:!key,filename,
+  QabasDocument.open(mode,{documentName:key?'نموذج الإجابة':metadata.type==='ورقة عمل'?'ورقة العمل':'الاختبار',identity:!key,grade:metadata.grade,filename,
     pdf:student=>worksheetPdf(source,metadata,key,student),
     html(student) {
       const copy=source.cloneNode(true);
@@ -16366,7 +16365,7 @@ function diagOverview(report) {
   const performance={info:'درجة وصفية لهذه المحاولة',empty:'لم تُحتسب درجة آليًا'};
   const evidence=d.mastery.n?'عدد الإجابات المستقلة المحتسبة: '+arNum(d.mastery.n):'';
   return `<section class="qd-overview"><div class="qd-meta">${diagField('اسم الطالب',report.name)}
-    ${diagField('الصف / الشعبة',report.section)}${diagField('المحاولة',report.attempt)}</div>
+    ${diagField('الصف والشعبة',report.section)}${diagField('المحاولة',report.attempt)}</div>
     ${QabasPrint.metrics(QabasPrint.timing(report.completed,report.durationMs),'timing')}
     <div class="qreport-summary">${QabasPrint.ring(percent,overall,'نسبة الدرجة في التقييم')}
       <div><p class="qd-score">${percent===null?'لا توجد إجابات قابلة للتقييم':'<strong>النقاط المكتسبة من النقاط المتاحة</strong> '+diagEscape(report.score)}</p>
@@ -16868,7 +16867,7 @@ function resultReportText(report) {
   const d=report.diagnostic;
   return QabasStudyName.isolated([report.title, report.brand, report.exam, report.subject,
     ...(report.name ? [`اسم الطالب: ${report.name}`] : []),
-    ...(report.section ? [`الصف / الشعبة: ${report.section}`] : []),
+    ...(report.section ? [`الصف والشعبة: ${report.section}`] : []),
     ...QabasPrint.timing(report.completed,report.durationMs).map(({label,value,ltr})=>label+': '+(ltr?QabasPrint.isolated(value):value)),
     reportHasEvaluatedAnswers(d)?`النقاط المكتسبة من النقاط المتاحة:  ${report.score} | ${diagPercent(d.overall.percent)} | ${d.level[1]}`:'لا توجد إجابات قابلة للتقييم',
     ...(d.coverage?.presented?[`تغطية الدروس: ${arNum(d.coverage.presented)} من ${arNum(d.coverage.available)}.`]:[]),
@@ -16935,17 +16934,14 @@ async function copyResultReport() {
 
 function clearResultPrint() {
   document.getElementById('resultPrintSheet')?.remove();
-  document.body.classList.remove('print-result-report','print-result-blocked');
+  document.body.classList.remove('print-result-report');
 }
 
 function prepareResultPrint(anonymous = false) {
   if (document.body.classList.contains('print-result-report') && document.getElementById('resultPrintSheet')) return true;
   clearResultPrint();
   const current = getResultReport(anonymous);
-  if (!current) {
-    if (document.querySelector('#challengeBody .result-report')) document.body.classList.add('print-result-blocked');
-    return false;
-  }
+  if (!current) return false;
   diagCreateSheet(current.report);
   document.body.classList.add('print-result-report');
   return true;
@@ -16976,7 +16972,7 @@ function openResultDocument(mode,anonymous=false) {
     return source;
   }
   const filename=student=>QabasDocument.options(documentFor(student).filename,anonymous?undefined:student);
-  QabasDocument.open(mode,{identity:!anonymous,filename,
+  QabasDocument.open(mode,{identity:!anonymous,grade:pdfPathParts(state.id).grade,filename,
     pdf(student) {
       const {report}=documentFor(student);
       const rows=report.diagnostic.rows;

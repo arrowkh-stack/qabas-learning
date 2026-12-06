@@ -79,3 +79,11 @@
   font-family: "IBM Plex Sans Arabic",Tahoma,sans-serif;
 }
 .qdoc-html-document img { max-inline-size: 100%; }
+
+input.qabas-student-field::placeholder {
+  color: #657777;
+  opacity: 1;
+}
+:root[data-theme="dark"] input.qabas-student-field::placeholder {
+  color: #a1b3b3;
+}

@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{
   res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});
   fs.createReadStream(file).pipe(res);
 });
-const name='طالب افتراضي للاختبار', section='رابع ١';
+const name='طالب افتراضي للاختبار', section='رابع/١';
 const out=process.env.QABAS_DOCUMENT_OUT;
 const scenarios=[
   {route:'#worksheet-timss4math',id:'paper',width:1366,fields:[name,'رابع 1'],print:'طباعة الاختبار',save:'تنزيل PDF'},
@@ -25,7 +25,7 @@ const scenarios=[
   {route:'#qb-teacher-worksheet',id:'key',role:'teacher',width:390,print:'طباعة نموذج الإجابة',save:'تنزيل نموذج الإجابة PDF'},
   {route:'#simulation-timss4math~term=0&count=5',id:'result-brief',width:390,fields:['',''],finish:true,domains:false,print:'طباعة التقرير',save:'تنزيل PDF',noViewer:true},
   {route:'#simulation-timss8science~term=0&count=5',id:'result-full',width:1366,theme:'dark',fields:[name,'رابع 1'],finish:true,full:true,print:'طباعة التقرير',save:'تنزيل PDF'},
-  {route:'#simulation-timss8math~term=0&count=5',id:'result-math8',width:768,fields:['رحّال',''],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
+  {route:'#simulation-timss8math~term=0&count=5',id:'result-math8',width:768,fields:['رحّال علي أحمد',''],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#simulation-timss4science~term=1&count=5',id:'result-science4',width:768,fields:[name,'رابع 1'],finish:true,print:'طباعة التقرير',save:'تنزيل PDF'},
   {route:'#progress',id:'progress',width:768,fields:[name,''],print:'طباعة جميع التقارير',save:'تنزيل جميع التقارير PDF'},
   {route:'#progress~family-timss4math',id:'family',width:768,theme:'dark',fields:[name,'رابع 1'],print:'طباعة تقرير التقدّم',save:'تنزيل تقرير التقدّم PDF'},
@@ -184,6 +184,10 @@ async function main(){
         assert.match(await next.textContent(),/المهارة[\s\S]+النشاط التدريبي/u);
       }
       if(settings.game) {
+        const gameFields=page.locator('[data-game-student-fields] input');
+        assert.deepEqual(await gameFields.evaluateAll(fields=>fields.map(field=>[field.placeholder,field.value])),[
+          ['محمد أحمد علي',''],['رابع/٢','']
+        ]);
         const help=page.locator('.game-help[open]');
         if(await help.count()) await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
         await page.locator('#all').click();
@@ -213,6 +217,19 @@ async function main(){
           await dialog.locator('[name=section]').fill(settings.fields[1]);
         } else assert.equal(await dialog.locator('input').count(),0);
       }
+      if(settings.id==='paper') {
+        await page.evaluate(()=>QabasRoles.storage.setItem('qabas-pdf-student-v1',JSON.stringify({name:'٩٣١',section:'873463'})));
+        await trigger(settings.print);
+        const identity=dialog.locator('.qabas-student-field');
+        assert.deepEqual(await identity.evaluateAll(fields=>fields.map(f=>[f.value,f.placeholder,f.required])),[
+          ['','محمد أحمد علي',false],['','رابع/٢',false]
+        ]);
+        await dialog.locator('[name=section]').fill('8517');
+        await dialog.locator('[data-qdoc-preview]').click();
+        assert.equal(await dialog.locator('[name=section]').evaluate(f=>f.validity.customError),true);
+        assert.equal(await page.evaluate(()=>window.testPdf!==undefined),false);
+        await dialog.locator('[data-qdoc-cancel]').click();
+      }
       await trigger(settings.print);
       await fields();
       await dialog.locator('[data-qdoc-preview]').click();
@@ -230,7 +247,7 @@ async function main(){
         await dialog.locator('[data-preview-save]').click();
         const fromPreview=await savingPreview;
         checkPdf(fs.readFileSync(await fromPreview.path()));
-        assert.ok(fromPreview.suggestedFilename().startsWith(name+' - '+section+' - '));
+        assert.ok(fromPreview.suggestedFilename()===name+' - رابع-١.pdf');
         await dialog.locator('[data-qdoc-cancel]').click();
         await trigger(settings.print);
         await dialog.waitFor();
@@ -260,7 +277,7 @@ async function main(){
       const printed=await page.evaluate(()=>window.printed);
       assert.equal(printed.open,false);
       if(settings.fields?.[0]) assert.ok(printed.text.includes(settings.fields[0])&&printed.title.startsWith(settings.fields[0]));
-      if(settings.fields?.[1]) assert.ok(printed.title.includes(section));
+      if(settings.fields?.[1]) assert.ok(printed.title.includes(section.replace('/','-')));
       if(out) {
         const native=await page.pdf({path:path.join(out,settings.id+'-native.pdf'),preferCSSPageSize:true,printBackground:true});
         checkPdf(native);
@@ -290,7 +307,7 @@ async function main(){
         console.log(settings.id,'round-tripped its machine-readable PDF data');
       }
       if(settings.fields?.[0]) assert.ok(file.suggestedFilename().startsWith(settings.fields[0]));
-      if(settings.id==='result-math8') assert.ok(file.suggestedFilename().startsWith('رحّال - ثامن - تقرير اختبار إلكتروني - '));
+      if(settings.id==='result-math8') assert.ok(file.suggestedFilename()==='رحّال علي أحمد.pdf');
       assert.ok(file.suggestedFilename().endsWith('.pdf'));
       assert.equal(file.suggestedFilename(),printed.title+'.pdf');
       if(settings.id==='lab'){
@@ -316,7 +333,7 @@ async function main(){
         await dialog.locator('[type=submit]').click();
         await page.waitForFunction(()=>window.printed?.text);
         assert.match(await page.evaluate(()=>window.printed.title),
-          /^طالب افتراضي للاختبار - رابع ١ - تقرير اختبار إلكتروني - الرياضيات(?: - .+)? - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}$/u);
+          /^طالب افتراضي للاختبار - رابع-١$/u);
       }
       await context.close();
       console.log(settings.id,'preview, print and download passed');

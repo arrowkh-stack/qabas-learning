@@ -22,9 +22,46 @@
       .replace(/^(?:الثامن|ثامن|الثاني الإعدادي|ثاني إعدادي)(?:\s+(?:الإعدادي|إعدادي))?(?=\s|[٠-٩]|$)/u,'ثامن ')
       .replace(/\s+(?:الشعبة|شعبة)\s+/gu,' ').replace(/\s+/gu,' ').trim();
   }
-  const normalize=({name='',section:group=''}={})=>({
-    name:[...spaces(name)].slice(0,60).join(''),section:[...section(group)].slice(0,32).join('')
-  });
+  function gradeLabel(value) {
+    const grade=section(value);
+    if (/^(?:رابع|٤|timss٤(?:math|science))(?=\s|$)/u.test(grade)) return 'رابع';
+    if (/^(?:ثامن|٨|timss٨(?:math|science))(?=\s|$)/u.test(grade)) return 'ثامن';
+    return '';
+  }
+  function studentSection(value) {
+    const normalized=section(value);
+    const match=/^(رابع|ثامن|٤|٨)\s+([٠-٩]{1,2})$/u.exec(normalized);
+    if (match && !/^٠+$/u.test(match[2])) return gradeLabel(match[1])+'/'+match[2].replace(/^٠/u,'');
+    const legacy=globalThis.QabasReportTransfer?.sectionKey(value);
+    if (legacy && [4,8].includes(legacy.grade) && /^[1-9][0-9]?$/u.test(legacy.section)) {
+      return (legacy.grade===4?'رابع':'ثامن')+'/'+digits(legacy.section);
+    }
+    return '';
+  }
+  function studentName(value) {
+    const name=typeof value==='string'?spaces(value):'';
+    return name.length<=80 && /^\p{L}[\p{L}\p{M}]*(?:[ \-’']\p{L}[\p{L}\p{M}]*)*$/u.test(name)?name:'';
+  }
+  const normalize=({name='',section:group=''}={})=>({name:studentName(name),section:studentSection(group)});
+  const sectionExample=grade=>(gradeLabel(grade)||'رابع')+'/٢';
+  function studentField(key,{grade,id,profile=false,required=false,icon=''}={}) {
+    const name=key==='name';
+    const label=(name?'اسم الطالب الثلاثي':'الصف والشعبة')+(required?'':' (اختياري)');
+    const hint=name?'محمد أحمد علي':sectionExample(grade);
+    return '<label>'+icon+'<span>'+label+'</span><input class="qabas-student-field" name="'+key+'"'+
+      (id?' id="'+id+'"':'')+(profile?' data-qabas-pdf-profile="'+key+'"':'')+(required?' required':'')+
+      ' dir="rtl" maxlength="'+(name?80:32)+'" autocomplete="off" placeholder="'+hint+'"></label>';
+  }
+  function validateStudentField(field,triplet=false) {
+    const raw=field.value.trim(), name=field.name==='name';
+    const value=name?studentName(raw):studentSection(raw);
+    const valid=!raw || Boolean(value && (!name || !triplet || value.split(' ').length>=3));
+    field.setCustomValidity(valid?'':name?'أدخل اسم الطالب الثلاثي بالحروف، أو اترك الحقل فارغًا.':
+      'اكتب الصف والشعبة بهذه الصيغة: '+field.placeholder);
+    if (!valid || (field.required&&!value)) return field.reportValidity();
+    field.value=value;
+    return true;
+  }
   function profile(source) {
     const storage=globalThis.QabasRoles?.familyStores?.[source] || dataStorage();
     const fallback=source===undefined?inPageProfile:undefined;
@@ -79,31 +116,24 @@
   function filename({type='مستند تعليمي',subject='',grade='',scope='',student,dated,date=Date.now()}={}) {
     const identity=normalize(student || {});
     const name=clean(identity.name), normalizedGrade=clean(section(grade));
-    const classOnly=/^(?:(?:الشعبة|شعبة)\s+)?(?:[٠-٩]+|[أبجد]|هـ?)$/u.test(identity.section);
-    const group=clean(classOnly&&normalizedGrade?
-      normalizedGrade+' '+identity.section.replace(/^(?:الشعبة|شعبة)\s+/u,''):identity.section);
-    const personal=Boolean(name||group);
-    const identityParts=(personal?[name,group||normalizedGrade]:[]).filter(Boolean);
+    const group=identity.section.replace('/','-');
+    const identityParts=[name,group].filter(Boolean);
+    if (identityParts.length) {
+      const parts=name&&group?[clip(name,233-bytes(group)),group]:[clip(name||group,236)];
+      return parts.join(' - ').replace(/^(CON|PRN|AUX|NUL)$/i,'$1_')+'.pdf';
+    }
     const scopeParts=String(scope??'').split(/\s*[|•·]\s*|\s+[-–—]\s+/u);
     const documentType=clean(type);
     const genericType=!documentType||/^قبس(?:للتعلم)?$/u.test(signature(documentType))?'مستند تعليمي':documentType;
-    const order=personal?[subject,...scopeParts]:[subject,grade,...scopeParts];
+    const order=[subject,grade,...scopeParts];
     const gradeSignature=signature(normalizedGrade);
-    const seen=new Set([signature(genericType),...identityParts.map(signature)]);
-    if (personal&&gradeSignature) seen.add(gradeSignature);
+    const seen=new Set([signature(genericType)]);
     const label=genericType.replace(/\p{M}/gu,'');
     const paper=/^(?:اختبار ورقي|ورقة عمل|أوراق عمل|نموذج إجابة)(?:\s|$)/u.test(label);
     const report=/^(?:تقرير|تقارير|رحلة التقدم)(?:\s|$)/u.test(label);
     const suffix=!paper&&(dated??report)?' - '+dateLabel(date):'';
     const limit=240-bytes(suffix+'.pdf');
-    let parts=[...identityParts,genericType];
-    if (bytes(parts.join(' - '))>limit) {
-      const [first,second]=identityParts;
-      const typePart=clip(genericType,Math.min(bytes(genericType),80));
-      const groupPart=second?clip(second,52):'';
-      const used=bytes(typePart)+bytes(groupPart)+(groupPart?6:3);
-      parts=[first?clip(first,limit-used):'',groupPart,typePart].filter(Boolean);
-    }
+    const parts=[clip(genericType,limit)];
     for (const value of order) {
       const part=clean(value);
       const key=gradeSignature&&signature(section(part))===gradeSignature?gradeSignature:signature(part);
@@ -178,8 +208,8 @@
         const key=stored.endsWith(version)?stored.slice(0,-version.length):stored;
         try {
           const [name,section]=JSON.parse(key.slice(prefix.length));
-          const value=normalize({name,section});
-          if (value.name===expected.name && value.section===expected.section) matching.add(key);
+          if (spaces(name)===spaces(identity[0]) &&
+              (expected.section?studentSection(section)===expected.section:spaces(section)===spaces(identity[1]))) matching.add(key);
         } catch { /* Other keys also use the game prefix. */ }
       }
       if (matching.size===1) return matching.values().next().value;
@@ -189,11 +219,19 @@
   if (typeof document!=='undefined') {
     document.addEventListener('input',event=>{
       const field=event.target;
+      if (field.matches?.('.qabas-student-field')) field.setCustomValidity('');
       if (!field.matches?.(profileFields)) return;
       saveField(field);
       for (const other of document.querySelectorAll(profileFields)) {
-        if (other!==field && other.dataset.qabasPdfProfile===field.dataset.qabasPdfProfile) other.value=field.value;
+        if (other!==field && other.dataset.qabasPdfProfile===field.dataset.qabasPdfProfile) other.value=profile()[field.dataset.qabasPdfProfile];
       }
+    });
+    document.addEventListener('change',event=>{
+      const field=event.target;
+      if (!field.matches?.(profileFields)) return;
+      field.value=normalize({[field.name]:field.value})[field.name];
+      saveField(field);
+      document.dispatchEvent(new Event('qabas-pdf-profile'));
     });
     addEventListener('storage',event=>{
       if (event.key===(dataStorage().eventKey?.(profileKey) ?? profileKey) || event.key===null) {
@@ -202,5 +240,5 @@
       }
     });
   }
-  globalThis.QabasPdfName=Object.freeze({filename,normalize,profile,documentStudent,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});
+  globalThis.QabasPdfName=Object.freeze({filename,normalize,gradeLabel,studentField,studentName,studentSection,validateStudentField,profile,documentStudent,saveProfile,initFields,syncFields,title,pageTitle,print,download,gameKey});
 })();

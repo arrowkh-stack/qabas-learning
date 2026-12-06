@@ -119,6 +119,10 @@ async function main(){
         Object.keys(files).map(kind=>gameURL(kind,scope)).sort());
       for(const kind of Object.keys(files)){
         await page.goto(gameURL(kind,scope));
+        const fields=page.locator('[data-game-student-fields] input');
+        assert.deepEqual(await fields.evaluateAll(inputs=>inputs.map(input=>[input.placeholder,input.value])),[
+          ['محمد أحمد علي',''],[scope.startsWith('timss8')?'ثامن/٢':'رابع/٢','']
+        ]);
         await closeGuide(page);
         assert.equal(await page.locator('#map button').count(),6);
         assert.equal(await page.evaluate(()=>scienceGame.path+'-'+scienceGame.term),scope);

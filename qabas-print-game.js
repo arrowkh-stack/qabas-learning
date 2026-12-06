@@ -13,8 +13,10 @@
   function gamePrintContent(report) {
     const section=document.createElement('section');
     section.className='qprint-game-content';
+    const identity=[report.name&&'<b>اسم الطالب</b> '+escape(report.name),
+      report.section&&'<b>الصف والشعبة</b> '+escape(report.section)].filter(Boolean);
     section.innerHTML=`<div class="qprint-game-meta">
-      <p><b>اسم الطالب</b> ${escape(report.name)} | <b>الصف والشعبة</b> ${escape(report.section)}</p>
+      ${identity.length?'<p>'+identity.join(' | ')+'</p>':''}
       <p><b>المحطات</b> ${escape(report.stages)} | <b>نوع الجولة</b> ${escape(report.mode)} | <b>الحالة</b> ${escape(report.outcome)} | ${QabasQuestionSources.label(report.questionSource)}</p></div>
       ${QabasPrint.metrics(QabasPrint.timing(report.completed,report.durationMs),'timing')}
       <h2 class="qprint-section">ملخص الأداء</h2>

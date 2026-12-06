@@ -509,10 +509,10 @@ async function main(){
     const documentDialog=page.locator('.qdoc-dialog[open]');
     assert.deepEqual(await documentDialog.locator('input').evaluateAll(fields=>fields.map(field=>field.name)),['name','section']);
     assert.equal(await documentDialog.getByLabel('اسم الطالب الثلاثي (اختياري)').getAttribute('placeholder'),'محمد أحمد علي');
-    assert.equal(await documentDialog.getByLabel('الصف والشعبة (اختياري)').getAttribute('placeholder'),'رابع ١');
+    assert.equal(await documentDialog.getByLabel('الصف والشعبة (اختياري)').getAttribute('placeholder'),'ثامن/٢');
     assert(await documentDialog.getByText('تُحفظ البيانات على جهازك فقط',{exact:true}).isVisible());
     assert.equal(await documentDialog.getByText('اسم المدرسة',{exact:false}).count(),0);
-    await documentDialog.locator('[name=name]').fill('طالب تجريبي');
+    await documentDialog.locator('[name=name]').fill('طالب تجريبي فقط');
     await documentDialog.locator('[name=section]').fill('ثامن ٢');
     await page.evaluate(()=>{
       const create=URL.createObjectURL;
@@ -553,7 +553,7 @@ async function main(){
     const downloading=page.waitForEvent('download');
     await documentDialog.locator('[type=submit]').click();
     const pdf=await downloading;
-    assert.match(pdf.suggestedFilename(),/^طالب تجريبي - ثامن ٢ - تقرير تشخيصي - العلوم(?: - .+)? - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}\.pdf$/u);
+    assert.match(pdf.suggestedFilename(),/^طالب تجريبي فقط - ثامن-٢\.pdf$/u);
     const exported=fs.readFileSync(await pdf.path()).toString('latin1');
     assert.equal(exported.slice(0,5),'%PDF-');
     assert.match(exported,/\/FontFile2\b/);
@@ -564,16 +564,16 @@ async function main(){
     await page.locator('.qdoc-dialog').waitFor({state:'hidden'});
     await page.locator('.result-report').getByRole('button',{name:/طباعة/}).first().click();
     assert.equal(await documentDialog.locator('input').count(),2);
-    assert.equal(await documentDialog.locator('[name=name]').inputValue(),'طالب تجريبي');
-    assert.equal(await documentDialog.locator('[name=section]').inputValue(),'ثامن ٢');
+    assert.equal(await documentDialog.locator('[name=name]').inputValue(),'طالب تجريبي فقط');
+    assert.equal(await documentDialog.locator('[name=section]').inputValue(),'ثامن/٢');
     const previousTitle=await page.title();
     await documentDialog.locator('[type=submit]').click();
     await page.waitForFunction(()=>window.printCalls===1);
     assert.equal(await page.title(),pdf.suggestedFilename().slice(0,-4));
     const printed=await page.locator('#resultPrintSheet').textContent();
     assert(printed.includes('١٠٠٪')&&printed.includes('الأداء في المجالات المعرفية'));
-    assert.match(printed,/طالب تجريبي/);
-    assert.match(printed,/ثامن ٢/);
+    assert.match(printed,/طالب تجريبي فقط/);
+    assert.match(printed,/ثامن\/٢/);
     assert.doesNotMatch(printed,/اسم المدرسة|المدرسة:/);
     assert.match(await page.locator('#resultPrintSheet .qprint-footer').first().innerText(),/المعهد الديني الجعفري/);
     const printedTiming=await page.locator('#resultPrintSheet .qreport-timing').textContent();
@@ -649,8 +649,8 @@ async function main(){
     await phone.page.locator('#qbTeachContent').waitFor();
     await phone.page.evaluate(()=>{
       qbWrite('classes',[{id:'sample-class',name:'صف تجريبي',current:null,
-        students:[{id:'sample-student',name:'طالب تجريبي'}],
-        archives:[{date:Date.now(),phase:'تقويم صفي',skills:['قراءة الجدول'],students:[{name:'طالب تجريبي',values:['wrong']}]}]}]);
+        students:[{id:'sample-student',name:'طالب تجريبي فقط'}],
+        archives:[{date:Date.now(),phase:'تقويم صفي',skills:['قراءة الجدول'],students:[{name:'طالب تجريبي فقط',values:['wrong']}]}]}]);
       qbTeacherDraw();
     });
     await phone.page.locator('.qb-class-report summary').click();

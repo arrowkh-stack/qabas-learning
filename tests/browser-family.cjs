@@ -88,7 +88,7 @@ async function main(){
     const pending=page.waitForEvent('download');
     await dialog.locator('[type=submit]').click();
     const file=await pending;
-    assert.match(file.suggestedFilename(),/^طالب تجريبي فقط - رابع ١ - .+ - [٠-٩]{4}-[٠-٩]{2}-[٠-٩]{2}\.pdf$/u);
+    assert.match(file.suggestedFilename(),/^طالب تجريبي فقط - رابع-١\.pdf$/u);
     assert.equal(fs.readFileSync(await file.path()).subarray(0,5).toString(),'%PDF-');
     if(process.env.QABAS_FAMILY_PDF_DIR) await file.saveAs(path.join(process.env.QABAS_FAMILY_PDF_DIR,filename+'.pdf'));
     await dialog.waitFor({state:'hidden'});

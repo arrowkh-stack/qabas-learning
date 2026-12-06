@@ -24,9 +24,10 @@
     return {...metadata,student};
   }
   let dialog;
-  function open(mode,{documentName='التقرير',identity=true,student,remember=true,pdf,filename,print,html,onDownload}) {
+  function open(mode,{documentName='التقرير',identity=true,student,grade,remember=true,pdf,filename,print,html,onDownload}) {
     if(dialog?.open) return;
-    if (identity && student===undefined) student=QabasPdfName.documentStudent();
+    if (identity) student=QabasPdfName.normalize(student ?? QabasPdfName.documentStudent());
+    const gradeHint=grade||student?.section;
     const opener=document.activeElement;
     const isPrint=mode==='print';
     const title=(isPrint?'طباعة ':'تنزيل ')+documentName+(isPrint?'':' PDF');
@@ -37,8 +38,8 @@
     el.innerHTML='<form><header><h2 id="qdoc-title">'+icon(mode)+title+'</h2>'+
       '<button type="button" class="qdoc-close" aria-label="إغلاق">'+icon('close')+'</button></header>'+
       (identity?'<p>أضف بيانات الطالب إلى نسخة '+documentName+' (اختياري)</p>'+
-        '<label>'+icon('person')+'<span>اسم الطالب الثلاثي (اختياري)</span><input name="name" maxlength="60" autocomplete="off" placeholder="محمد أحمد علي"></label>'+
-        '<label>'+icon('section')+'<span>الصف والشعبة (اختياري)</span><input name="section" maxlength="32" autocomplete="off" placeholder="رابع ١"></label>'+
+        QabasPdfName.studentField('name',{icon:icon('person')})+
+        QabasPdfName.studentField('section',{grade:gradeHint,icon:icon('section')})+
         '<p class="qdoc-private">'+icon('lock')+' تُحفظ البيانات على جهازك فقط</p>':'')+
       '<div class="qdoc-actions"><button type="submit" class="qdoc-primary">'+icon(mode)+title+'</button>'+
       (pdf?'<button type="button" data-qdoc-preview>معاينة PDF</button>':'')+
@@ -63,6 +64,8 @@
     const browserPrint=el.querySelector('[data-preview-print]');
     const previewBody=el.querySelector('[data-preview-body]');
     const selectedFrom=values=>identity?QabasPdfName.normalize({name:values.get('name'),section:values.get('section')}):student;
+    const validIdentity=()=>!identity || ['name','section'].every(key=>
+      QabasPdfName.validateStudentField(form.elements[key],key==='name'&&form.elements[key].value!==student.name));
     function clearPreview() {
       if (previewUrl) {
         const url=previewUrl;
@@ -172,6 +175,7 @@
       form.addEventListener('input',()=>{generated=undefined;clearPreview();status.textContent='';});
       previewButton.onclick=async()=>{
         if(busy) return;
+        if (!validIdentity()) return;
         const selected=selectedFrom(new FormData(form));
         setBusy(true);
         status.textContent='جارٍ إعداد المعاينة…';
@@ -197,8 +201,8 @@
     form.addEventListener('submit',async event=>{
       event.preventDefault();
       if(busy||!current()) return;
-      const values=new FormData(form);
-      const selected=selectedFrom(values);
+      if (!validIdentity()) return;
+      const selected=selectedFrom(new FormData(form));
       if(isPrint) {
         await runPrint(selected);
         return;

@@ -50,8 +50,7 @@
       <p data-cr-message role="status"></p><section id="qcr-panel" data-cr-content></section>
       <details class="qcr-secondary" data-cr-settings><summary>النسخ الاحتياطي وإعدادات التقارير</summary>
         <p>تُحفظ التقارير على هذا الجهاز وفي هذا المتصفح. قد يؤدي حذف بيانات المتصفح إلى فقدانها.</p>
-        <form data-cr-section class="qb-toolbar"><label>اسم الصف والشعبة في التقارير <input name="section" maxlength="80"
-          placeholder="مثال: رابع ١"></label><button class="btn secondary">حفظ</button></form>
+        <form data-cr-section class="qb-toolbar">${QabasPdfName.studentField('section',{grade:group.name})}<button class="btn secondary">حفظ</button></form>
         <div class="qb-toolbar">${btn('backup','تنزيل نسخة احتياطية كاملة')}${btn('choose-restore','استعادة نسخة احتياطية')}
         <input type="file" accept=".json,application/json" data-cr-restore hidden></div>
       </details>`;
@@ -272,7 +271,10 @@
         currentRows=filtered(rows);
         target.innerHTML=interventions(currentRows,analyze(currentRows,true))+details('تصفية القياسات',controls(rows));
       }
-      shell.querySelector('[data-cr-section] input').value=state.section;
+      const field=shell.querySelector('[data-cr-section] input');
+      const grade=QabasPdfName.gradeLabel(state.section)||QabasPdfName.gradeLabel(group.name);
+      if (grade) field.placeholder=grade+'/٢';
+      field.value=QabasPdfName.studentSection(state.section);
     }
     function update(next){
       state=next;
@@ -512,7 +514,9 @@
       }
       if(event.target.matches('[data-cr-section]')){
         try{
-          const result=await store.section(group,event.target.elements.section.value);
+          const field=event.target.elements.section;
+          if (!QabasPdfName.validateStudentField(field)) return;
+          const result=await store.section(group,field.value);
           if(result.counts.matched||result.counts.duplicate)matchSummary=result.counts;
           update(result.state);notice('حُفظت بيانات الصف والشعبة.');
         }
