@@ -146,12 +146,30 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 #homeView:has(.qabas-guide) .entry-brand h1 { font-size:clamp(2.15rem,5vw,3.4rem); }
 .qabas-guide > h2 { inline-size: fit-content; margin: 0 auto .6rem; padding-inline:.3rem; }
 .qabas-guide > h2:focus-visible { outline:2px solid var(--q-green,#23776e); outline-offset:4px; border-radius:.3rem; }
-#homeView .qabas-guide .home-card-grid:has(> .home-card:only-child) > .home-card { flex-basis: 100%; }
-.qabas-guide > details { margin: .7rem auto 0; max-inline-size: 48rem; text-align: start; }
+.qabas-guide-motto { margin:.15rem 0 .35rem; color:var(--q-ink); font-weight:700; }
+#homeView #qabasGuideCards { display:flex; flex-direction:column; gap:clamp(1rem,2.5vw,1.9rem); }
+#homeView #qabasGuideCards > [data-home-tier] { inline-size:100%; }
+#homeView #qabasGuideCards[data-role]:not([data-role="student"]) [data-home-tier="primary"] > .home-card:first-child { flex-basis:100%; }
+#homeView #qabasGuideCards [data-home-tier="primary"] > .home-card {
+  border-color:var(--interior-line,#dfcda1); background:var(--interior-ivory,#fff8e7);
+}
+#homeView #qabasGuideCards [data-home-tier="primary"] > .home-card .icon { inline-size:clamp(3.1rem,8vw,4.4rem); block-size:clamp(3.1rem,8vw,4.4rem); }
+#homeView #qabasGuideCards [data-home-tier="learning"] > .home-card .icon { inline-size:3.4rem; block-size:3.4rem; }
+#homeView #qabasGuideCards [data-home-tier="services"] > .home-card { padding-block: .6rem 1.35rem; }
+#homeView #qabasGuideCards [data-home-tier="services"] > .home-card .icon { inline-size:2.65rem; block-size:2.65rem; font-size:1.4rem; }
+#homeView #qabasGuideCards [data-home-tier="services"] > .home-card h3 { font-size:clamp(.88rem,1.4vw,1.03rem); }
+@media (hover:hover) {
+  #homeView #qabasGuideCards [data-home-tier="primary"] > .home-card:hover { border-color:var(--q-gold,#c99c48); }
+}
 .qabas-guide .qb-toolbar { justify-content: center; }
 #qabasGuideResume:empty { display: none; }
 body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; }
 .qabas-journey-subjects > section { min-inline-size: 0; }
-@media (min-width: 1001px) {
-  #homeView .qabas-guide .home-card-grid:has(> :nth-child(4)) { --home-cols:4; }
+@media (min-width:700px) {
+  #homeView #qabasGuideCards > [data-home-tier] { --home-cols:3; }
+  #homeView #qabasGuideCards:is([data-role="student"],[data-role="parent"]) > [data-home-tier="primary"] { --home-cols:2; }
+}
+@media (min-width:1100px) {
+  #homeView #qabasGuideCards > [data-home-tier="learning"],
+  #homeView #qabasGuideCards > [data-home-tier="services"] { --home-cols:4; }
 }

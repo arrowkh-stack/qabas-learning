@@ -1,17 +1,17 @@
 (() => {
   const preference='qabas-roles-v1';
   const roles=Object.freeze({
-    teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميز', icon:'role-teacher.svg',
+    teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميّز', icon:'role-teacher.svg',
       mission:'أُمكّن طلابي، وأنمّي قدراتهم، وأصنع فرص النجاح.', welcome:'مرحبًا بك يا صانع التميز',
       intro:'بخبرتك وعطائك، تصنع فرص النجاح، وتنمّي قدرات طلابك، وتسهم في بناء جيل يرفع اسم البحرين.',
       tools:'في قَبَس، تجد أدوات تساعدك على التخطيط والتدريب والتشخيص والتقويم وتنمية المهارات والكفايات.',
       closing:'بعطائك اليوم... نصنع مستقبل الغد.', map:'أدواتك لصناعة التميز'},
-    parent:{label:'ولي الأمر',card:'أنا ولي أمر',motto:'أساند التميز',icon:'role-parent.svg',
+    parent:{label:'ولي الأمر',card:'أنا ولي أمر',motto:'أساند التميّز',icon:'role-parent.svg',
       mission:'أدعم ابني، وأشجعه، وأشاركه رحلة النجاح.',welcome:'مرحبًا بك يا شريك النجاح',
       intro:'بدعمك وتشجيعك ومتابعتك، تمنح ابنك الثقة ليكتشف قدراته ويحقق طموحاته.',
       tools:'في قَبَس، تجد أدوات تساعدك على متابعة رحلة تعلم ابنك، والتدريب معه، واكتشاف نقاط قوته وفرص تحسينه.',
       closing:'بدعمك... ينمو التميز.', map:'أدواتك لمساندة رحلة نجاح ابنك'},
-    student:{label:'الطالب',card:'أنا طالب',motto:'أحقق التميز',icon:'role-student.svg',
+    student:{label:'الطالب',card:'أنا طالب',motto:'أحقق التميّز',icon:'role-student.svg',
       mission:'أتعلّم، وأتحدى نفسي، وأرفع اسم وطني.',welcome:'مرحبًا بك يا بطل المستقبل',
       intro:'كل سؤال تحلّه، وكل فكرة تكتشفها، وكل تحدٍّ تتغلب عليه، هو خطوة نحو نجاحك وتميز وطنك البحرين.',
       tools:'في قَبَس، ستتعلّم وتلعب وتكتشف وتتحدى نفسك وتنمّي مهاراتك في الرياضيات والعلوم.',
@@ -75,17 +75,48 @@
     ['qb-settings','إعدادات القراءة','settings','services','tps','full','تكبير النص وتقليل الحركة.'],
     ['install','تثبيت تطبيق قَبَس','install','services','tps','full','دليل التثبيت حسب الجهاز.']
   ];
-  const journeys={
-    student:[
-      ['learning-hub~learn','أتعلّم وأتدرّب','الدروس والتدريبات وبنوك الأسئلة.','training'],
-      ['learning-hub~test','أختبر نفسي','تشخيص المهارات والاختبارات الإلكترونية والورقية.','simulation'],
-      ['learning-hub~discover','ألعب وأكتشف','الألعاب التعليمية ومختبرات قَبَس.','games'],
-      ['progress','أتابع تقدّمي','نتائجي وتقاريري وخطوتي التالية.','progress']],
-    teacher:[
-      ['qb-teacher','صفوفي','أدر الصفوف واستورد التقارير وتابع تقدّم الطلبة.','teacher-tools'],
-      ['learning-hub~resources','الموارد التعليمية','الدروس وبنوك الأسئلة والألعاب والمختبرات.','library'],
-      ['learning-hub~assessment-tools','أدوات التقويم','أعدّ الاختبارات وأوراق العمل وشخّص المهارات.','paper']],
-    parent:[['progress','رحلة تقدّم ابني','تابع أحدث النتائج واعرف كيف تساعد ابنك.','family-progress']]
+  const grades=[
+    ['timss4','الصف الرابع الابتدائي','الرياضيات والعلوم.','grade-four'],
+    ['timss8','الصف الثامن','الرياضيات والعلوم.','grade-eight']
+  ];
+  const study=['timss','رحلة TIMSS 2027','تعرّف إلى الدراسة الدولية.','timss'];
+  const transfer=(label,copy='')=>['progress-transfer',label,copy,'transfer'];
+  const services=[
+    ['story','رؤيتنا ورسالتنا','','vision'],['install','تثبيت تطبيق قَبَس','','install'],
+    ['privacy','الخصوصية والأمان','','privacy'],['qb-settings','إعدادات القراءة','','settings']
+  ];
+  const games=['games','الألعاب التعليمية','تعلّم باللعب.','games'];
+  const labs=['learning-hub~labs','مختبرات قَبَس','جرّب واكتشف.','lab'];
+  const homeTiers={
+    student:[grades,[
+      ['learning-hub~learn','أتعلّم وأتدرّب','الدروس والتدريبات.','training'],games,
+      ['learning-hub~test','أختبر نفسي','الاختبارات والتشخيص.','simulation'],labs,
+      ['daily','تحدّي اليوم','تحديات تعليمية متجددة.','daily'],
+      ['progress','أتابع تقدّمي','نتائجي وتقاريري.','progress'],
+      ['mastery','خطواتي نحو الإتقان','طوّر مهاراتك خطوة بخطوة.','mastery'],study
+    ],[transfer('نقل تقدّمي التعليمي'),...services]],
+    teacher:[[
+      ['qb-teacher','صفوفي','أدر صفوفك وطلبتك وتابع تقدّمهم.','teacher-tools'],
+      ['learning-hub~assessment-tools','أدوات التقويم','التشخيص والتقييم.','diagnostic'],
+      ['qb-teacher-worksheet','إعداد الاختبار الورقي','أعدّ الاختبارات ونماذج الإجابة.','paper'],
+      ['learning-hub~banks','بنوك الأسئلة','الأسئلة الأصلية والتدريبية.','bank'],
+      ['qb-teacher~import','استيراد تقارير الطلبة','الاستيراد الذكي والمطابقة.','transfer'],
+      ['qb-teacher~class','التقارير والتحليل','تابع تقدّم الطلبة والصف.','report'],
+      ['qb-teacher~interventions','التدخلات التعليمية','تابع التدخلات والقياسات المقارنة.','review']
+    ],[...grades,games,labs,
+      ['teachers','دليل المعلم','وظّف أدوات المنصة في التعليم.','teacher-guide'],
+      ['institution','الإنجازات المؤسسية','تابع المؤشرات المؤسسية.','achievement']
+    ],[study,transfer('نقل التقدّم'),...services]],
+    parent:[[
+      ['progress','رحلة تقدّم ابني','تابع نتائج ابنك ونقاط قوته وأولوياته التعليمية.','family-progress'],
+      ['guide','مساندة التعلّم في المنزل','تعرّف إلى كيفية مساعدة ابنك.','family'],
+      ['progress~reports','تقارير ابني','اعرض التقارير واطبعها أو نزّلها.','report']
+    ],[...grades,transfer('نقل تقدّم ابني','استورد سجل التقدّم أو صدّره.'),study],services]
+  };
+  // Retain the old group destinations for saved and direct links.
+  const previousJourneys={
+    student:[['learning-hub~discover','ألعب وأكتشف']],
+    teacher:[['learning-hub~resources','الموارد التعليمية']]
   };
   const learningCompanion=Object.freeze({
     title:'رفيق التعلّم',
@@ -130,9 +161,10 @@
   const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];
   const description=(tool,as=role)=>typeof tool.description==='string'?tool.description:tool.description[as];
   const visible=(as=role)=>catalog.filter(tool=>level(tool,as)!=='hidden');
-  const journey=(route,as=role)=>journeys[as]?.find(([id])=>id===route);
+  const journey=(route,as=role)=>(homeTiers[as]?.flat().find(([id])=>id===route)||
+    previousJourneys[as]?.find(([id])=>id===route));
   const allowed=(route,as=role)=>{
-    if(/^#?(?:qb-parent-timss|progress~family-)/.test(route))return as==='parent';
+    if(/^#?(?:qb-parent-timss|progress~(?:family-|reports$))/.test(route))return as==='parent';
     const id=route.replace(/^#/,'');
     if(id.startsWith('learning-hub~'))return Boolean(journey(id,as));
     return !entry(route)||level(entry(route),as)!=='hidden';
@@ -164,7 +196,7 @@
     return applyActiveRole(nextRole,current);
   }
   globalThis.QabasRoles=Object.freeze({roles,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,journey,
-    destinations:()=>journeys[role],save,select,activate,sync,
+    destinations:()=>homeTiers[role],save,select,activate,sync,
     get initial(){return initial;},get role(){return role;},get realm(){return realm();},
     get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},
     onChange:handler=>changeHandlers.add(handler),settings:()=>({...settings})});

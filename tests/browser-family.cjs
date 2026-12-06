@@ -151,7 +151,7 @@ async function main(){
     await go(page,'progress');
     await role(page,'parent');
     const parentHome=page.locator('#homeView .qabas-guide nav');
-    assert.equal(await parentHome.locator('a').count(),1);
+    assert.equal(await parentHome.locator('[data-qabas-destination]').count(),11);
     await parentHome.locator('a[href="#progress"]').click();
     await page.getByRole('heading',{name:'ملخص المتابعة الأسرية'}).waitFor();
     assert.equal(await page.locator('.family-log[open]').count(),0);

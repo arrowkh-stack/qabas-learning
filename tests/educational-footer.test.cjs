@@ -17,6 +17,13 @@ function footer() {
   return sandbox.QabasFooter;
 }
 
+test('keeps the exact approved institutional credit in the shared footer',()=>{
+  const expected='المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل';
+  const rules=footer();
+  assert.equal(rules.credit,expected);
+  assert.equal(rules.markup().replace(/<[^>]*>/g,''),expected);
+});
+
 test('positions the institutional credit and the folio independently on an A4 export',()=>{
   const rules=footer();
   const calls=[];

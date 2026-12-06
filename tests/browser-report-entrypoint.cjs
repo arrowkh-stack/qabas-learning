@@ -34,13 +34,14 @@ async function checkFooter(page,width){
         Array.from(document.querySelectorAll('main, #detailView, #homeView')).every(el=>
           (el.compareDocumentPosition(region)&Node.DOCUMENT_POSITION_FOLLOWING)!==0),
       left:rect.left,right:rect.right,height:rect.height,
-      icon:!!button.querySelector('[aria-hidden="true"]'),
+      icon:!!button.querySelector('[aria-hidden="true"]'),credit:footer?.querySelector('.qabas-credit')?.textContent,
       duplicate:!!document.querySelector('[data-role-tool="issue"],a[href="#issue"]'),
       oldTitle:Array.from(document.querySelectorAll('main :is(a,button,h2,h3,summary)')).some(node=>
         /^(?:أبلغ عن سؤال أو رابط|الإبلاغ عن مشكلة|واجهت مشكلة؟ أبلغنا)$/u.test(node.textContent.trim()))};
   },footer);
   assert.equal(result.count,1,page.url());
   assert.equal(result.dialog,'dialog');
+  assert.equal(result.credit,'المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل',page.url());
   assert.ok(result.next&&result.atBottom&&result.icon&&!result.duplicate&&!result.oldTitle,page.url());
   assert.ok(result.left>=0&&result.right<=width+1&&result.height>=44,page.url());
   return button;

@@ -86,7 +86,7 @@ async function main(){
      await start.press('Enter');
      const roleGuide=page.locator('#homeView .qabas-guide');
      await roleGuide.waitFor();
-     assert.equal(await roleGuide.locator('nav a').count(),{student:4,parent:1,teacher:3}[role]);
+     assert.equal(await roleGuide.locator('nav [data-qabas-destination]').count(),{student:15,parent:11,teacher:19}[role]);
      assert.equal(await roleGuide.locator('nav a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
      assert.equal(await roleGuide.locator('nav a[href="#progress"]').count(),role==='teacher'?0:1);
      assert.equal(await chooser.count(),0);
@@ -318,7 +318,7 @@ async function main(){
        assert.equal(await welcome.count(),0);
        assert.equal(new URL(page.url()).hash,'');
        assert.equal(await page.locator('#homeView .home-card[href="#qb-teacher"]:visible').count(),to==='teacher'?1:0);
-       assert.equal(await page.locator('#homeView .home-card[href="#guide"]').count(),0);
+       assert.equal(await page.locator('#homeView .home-card[href="#guide"]').count(),to==='parent'?1:0);
        const progress=page.locator('#homeView .home-card[href="#progress"]:visible h3');
        if(to==='teacher') assert.equal(await progress.count(),0);
        else assert.equal(await progress.innerText(),to==='parent'?'رحلة تقدّم ابني':'أتابع تقدّمي');

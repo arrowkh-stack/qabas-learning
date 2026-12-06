@@ -68,6 +68,10 @@ test('classifies shared and role-specific routes including a link with query dat
   for(const role of ['teacher','parent','student'])
     assert(roles.allowed('grade4-science-bank-s2~scope',role));
   assert(!roles.allowed('progress~diagnostic-timss4math','teacher'));
+  for(const feature of ['qb-teacher~import','qb-teacher~class','qb-teacher~interventions','learning-hub~banks']){
+    assert.deepEqual(['teacher','student','parent'].filter(role=>roles.allowed(feature,role)),['teacher']);
+  }
+  assert.deepEqual(['teacher','student','parent'].filter(role=>roles.allowed('progress~reports',role)),['parent']);
   assert.equal(roles.level(roles.entry('simulation'),'student'),'simple');
   assert.equal(roles.level(roles.entry('simulation'),'teacher'),'full');
   for(const [route,owner] of [['learning-hub~learn','student'],['learning-hub~test','student'],

@@ -236,7 +236,7 @@
       '<p>إذا شارك أحدٌ ابنك هذا المتصفح، تأكّد من اختيار سجله وملف لعبه.</p>'+
       (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
       '</details>';
-    const reports='<section class="learning-box" aria-label="التقارير"><h3>التقارير</h3>'+reportFormat+
+    const reports='<section id="qabasFamilyReports" class="learning-box" aria-label="التقارير"><h3>التقارير</h3>'+reportFormat+
       (hasResults?'<div data-family-report-actions>'+documentActions('filtered')+'</div>':'')+
       (models.length?'<details><summary>تقارير جميع المواد</summary>'+documentActions('all')+'</details>':'')+'</section>';
     adapter.show('<div class="family-progress">'+(currentPath?'<div class="family-actions">'+

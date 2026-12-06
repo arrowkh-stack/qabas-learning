@@ -113,22 +113,20 @@
   }
   function cardLink([route,title,description,icon]){
     const plain=value=>QabasPrint.escape(value.replace(/<[^>]*>/g,''));
-    return '<a class="card home-card" href="#'+QabasPrint.escape(route)+'" aria-label="'+plain(title)+'"'+
+    const tag=route==='install'?'button':'a';
+    const target=tag==='button'?'type="button" data-qabas-install aria-haspopup="dialog"':
+      'href="'+(route==='institution'?'./institution.html':'#'+QabasPrint.escape(route))+'"';
+    const heading=route==='timss'?'رحلة '+QabasStudyName.markup():title;
+    return '<'+tag+' class="card home-card" '+target+' data-qabas-destination="'+QabasPrint.escape(route)+'" aria-label="'+plain(title)+'"'+
       (description?' aria-description="'+plain(description)+'"':'')+'><span class="icon qabas-icon-tile" aria-hidden="true">'+
-      QabasIcons.html(icon||QabasIcons.forRoute(route,R.role))+'</span><h3>'+title+'</h3>'+
-      (description?'<p>'+description+'</p>':'')+cardArrow+'</a>';
+      QabasIcons.html(icon||QabasIcons.forRoute(route,R.role))+'</span><h3>'+heading+'</h3>'+
+      (description?'<p>'+description+'</p>':'')+cardArrow+'</'+tag+'>';
   }
-  function home(grid) {
-    grid.innerHTML=R.destinations().map(entry=>cardLink(entry)).join('');
-    const common=[['#story','رؤيتنا ورسالتنا'],['#timss','رحلة '+QabasStudyName.markup()],['#privacy','الخصوصية والأمان'],
-      ['#qb-settings','إعدادات القراءة']];
-    const related={
-      teacher:[['#teachers','دليل المعلم'],['./institution.html','الإنجازات المؤسسية'],['#progress-transfer','نقل التقدّم']],
-      parent:[['#guide','مساندة التعلّم في المنزل'],['#timss4','الصف الرابع'],['#timss8','الصف الثامن']],
-      student:[['#timss4','الصف الرابع'],['#timss8','الصف الثامن']]
-    };
-    document.getElementById('qabasGuideLinks').innerHTML=[...related[R.role],...common]
-      .map(([url,title])=>'<a class="btn secondary" href="'+url+'">'+title+'</a>').join('');
+  function home(nav) {
+    nav.dataset.role=R.role;
+    nav.innerHTML=R.destinations().map((tier,index)=>'<div class="home-card-grid" data-home-tier="'+
+      ['primary','learning','services'][index]+'">'+tier.map(entry=>cardLink(entry)).join('')+'</div>').join('');
+    document.getElementById('qabasGuideMotto').textContent=R.roles[R.role].motto;
   }
   globalThis.QabasRoleUI=Object.freeze({init,switchTo,adapt,cardLink,home,choose});
 })();

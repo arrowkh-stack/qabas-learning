@@ -27,8 +27,14 @@ const themes=['light','dark'];
 const out=process.env.QABAS_LAYOUT_OUT;
 const start=(route,marker)=>({route,marker});
 const regexSafe=value=>value.replace(/[^a-z0-9-]/gi,'_');
-const guideRoutes={student:['learning-hub~learn','learning-hub~test','learning-hub~discover','progress'],
-  teacher:['qb-teacher','learning-hub~resources','learning-hub~assessment-tools'],parent:['progress']};
+const guideRoutes={
+  student:['timss4','timss8','learning-hub~learn','games','learning-hub~test','learning-hub~labs','daily','progress','mastery',
+    'timss','progress-transfer','story','install','privacy','qb-settings'],
+  teacher:['qb-teacher','learning-hub~assessment-tools','qb-teacher-worksheet','learning-hub~banks','qb-teacher~import',
+    'qb-teacher~class','qb-teacher~interventions','timss4','timss8','games','learning-hub~labs','teachers','institution',
+    'timss','progress-transfer','story','install','privacy','qb-settings'],
+  parent:['progress','guide','progress~reports','timss4','timss8','progress-transfer','timss','story','install','privacy','qb-settings']
+};
 
 function cases(role){
   const shared=[start('','#homeView:not(.hide)'),start('timss','#detailView.active'),
@@ -37,7 +43,8 @@ function cases(role){
     start('games','.training-choices'),start('qb-settings','.qb-settings'),
     start('privacy','#detailView.active'),start('install','.qabas-install-guide[open]')];
   if(role==='parent')shared.push(start('guide','#familyGuide .qabas-route-cards'));
-  shared.push(...guideRoutes[role].filter(route=>route.includes('~')).map(route=>start(route,'.qabas-journey-subjects')));
+  shared.push(...guideRoutes[role].filter(route=>route.startsWith('learning-hub~'))
+    .map(route=>start(route,'#detailView :is(.qabas-journey-subjects,.subject-cards)')));
   if(role==='teacher')shared.push(start('qb-teacher','.qb-teacher'),
     start('teachers','.teacher-guide-grid'),start('qb-teacher-worksheet','#qbWorksheetSetup'));
   else shared.push(start('progress','#detailView.active'));
@@ -67,6 +74,51 @@ function cases(role){
   }
   if(role==='teacher')shared.push({route:'institution',file:'institution.html',marker:'main'});
   return shared;
+}
+
+async function verifyHomeLinks(page,base,role){
+  const home=page.locator('#qabasGuideCards');
+  await page.goto(base+'index.html');
+  const shortcutPanels={
+    'qb-teacher~import':'import','qb-teacher~class':'class','qb-teacher~interventions':'interventions'
+  };
+  if(role==='teacher')await page.evaluate(()=>qbWrite('classes',[
+    {id:'sample-class',name:'صف تجريبي',students:[],archives:[],current:null},
+    {id:'second-class',name:'صف تجريبي آخر',students:[],archives:[],current:null}
+  ]));
+  if(role==='parent')await page.evaluate(()=>QabasRoles.familyStores.learner.setItem('qabas-learning-attempts-v1',JSON.stringify([
+    {id:'timss4math',mode:'simulation',date:Date.UTC(2026,11,5),total:6,score:4,missed:[]}
+  ])));
+  for(const route of guideRoutes[role]){
+    await page.goto(base+'index.html#qabas-guide');
+    const card=home.locator('[data-qabas-destination="'+route+'"]');
+    assert.ok(await card.getAttribute('aria-label'));
+    await card.click();
+    if(route==='install'){
+      await page.locator('.qabas-install-guide[open]').waitFor();
+      await page.getByRole('button',{name:'إغلاق دليل التثبيت',exact:true}).click();
+    }else if(route==='institution'){
+      await page.waitForURL('**/institution.html');
+      await page.locator('#aggregate').waitFor();
+    }else{
+      await page.waitForURL(url=>url.hash==='#'+route);
+      await page.locator('#detailView.active h2').waitFor();
+      if(route==='progress~reports'){
+        await page.locator('#qabasFamilyReports h3:focus').waitFor();
+        const reports=page.locator('#qabasFamilyReports');
+        assert.equal(await reports.getByRole('button').count(),2);
+        await reports.locator('summary').click();
+        assert.equal(await reports.getByRole('button').count(),4);
+      }
+      if(shortcutPanels[route]){
+        const button=page.locator('[data-panel="'+shortcutPanels[route]+'"][aria-pressed="true"]');
+        await button.waitFor();
+        await page.locator('#qbTeachContent > section select').selectOption('second-class');
+        await button.waitFor();
+      }
+    }
+  }
+  console.log(role+': checked all '+guideRoutes[role].length+' home destinations');
 }
 
 function geometry(){
@@ -178,14 +230,27 @@ async function inspectRole(browser,base,role,theme){
       await page.locator('[data-role-map]').click();
       const guide=page.locator('.qabas-guide:visible');
       await guide.waitFor();
-      assert.deepEqual(await guide.locator('nav a').evaluateAll(nodes=>nodes.map(node=>node.hash.slice(1))),guideRoutes[role]);
+      const cards=guide.locator('nav [data-qabas-destination]');
+      assert.equal(await guide.locator('#qabasGuideMotto').textContent(),
+        {student:'أحقق التميّز',teacher:'أصنع التميّز',parent:'أساند التميّز'}[role]);
+      assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasDestination)),guideRoutes[role]);
+      assert.deepEqual(await guide.locator('[data-home-tier]').evaluateAll(nodes=>nodes.map(node=>node.children.length)),
+        {student:[2,8,5],teacher:[7,6,6],parent:[3,4,4]}[role]);
+      assert.equal(await cards.locator('.icon:empty').count(),0);
       assert.equal(await page.locator('.role-map-dialog').count(),0);
       await guide.locator('nav a').first().focus();
       await page.keyboard.press('Enter');
       await page.waitForURL(url=>url.hash==='#'+guideRoutes[role][0]);
       await page.goBack();
       await guide.waitFor();
+      const credit=page.locator('body > .qabas-site-footer .qabas-credit');
+      assert.equal(await credit.textContent(),'المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل');
+      assert.equal(await credit.isVisible(),true);
+      if(out&&(width===390||width===1280)&&theme==='light'){
+        await page.screenshot({path:path.join(out,role+'-'+width+'-full.png'),fullPage:true});
+      }
       await record(width,height,'role-guide',width===390||width===1280);
+      if(width===390&&theme==='light')await verifyHomeLinks(page,base,role);
       console.log(role,theme,width+'x'+height,'completed');
     }
     return findings;
