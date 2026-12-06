@@ -673,94 +673,6 @@ body:not(.entry-mode) .interior-brand {
 }
 .interior-brand-copy p { margin: 2px 0 0; font-size: clamp(12px, 1.45vw, 16px); color: #82652f; line-height: 1.45; }
 .interior-brand-copy small { display: block; font-size: clamp(9px, 1.1vw, 12px); color: #50766c; }
-body:not(.entry-mode) .interior-compact-nav {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 7px;
-  width: min(100%, 760px);
-  margin: 0 auto 8px;
-  padding: 3px 4px 9px;
-}
-body:not(.entry-mode) .interior-compact-nav button {
-  position: relative;
-  grid-column: span 2;
-  min-width: 0;
-  min-height: 51px;
-  padding: 3px 6px 7px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 2px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--interior-ivory);
-  color: var(--q-ink);
-  font-size: 11px;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  box-shadow: 0 2px 5px #153f4506;
-  transition: background-color .2s ease, box-shadow .2s ease;
-}
-@media (min-width: 921px) {
-  body:not(.entry-mode) .interior-compact-nav {
-    width: min(100%, 1100px);
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-  body:not(.entry-mode) .interior-compact-nav button { grid-column: auto; }
-}
-@media (min-width: 681px) and (max-width: 920px) {
-  body:not(.entry-mode) .interior-compact-nav button:nth-child(5) { grid-column: 2 / span 2; }
-}
-@media (min-width: 431px) and (max-width: 680px) {
-  body:not(.entry-mode) .interior-compact-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  body:not(.entry-mode) .interior-compact-nav button:last-child { grid-column: 3 / span 2; }
-}
-@media (max-width: 430px) {
-  body:not(.entry-mode) .interior-compact-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  body:not(.entry-mode) .interior-compact-nav button:last-child { grid-column: 2 / span 2; }
-}
-body:not(.entry-mode) .interior-compact-nav button .compact-nav-icon {
-  line-height: 1;
-  font-size: 18px;
-}
-body:not(.entry-mode) .interior-compact-nav button .compact-nav-label {
-  color: inherit;
-  font-size: inherit;
-  line-height: 1.3;
-}
-.interior-compact-nav bdi { white-space: nowrap; font: inherit; }
-body:not(.entry-mode) .interior-compact-nav button:focus-visible {
-  outline: 2px solid var(--q-green);
-  outline-offset: -2px;
-  transform: none;
-}
-body:not(.entry-mode) .interior-compact-nav button[aria-current="page"] { background: var(--q-ink); color: var(--panel); }
-body:not(.entry-mode) .interior-compact-nav button[aria-current="page"] .compact-nav-label {
-  color: var(--panel);
-}
-body:not(.entry-mode) .interior-compact-nav button[aria-current="page"]::after {
-  content: '';
-  position: absolute;
-  inset-block-end: 3px;
-  inset-inline: 42%;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--gold);
-}
-body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { background: var(--panel); }
-@media (hover: hover) {
-  body:not(.entry-mode) .interior-compact-nav button:hover {
-    transform: none;
-    box-shadow: var(--interior-shadow);
-  }
-  body:not(.entry-mode) .interior-compact-nav button:hover:not([aria-current]) { background: var(--panel); }
-}
-@media (prefers-reduced-motion: reduce) {
-  body:not(.entry-mode) .interior-compact-nav button { transition: none; }
-}
 </style>
 
 <style id="qabas-arabic-prose">
@@ -934,7 +846,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   @media(max-width:620px) { .qb-cards { grid-template-columns:1fr; } }
   .qb-key-heading { display:none; }
   @media print {
-    .qb-print :is(header,.interior-brand,.interior-compact-nav,.qabas-site-footer,.qb-no-print,#qbUpdate) { display:none !important; }
+    .qb-print :is(header,.interior-brand,.qabas-site-footer,.qb-no-print,#qbUpdate) { display:none !important; }
     .qb-print :is(.learning-box,.qb-skill) { box-shadow:none; background:white; break-inside:avoid; }
     .qb-report-print .qb-class-report:not(.qb-selected-report) { display:none !important; }
     .print-worksheet.qb-key-only .worksheet-page { display:none !important; }
@@ -1214,7 +1126,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
       position: static; background: none; color: #365258; border-top: 1px solid #b99962; margin-top: 4mm; padding-top: 2mm; font-size: 9.5pt; }
     #resultPrintSheet .result-print-credit [aria-hidden] { color: var(--q-gold); }
     body.print-worksheet { background: white !important; }
-    .print-worksheet :is(header, .interior-brand, .interior-compact-nav, .qabas-site-footer, .detail-head, .worksheet-actions, .worksheet-key),
+    .print-worksheet :is(header, .interior-brand, .qabas-site-footer, .detail-head, .worksheet-actions, .worksheet-key),
     .print-worksheet main::before { display: none !important; }
     .print-worksheet :is(.container, main, .detail, .worksheet) { display: block !important; width: auto; max-width: none; padding: 0 !important; margin: 0 !important; box-shadow: none !important; background: white !important; }
     .print-worksheet .worksheet-page { page: qabas-worksheet; display: flex; flex-direction: column; min-height: 265mm;
@@ -1504,15 +1416,6 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
     font-size: var(--q-fluid-icon);
   }
 
-  body:not(.entry-mode) .interior-compact-nav { box-sizing: border-box; }
-  body:not(.entry-mode) .interior-compact-nav button {
-    min-block-size: 44px;
-    font-size: clamp(.7rem, 1.25vw, .96rem);
-  }
-  body:not(.entry-mode) .interior-compact-nav button .compact-nav-icon {
-    font-size: clamp(1rem, 2vw, 1.45rem);
-  }
-  body:not(.entry-mode) .interior-compact-nav button .compact-nav-label { max-inline-size: 100%; overflow-wrap: break-word; }
   .detail :is(.detail-head, .pathhero) h2 { font-size: clamp(1.45rem, 4vw, 2.75rem); }
   .detail :is(.learning-box, .info-panel, .training-banner, .challenge) h3 { font-size: var(--q-fluid-title); }
   .detail :is(.learning-box, .info-panel, .training-banner, .pathhero, .challenge) {
@@ -1561,8 +1464,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=training-plan"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=footer-report"></script><script src="./qabas-role-ui.js?v=footer-report"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=mastery-card">
+<script src="./qabas-roles.js?v=role-journeys"></script><script src="./qabas-role-ui.js?v=role-journeys"></script>
+<link rel="stylesheet" href="./qabas-roles.css?v=role-journeys">
 <script src="./qabas-pdf-name.js?v=pdf-names"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=documents"><script src="./qabas-document.js?v=pdf-names"></script>
 <script src="./qabas-practice-cycle.js"></script>
@@ -1585,8 +1488,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=class-reports"></script>
-<link rel="stylesheet" href="./qabas-family.css?v=table-colors">
+<script src="./qabas-family.js?v=role-journeys"></script>
+<link rel="stylesheet" href="./qabas-family.css?v=role-journeys">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
 <script src="./qabas-report.js?v=footer-report"></script>
@@ -1595,8 +1498,8 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 <script src="./qabas-class-reports.js?v=pending-match"></script>
 <script src="./qabas-class-progress.js?v=intervention-followup"></script>
 <script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
-<script src="./qabas-class-report-ui.js?v=intervention-followup"></script>
-<link rel="stylesheet" href="./qabas-class-reports.css?v=intervention-followup">
+<script src="./qabas-class-report-ui.js?v=role-journeys"></script>
+<link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
 <script src="./qabas-report-pdf.js?v=qualified-progress"></script>
 <style>
 .grade-select {
@@ -1651,7 +1554,6 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   .grade-select .qabas-icon-tile { transition: none; }
 }
 .home-install { text-align: center; margin-block-start: .8rem; }
-.compact-nav-toggle { display: none; }
 .assessment-intent { grid-column: 1 / -1; font-weight: 700; color: var(--q-ink); }
 .assessment-customization, .qb-lesson-options, [data-progress-files] { margin-block: .8rem; }
 .assessment-customization > summary, .challenge-session-options > summary, .learning-box > summary {
@@ -1663,9 +1565,7 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
 .challenge-session-options > button { margin-block-start: .35rem; }
 .search-group-label { font-weight: 700; padding-block-start: .6rem; }
 @media screen and (max-width: 820px) {
-  body:not(.entry-mode) .interior-brand,
-  body:not(.entry-mode) #interiorCompactNav:not(.is-expanded) { display: none; }
-  body:not(.entry-mode) .compact-nav-toggle { display: flex; margin: .5rem auto; }
+  body:not(.entry-mode) .interior-brand { display: none; }
   #detailView.active { padding-block-end: 1rem; }
 }
 </style>
@@ -1711,15 +1611,6 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
         <small>منصة التعليم والتدريب والاستعداد لـ <bdi class="qabas-intro-study" data-qabas-study-name lang="en" dir="ltr">TIMSS 2027</bdi></small>
       </div>
     </div>
-<button class="btn secondary compact-nav-toggle qb-no-print" id="compactNavToggle" type="button" aria-expanded="false" aria-controls="interiorCompactNav"><span data-qabas-icon="map" aria-hidden="true"></span> التنقّل الموسّع</button>
-<nav class="afaq-nav interior-compact-nav" id="interiorCompactNav" aria-label="التنقل الرئيسي"><button type="button" data-route="" onclick="goHome()"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="home"></span><span class="compact-nav-label">الصفحة الرئيسية</span></button>
-<button type="button" data-route="timss" onclick="goPage('timss')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="timss"></span><span class="compact-nav-label">رحلة <bdi data-qabas-study-name lang="en" dir="ltr" style="white-space:nowrap">TIMSS 2027</bdi></span></button>
-<button type="button" data-route="story" onclick="goPage('story')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="vision"></span><span class="compact-nav-label">رؤيتنا ورسالتنا</span></button>
-<button type="button" data-route="timss4" onclick="goPage('timss4')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="grade-four"></span><span class="compact-nav-label">الصف الرابع الابتدائي</span></button>
-<button type="button" data-route="timss8" onclick="goPage('timss8')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="grade-eight"></span><span class="compact-nav-label">الصف الثامن</span></button>
-<button type="button" data-route="daily" onclick="goPage('daily')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="daily"></span><span class="compact-nav-label">تحدي اليوم</span></button>
-<button type="button" data-route="guide" onclick="goPage('guide')"><span class="compact-nav-icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="family"></span><span class="compact-nav-label">ركن أولياء الأمور</span></button>
-</nav>
     <main>
       <section id="homeView" class="entry-home"><div class="entry-layout"><div class="entry-center"><div class="entry-brand"><svg class="entry-emblem" viewBox="0 0 420 320" role="img" aria-label="شعار قَبَس للتعلّم: شعلة العلم فوق كتاب مفتوح"><defs><linearGradient id="qGold" x1="0" y1="1" x2=".7" y2="0"><stop stop-color="#a97729"/><stop offset=".55" stop-color="#e6bc62"/><stop offset="1" stop-color="#fff0b5"/></linearGradient><linearGradient id="qGreen" x2="1" y2="1"><stop stop-color="#267f70"/><stop offset="1" stop-color="#123f45"/></linearGradient><radialGradient id="qHalo"><stop stop-color="#efd68b" stop-opacity=".45"/><stop offset="1" stop-color="#efd68b" stop-opacity="0"/></radialGradient></defs><circle cx="210" cy="139" r="134" fill="url(#qHalo)"/><g fill="none" stroke="#b99b58" stroke-width="1.2" opacity=".45"><path d="M210 9 254 53 316 53 316 115 360 159 316 203 316 265 254 265 210 309 166 265 104 265 104 203 60 159 104 115 104 53 166 53Z"/><path d="M210 29 340 159 210 289 80 159Z"/></g><path d="M123 192V113Q123 73 210 27Q297 73 297 113V192" fill="none" stroke="url(#qGreen)" stroke-width="5"/><path d="M140 190V116Q140 82 210 43Q280 82 280 116V190" fill="none" stroke="#c5a05c" stroke-width="1.7"/><g class="qabas-flame"><path d="M210 65C221 104 263 121 252 158C245 184 228 194 210 194C181 194 163 172 169 147C174 126 190 114 190 94C201 106 204 119 202 132C220 112 216 88 210 65Z" fill="url(#qGold)"/><path d="M211 133C221 151 234 159 226 174Q210 194 194 174C188 160 201 148 211 133Z" fill="#fff9df"/></g><g fill="none" stroke="#bc9651" stroke-width="2" stroke-linecap="round"><path d="M159 91l-12-12M261 91l12-12M148 140h-14M272 140h14"/></g><path d="M210 274Q145 229 51 244L68 193Q149 184 210 228Q271 184 352 193L369 244Q275 229 210 274Z" fill="#fffef9" stroke="url(#qGreen)" stroke-width="6" stroke-linejoin="round"/><path d="M210 228V274M82 209Q147 203 194 239M338 209Q273 203 226 239M79 225Q145 218 193 252M341 225Q275 218 227 252" fill="none" stroke="#bb9958" stroke-width="2.8" stroke-linecap="round"/><path d="M55 265Q135 250 210 293Q285 250 365 265" fill="none" stroke="#a62e39" stroke-width="3" stroke-linecap="round"/></svg><h1>قَبَس للتعلّم</h1><p>نور المعرفة... وطموح وطن</p><div class="qabas-sub">منصة التعليم والتدريب والاستعداد لـ <bdi class="qabas-intro-study" data-qabas-study-name lang="en" dir="ltr">TIMSS 2027</bdi></div>
 <p class="national-audience">
@@ -1727,56 +1618,12 @@ body:not(.entry-mode) .interior-compact-nav button:active:not([aria-current]) { 
   <span>لدعم تعلّم طلبة الصفّين الرابع والثامن وتمكين أسرهم ومعلميهم في مملكة البحرين.</span>
 </p>
 </div></div>
-        <nav class="home-card-grid" aria-label="تبويبات المنصة">
-          <a class="card home-card" href="#story">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="vision"></span>
-            <h2>رؤيتنا ورسالتنا</h2>
-            <p>هويتنا وأهدافنا التعليمية.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#timss">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="timss"></span>
-            <h2>رحلة <bdi data-qabas-study-name lang="en" dir="ltr" style="white-space:nowrap">TIMSS 2027</bdi></h2>
-            <p>استعد وتدرّب خطوة بخطوة.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#timss4">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="grade-four"></span>
-            <h2>الصف الرابع الابتدائي</h2>
-            <p>تعلّم الرياضيات والعلوم.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#timss8">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="grade-eight"></span>
-            <h2>الصف الثامن</h2>
-            <p>رياضيات وعلوم الثاني الإعدادي.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#daily">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="daily"></span>
-            <h2>تحدي اليوم</h2>
-            <p>تحديات قصيرة وألعاب تعليمية.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#guide">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="family"></span>
-            <h2>ركن أولياء الأمور</h2>
-            <p>دعم التعلّم في المنزل.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#teachers">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="teacher-guide"></span>
-            <h2>دليل المعلم</h2>
-            <p>توظيف فاعل لأدوات المنصة.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-          <a class="card home-card" href="#privacy">
-            <span class="icon qabas-icon-tile" aria-hidden="true" data-qabas-icon="privacy"></span>
-            <h2>الخصوصية والأمان</h2>
-            <p>تعلّم بخصوصية وأمان.</p>
-            <span class="arrow" aria-hidden="true">←</span>
-          </a>
-        </nav>
+        <section class="qabas-guide" aria-labelledby="qabasGuideTitle">
+          <h2 id="qabasGuideTitle" tabindex="-1">دليلك في قَبَس</h2>
+          <div id="qabasGuideResume" class="qb-toolbar"></div>
+          <nav class="home-card-grid qabas-route-cards" aria-labelledby="qabasGuideTitle"></nav>
+          <details class="learning-box"><summary>روابط وخدمات أخرى</summary><div id="qabasGuideLinks" class="qb-toolbar"></div></details>
+        </section>
         <div class="home-install"><button class="qabas-install-entry" type="button" data-qabas-install aria-haspopup="dialog"><span class="qabas-icon-tile" aria-hidden="true" data-qabas-icon="install"></span> تثبيت تطبيق قَبَس</button></div>
       </div><div class="entry-credits"><h2>الإعداد والإشراف</h2><div><section><small>إعداد معلم مادة الرياضيات:</small><strong data-qabas-author></strong></section><section><small>متابعة منسق فريق عمل <bdi lang="en" dir="ltr">TIMSS</bdi>:</small><strong>أ. حميد علي درباس</strong></section><section><small>متابعة إدارية من المدير المساعد:</small><strong>أ. محمد عبدالله البني</strong></section><section><small>إشراف مدير المعهد الديني الجعفري:</small><strong>أ. يوسف أحمد جمعة</strong></section></div></div></section>
 <section id='detailView' class='detail' aria-live='polite'></section>
@@ -11630,8 +11477,7 @@ function qbJourneyCard(description,actions) {
       <div><h3>أكمل رحلتك</h3>${description?`<p>${description}</p>`:''}</div>
     </div><div class="qb-toolbar qb-journey-actions">${actions}</div></section>`;
 }
-function qbPendingJourney(path) {
-  const due=qbReviewRows(path).filter(row=>!row.resolved && row.due<=Date.now()).length;
+function qbResumeActivity(path) {
   const filtered=[0,1,2].map(term=>{
     const saved=qbRead(qbDraftName(path,'simulation',term,'filtered'),null);
     return {term,saved,scope:saved?assessmentReadScope(term,saved.scopeKey,path):null};
@@ -11639,18 +11485,21 @@ function qbPendingJourney(path) {
     .sort((a,b)=>b.saved.updated-a.saved.updated)[0];
   const draft=[['full',0],['diagnostic',0],...([0,1,2].map(term=>['short',term]))]
     .find(([kind,term])=>qbRestoreDraft(path,'simulation',term,kind));
-  const lesson=qbRead('lesson-resume',null);
   const skillsResume=qbRead(qbDraftName(path,'simulation',0,'skills'),null)?.skillsRoute;
   const skills=skillsResume?.startsWith('qb-skills-run-'+path+'~') && QabasDiagnostics.read(path,skillsResume.split('~')[1]);
-  const filteredQuery=new URLSearchParams(filtered?.saved.scopeKey);
-  if(filtered) filteredQuery.set('term',filtered.term);
-  const resume=skills&&qbRestoreDraft(path,'simulation',0,'skills',skills)?actionButton(skillsResume,'استأنف تشخيص المهارات'):
-    filtered?assessmentLink('simulation','simulation-'+path+'~'+filteredQuery,'استأنف الاختبار الإلكتروني'):
-    draft ? (draft[0]==='short'
-    ? assessmentLink('simulation','simulation-'+path+(draft[1]===2?'-s2':(draft[1]===1 && path==='timss4math'?'-s1':'')),'استأنف الاختبار الإلكتروني')
-    : actionButton('qb-'+draft[0]+'-'+path+(draft[0]==='diagnostic'?'~legacy=1':''),'استأنف المحاولة المحفوظة'))
-    : lesson?.path===path && qbLearningPath(path,lesson.skill)?.items.length ?
-      actionButton('qb-lessons-'+path+'~'+encodeURIComponent(lesson.skill),'تابع درسَك') : '';
+  const resumeLink=(kind,term,query='')=>actionButton('simulation-'+path+'~resume='+kind+'&term='+term+
+    (query?'&'+query:''),kind==='skills'?'استأنف تشخيص المهارات':kind==='diagnostic'?'استأنف المحاولة المحفوظة':'استأنف الاختبار الإلكتروني');
+  return skills&&qbRestoreDraft(path,'simulation',0,'skills',skills)?resumeLink('skills',0,skillsResume.split('~')[1]):
+    filtered?resumeLink('filtered',filtered.term,filtered.saved.scopeKey):draft?resumeLink(...draft):'';
+}
+function qbResumeLesson(path){
+  const lesson=qbRead('lesson-resume',null);
+  return lesson&&(!path||lesson.path===path)&&qbLearningPath(lesson.path,lesson.skill)?.items.length?
+    actionButton('qb-lessons-'+lesson.path+'~'+encodeURIComponent(lesson.skill),'تابع درسَك'):'';
+}
+function qbPendingJourney(path) {
+  const due=qbReviewRows(path).filter(row=>!row.resolved && row.due<=Date.now()).length;
+  const resume=qbResumeActivity(path)||qbResumeLesson(path);
   return due||resume?qbJourneyCard(due?'مراجعات مستحقة: '+arNum(due):'',resume+
     (due?qbRouteLink('mistakes',path,'مراجعات اليوم'):'')):'';
 }
@@ -11665,7 +11514,7 @@ function qbDashboardContent(path,showHeading=false) {
   const online=[assessmentBankEntry(bank,'simulation'),assessmentDisplay.simulation.title,'اختر الأسئلة وابدأ الاختبار.',assessmentDisplay.simulation.icon];
   const diagnostic=['qb-diagnostic-'+path,'تشخيص المهارات','حدّد المهارات التي تحتاج إلى تدريب.','diagnostic'];
   const family=['progress~family-'+path,'رحلة تقدّم ابني','النتائج والتوصيات بحسب المادة.','family-progress'];
-  const teacher=['qb-teacher','مركز أدوات المعلم','أدوات التقويم الصفي وسجلاته.','teacher-tools'];
+  const teacher=['qb-teacher','صفوفي','الطلبة والتقارير والتدخّلات التعليمية.','teacher-tools'];
   const heading=role==='parent'?'لوحة تعلّم ابني':'لوحة التعلّم';
   const primary=role==='parent'?[family,card('lessons'),paper]:
     role==='teacher'?[teacher,paper,online,diagnostic,card('map')]:
@@ -12118,14 +11967,8 @@ function qbMutateClass(operation, redraw=true) {
 }
 function renderQbTeacher() {
   showLearningPage('qb-teacher',`<div class="qb-teacher">
-    ${routeCards([['qb-teacher-worksheet','إعداد الاختبارات وأوراق العمل','اختر المهارات وأعدّ نسخة للطباعة.'],
-      ['teachers','دليل المعلم','إرشادات لاستخدام أدوات قَبَس.']],'أدوات المعلم')}
-    <section class="learning-box"><h3>إدارة الصف</h3>
-      <div id="qbTeachContent"></div><p id="qbTeachNotice" role="status"></p>
-    </section>
-    <details class="learning-box"><summary>تشخيص مهارة</summary><div class="qb-toolbar">
-      ${QabasDiagnostics.subjects.map(path=>QabasDiagnostics.link(path,[],'setup',subjectTitle(path),{role:'teacher'})).join('')}
-    </div></details></div>`,'مركز أدوات المعلم');
+    <div id="qbTeachContent"></div><p id="qbTeachNotice" role="status"></p>
+    </div>`,'صفوفي');
   qbTeacherDraw();
 }
 function qbTeacherDraw() {
@@ -12134,7 +11977,7 @@ function qbTeacherDraw() {
   qbClassId=group?.id || '';
   const oldDashboard=document.getElementById('qbClassReports');
   const sameClass=oldDashboard?.dataset.classId===group?.id;
-  const startPanel=sameClass?oldDashboard?.querySelector('[data-panel][aria-expanded="true"]')?.dataset.panel:'';
+  const startPanel=sameClass?oldDashboard?.querySelector('[data-panel][aria-pressed="true"]')?.dataset.panel:'class';
   const rosterOpen=sameClass&&document.querySelector('#qbClassManagement')?.open;
   const statuses=Object.entries(qbTeacherStatus).map(([key,label])=>[key,label]);
   const select=(value,i,j)=>`<select aria-label="حالة الطالب ${arNum(i+1)} في السؤال ${arNum(j+1)}"
@@ -12144,11 +11987,11 @@ function qbTeacherDraw() {
   document.getElementById('qbTeachContent').innerHTML=`<section class="learning-box qb-no-print">
     ${rows.length?'<details><summary>إضافة صف</summary>':''}<form class="qb-toolbar" onsubmit="qbCreateClass(event)">
       <label>اسم الصف <input name="name" maxlength="60" required></label><button class="btn primary" type="submit">أضف صفًا</button>
-    </form>${rows.length?'</details>':''}
+    </form>${rows.length?'</details>':'<p>أضف صفًا للبدء بإضافة الطلبة واستيراد تقاريرهم.</p>'}
     ${rows.length?`<label>الصف الحالي <select onchange="qbClassId=this.value;qbNamePreview=[];qbTeacherDraw()">
       ${rows.map(c=>`<option value="${qbEscape(c.id)}"${c.id===qbClassId?' selected':''}>${qbEscape(c.name)}</option>`).join('')}</select></label>`:''}
     </section>
-    ${group?`<div id="qbClassReports" data-class-id="${qbEscape(group.id)}"></div><details id="qbClassManagement" class="learning-box"${rosterOpen||session||group.archives.length?' open':''}><summary>إدارة الصف والتقويم الصفي</summary>
+    ${group?`<div id="qbClassReports" data-class-id="${qbEscape(group.id)}"></div><details id="qbClassManagement" class="learning-box"${rosterOpen||session?' open':''}><summary>إدارة الصف والتقويم الصفي</summary>
       <div class="qb-cards qb-no-print"><section class="learning-box"><h3>قائمة الطلبة</h3>
       <form class="qb-toolbar" onsubmit="qbAddStudent(event)"><label>اسم الطالب <input name="name" required maxlength="80"></label>
       <button class="btn secondary" type="submit">أضف اسمًا</button></form>
@@ -12220,6 +12063,13 @@ function qbTeacherDraw() {
     openRoster(){
       const management=document.getElementById('qbClassManagement'), input=document.getElementById('qbRosterFile');
       if(management&&input){management.open=true;input.focus();input.scrollIntoView({block:'center'});}
+    },
+    openSession(){
+      const management=document.getElementById('qbClassManagement');
+      if(!management)return;
+      management.open=true;
+      const control=management.querySelector('[name=phase],button[data-mark],select[data-mark]')||management.querySelector('summary');
+      control.focus();control.scrollIntoView({block:'center'});
     },
     classroom:group.archives.flatMap(archive=>archive.students.flatMap((row,i)=>{
       const exact=group.students.filter(student=>student.name===row.name);
@@ -12552,7 +12402,7 @@ function renderQbTeacherWorksheet(initialPath='') {
           <option value="practice">تعزيز</option><option value="extension">إثراء التفكير</option></select></label>
         ${assessmentAction('worksheet',{submit:true,label:'أنشئ الاختبار'})}
       </div>
-    </form><p id="qbWorksheetStatus" role="status"></p>${actionButton('qb-teacher','مركز أدوات المعلم')}</div>`,'إعداد '+assessmentDisplay.worksheet.title);
+    </form><p id="qbWorksheetStatus" role="status"></p>${actionButton('qb-teacher','صفوفي')}</div>`,'إعداد '+assessmentDisplay.worksheet.title);
   const form=document.getElementById('qbWorksheetSetup');
   const saved=!initialPath || initialPath===qbTeacherWorksheetForm?.path?qbTeacherWorksheetForm:null;
   if (saved) for (const [key,value] of Object.entries(saved))
@@ -13021,11 +12871,8 @@ function renderAbout() {
 }
 
 function routeCards(services,label,style='') {
-  return `<nav class="qabas-route-cards${style?' '+style:''}" aria-label="${qbEscape(label)}">${services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,description,icon])=>
-    `<a class="card home-card" href="#${qbEscape(route)}" aria-label="${qbEscape(title)}">
-      <span class="icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon || QabasIcons.forRoute(route,QabasRoles.role))}</span>
-      <h3>${title}</h3>${description?`<p>${description}</p>`:''}<span class="arrow" aria-hidden="true">←</span>
-    </a>`).join('')}</nav>`;
+  return `<nav class="qabas-route-cards${style?' '+style:''}" aria-label="${qbEscape(label)}">${services
+    .filter(([route])=>QabasRoles.allowed(route)).map(entry=>QabasRoleUI.cardLink(entry)).join('')}</nav>`;
 }
 
 function renderLearningHub() {
@@ -13037,9 +12884,30 @@ function renderLearningHub() {
   showLearningPage('learning-hub',routeCards(services,'خدمات التدريب والتعلّم'),title);
 }
 
+function renderJourney(id,journey) {
+  const [,title]=journey;
+  const group=id.split('~')[1];
+  const subjects=Object.keys(routesData);
+  const assessment=group==='assessment-tools';
+  const resources=group==='resources';
+  const explore=group==='discover';
+  const rows=subjects.map(path=>{
+    const bank=assessmentScopeBankRoute({path});
+    const activities=explore?[['qb-games-'+path,'الألعاب التعليمية'],['qb-labs-'+path,'مختبرات قَبَس']]:
+      group==='test'?[['qb-diagnostic-'+path,'تشخيص المهارات'],[assessmentBankEntry(bank,'simulation'),assessmentDisplay.simulation.title],
+        [assessmentBankEntry(bank,'worksheet'),assessmentDisplay.worksheet.title],['qb-full-'+path,'الاختبار الشامل']]:
+        [['qb-lessons-'+path,'رفيق التعلّم'],[bank,'بنك الأسئلة'],[path,'مسار المادة'],
+          ...(resources?[['qb-games-'+path,'الألعاب التعليمية'],['qb-labs-'+path,'مختبرات قَبَس']]:[])];
+    return learningBox(QabasIcons.html(path.endsWith('math')?'math':'science')+' '+subjectTitle(path),
+      '<div class="qb-toolbar">'+(assessment?QabasDiagnostics.link(path,[],'setup','تشخيص المهارات',{role:'teacher'})+
+        actionButton('qb-teacher-worksheet~'+path,'إعداد اختبار أو ورقة عمل'):activities.map(([route,label])=>actionButton(route,label)).join(''))+'</div>');
+  }).join('');
+  showLearningPage('learning-hub','<div class="learning-grid qabas-journey-subjects">'+rows+'</div>'+
+    (explore?actionButton('daily','تحدي اليوم'):''),title);
+}
+
 function renderParents() {
   const services = [
-    ['progress', QabasRoles.role==='parent'?'رحلة تقدّم ابني':'رحلة تقدمي', 'راجع النتائج واختر المهارة التالية.'],
     ['training', 'التدريب في المنزل', 'اختر الصف والمادة وابدأ التدريب.'],
     ['paper-assessment', assessmentDisplay.worksheet.title, 'اطبع اختبارًا وراجعا نموذج الإجابة بعد الحل.'],
     ['daily', 'تحدي اليوم', 'حلّا سؤالًا قصيرًا وناقشا طريقة الحل.']
@@ -13065,7 +12933,7 @@ function renderParents() {
         ${actionButton('timss-about','تعرّف إلى '+QabasStudyName.name)}
       </details>
     </div>
-  </section>`);
+  </section>`,'مساندة التعلّم في المنزل');
 }
 
 function renderMastery() {
@@ -13110,7 +12978,7 @@ function renderPaperAssessmentMenu() {
 
 function renderTeachers() {
   showLearningPage('teachers', `
-    <div class="qb-toolbar">${actionButton('qb-teacher','مركز أدوات المعلم')}</div>
+    <div class="qb-toolbar">${actionButton('qb-teacher','صفوفي')}</div>
     <section class="training-banner"><h3>اختر اختبارًا إلكترونيًا لطلبتك</h3>${subjectChoices('simulation',true)}</section>
     ${assessmentLink('worksheet','qb-teacher-worksheet','أعدّ اختبارًا ورقيًا')}
     <div class="learning-grid teacher-guide-grid">
@@ -17464,6 +17332,7 @@ function renderFamilyProgress(path='') {
     masteryBook:qbMasteryBook,
     subject:key=>routesData[key].subject,
     label:subjectTitle,skills:qbPathSkills,certificate:familyCertificate,
+    profile:()=>QabasPdfName.profile(QabasRoles.familySource()),
     legacySkill:(key,index)=>assessedSkills[key]?.[index],
     skillLabel:(key,id)=>transferSkills.get(key)?.get(id),
     enrich:(key,skill)=>scienceEnrichment(key,skill,0),
@@ -17550,7 +17419,7 @@ function renderProgress(diagnosticPath='',subjectPath='') {
         ['qb-mistakes-'+subjectPath,due?'مراجعة الأخطاء ('+arNum(due)+' مستحقة)':'مراجعة الأخطاء','review'],
         ['progress','تقدّمي في جميع المواد','progress'],[subjectPath,'مسار المادة','library']
       ]):''}
-    ${studentProgressPlan(planPath)}${summaries}${labSummary}${gameStats.join('')}${scienceProgressMarkup(games)}
+    ${studentProgressPlan(planPath)}<div class="qb-toolbar">${actionButton('mastery','خطواتي نحو الإتقان')}</div>${summaries}${labSummary}${gameStats.join('')}${scienceProgressMarkup(games)}
     ${diagnosticPath?`<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
       (subjectPath?[subjectPath]:QabasDiagnostics.subjects).map(QabasDiagnostics.progress).join('')}
@@ -17581,27 +17450,6 @@ const learningPages = {
 };
 const aliases = {partners:'guide', math:'training', science:'training', champions:'daily', stars:'progress'};
 const retiredLibraryRoutes = new Set(['library','innovation','motivation']);
-const interiorNav = document.querySelector('.interior-compact-nav');
-const compactNavToggle=document.getElementById('compactNavToggle');
-function setCompactNav(expanded) {
-  compactNavToggle.setAttribute('aria-expanded',String(expanded));
-  interiorNav.classList.toggle('is-expanded',expanded);
-}
-compactNavToggle.addEventListener('click',()=>setCompactNav(compactNavToggle.getAttribute('aria-expanded')==='false'));
-window.addEventListener('hashchange',()=>setCompactNav(false));
-
-function updateInteriorNavigation(id, activity) {
-  const routeName=id.split('~',1)[0];
-  const active = activity?.[1] === 'daily' || activity?.[1] === 'games' || ['games','fourth-math-games'].includes(id)
-    ? 'daily' : activity?.[1] === 'worksheet' || ['progress','teachers','privacy'].includes(routeName) ? 'guide'
-    : /^grade[48]-(science|math)-bank/.test(id) ? 'timss'+id[5] : /^timss[48]/.test(id) ? id.slice(0,6)
-    : ['story','daily','guide'].includes(id) ? id : 'timss';
-  for (const item of interiorNav.querySelectorAll('button[data-route]')) {
-    if (item.dataset.route === active) item.setAttribute('aria-current','page');
-    else item.removeAttribute('aria-current');
-  }
-}
-
 const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science))(?:-s([12]))?~([^#]{1,2500})$/;
 function route() {
   const quickNavigation=document.querySelector('qabas-floating-navigation');
@@ -17613,7 +17461,8 @@ function route() {
   }
   if (!requested.startsWith('progress-transfer')&&document.querySelector('.qp-transfer')) QabasProgressView.disconnect();
   const id = Object.hasOwn(aliases, requested) ? aliases[requested] : requested;
-  const scopedActivity=assessmentActivityRoute.exec(id);
+  const resumeExam=/^simulation-(timss[48](?:math|science))~resume=(short|full|diagnostic|filtered|skills)&term=([012])(?:&([^#]{1,15000}))?$/.exec(id);
+  const scopedActivity=!resumeExam&&assessmentActivityRoute.exec(id);
   const scopedBank=/^(grade4-(?:math|science)-bank(?:-s[12])?|grade8-(?:math|science)-bank)~([^#]{1,2500})$/.exec(id);
   const secondActivity = /^(simulation|worksheet)-(timss4science)-s2$/.exec(id);
   const mathActivity = /^(simulation|worksheet)-(timss4math)(?:-s([12]))?$/.exec(id);
@@ -17626,11 +17475,12 @@ function route() {
   const teacherWorksheetPath=/^qb-teacher-worksheet~(timss[48](?:math|science))$/.exec(id)?.[1];
   const scienceScope=/^science-games-(timss[48]science)-s([12])$/.exec(id);
   const familyPath=/^progress~family-(timss[48](?:math|science))$/.exec(id)?.[1];
+  const journey=id.startsWith('learning-hub~')&&(QabasRoles.journey(id,'student')||QabasRoles.journey(id,'teacher'));
   const transferGuide=id==='progress-transfer~guide';
   const home = document.getElementById('homeView');
   const detail = document.getElementById('detailView');
-  const hasRoute = enhanced || activity || scopedBank || reportQuestion || privacyMode || diagnosticPath || subjectProgress ||
-    teacherWorksheetPath || familyPath || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
+  const hasRoute = enhanced || activity || resumeExam || scopedBank || reportQuestion || privacyMode || diagnosticPath || subjectProgress ||
+    teacherWorksheetPath || familyPath || journey || scienceScope || transferGuide || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
   const scope=scopedActivity?assessmentScopeForRoute():null;
@@ -17643,18 +17493,38 @@ function route() {
   if (!hasRoute) {
     const returning = detail.classList.contains('active');
     home.classList.remove('hide');
+    let resume='';
+    if(QabasRoles.role==='student'){
+      const paths=Object.keys(routesData),priority=qbRead('last-subject','');
+      if(paths.includes(priority))paths.unshift(...paths.splice(paths.indexOf(priority),1));
+      for(const path of paths){
+        resume=qbResumeActivity(path);
+        if(resume)break;
+      }
+    }
+    home.querySelector('#qabasGuideResume').innerHTML=QabasRoles.role==='student'?(resume||qbResumeLesson()):'';
     detail.classList.remove('active');
     detail.replaceChildren();
     window.scrollTo(0,0);
-    if (returning) {
+    if(id==='qabas-guide')home.querySelector('#qabasGuideTitle').focus();
+    else if (returning) {
       const heading = home.querySelector('h1');
       heading?.setAttribute('tabindex','-1');
       heading?.focus({preventScroll:true});
     }
     return;
   }
-  updateInteriorNavigation(privacyMode?'privacy':id, activity);
   if (privacyMode) renderPrivacy(privacyMode==='data'?QabasRoles.role:privacyMode,privacyMode==='data');
+  else if (resumeExam) {
+    const [,path,kind,term,query]=resumeExam;
+    const semester=Number(term);
+    const scope=kind==='filtered'?assessmentReadScope(semester,query,path):
+      kind==='skills'&&query?QabasDiagnostics.read(path,query):null;
+    if(qbRestoreDraft(path,'simulation',semester,kind,scope)){
+      renderActivity('simulation',path,semester,kind,true,scope);
+    }else showLearningPage('simulation','<p>لا توجد محاولة محفوظة لهذا الاختبار.</p>'+qbRouteLink('sim',path,'العودة إلى الاختبارات'));
+  }
+  else if (journey) renderJourney(id,journey);
   else if (familyPath) renderFamilyProgress(familyPath);
   else if (subjectProgress) {
     if (QabasRoles.role==='parent') renderFamilyProgress(subjectProgress);
@@ -17927,7 +17797,6 @@ function showHomeForRole() {
   qbClassEnd=0;
   QabasRoleUI.home(document.querySelector('.home-card-grid'));
   QabasRoleUI.adapt();
-  updateInteriorNavigation('',null);
   window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 

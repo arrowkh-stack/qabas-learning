@@ -70,6 +70,11 @@ test('classifies shared and role-specific routes including a link with query dat
   assert(!roles.allowed('progress~diagnostic-timss4math','teacher'));
   assert.equal(roles.level(roles.entry('simulation'),'student'),'simple');
   assert.equal(roles.level(roles.entry('simulation'),'teacher'),'full');
+  for(const [route,owner] of [['learning-hub~learn','student'],['learning-hub~test','student'],
+    ['learning-hub~discover','student'],['learning-hub~resources','teacher'],['learning-hub~assessment-tools','teacher']]){
+    assert.deepEqual(['student','teacher','parent'].filter(role=>roles.allowed('#'+route,role)),[owner]);
+    assert.equal(roles.journey(route,owner)[0],route);
+  }
 });
 
 

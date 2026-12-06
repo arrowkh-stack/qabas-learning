@@ -248,7 +248,9 @@ async function main(){
     await page.getByRole('button',{name:'أضف الأسماء إلى الصف',exact:true}).click();
     await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.every(row=>row.student),group.id);
     assert.equal(await page.evaluate(()=>qbClass().students.length),37);
-    assert.match(await page.locator('[data-qcp-card="import"]').innerText(),/١٦.+٠ معلّقة/u);
+    await importCard(page).click();
+    assert.match(await page.locator('[data-cr-content]').innerText(),/١٦ تقريرًا معتمدًا/u);
+    assert.equal(await page.locator('[data-cr-pending]').isVisible(),false);
     await page.locator('[data-panel="class"]').click();
     assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٣٧[\s\S]*٨[\s\S]*٢٥ نقطة مئوية/u);
     assert.match(await page.locator('[data-cr-content]').innerText(),/بلا نتائج ٢٩/u);
@@ -261,7 +263,9 @@ async function main(){
     await page.locator('[data-cr="undo"]').click();
     await dialog(page).getByRole('button',{name:'التراجع',exact:true}).click();
     await page.waitForFunction(async id=>(await QabasClassReports.get(id)).entries.length===0,group.id);
-    assert.match(await page.locator('[data-qcp-card="students"]').innerText(),/٠ لديهم نتائج/u);
+    await page.locator('[data-panel="class"]').click();
+    assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٠\s+لديهم نتائج/u);
+    await importCard(page).click();
 
     const externalStudent={name:active[0].name,section:'4B1',id:'school-external-08',idScope:'external'};
     const unresolved=generated.attempts.slice(0,2).map(row=>({...row,student:externalStudent}));
@@ -358,8 +362,10 @@ async function main(){
       if(output)for(const doc of docs)fs.writeFileSync(path.join(output,doc.name),doc.buffer);
       const intervention=page.locator('[data-cr-content] .qcp-intervention');
       const classCard=page.locator('[data-panel="class"]');
-      await classCard.click();
+      const interventionsCard=page.locator('[data-panel="interventions"]');
       await page.getByRole('heading',{name:'التقدّم التعليمي العام'}).waitFor();
+      assert.equal(await classCard.getAttribute('aria-pressed'),'true');
+      await interventionsCard.click();
       assert.equal(await intervention.count(),0);
       await importCard(page).click();
       assert.deepEqual(await upload(page,[...docs,{...docs[0],name:'copy.pdf'}]),['١٩','٤','٠','٠']);
@@ -387,6 +393,8 @@ async function main(){
       await page.locator('[data-cr-content] svg polyline').waitFor();
       assert.match(await page.locator('[data-cr-content] .qcr-counts').first().innerText(),/٢٥/u);
       assert.match(await page.locator('[data-cr-content] .qcp-scope').first().innerText(),/٤ من الطلبة/u);
+      if(output)await page.screenshot({path:path.join(output,pathName+'-class-overview.png'),fullPage:true});
+      await interventionsCard.click();
       assert.equal(await intervention.getByRole('heading').textContent(),'متابعة التدخلات التعليمية');
       assert.match(await intervention.innerText(),/١٠٠ نقطة مئوية.*١ من الطلبة/u);
       assert.equal(await intervention.locator('svg rect').count(),2);
@@ -399,6 +407,9 @@ async function main(){
       await page.getByText('تصفية القياسات',{exact:true}).click();
       await page.getByRole('button',{name:'إعادة ضبط التصفية'}).click();
       await intervention.locator('svg').waitFor();
+      await page.getByText('سجل المتابعة وإعادة التقويم',{exact:true}).click();
+      assert.match(await page.locator('[data-cr-content] table').last().innerText(),/خط أساس/u);
+      await classCard.click();
       const low=page.locator('.qcp-directions details').filter({hasText:'انخفاض الأداء المقاس'});
       await low.locator('summary').click();
       await low.getByRole('button',{name:'مها محمد يوسف'}).click();
@@ -477,13 +488,13 @@ async function main(){
           await dialog(manualPage).getByRole('button',{name:'إنهاء وحفظ النتائج',exact:true}).click();
           await setup.waitFor();
           if(!i){
-            await manualPage.locator('[data-panel="class"]').click();
+            await manualPage.locator('[data-panel="interventions"]').click();
             await manualPage.getByText('بانتظار القياس بعد التدخل',{exact:true}).waitFor();
-            await manualPage.locator('[data-panel="class"]').click();
           }
         }
-        await manualPage.locator('[data-panel="class"]').click();
+        await manualPage.locator('[data-panel="interventions"]').click();
         await manualPage.getByText('التغير المرصود بعد التدخّل',{exact:false}).waitFor();
+        await manualPage.locator('[data-panel="class"]').click();
         assert.match(await manualPage.locator('[data-cr-content] .qcr-counts').first().innerText(),/١٠٠ نقطة مئوية/u);
         await manual.context.close();
       }

@@ -4,7 +4,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 const root=path.resolve(__dirname,'..'), scope='/qabas-learning/';
-const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml',
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.svg':'image/svg+xml',
   '.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
   const {pathname}=new URL(req.url,'http://localhost');
@@ -56,8 +56,26 @@ async function main(){
     await page.locator('[data-role-welcome=skip]').click();
     assert.equal(await page.evaluate(()=>location.hash),'');
   };
+  const completeLab=async page=>{
+    const lab=page.locator('#qabasLabReview');
+    await lab.locator('.q-lab-workspace').waitFor();
+    const capture=lab.locator('[data-capture]');
+    if(await capture.isVisible())await capture.click();
+    await lab.locator('[data-lab-setting]').first().evaluate(input=>{
+      const value=Number(input.value),step=Number(input.step)||1;
+      input.value=String(value<Number(input.max)?value+step:value-step);
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    if(await capture.isVisible())await capture.click();
+    await lab.getByRole('button',{name:'استنتج',exact:true}).click();
+    await lab.locator('[data-verify] input').first().check();
+    await lab.locator('[data-verify] button[type=submit]').click();
+    await lab.getByText('حُفظ إنجاز المختبر على هذا الجهاز.').waitFor();
+    return lab;
+  };
   const select=async(page,key)=>{
     await go(page,'progress');
+    await page.locator('.family-path-picker > summary').click();
     await page.locator('a.family-path[href="#progress~family-'+key+'"]').click();
     await page.locator('.family-progress').waitFor();
   };
@@ -116,8 +134,7 @@ async function main(){
       qbRecord('timss4math',question,question.answer,'independent',completed);
     });
     await go(page,'qb-labs-timss4science~classic');
-    await page.locator('#qbPrediction').waitFor({state:'attached'});
-    await page.evaluate(()=>{document.getElementById('qbPrediction').value='0';document.getElementById('qbTrial').value='0';qbRunLab();});
+    await completeLab(page);
 
     for(const file of ['number-treasures','bahrain-knowledge-drive']){
       await page.goto(base+'games/'+file+'.html');
@@ -133,10 +150,16 @@ async function main(){
     }
     await go(page,'progress');
     await role(page,'parent');
-    assert.equal(await page.locator('#homeView a[href="#progress"]').count(),1);
+    const parentHome=page.locator('#homeView .qabas-guide nav');
+    assert.equal(await parentHome.locator('a').count(),1);
+    await parentHome.locator('a[href="#progress"]').click();
+    await page.getByRole('heading',{name:'ملخص المتابعة الأسرية'}).waitFor();
+    assert.equal(await page.locator('.family-log[open]').count(),0);
+    if(process.env.QABAS_FAMILY_PDF_DIR)await page.locator('.family-progress').screenshot({path:path.join(process.env.QABAS_FAMILY_PDF_DIR,'family-summary.png')});
     await select(page,'timss4math');
     assert.equal(await page.locator('.family-log-row').count(),5);
-    await page.getByRole('link',{name:'تغيير الصف أو المادة',exact:true}).waitFor();
+    assert.equal(await page.locator('.family-path-picker > summary').innerText(),'تغيير الصف أو المادة');
+    await page.locator('.family-log > summary').click();
     assert.match(await page.locator('.family-log').innerText(),/تحدي|الاختبار|الألعاب/);
     assert.match(await page.locator('.family-log').innerText(),/مغامرة كنوز الأعداد/);
     assert.match(await page.locator('.family-log').innerText(),/سباق المعرفة/);
@@ -165,9 +188,11 @@ async function main(){
     await page.evaluate(()=>{window.dispatchEvent(new Event('afterprint'));});
     await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقرير التقدّم PDF'}),'family-filtered');
     await go(page,'progress');
-    await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقرير التقدّم PDF'}),'family-complete');
+    await page.getByText('تقارير جميع المواد',{exact:true}).click();
+    await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقارير جميع المواد PDF'}),'family-complete');
     await page.goto(base+'index.html#qb-parent-timss4science');
-    await page.getByText(/الماء يتغيّر/).first().waitFor();
+    await page.locator('.family-log > summary').click();
+    await page.locator('.family-log-row').first().waitFor();
     assert.equal(await page.locator('.family-log-row').count(),1);
     await page.reload();
     assert.equal(await page.locator('.family-log-row').count(),1);
@@ -177,7 +202,7 @@ async function main(){
     assert(!packet.text.includes('طالب تجريبي فقط'));
     const tablet=await setup('parent',{width:768,height:950},'dark');
     await go(tablet.page,'progress');
-    await tablet.page.locator('.family-empty').getByText('رحلة التقدّم تبدأ بخطوة').waitFor();
+    await tablet.page.locator('.family-empty').getByText('لا توجد نتائج محفوظة').waitFor();
     assert.equal(await tablet.page.locator('meter').count(),0);
     await tablet.page.locator('.family-empty').getByRole('link',{name:'استيراد تقدّم ابني'}).click();
     const file=tablet.page.locator('[data-qp-file]');
@@ -210,35 +235,10 @@ async function main(){
     const classic=await setup('student',{width:360,height:800},'light');
     for(const path of ['timss4math','timss4science']){
       await go(classic.page,'qb-labs-'+path+'~classic');
-      const prediction=classic.page.locator('#qbPrediction + div button');
-      const possible=classic.page.locator('#qbConclusion + div button');
-      const verify=classic.page.locator('#qbLabVerify button');
-      const learn=classic.page.locator('#qbLegacyLabLearn');
-      const equivalent=classic.page.locator('#qbLegacyEquivalent');
-      const tryButton=classic.page.getByRole('button',{name:'جرّب وسجّل',exact:true});
-      await prediction.first().click();
-      await tryButton.click();
-      await classic.page.locator('#qbTrial').selectOption('1');
-      await tryButton.click();
-      const correct=await classic.page.evaluate(()=>qbLabs[qbCurrentPath()].correct);
-      await possible.nth(1-correct).click();
-      await verify.click();
-      await learn.waitFor();
-      assert(await verify.isDisabled());
-      assert(await possible.nth(correct).isDisabled());
-      await equivalent.locator('summary').click();
-      const correctEquivalent=await classic.page.evaluate(()=>qbLegacyLabLearn[qbCurrentPath()].correct);
-      await equivalent.locator('.qb-choice-card').nth(1-correctEquivalent).click();
-      await equivalent.locator('#qbLegacyEquivalentSubmit').click();
-      assert(await equivalent.locator('#qbLegacyEquivalentSubmit').isDisabled());
-      assert.match(await equivalent.locator('#qbLegacyEquivalentResult').innerText(),/راجع طريقة الحل/);
-      await learn.getByRole('button',{name:'أعد التجربة',exact:true}).click();
+      const lab=await completeLab(classic.page);
+      await lab.getByRole('button',{name:'أعد التجربة',exact:true}).click();
       await classic.page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'إعادة التجربة',exact:true}).click();
-      await prediction.first().click();
-      await possible.nth(correct).click();
-      await verify.click();
-      await learn.waitFor();
-      assert.equal(await equivalent.isVisible(),true);
+      await completeLab(classic.page);
     }
     assert.deepEqual(outbound,[]);
     assert.deepEqual(errors,[]);

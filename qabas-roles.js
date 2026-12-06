@@ -66,15 +66,27 @@
     ['fourth-math-games','ألعاب رياضيات الصف الرابع','games','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
     ['progress',{parent:'رحلة تقدّم ابني',student:'رحلة تقدمي'},'progress','progress','ps','simple',{parent:'تابع تقدّم ابنك التعليمي، وتعرّف على نقاط قوته والمهارات التي تحتاج إلى دعم.',student:'مراجعة المحاولات المحفوظة على الجهاز.'},58,'تقارير إتقان نتائج'],
     ['progress-transfer',{student:'نقل تقدّمي التعليمي',parent:'نقل تقدم ابني',teacher:'نقل تقدم التجارب المهنية'},'transfer','services','tps','simple','تصدير واستعادة السجل المحلي في مساحة العمل الحالية.'],
-    ['guide','ركن أولياء الأمور','family','family','p','simple','إرشادات وتدريب للأسرة.',12,'الأسرة الأهل الوالدين'],
+    ['guide','مساندة التعلّم في المنزل','family','family','p','simple','إرشادات وتدريب للأسرة.',12,'ركن أولياء الأمور الأسرة الأهل الوالدين'],
     ['teachers','دليل المعلم','teacher-guide','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
-    ['qb-teacher','مركز أدوات المعلم','teacher-tools','professional','t','full','التقويم الصفي وإدارة سجلات الصف اليدوية.',12,'إدارة الصفوف'],
+    ['qb-teacher','صفوفي','teacher-tools','professional','t','full','الطلبة والتقارير وتقدّم الصف والتدخلات التعليمية.',12,'مركز أدوات المعلم إدارة الصفوف'],
     ['institution','الإنجازات المؤسسية','achievement','professional','t','full','مؤشرات مجمعة دون أسماء الطلبة.'],
     ['qb-teacher-worksheet','إعداد الاختبار الورقي','paper','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
     ['privacy','الخصوصية والأمان','privacy','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
     ['qb-settings','إعدادات القراءة','settings','services','tps','full','تكبير النص وتقليل الحركة.'],
     ['install','تثبيت تطبيق قَبَس','install','services','tps','full','دليل التثبيت حسب الجهاز.']
   ];
+  const journeys={
+    student:[
+      ['learning-hub~learn','أتعلّم وأتدرّب','الدروس والتدريبات وبنوك الأسئلة.','training'],
+      ['learning-hub~test','أختبر نفسي','تشخيص المهارات والاختبارات الإلكترونية والورقية.','simulation'],
+      ['learning-hub~discover','ألعب وأكتشف','الألعاب التعليمية ومختبرات قَبَس.','games'],
+      ['progress','أتابع تقدّمي','نتائجي وتقاريري وخطوتي التالية.','progress']],
+    teacher:[
+      ['qb-teacher','صفوفي','أدر الصفوف واستورد التقارير وتابع تقدّم الطلبة.','teacher-tools'],
+      ['learning-hub~resources','الموارد التعليمية','الدروس وبنوك الأسئلة والألعاب والمختبرات.','library'],
+      ['learning-hub~assessment-tools','أدوات التقويم','أعدّ الاختبارات وأوراق العمل وشخّص المهارات.','paper']],
+    parent:[['progress','رحلة تقدّم ابني','تابع أحدث النتائج واعرف كيف تساعد ابنك.','family-progress']]
+  };
   const learningCompanion=Object.freeze({
     title:'رفيق التعلّم',
     description:'يساعدك على فهم الدروس، وتنمية مهاراتك، والتدرّب خطوة بخطوة نحو الإتقان.',
@@ -118,8 +130,13 @@
   const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];
   const description=(tool,as=role)=>typeof tool.description==='string'?tool.description:tool.description[as];
   const visible=(as=role)=>catalog.filter(tool=>level(tool,as)!=='hidden');
-  const allowed=(route,as=role)=>/^#?(?:qb-parent-timss|progress~family-)/.test(route)?as==='parent':
-    !entry(route)||level(entry(route),as)!=='hidden';
+  const journey=(route,as=role)=>journeys[as]?.find(([id])=>id===route);
+  const allowed=(route,as=role)=>{
+    if(/^#?(?:qb-parent-timss|progress~family-)/.test(route))return as==='parent';
+    const id=route.replace(/^#/,'');
+    if(id.startsWith('learning-hub~'))return Boolean(journey(id,as));
+    return !entry(route)||level(entry(route),as)!=='hidden';
+  };
   function save(update) {
     const next={...preferences(),...update};
     try { localStorage.setItem(preference,JSON.stringify(next)); }
@@ -146,7 +163,8 @@
     if (!nextRole || nextRole===initial && (nextRole==='parent'&&current.familyAccess===true)===familyAccess) return false;
     return applyActiveRole(nextRole,current);
   }
-  globalThis.QabasRoles=Object.freeze({roles,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,save,select,activate,sync,
+  globalThis.QabasRoles=Object.freeze({roles,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,journey,
+    destinations:()=>journeys[role],save,select,activate,sync,
     get initial(){return initial;},get role(){return role;},get realm(){return realm();},
     get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},
     onChange:handler=>changeHandlers.add(handler),settings:()=>({...settings})});

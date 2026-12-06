@@ -28,12 +28,27 @@ async function main(){
       },theme);
       const page=await context.newPage();
       page.on('pageerror',error=>errors.push(error.message));
-      for(const subject of ['timss4math','timss4science','timss8math','timss8science']) {
+      const subjects=['timss4math','timss4science','timss8math','timss8science'];
+      await page.goto(base+'index.html#progress');
+      await page.locator('.family-empty').waitFor();
+      assert.equal(await page.locator('.family-panels').count(),0);
+      await page.evaluate(subjects=>{
+        QabasRoles.activate('student');
+        for(const path of subjects){
+          const question=qbCatalog(path).find(q=>q.options?.length&&Number.isInteger(q.answer));
+          qbRecord(path,question,question.answer,'independent',Date.now());
+        }
+        QabasRoles.activate('parent');
+        QabasRoles.save({welcomePending:false});
+      },subjects);
+      for(const subject of subjects) {
         await page.goto(base+'index.html#progress~family-'+subject);
         const board=page.locator('[data-performance]');
-        await board.waitFor();
+        await board.waitFor({state:'attached'});
+        assert.equal(await board.isVisible(),false);
+        await page.getByText('المجالات والمهارات بالتفصيل',{exact:true}).click();
         assert.equal(await board.locator('.qperf-domain').count(),3);
-        assert.equal(await board.getByText('لم أتدرّب بعد',{exact:true}).count(),3);
+        assert.ok(await board.getByText('لم أتدرّب بعد',{exact:true}).count()>=2);
         assert.equal(await board.locator('.qperf-details[open]').count(),0);
         assert.equal(await board.locator('.qperf-unit:visible').count(),0);
         await board.getByText('تفاصيل أدائي',{exact:true}).click();
@@ -47,7 +62,7 @@ async function main(){
         assert.match(await units.locator('[data-family-unit-art]').first().evaluate(node=>getComputedStyle(node).backgroundImage),/qabas-curriculum-units.webp/);
         await unit.locator('summary').focus();
         await page.keyboard.press('Enter');
-        assert(await unit.getByText('لا توجد إجابات مقوّمة مسجّلة.',{exact:true}).first().isVisible());
+        assert(await unit.locator('article').first().isVisible());
         await units.nth(1).locator('summary').click();
         assert.equal(await board.locator('.qperf-unit[open]').count(),1);
         assert.equal(await unit.getAttribute('open'),null);
@@ -58,10 +73,31 @@ async function main(){
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
         }
       }
+      await page.goto(base+'index.html#progress~family-timss4math');
+      const chart=page.locator('.family-trend');
+      assert.equal(await chart.count(),0);
+      const setAttempts=repeat=>page.evaluate(repeat=>{
+        const path='timss4math';
+        const rows=[0,1].map(index=>{
+          const date=Date.UTC(2026,10,28+index),score=index*3;
+          const items=Array.from({length:3},(_,i)=>({item:'fixture-'+(repeat?0:index)+'-'+i,skill:'1-1',domain:'الأعداد',
+            cognitive:'المعرفة',difficulty:'متوسط',type:'اختيار من متعدد',correct:!!score,points:Number(!!score),max:1}));
+          return {id:path,kind:'short',mode:'simulation',date,total:3,score,missed:[],
+            comparisonSession:QabasMastery.session(items,{path,term:1,source:'short',date})};
+        });
+        QabasRoles.familyStores.learner.setItem('qabas-learning-attempts-v1',JSON.stringify(rows));
+        route();
+      },repeat);
+      await setAttempts(true);
+      assert.equal(await chart.count(),0);
+      await setAttempts(false);
+      assert.equal(await chart.count(),1);
+      assert.equal(await chart.locator('meter').count(),2);
+      await page.getByText('تحسّن مرصود · ١٠٠ نقطة مئوية.',{exact:true}).waitFor();
       await context.close();
       console.log(width,theme,'three domains, four pathways, both terms, unit artwork and keyboard navigation passed');
     }
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
 }
-main().catch(error=>{console.error(error);process.exitCode=1;});
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

@@ -131,6 +131,7 @@ async function main(){
           await page.evaluate(()=>QabasRoleUI.switchTo('parent'));
           await page.locator('[data-role-welcome=skip]').click();
           await page.goto(base+'#progress~family-'+pathId);
+          await page.locator('.family-log > summary').click();
           const activity=page.locator('.family-log-row').filter({hasText:'أغيّر عوامل البناء الضوئي'}).first();
           await activity.locator('summary').click();
           await activity.getByRole('link',{name:'عرض تقرير التجربة'}).click();

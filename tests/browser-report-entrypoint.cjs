@@ -17,7 +17,7 @@ const server=http.createServer((request,response)=>{
 const modeByRole={teacher:'light',parent:'dark',student:'light'};
 const sizes=[[390,844],[768,1024],[1366,900]];
 const label='واجهت مشكلة؟ أبلغنا';
-const roleMap='.role-map-dialog[open]';
+const roleGuide='.qabas-guide';
 const footer='.qr-page-trigger > [data-qreport]';
 const gameFiles=['games/number-treasures.html','games/bahrain-knowledge-drive.html'];
 const paths=['timss4math','timss4science','timss8math','timss8science'];
@@ -106,13 +106,11 @@ async function main(){
           await checkFooter(page,width);
           checks++;
         }
-        await page.goto(base);
-        await page.locator('[data-role-map]').click();
-        await page.locator(roleMap).waitFor();
-        assert.equal(await page.locator(roleMap).locator('[data-role-tool="issue"],a[href="#issue"]').count(),0);
-        assert.equal(await page.locator(roleMap).getByRole('button',{name:/الإبلاغ عن مشكلة|أبلغ عن/}).count(),0);
-        assert(await page.locator(roleMap).evaluate(el=>el.scrollWidth<=el.clientWidth+2));
-        await page.keyboard.press('Escape');
+        await page.goto(base+'#qabas-guide');
+        await page.locator(roleGuide).waitFor();
+        assert.equal(await page.locator(roleGuide).locator('a[href="#issue"]').count(),0);
+        assert.equal(await page.locator(roleGuide).getByRole('button',{name:/الإبلاغ عن مشكلة|أبلغ عن/}).count(),0);
+        assert(await page.locator(roleGuide).evaluate(el=>el.scrollWidth<=el.clientWidth+2));
         if(role==='teacher'){
           await page.goto(base+'#teachers');
           const grid=page.locator('.teacher-guide-grid');

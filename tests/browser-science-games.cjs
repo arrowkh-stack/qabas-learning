@@ -199,6 +199,7 @@ async function main(){
     await tablet.page.goto(base+'index.html#progress~family-timss8science');
     const rows=tablet.page.locator('.family-log-row');
     assert.equal(await rows.count(),4);
+    await tablet.page.locator('.family-log > summary').click();
     await rows.first().locator('summary').click();
     await choosePDF(tablet.page,rows.first().getByRole('button',{name:'تنزيل النشاط PDF'}),'science-family');
     await tablet.page.goto(base+'index.html#science-games-timss8science-s2');

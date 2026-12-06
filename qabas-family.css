@@ -3,9 +3,18 @@
 .family-progress h3, .family-progress h4, .family-guide summary { font-family:var(--font-heading); }
 .family-actions, .family-grade h3, .family-badge { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
 .family-grade { display:grid; gap:.65rem; }
-.family-cards, .family-insights, .family-filters, .family-metrics { display:grid; gap:.85rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.family-cards, .family-filters, .family-metrics { display:grid; gap:.85rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .family-panels { display:grid; gap:.85rem; min-inline-size:0; }
-.family-insights { align-items:start; }
+.family-panels > section,.family-progress > details { min-inline-size:0; }
+.family-path-picker .family-grade { margin-block:.7rem; }
+.family-log > summary { min-block-size:2.75rem; }
+.family-report-format { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-block:.45rem; }
+.family-report-format select { min-block-size:2.75rem; padding:.25rem .65rem; font:inherit; color:inherit;
+  border:1px solid var(--interior-line); border-radius:.55rem; background:var(--interior-ivory); }
+@media (min-width:900px) {
+  .family-panels { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .family-panels > :first-child { grid-column:1 / -1; }
+}
 .family-cards .family-path { padding:.85rem; min-width:0; text-align:center; }
 .family-cards .family-path[aria-current=page] { border-color:var(--interior-line); }
 .family-empty { text-align:center; padding-block:1.5rem; }
@@ -39,10 +48,6 @@
 .qabas-art.qabas-family-art { position:relative; display:inline-block; }
 .qabas-family-art > .qabas-art { position:absolute; inset-block-start:0; inset-inline-start:0; inline-size:82%; block-size:82%; }
 .qabas-family-art > .qabas-art + .qabas-art { inset:auto 0 0 auto; inline-size:58%; block-size:58%; filter:drop-shadow(0 1px 1px #153d5055); }
-@media (max-width:650px) {
-  .family-insights { grid-template-columns:minmax(0,1fr); }
-}
-
 @media print {
   .qprint-generic .family-activity { break-inside:avoid; }
 }

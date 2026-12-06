@@ -27,14 +27,17 @@ const themes=['light','dark'];
 const out=process.env.QABAS_LAYOUT_OUT;
 const start=(route,marker)=>({route,marker});
 const regexSafe=value=>value.replace(/[^a-z0-9-]/gi,'_');
+const guideRoutes={student:['learning-hub~learn','learning-hub~test','learning-hub~discover','progress'],
+  teacher:['qb-teacher','learning-hub~resources','learning-hub~assessment-tools'],parent:['progress']};
 
 function cases(role){
   const shared=[start('','#homeView:not(.hide)'),start('timss','#detailView.active'),
     start('timss-about','#detailView.active'),start('timss4','.subject-picker'),
-    start('timss8','.subject-picker'),start('learning-hub','.qabas-route-cards'),
+    start('timss8','.subject-picker'),start('learning-hub','#detailView .qabas-route-cards'),
     start('games','.training-choices'),start('qb-settings','.qb-settings'),
     start('privacy','#detailView.active'),start('install','.qabas-install-guide[open]')];
   if(role==='parent')shared.push(start('guide','#familyGuide .qabas-route-cards'));
+  shared.push(...guideRoutes[role].filter(route=>route.includes('~')).map(route=>start(route,'.qabas-journey-subjects')));
   if(role==='teacher')shared.push(start('qb-teacher','.qb-teacher'),
     start('teachers','.teacher-guide-grid'),start('qb-teacher-worksheet','#qbWorksheetSetup'));
   else shared.push(start('progress','#detailView.active'));
@@ -171,15 +174,18 @@ async function inspectRole(browser,base,role,theme){
         }
       }
       if(process.env.QABAS_LAYOUT_ROUTE)continue;
-      await page.goto(base+'index.html',{waitUntil:'domcontentloaded'});
-      await page.locator('[data-role-map]:visible').first().click();
-      const dialog=page.locator('.role-map-dialog[open]');
-      await dialog.locator('.role-card').first().waitFor();
-      const cards=dialog.locator('.role-card');
-      assert(await cards.count()>1);
-      await record(width,height,'role-map',width===390||width===1280);
-      await dialog.press('Escape');
-      await dialog.waitFor({state:'hidden'});
+      await page.goto(base+'index.html#privacy',{waitUntil:'domcontentloaded'});
+      await page.locator('[data-role-map]').click();
+      const guide=page.locator('.qabas-guide:visible');
+      await guide.waitFor();
+      assert.deepEqual(await guide.locator('nav a').evaluateAll(nodes=>nodes.map(node=>node.hash.slice(1))),guideRoutes[role]);
+      assert.equal(await page.locator('.role-map-dialog').count(),0);
+      await guide.locator('nav a').first().focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(url=>url.hash==='#'+guideRoutes[role][0]);
+      await page.goBack();
+      await guide.waitFor();
+      await record(width,height,'role-guide',width===390||width===1280);
       console.log(role,theme,width+'x'+height,'completed');
     }
     return findings;

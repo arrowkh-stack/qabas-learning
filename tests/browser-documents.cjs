@@ -49,7 +49,7 @@ async function main(){
   const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME||undefined});
   const base=process.env.QABAS_DOCUMENT_URL||'http://127.0.0.1:'+server.address().port+scope;
   async function open(settings){
-    const context=await browser.newContext({viewport:{width:settings.width,height:900},
+    const context=await browser.newContext({viewport:{width:settings.width,height:900},reducedMotion:'reduce',
       hasTouch:settings.width<800,acceptDownloads:true,serviceWorkers:settings.noViewer?'block':'allow'});
     await context.addInitScript(({role='student',theme='light',noViewer,capturePlan})=>{
       if(window!==top) return;
