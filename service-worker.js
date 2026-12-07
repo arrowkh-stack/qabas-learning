@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-semantic-icons-r2';
+const version='2026-12-07-qabas-water-card-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -63,7 +63,7 @@ paths.push('./qabas-choices.js?v=choice-circles','./qabas-choices.css?v=choice-c
   './qabas-vector-pdf.js?v=choice-circles','./qabas-print-game.js?v=choice-circles');
 paths.push('./qabas-curriculum-art.js?v=semantic-icons','./qabas-curriculum-icons.js?v=semantic-icons',
   './qabas-icons.js?v=semantic-icons','./qabas-icons.css?v=semantic-icons','./qabas-progress-report.js?v=semantic-icons',
-  './labs/review.mjs?v=semantic-icons','./labs/card-icons.mjs?v=semantic-icons','./labs/lab-identity.mjs?v=semantic-icons');
+  './labs/review.mjs?v=semantic-icons','./labs/review.mjs?v=water-card','./labs/card-icons.mjs?v=semantic-icons','./labs/lab-identity.mjs?v=semantic-icons');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

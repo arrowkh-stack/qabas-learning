@@ -126,15 +126,16 @@ async function main(){
               await card.click();
               const items=page.locator('#qLabExperiments:visible a.q-lab-card');
               assert(await items.count());
-              const actual=await items.evaluateAll(nodes=>nodes.map(node=>[node.hash.split('=')[1],
+              const actual=await items.evaluateAll(nodes=>nodes.map(node=>[node.dataset.labId,
                 node.querySelector('[data-qabas-art]')?.dataset.qabasArt]));
               for (const [id,icon] of actual) {
-                assert.equal(icon,labAudit.get(id||'water')?.icon.experiment,course+'/'+id);
+                assert.equal(icon,labAudit.get(id)?.icon.experiment,course+'/'+id);
               }
               experiments+=actual.length;
             }
           }
         }
+        assert.equal(experiments,ledger.lessons.length);
         const sizes=await page.evaluate(async()=>Promise.all(['qabas-curriculum-units','qabas-topic-icons'].map(async name=>{
           const pic=new Image();pic.src='icons/'+name+'.webp';await pic.decode();return [pic.naturalWidth,pic.naturalHeight];
         })));

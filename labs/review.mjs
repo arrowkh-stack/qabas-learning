@@ -41,8 +41,10 @@ const choiceCards=(answers,name)=>answers.map((answer,i)=>`<label class="q-lab-c
 
 const classicExperiments={
   timss4math:{id:'area',title:'تحدّي مساحة المستطيل'},
-  timss4science:{id:'water',title:'تجربة تغيّر حالة الماء'},
+  timss4science:{id:'water'},
 };
+const directoryTitles={area:'تحدّي مساحة المستطيل',water:'تغيّرات حالة الماء'};
+const previousTitles={water:'تجربة تغيّر حالة الماء'};
 const unitRoute=lab=>route(lab.path,'s'+lab.term+'-c'+chapterNumber(lab));
 const safeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
@@ -54,28 +56,27 @@ function labCard({title,icon,art,href,attributes='',done=false},adapter) {
 }
 
 export function show(container,path,token,adapter) {
-  const entries=catalog.filter(lab=>lab.path===path);
+  const entries=[...new Map(catalog.filter(lab=>lab.path===path).map(lab=>[lab.id,lab])).values()];
   const classic=token==='classic'?classicExperiments[path]:null;
   const selected=entries.find(lab=>lab.id===(classic?.id||token));
   container.classList.add('q-lab');
-  if (selected) return showExperiment(container,classic?{...selected,title:classic.title}:selected,adapter);
+  if (selected) return showExperiment(container,classic?.title?{...selected,title:classic.title}:selected,adapter);
   const [,termNumber,chapter]=/^s([12])(?:-c(\d+))?$/.exec(token) || [];
   const term=Number(termNumber || 1);
-  const legacy=classicExperiments[path];
   const groups=new Map();
   const ordered=entries.filter(lab=>lab.term===term).sort((a,b)=>a.lesson.localeCompare(b.lesson,'en',{numeric:true}));
   for (const lab of ordered) {
     const number=chapterNumber(lab);
     if (!groups.has(number)) groups.set(number,{number,title:lab.chapter,labs:[]});
-    groups.get(number).labs.push(lab.id==='area'?{...lab,directoryTitle:legacy.title}:lab);
-    if (lab.id===legacy?.id && lab.id!=='area') groups.get(number).labs.push({...lab,title:legacy.title,classic:true});
+    groups.get(number).labs.push(lab);
   }
   const completed=new Set(adapter.history().map(row=>row.lab));
   const renderCards=labs=>`<div class="q-lab-cards qabas-balanced-cards">${labs.map(lab=>labCard({
-    title:lab.directoryTitle||lab.title,
+    title:directoryTitles[lab.id]||lab.title,
     art:experimentArtwork(lab),
-    href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
-    done:!lab.classic && completed.has(lab.id),
+    href:route(path,lab.id),
+    attributes:'data-lab-id="'+safeText(lab.id)+'"',
+    done:completed.has(lab.id),
   },adapter)).join('')}</div>`;
   container.innerHTML=`<div class="q-lab-directory">
     <nav class="q-lab-terms" aria-label="الفصل الدراسي">
@@ -135,7 +136,7 @@ export function show(container,path,token,adapter) {
     }
     const terms=query.split(/\s+/u);
     const matched=[...groups.values()].map(group=>({...group,labs:group.labs.filter(lab=>{
-      const keywords=searchText([group.title,lab.title,lab.directoryTitle,adapter.lessonTitle?.(lab.lesson)].filter(Boolean).join(' '));
+      const keywords=searchText([group.title,lab.title,directoryTitles[lab.id],previousTitles[lab.id],adapter.lessonTitle?.(lab.lesson)].filter(Boolean).join(' '));
       return terms.every(term=>keywords.includes(term));
     })})).filter(group=>group.labs.length);
     const count=matched.reduce((total,group)=>total+group.labs.length,0);

@@ -11236,7 +11236,7 @@ function renderQbLabReview(path,token) {
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=semantic-icons'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=water-card'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];

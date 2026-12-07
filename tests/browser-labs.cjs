@@ -80,17 +80,18 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
         assert.equal(await content.locator('#qLabExperimentsTitle').evaluate(node=>node===document.activeElement),true);
         const cards=content.locator('#qLabExperiments .q-lab-card');
         const found=await cards.evaluateAll(items=>items.map(card=>({
-          href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt||card.querySelector('[data-lab-symbol]')?.dataset.labSymbol,
+          id:card.dataset.labId,href:card.getAttribute('href'),icon:card.querySelector('[data-qabas-art]')?.dataset.qabasArt||card.querySelector('[data-lab-symbol]')?.dataset.labSymbol,
           decoration:getComputedStyle(card).textDecorationLine,
         })));
-        const legacy=rows.some(lab=>lab.id==='water');
         const expected=rows.map(lab=>'#qb-labs-'+course+'~review='+lab.id);
-        if (legacy) expected.push('#qb-labs-'+course+'~classic');
         assert.deepEqual(found.map(x=>x.href).sort(),expected.sort());
         assert.ok(found.every(x=>x.icon&&x.icon!=='lab'&&x.decoration==='none'));
-        for(const item of found) seen.add(item.href);
+        for(const {id} of found) {
+          assert(id&&!seen.has(id),'duplicate experiment '+course+'/'+id);
+          seen.add(id);
+        }
       }
-      assert.equal(seen.size,labs.length+Number(labs.some(lab=>lab.id==='water')));
+      assert.deepEqual(seen,new Set(labs.map(lab=>lab.id)));
       const search=content.getByRole('searchbox');
       assert.ok(await search.evaluate(input=> {
         const icon=input.parentElement.querySelector('.qabas-icon-tile').getBoundingClientRect();
@@ -98,6 +99,22 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
         return Math.abs((icon.top+icon.bottom)-(field.top+field.bottom))<3 &&
           icon.left>=field.right-1;
       }),'Search icon and field are aligned in RTL');
+      const results=content.locator('[data-lab-search-results] .q-lab-card');
+      for (const rows of Object.values(expectedByChapter)) {
+        await search.fill(rows[0].chapter);
+        const ids=await results.evaluateAll(items=>items.map(item=>item.dataset.labId));
+        assert(!ids.includes(undefined)&&new Set(ids).size===ids.length,'duplicate search result '+course);
+        assert(rows.every(lab=>ids.includes(lab.id)),'chapter search missing experiments '+course);
+      }
+      if(course==='timss4science'&&term===1) {
+        for(const name of ['الماء يتغيّر','تجربة تغيّر حالة الماء','تغيّرات حالة الماء']) {
+          await search.fill(name);
+          const water=results.filter({hasText:'تغيّرات حالة الماء'});
+          assert.equal(await water.count(),1);
+          assert.equal(await water.getAttribute('data-lab-id'),'water');
+          assert.equal(await water.getAttribute('href'),'#qb-labs-timss4science~review=water');
+        }
+      }
       await search.fill('لا يوجد مختبر بهذا النص');
       assert.match(await content.locator('[data-lab-search-results]').innerText(),/لا توجد/);
       await search.fill(course==='timss4science'&&term===1?'تغير حالة الماء':labs[0].title);
@@ -110,7 +127,10 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
       const previousQuery=await search.inputValue();
       await content.locator('[data-lab-search-results] .q-lab-card').first().click();
       await content.locator('#lab-review-title').waitFor();
-      if(href.endsWith('~classic')) assert.equal(await content.locator('[data-experiment]').getAttribute('data-experiment'),'water');
+      if (course==='timss4science'&&term===1) {
+        assert.equal(href,'#qb-labs-timss4science~review=water');
+        assert.equal(await content.locator('[data-experiment]').getAttribute('data-experiment'),'water');
+      }
       await content.locator('.q-lab-back').click();
       await content.locator('[data-lab-search-results] .q-lab-card').first().waitFor();
       assert.equal(await search.inputValue(),previousQuery);
@@ -130,7 +150,7 @@ async function main(){
   const {catalog}=await import('../labs/catalog.mjs');
   const {explanations}=await import('../labs/learn.mjs');
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  const base='http://127.0.0.1:'+server.address().port+scope;
+  const base=process.env.QABAS_RELEASE_URL||'http://127.0.0.1:'+server.address().port+scope;
   const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME||undefined,args:['--disable-webgl']});
   const errors=[];
   let scenario;
@@ -157,6 +177,26 @@ async function main(){
       if (directoryOnly) {
         await checkDirectory(page,content,go,catalog,width,touch,appearance);
         if (width===1440&&appearance==='light') {
+          for (const alias of ['classic','review=classic','review=water']) {
+            await go('qb-labs-timss4science~'+alias);
+            await content.locator('[data-experiment="water"] [data-reading]').waitFor();
+            await content.getByRole('heading',{name:'الماء يتغيّر',exact:true}).waitFor();
+            assert.equal(await content.locator('[data-lab-document]').count(),2);
+          }
+          const saved=await page.evaluate(()=>{
+            const row={lab:'water',lesson:'3-2',path:'timss4science',date:Date.UTC(2026,0,12),sessionOrdinal:1,
+              durationMs:45000,comparisons:2,checks:1,correct:true,firstCorrect:true,
+              report:{readings:[{values:[-10]},{values:[20]}],responses:[2]}};
+            if (!qbWrite('lab-history',[row])) throw Error('Cannot prepare a saved water report');
+            return {href:labReportUrl(row.path,row),row};
+          });
+          await go('qb-labs-timss4science~review=s1-c3');
+          const completedWater=content.locator('[data-lab-id="water"] .q-lab-completed');
+          await completedWater.waitFor();
+          assert.equal(await completedWater.textContent(),'أُنجز');
+          await go(saved.href.slice(1));
+          await page.locator('[data-saved-lab-report] [data-saved-report="download"]').waitFor();
+          assert.deepEqual(await page.evaluate(()=>qbLabReviewHistory('timss4science')), [saved.row]);
           for (const lab of catalog) {
             scenario=lab.id;
             await go('qb-labs-'+lab.path+'~review='+lab.id);
