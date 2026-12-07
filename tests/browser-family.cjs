@@ -118,13 +118,14 @@ async function main(){
     await go(page,'qb-lessons-timss4math');
     const journey=page.locator('#qbJourney');
     assert.equal(await journey.locator('[data-lesson-step]:visible').count(),1);
-    assert.equal(await journey.locator('[data-lesson-guide]').isVisible(),false);
+    assert.equal(await journey.locator('[data-lesson-guide] button').count(),6);
+    assert.equal(await journey.locator('[data-lesson-guide] [aria-current="step"]').innerText(),'١\nأقرأ');
     await journey.getByRole('button',{name:'التالي',exact:true}).click();
     assert.match(await journey.locator('[data-lesson-step-status]').innerText(),/٢/);
     await journey.getByRole('button',{name:'السابق',exact:true}).click();
-    await journey.getByRole('button',{name:'عرض كل الخطوات'}).click();
-    assert(await journey.locator('[data-lesson-step]:visible').count()>1);
-    assert(await journey.locator('[data-lesson-guide]').isVisible());
+    await journey.locator('[data-lesson-step-target="4"]').click();
+    assert.equal(await journey.locator('[data-lesson-step]:visible').count(),1);
+    assert(await journey.getByRole('button',{name:'حلّ تمرينًا',exact:true}).isVisible());
     await page.evaluate(()=>{
       const skill=qbPathSkills('timss4math').find(section=>section.items.some(q=>q.options&&!q.answerRule));
       const question=skill.items.find(q=>q.options&&!q.answerRule);

@@ -326,12 +326,12 @@ async function main(){
         const fields=page.locator('.assessment-customization');
         await fields.waitFor();
         if(await fields.getAttribute('open')===null) await fields.locator('summary').first().click();
-        const kind=fields.getByLabel('نوع السؤال',{exact:true});
+        const kind=fields.locator('[data-assessment-filter="origin"]');
         await kind.waitFor();
         return kind;
       };
       let filter=await setup();
-      assert.deepEqual(await filter.locator('option').allTextContents(),['جميع الأسئلة','أسئلة من مصادر معتمدة','أسئلة تدريبية']);
+      assert.deepEqual(await filter.locator('option').allTextContents(),['جميع الأسئلة','الأسئلة الأصلية','الأسئلة التدريبية']);
       assert.equal(await filter.inputValue(),'');
       const counts=await page.evaluate(path=>Object.fromEntries(['','original','practice'].map(origin=>{
         const scope={...assessmentScopeFromFields(path),origin};
@@ -619,10 +619,10 @@ async function main(){
     const familyBoard=tablet.page.locator('[data-performance]');
     assert.equal(await familyBoard.locator('.qperf-domain').count(),3);
     assert.match(await familyBoard.innerText(),/أداء ابني في المجالات المعرفية/);
-    await familyBoard.getByText('تفاصيل أدائي',{exact:true}).click();
+    await familyBoard.getByText('تفاصيل أداء ابني',{exact:true}).click();
     await familyBoard.locator('.qperf-unit summary').first().click();
     assert(await familyBoard.locator('.qperf-unit[open] article').first().isVisible());
-    await familyBoard.getByText('تفاصيل أدائي',{exact:true}).click();
+    await familyBoard.getByText('تفاصيل أداء ابني',{exact:true}).click();
     assert.equal(await tablet.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     if(process.env.QABAS_MASTERY_OUT) await familyBoard.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'parent-skills-tablet.png')});
 
@@ -653,18 +653,21 @@ async function main(){
         archives:[{date:Date.now(),phase:'تقويم صفي',skills:['قراءة الجدول'],students:[{name:'طالب تجريبي فقط',values:['wrong']}]}]}]);
       qbTeacherDraw();
     });
-    await phone.page.locator('.qb-class-report summary').click();
+    if(!await phone.page.locator('.qb-class-report summary').isVisible())await phone.page.locator('#qbClassManagement > summary').click();
+    if(!await phone.page.locator('.qb-class-report').evaluate(el=>el.open))await phone.page.locator('.qb-class-report summary').click();
     const draft=phone.page.getByRole('textbox',{name:'مسودة دعم قابلة للتعديل'});
     await draft.fill('حلّ مثالًا جديدًا لقراءة الجدول.');
     await draft.press('Tab');
     await phone.page.reload();
-    await phone.page.locator('.qb-class-report summary').click();
+    await phone.page.waitForFunction(()=>!QabasNavigation.restoring);
+    if(!await phone.page.locator('.qb-class-report summary').isVisible())await phone.page.locator('#qbClassManagement > summary').click();
+    if(!await phone.page.locator('.qb-class-report').evaluate(el=>el.open))await phone.page.locator('.qb-class-report summary').click();
     assert.equal(await draft.inputValue(),'حلّ مثالًا جديدًا لقراءة الجدول.');
     if(process.env.QABAS_MASTERY_OUT) await phone.page.locator('.qb-class-report').screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'teacher-plan-mobile.png')});
 
     const learner=await open('student',768,'light');
     await go(learner.page,'progress');
-    assert(await learner.page.getByText('ابدأ التعلّم بالطريقة التي تحبها، وسنساعدك على اختيار خطواتك القادمة.').isVisible());
+    await learner.page.locator('.qperf-next [data-role-route=training]').waitFor();
     await learner.page.evaluate(()=>{
       const path='timss4math',pool=assessmentScopedPool({path,semester:1},'simulation');
       const question=pool.find(q=>q.options?.length&&q.lessonId&&!q.answerRule);
@@ -686,7 +689,11 @@ async function main(){
     });
     const routeResults=learner.page.locator('#challengeBody [data-performance]');
     assert.equal(await routeResults.locator('.qperf-domain').count(),3);
-    assert(await routeResults.locator('[data-cognitive-unclassified]').isVisible());
+    const unclassified=await learner.page.evaluate(()=>{
+      const {responses}=analyzeDiagnostic(challengeState);
+      return QabasMastery.performance(responses,challengeState.id).unclassified.observed;
+    });
+    assert.equal(await routeResults.locator('[data-cognitive-unclassified]').isVisible(),unclassified);
     assert.match(await routeResults.getByText('التطبيق',{exact:true}).locator('..').innerText(),/١٠٠٪/);
     assert.doesNotMatch(await learner.page.locator('#challengeBody').innerText(),/معايير التقويم المدرسي|حد النجاح|حد الإتقان|يحتاج إلى تدخل علاجي/);
     if(process.env.QABAS_MASTERY_OUT) await routeResults.screenshot({path:path.join(process.env.QABAS_MASTERY_OUT,'fourth-grade-exam-tablet.png')});
@@ -694,10 +701,10 @@ async function main(){
 
     await go(phone.page,'qb-teacher-worksheet');
     const worksheet=phone.page.locator('#qbWorksheetSetup');
-    await worksheet.getByLabel('نوع السؤال',{exact:true}).selectOption('original');
+    await worksheet.locator('[name=origin]').selectOption('original');
     const documented=await worksheet.evaluate(form=>qbWorksheetCandidates(Object.fromEntries(new FormData(form))).length);
     assert.equal(await worksheet.locator('[type=submit]').isDisabled(),documented===0);
-    await worksheet.getByLabel('نوع السؤال',{exact:true}).selectOption('practice');
+    await worksheet.locator('[name=origin]').selectOption('practice');
     assert.equal(await worksheet.locator('[type=submit]').isEnabled(),true);
     assert.equal(await phone.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(errors,[]);

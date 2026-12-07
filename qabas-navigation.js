@@ -9,6 +9,7 @@
   ].join(',');
   const interactive='#challengeBody[data-floating-activity],#qabasLabReview [data-experiment]';
   const records=new Map();
+  const retainedViews=new WeakMap();
   try {
     for(const [id,state] of JSON.parse(sessionStorage.getItem(storeKey)||'[]')) records.set(id,state);
   } catch { /* History still works in memory. */ }
@@ -51,6 +52,8 @@
       fields:[...container.querySelectorAll(filterFields)].slice(0,50).map(node=>[nodeKey(node,container),node.value.slice(0,160)]),
       context:options.capture?.(container),
     };
+    const retained=options.captureLive?.(container);
+    if(retained)retainedViews.set(record,retained);
     records.delete(active.id);
     records.set(active.id,record);
     while(records.size>32)records.delete(records.keys().next().value);
@@ -258,5 +261,6 @@
     waitFor:promise=>{if(rendering&&current)pending.push(promise);return promise;},
     get restoring(){return Boolean(current);},
     get state(){return current?.context;},
+    get retained(){return current?retainedViews.get(current):undefined;},
   });
 })();

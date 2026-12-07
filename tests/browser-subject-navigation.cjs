@@ -91,8 +91,9 @@ async function main(){
                 links++;
               }
               if(role==='teacher'){
-                await landing.locator('.qpath-board details summary').click();
-                await landing.locator('[data-role-route="qb-teacher-worksheet~'+id+'"]').click();
+                const worksheet=landing.locator('[data-role-route="qb-teacher-worksheet~'+id+'"]');
+                if(!await worksheet.isVisible())await landing.locator('.qpath-board details summary').click();
+                await worksheet.click();
                 assert.equal(await page.locator('#qbWorksheetSetup [name=path]').inputValue(),id);
                 await page.goBack();
                 await landing.waitFor();
@@ -112,7 +113,6 @@ async function main(){
           await go('timss4math');
           await page.locator('.qb-journey-card').getByRole('button',{name:'تابع درسَك'}).click();
           assert.equal(await page.locator('#qbLessonSelect').inputValue(),selected);
-          await page.getByText('خطوات التفكير',{exact:true}).click();
           await page.getByRole('link',{name:'إعدادات القراءة',exact:true}).click();
           await page.locator('.qb-settings').waitFor();
           await go('qb-lessons-timss4math');

@@ -54,7 +54,7 @@ function cases(role){
     shared.push(start(id,'.qpath'),start('qb-desk-'+id,'.qpath-board'),
       start('qb-lessons-'+id,'.lesson-picker-menu'),
       start('grade'+id[5]+'-'+id.slice(6)+'-bank','.assessment-bank'),
-      start('qb-diagnostic-'+id,'#qmdSource'),
+      start('qb-diagnostic-'+id,'#qmdPlanner [data-qmd-chapter] summary'),
       start('qb-sim-'+id,'.subject-cards'),
       start('qb-games-'+id,'.game-card-grid'),
       start('qb-labs-'+id,'#qabasLabReview .q-lab-directory'),

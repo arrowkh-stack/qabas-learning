@@ -95,41 +95,58 @@
   }
 
   function show(path,source='') {
-    planner={...read(path,source),known:registry(path),term:'',chapter:'',lesson:'',search:'',page:0};
+    const saved=QabasNavigation.state?.planner;
+    const defaults={...read(path,source),term:'',chapter:'',lesson:'',search:''};
+    const restored=saved?.path===path?saved:null;
+    planner={...defaults,...restored,known:registry(path)};
+    let openChapter=restored?.openChapter??null;
     const resume=qbRead(qbDraftName(path,'simulation',0,'skills'),null)?.skillsRoute;
     const game=qbRead(qbDraftName(path,'games',0,'skills-games'),null)?.skillsRoute;
-    qbPage(path,'إعداد تشخيص المهارات',`<div id="qmdPlanner" class="qmd">
-      <p>اختر مهارة واحدة أو عدة مهارات. يظهر التقييم بعد تسليم الجلسة.</p>
-      ${typeof resume==='string' && resume.startsWith('qb-skills-run-'+path+'~')?actionButton(resume,'استئناف التشخيص المحفوظ'):''}
-      ${typeof game==='string' && game.startsWith('qb-skills-games-'+path+'~')?actionButton(game,'استئناف جولة اللعب المحفوظة'):''}
-      <div class="qmd-controls">
-        <label hidden>الواجهة<select data-field="role"><option value="student">الطالب</option><option value="parent">ولي الأمر</option><option value="teacher">المعلم</option></select></label>
+    qbPage(path,'إعداد تشخيص المهارات',`<div id="qmdPlanner" class="qmd q-learning-workspace">
+      <section class="qmd-box"><h3>اختيار المهارات</h3><div class="q-workspace-fields qmd-controls">
+        <label>الفصل الدراسي<select data-field="term"><option value="">الفصلان</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
+        <label>الفصل في الكتاب<select data-field="chapter"></select></label><label>الدرس<select data-field="lesson"></select></label>
+        <label>ابحث عن مهارة<input data-field="search" type="search" maxlength="65"></label></div>
+        <div class="qmd-actions qmd-minor">
+          <button type="button" class="btn secondary" data-qmd="reset">إعادة ضبط البحث</button>
+          <details><summary>خيارات التحديد</summary><div class="qmd-actions">
+            <button type="button" class="btn secondary" data-qmd="visible">تحديد كل نتائج البحث</button>
+            <button type="button" class="btn secondary" data-qmd="all" ${QabasRoles.advanced?'':'hidden'}>تحديد جميع مهارات المادة</button>
+          </div></details>
+        </div>
+        <div class="qmd-chapters" data-list></div>
+      </section>
+      <details class="q-workspace-tile" id="qmdCustomize"><summary class="q-workspace-tile-head">${QabasIcons.tile('settings')}<strong>تخصيص التشخيص</strong><span aria-hidden="true">⌄</span></summary>
+      <div class="q-workspace-tile-body q-workspace-fields qmd-controls">
         <label>نوع الجلسة<select data-field="mode"><option value="simulation">تشخيص إلكتروني</option><option value="worksheet">اختبار ورقي</option><option value="practice">تدريب</option><option value="games">لعبة تعليمية</option></select></label>
         ${QabasQuestionSources.field('qmdSource',planner.origin,'data-field="origin"')}
         <label>أسئلة لكل مهارة<select data-field="per"><option value="3">٣ · فحص سريع</option><option value="5">٥ · تشخيص مختصر</option><option value="10">١٠ · تشخيص موسّع</option><option value="auto">توزيع تلقائي</option><option value="custom">عدد مخصّص</option></select></label>
         <label data-custom hidden>العدد المخصّص<input data-field="custom" type="number" min="1" max="20" inputmode="numeric" value="5"></label>
-        <label data-teacher hidden>الصعوبة<select data-field="level"><option value="">جميع المستويات</option>${levelNames.map(l=>'<option>'+esc(l)+'</option>').join('')}</select></label>
-      </div>
-      <section class="qmd-box"><h3>اختيار المهارات</h3><div class="qmd-controls">
-        <label>الفصل الدراسي<select data-field="term"><option value="">الفصلان</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
-        <label>الفصل أو الوحدة<select data-field="chapter"></select></label><label>الدرس<select data-field="lesson"></select></label>
-        <label>ابحث عن مهارة<input data-field="search" type="search" maxlength="65"></label></div>
-        <div class="qmd-actions"><button type="button" class="btn secondary" data-qmd="visible">تحديد كل نتائج البحث</button>
-        <button type="button" class="btn secondary" data-qmd="all" ${QabasRoles.advanced?'':'hidden'}>تحديد جميع مهارات المادة</button>
-        <button type="button" class="btn secondary" data-qmd="reset">إعادة ضبط البحث</button></div>
-        <div class="qmd-skills" data-list></div><div class="qmd-actions" data-pages></div></section>
-      <section class="qmd-box"><h3>المهارات المختارة <span data-count></span></h3><div data-selected class="qmd-actions"></div>
-        <button type="button" class="btn secondary" data-qmd="clear">إلغاء التحديد</button></section>
-      <div data-estimate role="status"></div><div class="qmd-actions" data-session-actions></div><button type="button" class="btn primary" data-qmd="start">ابدأ التشخيص</button></div>`);
+        <label ${planner.role==='teacher'?'':'hidden'}>الصعوبة<select data-field="level"><option value="">جميع المستويات</option>${levelNames.map(l=>'<option>'+esc(l)+'</option>').join('')}</select></label>
+        <small data-diagnostic-minimum>يتطلّب التقييم الأولي ثلاثة أسئلة مختلفة لكل مهارة تُجاب دون مساعدة.</small>
+      </div></details>
+      <section class="qmd-box qmd-session">
+        <div class="qmd-session-bar"><p data-estimate role="status"><strong data-count>٠</strong> مهارة · <strong data-total>٠</strong> سؤالًا</p>
+          <button type="button" class="btn primary" data-qmd="start">ابدأ التشخيص</button></div>
+        <details id="qmdSelection" hidden><summary>المهارات المختارة</summary><div data-selected class="qmd-actions"></div>
+          <button type="button" class="btn secondary" data-qmd="clear">إلغاء التحديد</button></details>
+        <div data-notes></div><div class="qmd-actions" data-session-actions></div>
+        ${typeof resume==='string' && resume.startsWith('qb-skills-run-'+path+'~')?actionButton(resume,'استئناف التشخيص المحفوظ'):''}
+        ${typeof game==='string' && game.startsWith('qb-skills-games-'+path+'~')?actionButton(game,'استئناف جولة اللعب المحفوظة'):''}
+      </section></div>`,'diagnostic');
     const root=document.getElementById('qmdPlanner');
     const field=name=>root.querySelector('[data-field='+name+']');
-    for(const name of ['role','level','mode'])field(name).value=planner[name];
+    for(const name of ['level','mode','term','search'])field(name).value=planner[name];
     field('per').value=[3,5,10,'auto'].includes(planner.per)?String(planner.per):'custom';
     if(field('per').value==='custom')field('custom').value=planner.per;
+    const list=root.querySelector('[data-list]');
+    const chapter=s=>s.chapterId?String(s.chapterId):s.chapter||'';
+    const lesson=s=>s.lessonId||s.key;
+    const opened=()=>list.querySelector('[data-qmd-chapter][open]')?.dataset.qmdChapter??'';
+    if(!restored&&planner.skills.length===1)openChapter=chapter(planner.known.get(planner.skills[0]))||'unmapped';
+    const selection=root.querySelector('#qmdSelection');
 
     function refresh() {
-      const chapter=s=>s.chapterId?String(s.chapterId):s.chapter||'';
-      const lesson=s=>s.lessonId||s.key;
       const rows=[...planner.known.values()].filter(s=>!planner.term||String(s.semester)===planner.term);
       const option=(name,items,label)=>{
         const select=field(name);select.replaceChildren(new Option(label,''),...[...items].map(([id,text])=>new Option(arNum(text),id)));
@@ -140,39 +157,49 @@
       const search=math4SearchText(planner.search);
       planner.visible=rows.filter(s=>(!planner.chapter||chapter(s)===planner.chapter)&&(!planner.lesson||lesson(s)===planner.lesson)&&
         (!search||math4SearchText([s.label,s.chapter,s.objective].join(' ')).includes(search)));
+      const groups=Map.groupBy(planner.visible,s=>chapter(s)||'unmapped');
+      if(openChapter===null || (openChapter && !groups.has(openChapter))) {
+        openChapter=planner.chapter&&groups.has(planner.chapter)?planner.chapter:
+          (planner.lesson||search)&&groups.size===1?groups.keys().next().value:'';
+      }
       const plan=prepare(planner,planner.mode);
       const focus=document.activeElement?.dataset.qmdSkill;
-      planner.page=Math.min(planner.page,Math.max(0,Math.ceil(planner.visible.length/14)-1));
-      const beginning=planner.page*14;
-      root.querySelector('[data-list]').innerHTML=planner.visible.slice(beginning,beginning+14).map(s=>`<label class="qmd-skill">
-        <input type="checkbox" data-qmd-skill="${esc(s.key)}" value="${esc(s.key)}"${planner.skills.includes(s.key)?' checked':''}>
-        <span>${esc(s.label)}</span><small>${arNum(plan.available.get(s.key)||0)} سؤال</small></label>`).join('')||'<p>لا توجد مهارات تطابق البحث.</p>';
-      if(focus)[...root.querySelectorAll('[data-qmd-skill]')].find(el=>el.value===focus)?.focus({preventScroll:true});
-      root.querySelector('[data-pages]').innerHTML=planner.visible.length>14?`<button type="button" data-qmd="prev" ${!planner.page?'disabled':''}>السابق</button>
-        <span>${arNum(beginning+1)}–${arNum(Math.min(beginning+14,planner.visible.length))} من ${arNum(planner.visible.length)}</span>
-        <button type="button" data-qmd="next" ${beginning+14>=planner.visible.length?'disabled':''}>التالي</button>`:'';
+      list.innerHTML=[...groups].map(([id,skills])=>{
+        const icon=/^\d+$/.test(id)?QabasFamily.unitIcon(path,Number(id)):QabasIcons.tile('bank');
+        const title=skills[0].chapter||(id==='unmapped'?'مهارات أخرى':'الفصل '+arNum(id));
+        return `<details class="q-workspace-tile qmd-chapter" name="qmd-chapters" data-qmd-chapter="${esc(id)}"${id===openChapter?' open':''}>
+          <summary class="q-workspace-tile-head">${icon}<span><strong>${esc(title)}</strong><small>${arNum(skills.length)} مهارة</small></span><span aria-hidden="true">⌄</span></summary>
+          <div class="q-workspace-tile-body qmd-skills">${skills.map(s=>`<label class="qmd-skill">
+            <input type="checkbox" data-qmd-skill="${esc(s.key)}" value="${esc(s.key)}"${planner.skills.includes(s.key)?' checked':''}>
+            <span>${esc(s.label)}</span><small>${arNum(plan.available.get(s.key)||0)} سؤالًا</small></label>`).join('')}</div></details>`;
+      }).join('')||'<p role="status">لا توجد مهارات تطابق البحث.</p>';
+      if(focus)[...list.querySelectorAll('[data-qmd-skill]')].find(el=>el.value===focus)?.focus({preventScroll:true});
       root.querySelector('[data-count]').textContent=arNum(planner.skills.length);
+      root.querySelector('[data-total]').textContent=arNum(plan.questions.length);
+      selection.hidden=!planner.skills.length;
       root.querySelector('[data-selected]').innerHTML=planner.skills.map(id=>`<button type="button" data-qmd="remove" data-key="${esc(id)}"
-        class="btn secondary" aria-label="إزالة ${esc(planner.known.get(id).label)}">${esc(planner.known.get(id).label)} ×</button>`).join('')||'<p>اختر المهارات لبدء الجلسة.</p>';
+        class="btn secondary" aria-label="إزالة ${esc(planner.known.get(id).label)}">${esc(planner.known.get(id).label)} ×</button>`).join('');
       const minutes=plan.questions.reduce((total,q)=>total+(assessmentRequiresReview(q)?2:1),0);
-      root.querySelector('[data-estimate]').innerHTML=planner.skills.length?`<p>${arNum(planner.skills.length)} مهارة · ${arNum(plan.questions.length)} سؤالًا · نحو ${arNum(minutes)} دقيقة</p>
-        ${plan.shortage.length?`<p>المطلوب ${arNum(plan.desired)} أسئلة مختلفة لكل مهارة. ستظهر المهارات ذات السؤال أو السؤالين بوصفها بحاجة إلى مزيد من التقييم.</p>
-        <ul>${plan.shortage.map(id=>`<li>${esc(planner.known.get(id).label)} — ${arNum(plan.counts.get(id)||0)} متاح للجلسة</li>`).join('')}</ul>
-        <button type="button" class="btn secondary" data-qmd="remove-shortage">استبعاد المهارات غير المتاحة بهذا العدد</button>`:''}
-        ${planner.purpose&&plan.reused?`<p>عدد الأسئلة التي سبق عرضها عند تعذّر إيجاد بدائل ${arNum(plan.reused)}. تُحتسب كل عائلة سؤال مرة واحدة في الإتقان.</p>`:''}
-        ${planner.mode==='simulation'?'<p>الحد الأدنى للتقييم الأولي ثلاثة أسئلة مختلفة أُجيب عنها باستقلالية.</p>':''}`:'';
+      root.querySelector('[data-notes]').innerHTML=planner.skills.length?`
+        ${plan.shortage.length||planner.purpose&&plan.reused?`<details class="qmd-notes"><summary>توزيع الأسئلة${plan.shortage.length?' · '+arNum(plan.shortage.length)+' مهارة بأسئلة أقل من المطلوب':''}</summary>
+          ${plan.shortage.length?`<p>المطلوب لكل مهارة ${arNum(plan.desired)} أسئلة مختلفة. قد تحتاج بعض المهارات إلى مزيد من التقييم.</p>
+          <ul>${plan.shortage.map(id=>`<li>${esc(planner.known.get(id).label)} · ${arNum(plan.counts.get(id)||0)} متاح للجلسة</li>`).join('')}</ul>
+          <button type="button" class="btn secondary" data-qmd="remove-shortage">استبعاد المهارات غير المتاحة بهذا العدد</button>`:''}
+          ${planner.purpose&&plan.reused?`<p>أُعيد عرض ${arNum(plan.reused)} من الأسئلة لتعذّر إيجاد بدائل. تُحتسب كل عائلة سؤال مرة واحدة في الإتقان.</p>`:''}</details>`:''}
+        ${plan.questions.length?`<small>نحو ${arNum(minutes)} دقيقة</small>`:''}`:'';
       const pending=qbRead('diagnostic-queue-'+path,[]);
       root.querySelector('[data-session-actions]').innerHTML=
         (planner.mode==='simulation'&&planner.skills.length>4?`<button type="button" class="btn secondary" data-qmd="split">قسّم التشخيص إلى جلسات قصيرة</button>`:'')+
         (Array.isArray(pending)&&pending.length?`<button type="button" class="btn secondary" data-qmd="pending">اختر الجلسة القصيرة التالية</button>`:'');
       root.querySelector('[data-custom]').hidden=field('per').value!=='custom';
-      root.querySelector('[data-teacher]').hidden=planner.role!=='teacher';
+      root.querySelector('[data-diagnostic-minimum]').hidden=planner.mode!=='simulation';
       const start=root.querySelector('[data-qmd=start]');
       start.disabled=!plan.ready;
       start.textContent={simulation:'ابدأ التشخيص',worksheet:'أنشئ الاختبار الورقي',practice:'ابدأ التدريب',games:'ابدأ اللعب'}[planner.mode];
     }
     function changed(event) {
       const control=event.target,name=control.dataset.field;
+      openChapter=opened();
       if(control.matches('[data-qmd-skill]')) {
         planner.skills=control.checked?[...new Set([...planner.skills,control.value])]:planner.skills.filter(id=>id!==control.value);
       } else if(name) {
@@ -181,8 +208,7 @@
         else planner[name]=control.value;
         if(name==='term')planner.chapter=planner.lesson='';
         if(name==='chapter')planner.lesson='';
-        if(name==='role'&&planner.role!=='teacher')planner.level=field('level').value='';
-        planner.page=0;
+        if(['term','chapter','lesson','search'].includes(name))openChapter=null;
       }
       refresh();
     }
@@ -192,6 +218,7 @@
       const button=event.target.closest('[data-qmd]');
       if(!button)return;
       const cmd=button.dataset.qmd;
+      openChapter=opened();
       if(cmd==='split'){
         const keys=[...planner.skills];
         if(qbWrite('diagnostic-queue-'+path,keys.slice(4))) planner.skills=keys.slice(0,4);
@@ -212,6 +239,7 @@
         const url=new URL(location.href);
         url.hash=route(path,planner.skills,'setup',planner);
         history.replaceState(history.state,'',url);
+        QabasNavigation.syncUrl();
         goPage(target);
         return;
       }
@@ -222,12 +250,15 @@
         planner.skills=planner.skills.filter(key=>!shortage.has(key));
       }
       if(cmd==='visible'||cmd==='all')planner.skills=[...new Set([...planner.skills,...(cmd==='all'?[...planner.known.keys()]:planner.visible.map(s=>s.key))])];
-      if(cmd==='reset'){planner.term=planner.chapter=planner.lesson=planner.search='';field('term').value=field('search').value='';planner.page=0;}
-      if(cmd==='prev')planner.page--;
-      if(cmd==='next')planner.page++;
+      if(cmd==='reset'){planner.term=planner.chapter=planner.lesson=planner.search='';field('term').value=field('search').value='';openChapter='';}
       refresh();
     });
     refresh();
+  }
+  function snapshot(root) {
+    const {path,skills,term,chapter,lesson,search,mode,per,level,origin}=planner;
+    return {path,skills,term,chapter,lesson,search,mode,per,level,origin,
+      openChapter:root.querySelector('[data-qmd-chapter][open]')?.dataset.qmdChapter||''};
   }
   function run(path,cmd,source) {
     const scope=read(path,source),mode=actionModes[cmd];
@@ -387,5 +418,5 @@
       ${training.length?`<h4>التدريبات المنجزة</h4><ul>${training.map(attempt=>`<li>${qbDate.format(attempt.date)} |
       ${attempt.selectedSkills.map(key=>esc(known.get(key)?.label || key)).join('، ')} | ${arNum(attempt.total)} سؤال</li>`).join('')}</ul>`:''}</section>`;
   }
-  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,run,measure,measuredText,trainingInstruction,nextStep,nextActivity,cards,summary,performance,reportDomains,record,profile,progress});
+  globalThis.QabasDiagnostics=Object.freeze({subjects,skill,link,route,read,keyOf,prepare,questions,show,snapshot,run,measure,measuredText,trainingInstruction,nextStep,nextActivity,cards,summary,performance,reportDomains,record,profile,progress});
 })();
