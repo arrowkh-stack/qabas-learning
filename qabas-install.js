@@ -1,7 +1,7 @@
 (() => {
   const script=document.currentScript;
   const logo=new URL('./icons/pwa/qabas-app-192.png',script.src).href;
-  const site=location.protocol==='file:'?'https://arrowkh-stack.github.io/qabas-learning/':new URL('./',script.src).href;
+  const site=location.protocol==='file:'?'https://qabas-bh.github.io/qabas-learning/':new URL('./',script.src).href;
   const icons={
     apple:'<path d="M16.3 2c.2 1.3-.4 2.6-1.2 3.5-.8 1-2 1.5-3.1 1.4-.1-1.2.4-2.4 1.2-3.3.8-.9 2-1.5 3.1-1.6ZM19.1 18.2c-.9 1.5-2 3.4-3.5 3.4-1.4 0-1.9-.9-3.6-.9s-2.2.9-3.7.9c-1.4 0-2.5-1.7-3.5-3.2-2.4-3.7-2.6-7.2-1-9.6 1.1-1.5 2.8-2.3 4.3-2.3 1.6 0 2.6.8 3.9.8 1.3 0 2.2-.8 3.9-.8 1.4 0 2.9.7 4 2-3.6 2-3.1 7.2.6 8.5-.4.9-.8 1.6-1.4 2.2Z" fill="currentColor" stroke="none"/>',
     android:'<path d="m6 7-2-3m14 3 2-3M3 17a9 9 0 0 1 18 0v2H3Z"/><circle cx="8.5" cy="13" r=".7"/><circle cx="15.5" cy="13" r=".7"/>',
@@ -62,7 +62,7 @@
   };
   const diagramRow=(ar,en,glyph,active=false)=>`<div class="qi-diagram-row${active?' qi-target':''}">${icon(glyph)}${label(ar,en)}</div>`;
   const miniLogo=()=>`<img src="${logo}" alt="" width="44" height="44">`;
-  const toolbar=(browser,glyph,active)=>`<div class="qi-diagram-toolbar">${icon(browser)}<span class="qi-address">${latin('arrowkh-stack.github.io')}</span><span class="qi-diagram-icon${active?' qi-target':''}">${icon(glyph)}</span></div>`;
+  const toolbar=(browser,glyph,active)=>`<div class="qi-diagram-toolbar">${icon(browser)}<span class="qi-address">${latin('qabas-bh.github.io')}</span><span class="qi-diagram-icon${active?' qi-target':''}">${icon(glyph)}</span></div>`;
   const frame=(caption,inside)=>`<div class="qi-diagram-frame"><small class="qi-diagram-caption">${caption}</small>${inside}</div>`;
   const confirm=(ar,en)=>frame('نافذة التأكيد',`<div class="qi-diagram-app">${miniLogo()}<strong>قَبَس</strong></div>${diagramRow(ar,en,'add',true)}`);
   const illustrations={
