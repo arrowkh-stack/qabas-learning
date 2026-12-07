@@ -297,10 +297,21 @@
     drawImage(image,x,y,width,height) {
       if(image.svg) {
         const graphic=image.svg.cloneNode(true);
-        const labels=graphic.hasAttribute('data-pdf-shaped-labels')?[...graphic.querySelectorAll('text')]:[];
+        const texts=[...graphic.querySelectorAll('text')];
+        const shaped=graphic.hasAttribute('data-pdf-shaped-labels');
+        const labels=shaped?texts:[];
         const labelColor=graphic.getAttribute('fill')||this.fillStyle;
         const labelSize=Number(graphic.getAttribute('font-size'))||13;
         labels.forEach(label=>label.remove());
+        if(!shaped) {
+          // The SVG renderer encodes these controls as visible missing glyphs.
+          for(const label of texts) {
+            const walker=graphic.ownerDocument.createTreeWalker(label,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_CDATA_SECTION);
+            for(let node=walker.nextNode();node;node=walker.nextNode()) {
+              node.data=node.data.replace(bidiControls,'');
+            }
+          }
+        }
         graphic.setAttribute('width',String(width));
         graphic.setAttribute('height',String(height));
         SVGtoPDF(this.doc,graphic,x,y,{width,height,assumePt:true,fontCallback:(family,bold)=>

@@ -338,6 +338,34 @@ async function main(){
       await context.close();
       console.log(settings.id,'preview, print and download passed');
     }
+    if(!process.env.QABAS_KIND||process.env.QABAS_KIND==='svg-labels'){
+      const {context,page}=await open({route:'#grade4-math-bank',role:'teacher',width:900,noViewer:true});
+      const labels=await page.evaluate(async()=>{
+        const course='timss4math';
+        renderWorksheet(course,0,[qbQuestion(course,'m4-9-10')]);
+        const sheet=document.querySelector('.worksheet-page');
+        const original=[...sheet.querySelectorAll('.worksheet-question svg text')].map(node=>node.textContent);
+        const exportPdf=()=>QabasReportPdf.documentPdf(sheet,{title:'اختبار رسم هندسي'});
+        await exportPdf();
+        const convert=window.SVGtoPDF;
+        const drawn=[];
+        window.SVGtoPDF=(doc,svg,...args)=>{
+          if(svg.querySelector('text')) drawn.push([...svg.querySelectorAll('text')].map(node=>node.textContent));
+          return convert(doc,svg,...args);
+        };
+        try{
+          const pdf=await exportPdf();
+          const unchanged=[...sheet.querySelectorAll('.worksheet-question svg text')].map(node=>node.textContent);
+          return {original,unchanged,drawn,bytes:Array.from(new Uint8Array(await pdf.arrayBuffer()))};
+        }finally{window.SVGtoPDF=convert;}
+      });
+      assert.deepEqual(labels.original,['\u2066أ\u2069','\u2066ب\u2069','\u2066ج\u2069']);
+      assert.deepEqual(labels.unchanged,labels.original);
+      assert.deepEqual(labels.drawn,[['أ','ب','ج']]);
+      checkPdf(Buffer.from(labels.bytes));
+      await context.close();
+      console.log('Worksheet PDF preserves vertex letters and excludes invisible controls from SVG drawing');
+    }
     if(!process.env.QABAS_KIND||process.env.QABAS_KIND==='fault'){
       const settings={route:'institution.html',role:'teacher',width:768,noViewer:true};
       const {context,page,dialog}=await open(settings);
