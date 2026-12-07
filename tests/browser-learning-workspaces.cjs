@@ -99,7 +99,7 @@ async function planner(page,base,path,teacher,submit){
   assert.equal(await panels.locator('input:visible').count(),0);
   assert.equal(await prefs.evaluate(el=>el.open),false);
   assert.equal(await start.isDisabled(),true);
-  const art=await panels.locator('[data-family-unit-art]').evaluateAll(tiles=>tiles.map(tile=>tile.dataset.familyUnitArt));
+  const art=await panels.locator(':scope > summary [data-topic-sheet]').evaluateAll(tiles=>tiles.map(tile=>tile.dataset.qabasArt));
   assert.ok(art.length>2&&new Set(art).size===art.length);
 
   await root.locator('[data-field=term]').selectOption('1');

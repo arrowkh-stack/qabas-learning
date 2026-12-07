@@ -129,7 +129,7 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 .qmd-chapter:not([open]) > summary { block-size:100%; }
 .qmd-chapter[open] { grid-column:1/-1; }
 .qmd-skills { grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
-.qmd-skill {
+.qmd-skills > .qmd-skill {
   display:grid;
   grid-template-columns:auto minmax(0,1fr) max-content;
   align-items:center;
@@ -200,9 +200,8 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 .qperf-unit > summary small { color:var(--muted); }
 .qperf-unit-content { padding:.45rem; display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
 .qperf-unit-content h5 { margin:0; font-size:1rem; font-weight:700; }
+.qperf-unit-content h5.qabas-inline-topic { display:flex; }
 .qperf-next p { margin:.35em 0; }
-:is(.qperf-unit,.qmd-chapter) .family-unit-art { inline-size:83%; block-size:83%;
-  background:url('./icons/qabas-curriculum-units.webp') var(--family-unit-x) var(--family-unit-y)/800% 500% no-repeat; }
 @media (prefers-reduced-motion:no-preference) {
   .qperf details > summary { transition:transform .18s ease,box-shadow .18s ease; }
   .qperf details > summary:active { transform:scale(.985); }

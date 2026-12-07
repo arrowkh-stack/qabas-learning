@@ -103,10 +103,10 @@ async function main(){
         const units=board.locator('.qperf-unit:visible');
         assert(await units.count()>1);
         const unit=units.first();
-        const icons=await units.locator('[data-family-unit-art]').evaluateAll(nodes=>nodes.map(node=>node.dataset.familyUnitArt));
+        const icons=await units.locator(':scope > summary [data-topic-sheet]').evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt));
         assert(icons.length>1);
         assert.equal(new Set(icons).size,icons.length);
-        assert.match(await units.locator('[data-family-unit-art]').first().evaluate(node=>getComputedStyle(node).backgroundImage),/qabas-curriculum-units.webp/);
+        assert.match(await units.locator(':scope > summary [data-topic-sheet]').first().evaluate(node=>getComputedStyle(node).backgroundImage),/qabas-(curriculum-units|topic-icons)\.webp/);
         await unit.locator('summary').focus();
         await page.keyboard.press('Enter');
         assert(await unit.locator('article').first().isVisible());

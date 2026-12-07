@@ -184,3 +184,25 @@
 [data-qabas-art="water-state"] > .qabas-art {
   position: absolute; inset: 20% 0 auto auto; inline-size: 65%; block-size: 65%;
 }
+
+/* Curriculum illustrations share the route icon frame wherever one is used. */
+.qabas-topic-art {
+  print-color-adjust:exact;
+  background:url('./icons/qabas-curriculum-units.webp') var(--q-art-x) var(--q-art-y)/800% 500% no-repeat;
+}
+.qabas-topic-art[data-topic-sheet="details"] {
+  background-image:url('./icons/qabas-topic-icons.webp');
+  background-size:400% 400%;
+}
+.qabas-inline-topic {
+  display:inline-flex;
+  align-items:center;
+  min-inline-size:0;
+  gap:.35rem;
+}
+.qabas-inline-topic > .qabas-art {
+  display:inline-block;
+  inline-size:1.35rem;
+  block-size:1.35rem;
+  flex:none;
+}

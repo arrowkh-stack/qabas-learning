@@ -165,13 +165,13 @@
       const plan=prepare(planner,planner.mode);
       const focus=document.activeElement?.dataset.qmdSkill;
       list.innerHTML=[...groups].map(([id,skills])=>{
-        const icon=/^\d+$/.test(id)?QabasFamily.unitIcon(path,Number(id)):QabasIcons.tile('bank');
+        const icon=QabasIcons.tile(QabasCurriculumIcons.chapter(path,id)||'bank');
         const title=skills[0].chapter||(id==='unmapped'?'مهارات أخرى':'الفصل '+arNum(id));
         return `<details class="q-workspace-tile qmd-chapter" name="qmd-chapters" data-qmd-chapter="${esc(id)}"${id===openChapter?' open':''}>
           <summary class="q-workspace-tile-head">${icon}<span><strong>${esc(title)}</strong><small>${arNum(skills.length)} مهارة</small></span><span aria-hidden="true">⌄</span></summary>
           <div class="q-workspace-tile-body qmd-skills">${skills.map(s=>`<label class="qmd-skill">
             <input type="checkbox" data-qmd-skill="${esc(s.key)}" value="${esc(s.key)}"${planner.skills.includes(s.key)?' checked':''}>
-            <span>${esc(s.label)}</span><small>${arNum(plan.available.get(s.key)||0)} سؤالًا</small></label>`).join('')}</div></details>`;
+            <span class="qabas-inline-topic">${QabasIcons.html(QabasCurriculumIcons.skill(path,s))}<span>${esc(s.label)}</span></span><small>${arNum(plan.available.get(s.key)||0)} سؤالًا</small></label>`).join('')}</div></details>`;
       }).join('')||'<p role="status">لا توجد مهارات تطابق البحث.</p>';
       if(focus)[...list.querySelectorAll('[data-qmd-skill]')].find(el=>el.value===focus)?.focus({preventScroll:true});
       root.querySelector('[data-count]').textContent=arNum(planner.skills.length);
@@ -342,13 +342,13 @@
       units.get(key).rows.push(row);
     }
     return [...units.values()].sort((a,b)=>(a.unit?.semester??3)-(b.unit?.semester??3)||(a.unit?.id??0)-(b.unit?.id??0)).map(({unit,rows})=>
-      `<details class="qperf-unit" name="qperf-units-${path}" data-qperf-unit="${unit?.semester||0}"><summary>${unit?QabasFamily.unitIcon(path,unit.id):QabasIcons.tile('map')}
+      `<details class="qperf-unit" name="qperf-units-${path}" data-qperf-unit="${unit?.semester||0}"><summary>${QabasIcons.tile(QabasCurriculumIcons.chapter(path,unit?.id)||'map')}
         <span>${esc(unit?.title||'مهارات بلا وحدة مرتبطة')}</span><small>${arNum(rows.length)} مهارة</small><span aria-hidden="true">⌄</span></summary>
         <div class="qperf-unit-content">${rows.map(row=>{
           const info=QabasMastery.describe(row.evidence||[],settings);
           const errors=[...new Set(info.errors)];
           const trend=settings.trend?.breakdown?.find(item=>item.axis==='skill'&&item.label===row.key);
-          return `<article><h5>${esc(row.label)}</h5>${facts(info)}
+          return `<article><h5 class="qabas-inline-topic">${QabasIcons.html(QabasCurriculumIcons.skill(path,row))}<span>${esc(row.label)}</span></h5>${facts(info)}
             ${errors.length?'<ul>'+errors.slice(0,4).map(error=>'<li>'+esc(error)+'</li>').join('')+'</ul>':''}
             ${trend?'<p>الأداء من '+diagPercent(trend.from)+' إلى '+diagPercent(trend.to)+'</p>':''}
             ${QabasRoles.advanced?link(path,[row.key],'setup','إعداد ورقة عمل أو اختبار',{per:minimum,mode:'worksheet'}):''}</article>`;

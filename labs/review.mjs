@@ -1,10 +1,10 @@
-import {labGlyph,labTile} from './lab-identity.mjs';
+import {labGlyph} from './lab-identity.mjs';
 import {explanations} from './learn.mjs';
 import {wireDirectTools} from './direct-tools.mjs';
 import {wireLabSound} from './lab-sound.mjs';
 import {showPrismAction} from './prism.mjs';
 import {catalog} from './catalog.mjs';
-import {chapterNumber,unitIcon,experimentIcon} from './card-icons.mjs';
+import {chapterNumber,experimentArtwork} from './card-icons.mjs?v=curriculum-icons';
 import {controls,evaluate,places,planets} from './models.mjs';
 import {updateScene} from './scene-update.mjs';
 import {mountWater,waterMarkup} from './water-lab.mjs';
@@ -72,8 +72,8 @@ export function show(container,path,token,adapter) {
   }
   const completed=new Set(adapter.history().map(row=>row.lab));
   const renderCards=labs=>`<div class="q-lab-cards qabas-balanced-cards">${labs.map(lab=>labCard({
-    title:lab.directoryTitle||lab.title,icon:experimentIcon(lab),
-    art:labArtwork(lab),
+    title:lab.directoryTitle||lab.title,
+    art:experimentArtwork(lab),
     href:lab.classic?'#qb-labs-'+path+'~classic':route(path,lab.id),
     done:!lab.classic && completed.has(lab.id),
   },adapter)).join('')}</div>`;
@@ -90,7 +90,7 @@ export function show(container,path,token,adapter) {
     <p class="q-lab-visually-hidden" data-lab-search-note role="status"></p>
     <div class="q-lab-unit-grid qabas-balanced-cards" role="group" aria-label="الفصول في الكتاب">
       ${[...groups.values()].map(group=>labCard({
-        title:group.title,icon:unitIcon(path,group.number),
+        title:group.title,icon:globalThis.QabasCurriculumIcons.chapter(path,group.number),
         attributes:`data-lab-unit="${group.number}" aria-expanded="false" aria-controls="qLabExperiments"`,
       },adapter)).join('')}
     </div>
@@ -144,13 +144,6 @@ export function show(container,path,token,adapter) {
       ${renderCards(group.labs)}</section>`).join(''):'<p>لا توجد مختبرات مطابقة في هذا الفصل.</p>';
   });
 }
-
-function labArtwork(lab) {
-  const state=evaluate(lab.id,controls[lab.id].map(control=>control[4]));
-  const tile=labTile(lab.id,state?.kind??lab.id);
-  return tile.includes('data-lab-symbol="steps"')?'':tile;
-}
-
 
 function equipmentPhoto(id) {
   const photo=equipmentPhotos[id];

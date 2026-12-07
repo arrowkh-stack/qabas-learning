@@ -157,32 +157,6 @@
       [null,'correct','wrong','partial','info','info']):'';
   }
 
-  const unitIconIndex={
-    'add-subtract':0,patterns:1,multiplication:2,division:3,solids:4,
-    measurement:5,fractions:6,decimals:7,sets:8,'number-line':9,
-    pythagoras:10,proportion:11,percent:12,volume:13,equations:14,
-    'linear-functions':15,chance:16,'solar-system':17,digestion:18,'soil-fossils':19,
-    adaptation:20,'force-motion':21,'thermal-energy':22,weather:23,mixtures:24,
-    fluids:25,'waves-optics':26,'bones-muscles':27,circulation:28,cells:29,
-    'place-value':30,statistics:31,'area-multiplication':32,'spatial-rotation':33,'pond-ecosystem':34,
-    'plants-animals':35,'body-systems':36,'human-development':37,'phase-changes':38
-  };
-  const unitIcons={
-    timss4math:['place-value','add-subtract','statistics','patterns','multiplication','area-multiplication','division','solids','spatial-rotation','measurement','fractions','decimals'],
-    timss8math:['sets','number-line','pythagoras','proportion','percent','spatial-rotation','volume','equations','linear-functions','statistics','chance'],
-    timss4science:['cells','plants-animals','phase-changes','solar-system','body-systems','pond-ecosystem','adaptation','force-motion','thermal-energy','soil-fossils'],
-    timss8science:['mixtures','circulation','digestion','solar-system','fluids','waves-optics','bones-muscles','human-development','weather','force-motion']
-  };
-  function unitIcon(path,chapterId) {
-    const art=unitIcons[path]?.[chapterId-1];
-    const index=unitIconIndex[art];
-    if(index===undefined) return QabasIcons.tile(QabasIcons.subject(path));
-    const x=(index%8)*100/7;
-    const y=Math.floor(index/8)*25;
-    return `<span class="qabas-icon-tile" aria-hidden="true"><span class="qabas-art family-unit-art" data-family-unit-art="${art}"
-      style="--family-unit-x:${x}%;--family-unit-y:${y}%"></span></span>`;
-  }
-
   function trends(model) {
     const change=model.trend;
     const chart=change?'<ol class="family-trend">'+[['نقطة البداية',change.initial],['الأداء الحالي',change.current]].map(([label,value])=>
@@ -352,5 +326,5 @@
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope,rows);
   }
 
-  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,unitIcon,disclosure,export:exportReport});
+  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,disclosure,export:exportReport});
 })();

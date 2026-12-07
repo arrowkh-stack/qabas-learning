@@ -42,6 +42,9 @@
 
   const curriculumArt=new Set(['geometry','ruler','fractions','energy','heat','animal','body','density','water-state']);
   function html(name) {
+    const topic=globalThis.QabasCurriculumIcons?.art(name);
+    if (topic) return '<span class="qabas-art qabas-topic-art" data-qabas-art="'+name+'" data-topic-sheet="'+topic.sheet+
+      '" aria-hidden="true" style="--q-art-x:'+topic.x+'%;--q-art-y:'+topic.y+'%"></span>';
     if (curriculumArt.has(name)) return '<span class="qabas-art qabas-curriculum-art" data-qabas-art="'+name+'" aria-hidden="true">'+(name==='water-state'?html('water'):'')+'</span>';
     if (name==='family-progress') return '<span class="qabas-art qabas-family-art" data-qabas-art="family-progress" aria-hidden="true">'+html('family')+html('report')+'</span>';
     const tile=atlasTiles.get(name);

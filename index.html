@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-icons.js?v=subject-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-curriculum-icons.js"></script><script src="./qabas-icons.js?v=curriculum-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -896,7 +896,7 @@ body:not(.entry-mode) .interior-brand {
   .lesson-row-title { flex: 1 1 auto; min-width: 0; line-height: 1.45; overflow-wrap: normal; word-break: normal; hyphens: none; }
   .lesson-picker-menu .lesson-row { font-weight: 400; }
   .lesson-picker-menu .lesson-row-title { font-size: inherit; font-weight: inherit; line-height: inherit; }
-  .lesson-row-number, .lesson-row-symbol { flex: none; min-width: 1.65rem; padding: .03em .34em; border-radius: .36rem;
+  .lesson-row-number { flex: none; min-width: 1.65rem; padding: .03em .34em; border-radius: .36rem;
     text-align: center; background: #e4f0ea; color: #155b50; font-weight: 700; white-space: nowrap; }
   .lesson-row-page { order: 1; flex: none; white-space: nowrap; color: #486869; font-size: .78em; }
   .lesson-row-arrow { flex: none; color: #17665d; font-weight: 700; }
@@ -1457,11 +1457,11 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=mastery-map">
-<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=workspace"></script>
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=curriculum-icons">
+<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=curriculum-icons"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=mastery-map"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
+<script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=teacher-navigation">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
@@ -1478,7 +1478,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=family-dashboard"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=family-dashboard"><link rel="stylesheet" href="./qabas-icons.css?v=curriculum-icons">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1486,8 +1486,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=family-dashboard"></script>
-<script src="./qabas-progress-report.js?v=balanced-cards"></script>
+<script src="./qabas-family.js?v=curriculum-icons"></script>
+<script src="./qabas-progress-report.js?v=curriculum-icons"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
@@ -10061,22 +10061,6 @@ function math4PaperMatching(q) {
 }
 
 let math4BrowseQuestion = null, math4BrowseChoice = null;
-const math4LessonIcons=new Map([
-  ['1-1','🔢'],['1-2','١٠⁶'],['1-3','📋'],['1-4','≶'],['1-5','↗'],['1-6','≈'],['1-7','🔍'],
-  ['2-1','±'],['2-2','≈'],['2-3','🎯'],['2-4','+'],['2-5','−'],['2-6','٠−'],
-  ['3-1','📋'],['3-2','↔'],['3-3','▦'],['3-4','⁙'],['3-5','📊'],['3-6','▥'],['3-7','📈'],['3-8','🌳'],['3-9','🎲'],
-  ['4-1','🟰'],['4-2','±'],['4-3','🧩'],['4-4','▦'],['4-5','▤'],['4-6','x'],['4-7','🟰'],['4-8','×'],['4-9','🔍'],
-  ['5-1','🔗'],['5-2','١٠ⁿ'],['5-3','✓'],['5-4','≈'],['5-5','×'],['5-6','✖️'],['5-7','🔍'],['5-8','×'],['5-9','٠×'],
-  ['6-1','×'],['6-2','≈'],['6-3','▦'],['6-4','×'],['6-5','✖️'],['6-6','🔢'],
-  ['7-1','÷'],['7-2','➗'],['7-3','✓'],['7-4','≈'],['7-5','÷'],['7-6','🔍'],['7-7','➗'],['7-8','٠÷'],
-  ['8-1','🧊'],['8-2','◇'],['8-3','🔷'],['8-4','∠'],['8-5','🔺'],['8-6','▱'],
-  ['9-1','↔'],['9-2','⟷'],['9-3','📋'],['9-4','📍'],['9-5','🔄'],['9-6','≅'],['9-7','🦋'],
-  ['9-8','⊥'],['9-9','∥'],['9-10','□'],['9-11','▭'],
-  ['10-1','📏'],['10-2','▣'],['10-3','▦'],['10-4','🫗'],['10-5','🧩'],['10-6','⚖️'],['10-7','🧊'],['10-8','⏱️'],
-  ['11-1','🍕'],['11-2','✏️'],['11-3','↔'],['11-4','🟰'],['11-5','≶'],['11-6','+'],['11-7','−'],['11-8','١½'],['11-9','🔍'],
-  ['12-1','٠٫١'],['12-2','½'],['12-3','▦'],['12-4','↔'],['12-5','≶'],['12-6','🟰'],['12-7','🔄'],
-  ['12-8','≈'],['12-9','🎯'],['12-10','+'],['12-11','−'],
-]);
 function math4ScopeFromFields() {
   return {path:'timss4math',semester:Number(document.getElementById('math4Semester').value),
     chapter:document.getElementById('math4Chapter').value,lesson:document.getElementById('math4Lesson').value,
@@ -10572,24 +10556,6 @@ const math8Lessons=math8Units.flatMap(([chapterId,chapter,domain,rows])=>rows.ma
     domain:math8Domains[override ?? domain]};
 }));
 const math8LessonById=new Map(math8Lessons.map(l=>[l.id,l]));
-const math8LessonIcons=new Map([
-  ['1-1','📋'],['1-2','∈'],['1-3','⊂'],['1-4','∖'],['1-5','◉'],
-  ['2-1','½'],['2-2','≶'],['2-3','×'],['2-4','÷'],['2-5','±'],['2-6','🟰'],
-  ['2-7','🔢'],['2-8','x²'],['2-9','١٠ⁿ'],
-  ['3-1','√'],['3-2','≈'],['3-3','↶'],['3-4','ℝ'],['3-5','📐'],['3-6','↔'],
-  ['4-1','∶'],['4-2','📈'],['4-3','∝'],['4-4','✏️'],['4-5','🔺'],['4-6','🔍'],['4-7','📏'],
-  ['5-1','½'],['5-2','%'],['5-3','🧠'],['5-4','≈'],['5-5','✓'],['5-6','📉'],
-  ['6-1','∠'],['6-2','🧩'],['6-3','📐'],['6-4','⬡'],['6-5','≅'],['6-6','🦋'],
-  ['6-7','🪞'],['6-8','⇢'],
-  ['7-1','◯'],['7-2','◇'],['7-3','🧩'],['7-4','▦'],['7-5','🧊'],['7-6','🛢️'],
-  ['7-7','🔺'],['7-8','▤'],['7-9','△'],['7-10','🔵'],
-  ['8-1','x'],['8-2','🟰'],['8-3','✍️'],['8-4','⚖️'],['8-5','✓'],['8-6','≶'],['8-7','≤'],
-  ['9-1','🔢'],['9-2','f(x)'],['9-3','📈'],['9-4','📐'],['9-5','∝'],['9-6','↗'],
-  ['9-7','╳'],['9-8','⁙'],['9-9','📐'],['9-10','×'],['9-11','÷'],['9-12','x²'],
-  ['10-1','▦'],['10-2','📊'],['10-3','◔'],['10-4','μ'],['10-5','↔'],['10-6','⊞'],
-  ['10-7','🌿'],['10-8','📉'],
-  ['11-1','🔢'],['11-2','🎲'],['11-3','🪙'],['11-4','🌳'],['11-5','🔎'],
-]);
 
 
 const math8DuplicateOf=new Map([['0-3','0-0'],['0-9','0-0'],['0-10','0-4'],['1-5','1-1'],['1-9','1-0'],['2-1','2-0'],['2-3','2-0'],['2-4','2-0'],['2-9','2-0'],['2-11','2-5']]);
@@ -11350,7 +11316,7 @@ function renderQbLabReview(path,token) {
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=navigation-restoration'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=curriculum-icons'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
@@ -12661,7 +12627,7 @@ const gameCard = (href, icon, title, description) => `<a class="qabas-game-card"
   <span class="qabas-game-card-arrow" aria-hidden="true">←</span></a>`;
 const resource = (url, label) => `<a class="resource-link secondary" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const schoolBooksUrl='https://www.edunet.bh/Econtent/Eduecontent_P';
-const lessonRowIcons={intro:'◈',exploration:'⌕',play:'♟',review:'✓',cumulative:'✓'};
+const lessonRowIcons={intro:'companion',exploration:'diagnostic',play:'games',review:'review',cumulative:'review'};
 let lessonPickerOutsideBound=false;
 
 function lessonRowMetadata(record={}) {
@@ -12669,10 +12635,11 @@ function lessonRowMetadata(record={}) {
   const page=record.page ?? (record.start ? record.start+'–'+record.end : '');
   return {number,page};
 }
-function lessonRowContent(title,record={},arrow='←') {
+function lessonRowContent(title,record={},arrow='←',art='') {
   const {number,page}=lessonRowMetadata(record);
-  const icon=lessonRowIcons[record.kind];
-  return `${number?`<bdi class="lesson-row-number" dir="ltr">${number}</bdi>`:icon?`<span class="lesson-row-symbol" aria-hidden="true">${icon}</span>`:''}
+  const topic=QabasIcons.html(art||lessonRowIcons[record.kind]);
+  const badge=number?`<bdi class="lesson-row-number" dir="ltr">${number}</bdi>`:'';
+  return `${topic||badge?'<span class="qabas-inline-topic">'+topic+badge+'</span>':''}
     <strong class="lesson-row-title">${math4Safe(title)}</strong>
     ${page?`<small class="lesson-row-page">ص <bdi dir="ltr">${arNum(page)}</bdi></small>`:''}
     <span class="lesson-row-arrow" aria-hidden="true">${arrow}</span>`;
@@ -12739,15 +12706,16 @@ function syncLessonPicker(select,path) {
       });
     }
   }
-  const row=option=>lessonRowContent(option.textContent,reference?.get(option.value),'⌄');
+  const row=(option,arrow)=>lessonRowContent(option.textContent,reference?.get(option.value),arrow,
+    QabasCurriculumIcons.lesson(path,option.value));
   const selected=select.selectedOptions[0];
   const label=wrapper.querySelector('label').textContent;
-  menu.innerHTML=`<summary class="lesson-row" aria-label="${math4Safe(label+(selected?'، '+selected.textContent:''))}">${selected?row(selected):lessonRowContent(label,{},'⌄')}</summary>
+  menu.innerHTML=`<summary class="lesson-row" aria-label="${math4Safe(label+(selected?'، '+selected.textContent:''))}">${selected?row(selected,'⌄'):lessonRowContent(label,{},'⌄')}</summary>
     ${select.id==='qbLessonSelect'&&select.options.length>10?`<label class="q-lesson-search">ابحث في الدروس
       <input type="search" data-lesson-search maxlength="65" autocomplete="off"></label><p data-lesson-empty role="status" hidden>لا توجد دروس تطابق البحث.</p>`:''}
     <div class="lesson-picker-options">${[...select.options].map(option=>`
       <button type="button" class="lesson-row" data-lesson-option="${math4Safe(option.value)}"${option.selected?' aria-current="true"':''}>
-        ${lessonRowContent(option.textContent,reference?.get(option.value))}
+        ${row(option)}
       </button>`).join('')}</div>`;
 }
 const learningBox = (title, body) => `<article class="learning-box"><h3>${title}</h3>${body}</article>`;
@@ -13538,29 +13506,8 @@ function assessmentBankTopics(path,pool) {
   const records=path==='timss4math'?grade4MathLessons:path==='timss4science'?grade4ScienceLessons:[...groups.keys()].map(key=>({id:key,title:key}));
   return records.filter(lesson=>groups.has(lesson.id)).map(lesson=>({...lesson,items:groups.get(lesson.id)}));
 }
-const assessmentChapterIcons={
-  timss4math:['١٠ⁿ','±','▥','x','×','▦','÷','geometry','≅','ruler','fractions','٠٫١'],
-  timss4science:['cell','leaf','density','🪐','body','🌿','animal','motion','energy','earth'],
-  timss8math:['⊂','½','√','∝','%','geometry','ruler','🟰','f(x)','▥','🎲'],
-  timss8science:['🧪','🫀','body','🪐','density','〰','body','🧬','🌦️','motion'],
-};
-const assessmentLessonIcons={timss4math:math4LessonIcons,timss8math:math8LessonIcons};
-const assessmentBankLessonArt={
-  timss4math:{'1-1':'١٠³','3-3':'▦','3-5':'▥','3-6':'▥','3-7':'↗','3-8':'🌳','3-9':'🎲',
-    '4-4':'▦','4-5':'▤','4-7':'＝','4-9':'▦','6-6':'×','7-2':'÷','7-7':'÷','8-1':'🧊','8-3':'◇','8-5':'△',
-    '10-1':'ruler','10-3':'▦','11-1':'fractions','11-4':'＝'},
-  timss4science:{'1-1':'cell','1-2':'🗂️','2-1':'leaf','2-2':'animal','3-1':'density','3-2':'water-state',
-    '4-1':'earth','4-2':'🪐','5-1':'body','5-2':'🥗','6-1':'🌿','6-2':'🔗','7-1':'🐪','7-2':'🍂',
-    '8-1':'motion','8-2':'energy','9-1':'heat','9-2':'🔦','10-1':'water','10-2':'🐚'},
-  timss8math:{'1-5':'◉','2-6':'＝','2-7':'↗','3-5':'△','3-6':'⊥','4-2':'↗','4-5':'≅','4-7':'ruler',
-    '5-1':'fractions','5-6':'↗','6-3':'△','6-6':'🦋','7-9':'△','8-2':'＝','8-4':'⚖','9-2':'f(x)',
-    '9-3':'↗','9-4':'∠','10-2':'▥','10-3':'◔','10-6':'⊞','10-7':'🌿','10-8':'▥','11-1':'⁙','11-2':'🎲','11-3':'🪙'},
-  timss8science:{'1-1':'🧪','1-2':'pH','2-1':'🫀','2-2':'🛡️','3-1':'body','3-2':'🫁',
-    '4-1':'🪐','4-2':'🔭','5-1':'heat','5-2':'density','6-1':'〰','6-2':'🔦','7-1':'💪','7-2':'🦴',
-    '8-1':'🧬','8-2':'👣','9-1':'🌦️','9-2':'🏭','10-1':'motion','10-2':'↗'},
-};
 function assessmentBankIcon(icon) {
-  return `<span class="qabas-icon-tile qabas-icon-small assessment-curriculum-icon" dir="ltr" aria-hidden="true">${QabasIcons.html(icon)||math4Safe(icon)}</span>`;
+  return `<span class="qabas-icon-tile qabas-icon-small assessment-curriculum-icon" dir="ltr" aria-hidden="true">${QabasIcons.html(icon||'bank')}</span>`;
 }
 function assessmentBankCurriculumCard(kind,item,icon,count,active) {
   const isChapter=kind==='chapter';
@@ -13606,12 +13553,12 @@ function renderAssessmentBankHierarchy(scope,pool) {
     <div class="assessment-curriculum-grid qabas-balanced-cards">${chapters.map(item=>{
       const id=String(item.id);
       return assessmentBankCurriculumCard('chapter',{...item,lessonCount:lessonsByChapter.get(id)?.length||0},
-        assessmentChapterIcons[path][item.id-1],assessmentAvailable(byChapter.get(id)||[]),id===chapter);
+        QabasCurriculumIcons.chapter(path,item.id),assessmentAvailable(byChapter.get(id)||[]),id===chapter);
     }).join('')}</div>
     <section id="science4LessonCards" aria-labelledby="assessmentBankLessonsHeading"${chapter?'':' hidden'}>
       <h3 id="assessmentBankLessonsHeading" tabindex="-1">الدروس</h3>
       <div class="assessment-curriculum-grid qabas-balanced-cards">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
-        assessmentBankLessonArt[path]?.[item.id]||assessmentLessonIcons[path]?.get(item.id),
+        QabasCurriculumIcons.lesson(path,item.id),
         assessmentAvailable(byLesson.get(item.id)||[]),item.id===lesson)).join('')}</div>
     </section>
     ${assessmentBankQuestionPanel(scope,selected,selected?pool:[])}

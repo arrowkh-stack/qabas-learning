@@ -123,22 +123,23 @@
     description:'يساعدك على فهم الدروس، وتنمية مهاراتك، والتدرّب خطوة بخطوة نحو الإتقان.',
     artwork:'learning-companion.svg'
   });
-  const subjects=[['timss4math','رياضيات الرابع'],['timss4science','علوم الرابع'],['timss8math','رياضيات الثامن'],['timss8science','علوم الثامن']];
-  for (const [path,subject] of subjects) {
-    rows.push([path,subject,path.endsWith('math')?'math':'science','practice','tps','simple','التعلّم والاختبارات والألعاب في المادة.',undefined,'لوحة التعلّم مسار المادة']);
+  const subjects=[['timss4math','رياضيات الرابع','math'],['timss4science','علوم الرابع','lab'],
+    ['timss8math','رياضيات الثامن','progress'],['timss8science','علوم الثامن','science']];
+  for (const [path,subject,subjectIcon] of subjects) {
+    rows.push([path,subject,subjectIcon,'practice','tps','simple','التعلّم والاختبارات والألعاب في المادة.',undefined,'لوحة التعلّم مسار المادة']);
     const bank=path.replace(/^timss([48])(math|science)$/,'grade$1-$2-bank');
     rows.push([bank,'بنك أسئلة '+subject,'bank','assess','tps','simple','البحث في الأسئلة حسب الفصل والدرس.']);
-    for (const [family,title,group,visible,benefit] of [
-      ['qb-mistakes','مراجعة الأخطاء','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
-      ['qb-sim','التقويم والاختبارات','assess','tps','اختيار نوع الاختبار والتشخيص.'],
-      ['qb-games','عالم ألعاب قَبَس','explore','tps','ألعاب بحسب الصف والمادة.'],
-      ['qb-daily','التحدي المدرسي','explore','ps',dailyDescription],
-      ['qb-diagnostic','تشخيص المهارات','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
-      ['qb-lessons',learningCompanion.title,'practice','tps',learningCompanion.description],
-      ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.']
+    for (const [family,title,icon,group,visible,benefit] of [
+      ['qb-mistakes','مراجعة الأخطاء','review','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
+      ['qb-sim','التقويم والاختبارات','simulation','assess','tps','اختيار نوع الاختبار والتشخيص.'],
+      ['qb-games','عالم ألعاب قَبَس','games','explore','tps','ألعاب بحسب الصف والمادة.'],
+      ['qb-daily','التحدي المدرسي','daily','explore','ps',dailyDescription],
+      ['qb-diagnostic','تشخيص المهارات','diagnostic','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
+      ['qb-lessons',learningCompanion.title,'companion','practice','tps',learningCompanion.description],
+      ['qb-map','خريطة الإتقان','map','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.']
     ]) rows.push([family+'-'+path,typeof title==='string'?title+' | '+subject:
       Object.fromEntries(Object.entries(title).map(([key,value])=>[key,value+' | '+subject])),
-      family==='qb-lessons'?'companion':'training',group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
+      icon,group,visible,'simple',benefit||'قراءة المقاييس المحلية ونقاط الدعم.']);
     rows.push(['qb-labs-'+path,'مختبر قَبَس | '+subject,'lab','explore','tps','simple','جرّب وسجّل الملاحظات وفسّر النتيجة.']);
   }
   for(const path of ['timss4science','timss8science']) for(const term of [1,2]) {

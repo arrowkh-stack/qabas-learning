@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-mastery-map-r1';
+const version='2026-12-07-qabas-curriculum-icons-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -54,6 +54,10 @@ paths.push('./qabas-diagnostics.css?v=mastery-map','./qabas-roles.js?v=mastery-m
 paths.push('./qabas-diagnostics.js?v=workspace','./qabas-diagnostics.css?v=workspace');
 paths.push('./qabas-roles.js?v=family-dashboard','./qabas-family.js?v=family-dashboard','./qabas-family.css?v=family-dashboard','./qabas-cards.css?v=family-dashboard','./qabas-diagnostics.js?v=family-dashboard');
 paths.push('./qabas-roles.js?v=teacher-navigation','./qabas-role-ui.js?v=teacher-navigation','./qabas-roles.css?v=teacher-navigation');
+paths.push('./qabas-curriculum-icons.js','./icons/qabas-topic-icons.webp',
+  './qabas-icons.js?v=curriculum-icons','./qabas-icons.css?v=curriculum-icons','./qabas-diagnostics.js?v=curriculum-icons',
+  './qabas-diagnostics.css?v=curriculum-icons','./qabas-family.js?v=curriculum-icons','./qabas-roles.js?v=curriculum-icons',
+  './qabas-progress-report.js?v=curriculum-icons','./labs/review.mjs?v=curriculum-icons','./labs/card-icons.mjs?v=curriculum-icons');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

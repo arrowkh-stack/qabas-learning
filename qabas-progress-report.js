@@ -38,18 +38,16 @@
   function mountLabIcons(root=document) {
     const targets=[...root.querySelectorAll('[data-progress-lab-icon]:not([data-progress-lab-ready])')];
     if(!targets.length) return;
-    artwork??=Promise.all([import('./labs/lab-identity.mjs'),import('./labs/card-icons.mjs')]).catch(()=>null);
-    void artwork.then(modules=>{
-      if(!modules) return;
-      const [{labTile},{experimentIcon}]=modules;
+    artwork??=import('./labs/card-icons.mjs?v=curriculum-icons').catch(()=>null);
+    void artwork.then(module=>{
+      if(!module) return;
       for (const target of targets) {
         if (!target.isConnected || target.hasAttribute('data-progress-lab-ready')) continue;
         target.dataset.progressLabReady='';
         const id=target.dataset.progressLabIcon;
         const lab=globalThis.QabasLabIdentity?.[id];
         if (!lab) continue;
-        const tile=labTile(id,id);
-        target.innerHTML=tile.includes('data-lab-symbol="steps"')?QabasIcons.tile(experimentIcon({...lab,id})||'lab'):tile;
+        target.innerHTML=module.experimentArtwork({...lab,id});
       }
     });
   }
