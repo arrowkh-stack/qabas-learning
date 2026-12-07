@@ -19,13 +19,14 @@
     'qb-teacher-exam':'simulation', institution:'achievement', privacy:'privacy', 'qb-settings':'settings',
     install:'install', issue:'issue'
   });
+  const subjectArt=Object.freeze({timss4math:'math',timss4science:'lab',timss8math:'progress',timss8science:'science'});
+  const subject=path=>Object.hasOwn(subjectArt,path)?subjectArt[path]:'';
   const families = [
     [/^grade[48]-(?:math|science)-bank/, 'bank'], [/^qb-(?:diagnostic|skills-run)-/, 'diagnostic'],
     [/^(?:simulation|qb-sim|qb-full)-/, 'simulation'], [/^(?:worksheet|qb-skills-paper)-/, 'paper'],
     [/^qb-desk-/, 'desk'], [/^qb-map-/, 'map'], [/^qb-mistakes-/, 'review'],
     [/^qb-lessons-/, 'companion'], [/^qb-skills-practice-/, 'remedial'], [/^(?:qb-)?daily-/, 'daily'],
-    [/^(?:qb-)?games-|^qb-skills-games-/, 'games'], [/^science-games-/, 'science'], [/^qb-labs-/, 'lab'], [/^qb-parent-/, 'family-progress'],
-    [/^timss[48]math/, 'math'], [/^timss[48]science/, 'science']
+    [/^(?:qb-)?games-|^qb-skills-games-/, 'games'], [/^science-games-/, 'science'], [/^qb-labs-/, 'lab'], [/^qb-parent-/, 'family-progress']
   ];
   // Lesson artwork changes only pictographs; equations, numbers and diagram symbols remain text.
   const pictographs = Object.freeze({
@@ -57,7 +58,7 @@
     if (typeof route!=='string') return '';
     const key = route.replace(/^#/,'').split('~')[0];
     if (key==='progress' && role==='parent') return 'family-progress';
-    return Object.hasOwn(routes,key) ? routes[key] : families.find(([pattern])=>pattern.test(key))?.[1] || '';
+    return Object.hasOwn(routes,key) ? routes[key] : subject(key) || families.find(([pattern])=>pattern.test(key))?.[1] || '';
   }
   function lesson(value,fallback) {
     const glyph = value.replace(/\ufe0f/g,'');
@@ -86,6 +87,6 @@
     if(!Object.hasOwn(actionPaths,name)) return '';
     return '<svg class="qabas-action-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
   }
-  globalThis.QabasIcons=Object.freeze({html,tile,forRoute,lesson,mount,action});
+  globalThis.QabasIcons=Object.freeze({html,tile,subject,forRoute,lesson,mount,action});
   document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});
 })();

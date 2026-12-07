@@ -45,7 +45,7 @@ async function main(){
           grades++;
           for(const subject of ['math','science']){
             const id='timss'+grade+subject;
-            const choice=pick.filter({has:page.locator('[data-qabas-art="'+subject+'"]')});
+            const choice=page.locator('.subject-picker .home-card[href="#'+id+'"]');
             if(width<900) await choice.tap();
             else await choice.press('Enter');
             const landing=page.locator('.qpath');

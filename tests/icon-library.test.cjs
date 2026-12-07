@@ -28,6 +28,18 @@ test('every registered tool resolves to local decorative artwork with a real ass
     }
   }
 });
+test('assigns four distinct illustrations to the grade and subject combinations', () => {
+  const subjects={timss4math:'math',timss4science:'lab',timss8math:'progress',timss8science:'science'};
+  const cells=Object.entries(subjects).map(([path,art])=>{
+    assert.equal(icons.subject(path),art);
+    assert.equal(icons.forRoute('#'+path+'~details'),art);
+    const markup=icons.html(art);
+    assert.match(markup,/qabas-raster/);
+    return markup.match(/--q-art-x:[^"]+/)[0];
+  });
+  assert.equal(new Set(cells).size,4);
+});
+
 test('uses a shared decorative tile for role artwork and secondary cards', () => {
   for (const name of ['student','parent','teacher','family','teacher-guide','simulation','paper','diagnostic','report']) {
     assert.match(icons.tile(name),/qabas-icon-tile qabas-icon-small/);

@@ -126,7 +126,7 @@
             (games[id]?'timss4math':''))===key&&(Object.keys(game.stages).length||game.history?.length));
         const route='progress~family-'+key;
         return '<a class="card home-card family-path" href="#'+route+'" '+(key===path?'aria-current="page"':'')+'>'+
-          '<span class="icon qabas-icon-tile">'+QabasIcons.html(key.endsWith('math')?'math':'science')+'</span>'+
+          '<span class="icon qabas-icon-tile">'+QabasIcons.html(QabasIcons.subject(key))+'</span>'+
           '<h4>'+content(adapter.subject(key))+'</h4><p>'+ (found?'أنشطة محفوظة':'لا نتائج محفوظة')+
           '</p><span class="arrow" aria-hidden="true">←</span></a>';
       }).join('')+'</div></section>').join('');
@@ -169,7 +169,7 @@
   function unitIcon(path,chapterId) {
     const art=unitIcons[path]?.[chapterId-1];
     const index=unitIconIndex[art];
-    if(index===undefined) return QabasIcons.tile(path.endsWith('math')?'math':'science');
+    if(index===undefined) return QabasIcons.tile(QabasIcons.subject(path));
     const x=(index%8)*100/7;
     const y=Math.floor(index/8)*25;
     return `<span class="qabas-icon-tile" aria-hidden="true"><span class="qabas-art family-unit-art" data-family-unit-art="${art}"

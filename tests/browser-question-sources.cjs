@@ -112,7 +112,8 @@ async function main(){
           }),'practice');
           await page.locator('[data-bank-chapter]').first().click();
           assert.ok(await page.locator('#science4LessonCards').isVisible());
-          const versionedAssets=['qabas-cards.css?v=route-pairs','qabas-theme.css?v=bank-hierarchy'];
+          const versionedAssets=['qabas-cards.css?v=route-pairs','qabas-theme.css?v=bank-hierarchy',
+            'qabas-icons.js?v=subject-icons','qabas-family.js?v=subject-icons'];
           for(const asset of versionedAssets){
             assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),new URL(asset,url).href));
           }

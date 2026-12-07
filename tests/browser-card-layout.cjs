@@ -21,6 +21,7 @@ const server=http.createServer((request,response)=>{
 const screens=[[320,700],[375,812],[390,844],[768,1024],[1024,1366],[1280,900],[1920,1080],
   [700,320],[812,375],[844,390],[1024,768],[1366,1024]];
 const paths=['timss4math','timss4science','timss8math','timss8science'];
+const subjectArt=['math','lab','progress','science'];
 const labs=['area','cells','linear','wave'];
 const roles=['student','parent','teacher'];
 const themes=['light','dark'];
@@ -40,7 +41,8 @@ function cases(role){
   const shared=[start('','#homeView:not(.hide)'),start('timss','#detailView.active'),
     start('timss-about','#detailView.active'),start('timss4','.subject-picker'),
     start('timss8','.subject-picker'),start('learning-hub','#detailView .qabas-route-cards'),
-    start('games','.training-choices'),start('qb-settings','.qb-settings'),
+    start('games','.training-choices'),start('simulation','.training-choices'),start('paper-assessment','.training-choices'),
+    start('qb-settings','.qb-settings'),
     start('privacy','#detailView.active'),start('install','.qabas-install-guide[open]')];
   if(role==='parent')shared.push(start('guide','#familyGuide .qabas-route-cards'));
   shared.push(...guideRoutes[role].filter(route=>route.startsWith('learning-hub~'))
@@ -284,11 +286,33 @@ async function inspectRole(browser,base,role,theme){
             await page.locator('#qLabExperiments .q-lab-cards').waitFor();
             await record(width,height,screen.route+'~chapter',screen.route==='qb-labs-timss4math');
           }
+          const grade=screen.route==='timss4'?0:screen.route==='timss8'?2:null;
+          if(grade!==null){
+            const artwork=page.locator('.subject-picker .icon [data-qabas-art]');
+            assert.deepEqual(await artwork.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt)),subjectArt.slice(grade,grade+2));
+          }
+          if(['games','simulation','paper-assessment'].includes(screen.route)){
+            const artwork=page.locator('#detailView .training-choice-icon [data-qabas-art]');
+            assert.deepEqual(await artwork.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt)),subjectArt);
+          }
+          if(role==='parent'&&screen.route==='progress'){
+            const artwork=page.locator('.family-cards .icon [data-qabas-art]');
+            assert.deepEqual(await artwork.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt)),subjectArt);
+          }
           if(screen.route==='learning-hub~labs'||screen.route==='learning-hub~banks'){
             const labs=screen.route.endsWith('~labs');
             const destinations=page.locator('.qabas-route-pairs > .home-card');
             const expected=paths.map(id=>labs?'qb-labs-'+id:'grade'+id[5]+'-'+id.slice(6)+'-bank');
             assert.deepEqual(await destinations.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasDestination)),expected);
+            const icons=await destinations.locator('.icon [data-qabas-art]').evaluateAll(nodes=>nodes.map(node=>{
+              const tile=node.parentElement,style=getComputedStyle(tile),artStyle=getComputedStyle(node);
+              return {art:node.dataset.qabasArt,width:tile.offsetWidth,height:tile.offsetHeight,
+                frame:style.borderRadius,shadow:style.boxShadow,tilt:style.transform,sprite:artStyle.backgroundPosition};
+            }));
+            assert.deepEqual(icons.map(icon=>icon.art),subjectArt);
+            assert.equal(new Set(icons.map(icon=>icon.sprite)).size,4);
+            assert.ok(icons.every(({width,height,frame,shadow,tilt})=>width===icons[0].width&&height===icons[0].height&&
+              frame===icons[0].frame&&shadow===icons[0].shadow&&tilt===icons[0].tilt));
             if(width===390&&theme==='light'){
               for(let i=0;i<expected.length;i++){
                 await destinations.nth(i).press('Enter');

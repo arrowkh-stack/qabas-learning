@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-icons.js?v=lab-cards"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-icons.js?v=subject-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -1489,7 +1489,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=journey-report"></script>
+<script src="./qabas-family.js?v=subject-icons"></script>
 <script src="./qabas-progress-report.js?v=balanced-cards"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=balanced-cards">
 <script src="./qabas-privacy.js?v=actions"></script>
@@ -1769,7 +1769,7 @@ function renderPath(id) {
   detail.innerHTML=`<div class="pathway qpath ${theme.cls}">
     <div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div>
     <header class="detail-head qpath-heading">
-      ${QabasIcons.tile(id.endsWith('math')?'math':'science')}
+      ${QabasIcons.tile(QabasIcons.subject(id))}
       <div><h2>${subjectTitle(id)}</h2><p>${theme.tag}</p></div>
     </header>
     ${qbDashboardContent(id,true)}
@@ -1802,9 +1802,9 @@ function subjectLinks(services) {
 
 function renderGrade(id) {
   const title=sections.find(item=>item.id===id).title;
-  const services=['math','science'].map(icon=>{
-    const path=id+icon;
-    return [path,routesData[path].subject,pathThemes[path].tag,icon];
+  const services=['math','science'].map(subject=>{
+    const path=id+subject;
+    return [path,routesData[path].subject,pathThemes[path].tag];
   });
   showLearningPage(id,routeCards(services,'اختيار المادة','subject-cards subject-picker'),title,
     {parent:['timss','رحلة '+QabasStudyName.name],icon:id==='timss4'?'grade-four':'grade-eight',description:'اختر مادة للبدء.'});
@@ -12739,7 +12739,7 @@ function subjectChoices(prefix, asLinks = false) {
       : prefix==='games'?'qb-games-'+id:prefix ? `${prefix}-${id}` : id;
     const isMath = id.endsWith('math');
     const style = `training-choice ${isMath ? 'math' : 'science'}`;
-    const label = `<span class="training-choice-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(isMath?'math':'science')}</span>
+    const label = `<span class="training-choice-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(QabasIcons.subject(id))}</span>
       <b>${data.subject}</b><span class="training-choice-grade">الصف ${data.grade}</span>`;
     return asLinks ? `<a class="${style}" href="#${target}">${label}</a>`
       : `<button type="button" class="${style}" onclick="goPage('${target}')">${label}</button>`;
@@ -12823,7 +12823,7 @@ function renderJourney(id,journey) {
   if(group==='labs'||group==='banks'){
     const directory=subjects.map(path=>{
       const route=group==='labs'?'qb-labs-'+path:assessmentScopeBankRoute({path});
-      return [route,subjectTitle(path),'',path.endsWith('math')?'math':'science'];
+      return [route,subjectTitle(path),'',QabasIcons.subject(path)];
     });
     showLearningPage('learning-hub',routeCards(directory,title,'subject-cards qabas-route-pairs'),title);
     return;
@@ -12838,7 +12838,7 @@ function renderJourney(id,journey) {
         [assessmentBankEntry(bank,'worksheet'),assessmentDisplay.worksheet.title],['qb-full-'+path,'الاختبار الشامل']]:
         [['qb-lessons-'+path,'رفيق التعلّم'],[bank,'بنك الأسئلة'],[path,'مسار المادة'],
           ...(resources?[['qb-games-'+path,'الألعاب التعليمية'],['qb-labs-'+path,'مختبرات قَبَس']]:[])];
-    return learningBox(QabasIcons.html(path.endsWith('math')?'math':'science')+' '+subjectTitle(path),
+    return learningBox(QabasIcons.html(QabasIcons.subject(path))+' '+subjectTitle(path),
       '<div class="qb-toolbar">'+(assessment?QabasDiagnostics.link(path,[],'setup','تشخيص المهارات',{role:'teacher'})+
         actionButton('qb-teacher-worksheet~'+path,'إعداد اختبار أو ورقة عمل'):activities.map(([route,label])=>actionButton(route,label)).join(''))+'</div>');
   }).join('');
