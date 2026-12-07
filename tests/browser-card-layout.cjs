@@ -173,6 +173,27 @@ function geometry(){
         if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center card row '+grid.className);
       }
     }
+    if(grid.classList.contains('qabas-route-pairs')&&cards.length===4){
+      const [first,second,third,fourth]=measured;
+      const expected=width<440?1:width>=700?2:rows[0].length;
+      if(![1,2].includes(expected)||rows.some(row=>row.length!==expected))failures.push('unbalanced four-card directory');
+      if(measured.some(box=>Math.abs(box.width-first.width)>2||Math.abs(box.height-first.height)>2))
+        failures.push('unequal directory cards');
+      if(Math.abs(region.left+region.right-available.left-available.right)>3)failures.push('off-center directory');
+      if(expected===2&&!(first.left>second.left&&third.left>fourth.left&&Math.abs(first.left-third.left)<2&&
+        Math.abs(second.left-fourth.left)<2&&third.top>first.bottom))failures.push('incorrect RTL card pairs');
+      for(const selector of ['.icon','h3','.arrow']){
+        const reference=bounds(cards[0].querySelector(selector));
+        for(let i=1;i<cards.length;i++){
+          const part=bounds(cards[i].querySelector(selector));
+          if(Math.abs(part.top-measured[i].top-reference.top+first.top)>2||
+            Math.abs((part.left+part.right-measured[i].left-measured[i].right)-
+              (reference.left+reference.right-first.left-first.right))>2||
+            (selector==='.icon'&&(Math.abs(reference.width-part.width)>2||Math.abs(reference.height-part.height)>2)))
+            failures.push('unaligned directory card '+selector);
+        }
+      }
+    }
     if(grid.matches('.game-card-grid')&&cards.every(card=>card.matches('.qabas-game-card'))){
       const [first,second]=cards;
       if(second&&Math.abs(measured[0].top-measured[1].top)<2){
@@ -248,6 +269,7 @@ async function inspectRole(browser,base,role,theme){
           const selected=width===390||(width===768&&theme==='dark')||(width===1280&&theme==='light');
           const snapshot=!screen.route||screen.route==='guide'||(selected&&[
             'timss4','timss8','timss4math','timss8science','qb-lessons-timss4math','grade4-math-bank',
+            'learning-hub','learning-hub~labs','learning-hub~banks',
             'qb-games-timss8math','fourth-math-games','science-games-timss4science-s2','qb-labs-timss4math','qb-labs-timss4math~review=area',
             'qb-diagnostic-timss8science','worksheet-timss4math','progress~family-timss4math','qb-teacher','install'
           ].includes(screen.route));
@@ -261,6 +283,21 @@ async function inspectRole(browser,base,role,theme){
             await page.locator('[data-lab-unit]').first().click();
             await page.locator('#qLabExperiments .q-lab-cards').waitFor();
             await record(width,height,screen.route+'~chapter',screen.route==='qb-labs-timss4math');
+          }
+          if(screen.route==='learning-hub~labs'||screen.route==='learning-hub~banks'){
+            const labs=screen.route.endsWith('~labs');
+            const destinations=page.locator('.qabas-route-pairs > .home-card');
+            const expected=paths.map(id=>labs?'qb-labs-'+id:'grade'+id[5]+'-'+id.slice(6)+'-bank');
+            assert.deepEqual(await destinations.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasDestination)),expected);
+            if(width===390&&theme==='light'){
+              for(let i=0;i<expected.length;i++){
+                await destinations.nth(i).press('Enter');
+                await page.waitForURL(url=>url.hash==='#'+expected[i]);
+                await page.locator(labs?'#qabasLabReview .q-lab-directory':'.assessment-bank').waitFor();
+                await page.goBack();
+                await destinations.first().waitFor();
+              }
+            }
           }
           if(screen.route==='install')await page.getByRole('button',{name:'إغلاق دليل التثبيت',exact:true}).click();
         }catch(error){

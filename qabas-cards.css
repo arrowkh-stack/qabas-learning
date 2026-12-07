@@ -96,6 +96,14 @@
   grid-template-columns: repeat(2,minmax(0,1fr));
 }
 
+/* A four-destination directory stays in pairs, with one column when a pair cannot fit. */
+#detailView .qabas-route-cards.qabas-route-pairs {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  grid-auto-rows: 1fr;
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
 #detailView .subject-links {
   display: flex;
   gap: .5rem;

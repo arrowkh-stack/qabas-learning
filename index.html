@@ -1481,7 +1481,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=balanced-cards"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=route-pairs"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -12813,7 +12813,7 @@ function renderLearningHub() {
     return [route,QabasRoles.title(tool),QabasRoles.description(tool)];
   });
   const title=QabasRoles.title(QabasRoles.entry('learning-hub'));
-  showLearningPage('learning-hub',routeCards(services,'خدمات التدريب والتعلّم'),title);
+  showLearningPage('learning-hub',routeCards(services,'خدمات التدريب والتعلّم','qabas-route-pairs'),title);
 }
 
 function renderJourney(id,journey) {
@@ -12825,7 +12825,7 @@ function renderJourney(id,journey) {
       const route=group==='labs'?'qb-labs-'+path:assessmentScopeBankRoute({path});
       return [route,subjectTitle(path),'',path.endsWith('math')?'math':'science'];
     });
-    showLearningPage('learning-hub',routeCards(directory,title,'subject-cards'),title);
+    showLearningPage('learning-hub',routeCards(directory,title,'subject-cards qabas-route-pairs'),title);
     return;
   }
   const assessment=group==='assessment-tools';
