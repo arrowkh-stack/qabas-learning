@@ -691,7 +691,7 @@ async function main(){
     assert.equal(await routeResults.locator('.qperf-domain').count(),3);
     const unclassified=await learner.page.evaluate(()=>{
       const {responses}=analyzeDiagnostic(challengeState);
-      return QabasMastery.performance(responses,challengeState.id).unclassified.observed;
+      return Boolean(QabasMastery.performance(responses,challengeState.id).unclassified.observed);
     });
     assert.equal(await routeResults.locator('[data-cognitive-unclassified]').isVisible(),unclassified);
     assert.match(await routeResults.getByText('التطبيق',{exact:true}).locator('..').innerText(),/١٠٠٪/);
