@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-curriculum-icons-r1';
+const version='2026-12-07-qabas-choice-circles-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -58,6 +58,9 @@ paths.push('./qabas-curriculum-icons.js','./icons/qabas-topic-icons.webp',
   './qabas-icons.js?v=curriculum-icons','./qabas-icons.css?v=curriculum-icons','./qabas-diagnostics.js?v=curriculum-icons',
   './qabas-diagnostics.css?v=curriculum-icons','./qabas-family.js?v=curriculum-icons','./qabas-roles.js?v=curriculum-icons',
   './qabas-progress-report.js?v=curriculum-icons','./labs/review.mjs?v=curriculum-icons','./labs/card-icons.mjs?v=curriculum-icons');
+paths.push('./qabas-choices.js?v=choice-circles','./qabas-choices.css?v=choice-circles',
+  './qabas-report.css?v=choice-circles','./qabas-report.js?v=choice-circles','./qabas-report-pdf.js?v=choice-circles',
+  './qabas-vector-pdf.js?v=choice-circles','./qabas-print-game.js?v=choice-circles');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

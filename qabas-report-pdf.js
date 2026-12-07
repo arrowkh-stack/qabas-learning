@@ -157,17 +157,22 @@
           columns:node.classList.contains('qd-strip')?12:node.classList.contains('qreport-legend')?4:3});
       } else if (node.matches?.('.worksheet-options') && !node.querySelector('img,svg,table')) {
         flush();
-        const columns=node.classList.contains('qprint-columns-4')?4:node.classList.contains('qprint-columns-1')?1:2;
-        const options=[...node.children].map(option=>{
-          const letter=option.querySelector('.qb-choice-letter')?.textContent||'';
-          const copy=option.cloneNode(true);
-          copy.querySelector('.qb-choice-letter')?.remove();
-          const note=copy.querySelector('.qreport-choice-note')?.textContent;
-          copy.querySelector('.qreport-choice-note')?.remove();
-          return {letter,text:composedText(copy).trim(),note,correct:option.classList.contains('qprint-choice-correct'),
-            selected:option.classList.contains('qreport-selected')};
-        });
-        blocks.push({columns,options});
+        const columns=node.matches('.qprint-columns-4')?4:node.matches('.qprint-columns-1,.qb-choice-stack')?1:2;
+        blocks.push({columns,options:[...node.children].map(option=>readOption(option))});
+      } else if (node.matches?.('.qb-choice-references,.qb-choice-reference')) {
+        flush();
+        const options=node.matches('.qb-choice-reference')?[node]:[...node.children];
+        const correct=Boolean(node.closest('.qprint-model,.qprint-state-line.correct'));
+        if (node.parentElement?.matches('.qprint-model,.qprint-state-line')&&blocks.at(-1)?.text) {
+          blocks.at(-1).keepNext=true;
+          if (correct) blocks.at(-1).state='correct';
+        }
+        if (node.querySelector('img,svg,table')) for (const option of options) readVisualOption(option,correct);
+        else blocks.push({compact:true,options:options.map(option=>readOption(option,correct))});
+      } else if (node.matches?.('.qprint-model,.qprint-state-line') && node.querySelector('.qb-choice-reference')) {
+        flush();
+        readChildren(node);
+        flush();
       } else if (node.matches?.('.qprint-section,.qprint-practice-note h3,.qprint-practice-note p,.qprint-feedback,.qprint-model,.qprint-state-line,.qreport-scale-note')) {
         flush();
         const state=['correct','wrong','partial','empty','incomplete','unverified'].find(key=>node.classList.contains(key));
@@ -175,12 +180,9 @@
           section:node.matches('.qprint-section,h3'),tone:node.closest('[data-report-tone]')?.dataset.reportTone,
           state:node.classList.contains('qprint-model')?'correct':state,
           note:node.matches('.qprint-feedback,.qprint-practice-note p,.qreport-scale-note')});
-      } else if (tag==='li' && node.querySelector(':scope > :is(.qb-choice-letter,.qr-letter,.paper-match-tag)')) {
+      } else if (tag==='li' && node.querySelector(':scope > :is(.qb-choice-letter,.paper-match-tag)')) {
         flush();
-        const label=node.querySelector(':scope > :is(.qb-choice-letter,.qr-letter,.paper-match-tag)'), letter=label.textContent;
-        label.remove();
-        blocks.push({letter,text:composedText(node).trim(),state:node.classList.contains('qprint-choice-correct')?'correct':undefined});
-        for (const image of node.querySelectorAll('img,svg')) blocks.push({node:image});
+        readVisualOption(node,node.matches('.qprint-choice-correct'));
       } else if (node.matches?.('.qreport-answer')) {
         flush();
         const start=blocks.length;
@@ -210,6 +212,24 @@
       } else if (node.querySelector?.('img,svg,table')) {
         for (const child of node.childNodes) read(child);
       } else pending+=composedText(node);
+    }
+    function readOption(node,correct=node.matches('.qprint-choice-correct')) {
+      const copy=node.cloneNode(true);
+      const badge=copy.querySelector(':scope > :is(.qb-choice-letter,.paper-match-tag)');
+      const letter=badge?.textContent.trim()||'';
+      badge?.remove();
+      const note=copy.querySelector('.qreport-choice-note');
+      const noteText=note?.textContent.trim();
+      note?.remove();
+      const media=[...copy.querySelectorAll('img,svg,table')];
+      const fallback=media.map(item=>item.getAttribute('alt')||'').filter(Boolean).join(' ');
+      for (const item of media) item.remove();
+      return {letter,text:composedText(copy).trim()||fallback,note:noteText,correct,selected:node.matches('.qreport-selected')};
+    }
+    function readVisualOption(node,correct) {
+      const media=[...node.querySelectorAll('img,svg,table')];
+      blocks.push({columns:1,options:[readOption(node,correct)],keepNext:media.length>0});
+      for (const item of media) read(item);
     }
     function readChildren(node) {
       for (const child of node.childNodes) read(child);
@@ -241,7 +261,7 @@
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=qualified-progress')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=choice-circles')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
@@ -430,12 +450,22 @@
       return [w,Math.min(550,w*image.naturalHeight/image.naturalWidth)];
     }
     function optionRows(block) {
-      const cell=(body-12*(block.columns-1))/block.columns;
-      const rows=[];
-      for(let i=0;i<block.options.length;i+=block.columns) {
-        const cells=block.options.slice(i,i+block.columns).map(option=>({...option,lines:lines(option.text,24,cell-56)}));
-        rows.push({cell,cells,height:12+Math.max(34,...cells.map(item=>34*item.lines.length+(item.note?24:0)))});
+      const gap=12, rows=[];
+      const columnWidth=block.compact?0:(body-gap*(block.columns-1))/block.columns;
+      let cells=[], occupied=0;
+      const nextRow=()=>{
+        if (!cells.length) return;
+        rows.push({cells,height:12+Math.max(34,...cells.map(item=>34*item.lines.length+(item.note?24:0)))});
+        cells=[];occupied=0;
+      };
+      for (const option of block.options) {
+        font(24,false);
+        const cell=block.compact?Math.min(body,Math.max(88,Math.ceil(ctx.measureText(option.text).width)+56)):columnWidth;
+        if (cells.length && occupied+gap+cell>body+.001) nextRow();
+        occupied+=cell+(cells.length?gap:0);
+        cells.push({...option,cell,lines:lines(option.text,24,cell-56)});
       }
+      nextRow();
       return rows;
     }
     const writingStep=block=>block.lineStep||31;
@@ -472,13 +502,17 @@
       if(block.writingLines) return writingStep(block)*block.writingLines+8;
       if(block.options) return optionRows(block).reduce((sum,row)=>sum+row.height,0);
       if(block.section) return 58;
-      return lines(block.text,26,body-(block.letter?56:0)-12,block.bold).length*38;
+      return lines(block.text,26,body-12,block.bold).length*38;
     }
     function circle(letter,x,top,correct) {
       ctx.beginPath(); ctx.arc(x,top+17,17,0,Math.PI*2);
       ctx.fillStyle=correct?palette.correctBg:palette.partialBg;ctx.fill();
-      ctx.strokeStyle=correct?palette.correct:palette.gold;ctx.stroke();
-      text(letter,x,top+3,{size:23,color:correct?palette.correct:palette.ink,bold:true,align:'center'});
+      // Filling consumes the path in the PDF backend.
+      ctx.beginPath();ctx.arc(x,top+17,17,0,Math.PI*2);
+      ctx.strokeStyle=correct?palette.correct:palette.gold;
+      ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;
+      font(23,true);ctx.direction='rtl';ctx.fillStyle=correct?palette.correct:palette.ink;
+      ctx.fillCenteredText(letter,x,top+17);
     }
     const color=key=>palette[QabasPrint.tone(key)];
     function metricLayout(block) {
@@ -599,14 +633,19 @@
           rect(x,y+6,117,2,palette.ink);rect(x,y+6,2,43,palette.ink);y+=70;
         }
         else if(block.options) {
-          for (const row of optionRows(block)) {
+          const rows=optionRows(block);
+          if(block.keepNext) ensure(rows[0].height+firstHeight(blocks[i+1]));
+          for (const row of rows) {
             ensure(row.height);
-            for (const [col,option] of row.cells.entries()) {
-              const x=right-col*(row.cell+12);
-              if(option.correct||option.selected)rect(x-row.cell,y,row.cell,row.height-2,option.correct?palette.correctBg:palette.infoBg);
-              circle(option.letter,x-19,y,option.correct);
+            const highlighted=block.compact&&row.cells.every(option=>option.correct);
+            if(highlighted) rect(margin,y,body,row.height-2,palette.correctBg);
+            let x=right;
+            for (const option of row.cells) {
+              if(!highlighted&&(option.correct||option.selected))rect(x-option.cell,y,option.cell,row.height-2,option.correct?palette.correctBg:palette.infoBg);
+              if(option.letter) circle(option.letter,x-19,y,option.correct);
               option.lines.forEach((line,j)=>text(line,x-47,y+2+j*34,{size:24,color:option.correct?palette.correct:palette.ink}));
               if(option.note) text(option.note,x-47,y+2+option.lines.length*34,{size:17,color:option.correct?palette.correct:palette.info});
+              x-=option.cell+12;
             }
             y+=row.height;
           }
@@ -633,15 +672,13 @@
             y+=38;
           });
         } else {
-          const indent=block.letter?56:0;
-          const rows=lines(block.text,26,body-indent-12,block.bold);
+          const rows=lines(block.text,26,body-12,block.bold);
           ensure(Math.min(120,(rows.length+(block.bold?1:0))*38)+(block.keepNext?firstHeight(blocks[i+1]):0));
           const status=QabasPrint.states[block.state];
-          if(block.letter) circle(block.letter,right-19,y,block.state==='correct');
           for (const row of rows) {
             ensure(38);
             if(status||block.note) rect(margin,y,body,37,status?.background||(block.tone?palette[block.tone+'Bg']:palette.partialBg));
-            text(row,right-indent-(status||block.note?9:0),y,{size:26,bold:block.bold,color:status?.color||(block.tone?color(block.tone):palette.ink)});
+            text(row,right-(status||block.note?9:0),y,{size:26,bold:block.bold,color:status?.color||(block.tone?color(block.tone):palette.ink)});
             y+=38;
           }
         }

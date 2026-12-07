@@ -35,8 +35,7 @@
         ${row.choices?.length>1?`<ul class="worksheet-options qb-choice-paper">${row.choices.map((option,i)=>{
           const checked=option===row.student, correct=option===row.answer;
           const note=checked&&correct?'اختيار الطالب والإجابة الصحيحة':checked?'اختيار الطالب':correct?'الإجابة الصحيحة':'';
-          return '<li class="'+(checked?'qreport-selected ':'')+(correct?'qprint-choice-correct':'')+'"><span class="qb-choice-letter">'+
-            'أبجدهو'[i]+'</span> '+escape(digits(option))+(note?' <span class="qreport-choice-note">'+note+'</span>':'')+'</li>';
+          return '<li class="'+(checked?'qreport-selected ':'')+(correct?'qprint-choice-correct':'')+'">'+QabasChoices.content(i,escape(digits(option)))+(note?' <span class="qreport-choice-note">'+note+'</span>':'')+'</li>';
         }).join('')}</ul>`:''}
         <p class="qprint-state-line ${row.status}"><b>إجابة الطالب</b> ${escape(row.student || states[row.status].label)}</p>
         ${row.status==='correct'?'':`<p class="qprint-state-line correct"><b>الإجابة الصحيحة</b> ${escape(row.answer)}</p>`}

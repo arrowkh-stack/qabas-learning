@@ -1,0 +1,124 @@
+.qb-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .55rem;
+  margin: .45rem 0;
+  padding: 0;
+  list-style: none;
+}
+.qb-choice-grid.qb-choice-stack { grid-template-columns: minmax(0,1fr); }
+.qb-choice-grid .qb-choice-card {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  min-width: 0;
+  min-height: 2.85rem;
+  width: 100%;
+  margin: 0;
+  padding: .45em .68em;
+  background: #fff;
+  color: #143e45;
+  border: 1px solid #b7cec7;
+  border-radius: .65rem;
+  text-align: start;
+  font: inherit;
+  box-shadow: none;
+  transform: none;
+}
+.qb-choice-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  box-sizing: border-box;
+  border: 1px solid #b2cac2;
+  border-radius: 50%;
+  background: #e4f0ea;
+  color: #155b50;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-indent: 0;
+  text-align: center;
+}
+.qb-choice-glyph { display: block; white-space: nowrap; }
+.qb-choice-value { min-width: 0; overflow-wrap: normal; }
+.qb-choice-expression { white-space: nowrap; }
+@media screen and (max-width: 370px) {
+  .qb-choice-expression { white-space: normal; }
+}
+.qb-choice-value > bdi[dir="ltr"] { white-space: nowrap; }
+.qb-choice-card:not(:disabled):hover { background: #f2f8f5; border-color: #6fa397; transform: none; }
+.qb-choice-card:focus-visible, .qb-choice-card:has(:focus-visible) { outline: 2px solid #17665d; outline-offset: 2px; }
+.qb-choice-card[aria-pressed="true"], .qb-choice-card:has(input:checked) { border-color: #17665d; background: #eef7f2; box-shadow: inset 0 0 0 1px #17665d; }
+.qb-choice-card[aria-pressed="true"] .qb-choice-letter, .qb-choice-card:has(input:checked) .qb-choice-letter { background: #17665d; color: #fff; }
+.qb-choice-grid .qb-choice-card:disabled { opacity: 1; cursor: default; }
+.qb-choice-grid .qb-choice-card.qb-choice-correct { background: #edf8ee; border-color: #287240; box-shadow: none; }
+.qb-choice-grid .qb-choice-card.qb-choice-wrong { background: #fff0f0; border-color: #ad333d; box-shadow: none; }
+.qb-choice-correct .qb-choice-letter { background: #287240; color: #fff; }
+.qb-choice-wrong .qb-choice-letter { background: #ad333d; color: #fff; }
+.qb-choice-outcome { margin-inline-start: auto; font-weight: 800; }
+.qb-choice-outcome[hidden] { display: none; }
+.qb-choice-correct .qb-choice-outcome { color: #287240; }
+.qb-choice-wrong .qb-choice-outcome { color: #ad333d; }
+.qb-choice-sr, .qb-choice-card > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.qb-choice-card.qb-choice-multiple { position: relative; cursor: pointer; }
+.qb-choice-multiple .qb-choice-outcome { visibility: hidden; color: #17665d; }
+.qb-choice-multiple:is(:has(:checked),.qb-choice-correct,.qb-choice-wrong) .qb-choice-outcome { visibility: visible; }
+.qb-choice-paper li, .qb-choice-reference {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-width: 0;
+  margin: 0;
+}
+.qb-choice-paper li { break-inside: avoid; }
+.qb-choice-paper .qb-choice-letter, .qb-choice-reference .qb-choice-letter {
+  background: #fff;
+  color: #143e45;
+  border: 1px solid currentColor;
+  align-self: center;
+}
+.qb-choice-reference {
+  display: inline-flex;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  break-inside: avoid;
+  text-indent: 0;
+}
+.qb-choice-references {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4em 1em;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  vertical-align: middle;
+}
+.qb-choice-reference .qb-choice-value { overflow-wrap: anywhere; }
+.qb-choice-reference .qb-choice-expression { white-space: normal; }
+:is(.qprint-model,.qprint-state-line.correct) .qb-choice-reference .qb-choice-letter {
+  color: var(--qprint-correct,#287240);
+  background: var(--qprint-correct-bg,#edf8ee);
+}
+@media screen and (max-width: 600px) {
+  .qb-choice-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  .qb-choice-letter { inline-size: 5.8mm; block-size: 5.8mm; font-size: 10.5pt; }
+  .qb-choice-paper .qb-choice-letter, .qb-choice-reference .qb-choice-letter { color: #151515; background: transparent; }
+  .qb-choice-grid { break-inside: avoid; gap: .25em 1em; }
+}

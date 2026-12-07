@@ -63,7 +63,6 @@
 .qr-document td,.qr-document th {border:1px solid #b2cac2;padding:.25em;overflow-wrap:anywhere}
 .qr-document th {background:#eaf4ef}
 .qr-document li {margin-block:.25em}
-.qr-document .qb-choice-letter,.qr-document .qr-letter {background:#eaf4ef;border:1px solid #b2cac2;color:#23776e;border-radius:50%;display:inline-flex;min-width:1.65em;height:1.65em;justify-content:center;align-items:center}
 .qr-document .worksheet-options {list-style:none;padding:0;display:block}
 .qr-document .qabas-instruction,.qr-document small {color:#526671}
 .qr-document [dir="ltr"] {direction:ltr;unicode-bidi:isolate}

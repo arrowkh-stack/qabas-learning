@@ -201,6 +201,28 @@
       const {size,width}=this.shape(value);
       return {width,actualBoundingBoxAscent:size*.72,actualBoundingBoxDescent:size*.06};
     }
+    fillCenteredText(value,x,y) {
+      const {size,shaped}=this.shape(value,true);
+      let left=Infinity,right=-Infinity,top=-Infinity,bottom=Infinity,advance=0;
+      for (const part of shaped) {
+        const {pdfFont,units}=this.faces.get(part.font);
+        const factor=size/units;
+        for (const glyph of part.glyphs) {
+          const {minX,maxX,minY,maxY}=pdfFont.font.getGlyph(glyph.codepoint).bbox;
+          left=Math.min(left,advance+glyph.x+minX*factor);
+          right=Math.max(right,advance+glyph.x+maxX*factor);
+          bottom=Math.min(bottom,glyph.y+minY*factor);
+          top=Math.max(top,glyph.y+maxY*factor);
+        }
+        advance+=part.width;
+      }
+      if (!Number.isFinite(left)||!Number.isFinite(bottom)) return;
+      this.save();
+      this.textAlign='left';
+      this.textBaseline='alphabetic';
+      this.fillText(value,x-(left+right)/2,y+(top+bottom)/2);
+      this.restore();
+    }
     fillText(value,x,y,maxWidth=Infinity) {
       const {size,shaped,width}=this.shape(value,true);
       if(!shaped.length) return;

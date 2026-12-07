@@ -351,11 +351,10 @@
         let markup='';
         if(q) {
           const instruction=QabasQuestionInstructions.gameInstruction(q);
-          const options=(q.opts||[]).map((option,index)=>'<li><span class="qr-letter">'+
-            ('أبجدهو'[index]||'')+'</span> '+escape(option)+'</li>').join('');
+          const options=(q.opts||[]).map((option,index)=>'<li>'+QabasChoices.content(index,escape(option))+'</li>').join('');
           markup='<p>'+escape(QabasQuestionInstructions.cleanPrompt(q.t))+'</p>'+
             (instruction?'<p>'+escape(instruction)+'</p>':'')+(q.v?.kind==='qabas'?q.v.html:'')+
-            (options?'<ul class="worksheet-options">'+options+'</ul>':'')+
+            (options?'<ul class="worksheet-options qb-choice-paper">'+options+'</ul>':'')+
             (q===question&&reveal?'<p><b>الإجابة المعتمدة</b> | '+escape(q.a)+'</p><p>'+escape(q.e)+'</p>':'');
         }
         return {section:title,fields,markup,priority:['game','answer','visual'],save};

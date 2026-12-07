@@ -1243,102 +1243,7 @@ body:not(.entry-mode) .interior-brand {
   .qd-page + .qd-page { break-before:page; }
 }
 </style>
-<style id="qabas-answer-choices">.qb-choice-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: .55rem;
-  margin: .45rem 0;
-  padding: 0;
-  list-style: none;
-}
-.qb-choice-grid.qb-choice-stack { grid-template-columns: minmax(0,1fr); }
-.qb-choice-grid .qb-choice-card {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  min-width: 0;
-  min-height: 2.85rem;
-  width: 100%;
-  margin: 0;
-  padding: .45em .68em;
-  background: #fff;
-  color: #143e45;
-  border: 1px solid #b7cec7;
-  border-radius: .65rem;
-  text-align: start;
-  font: inherit;
-  box-shadow: none;
-  transform: none;
-}
-.qb-choice-letter {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 1.65em;
-  height: 1.65em;
-  box-sizing: border-box;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background: #e4f0ea;
-  color: #155b50;
-  font-weight: 700;
-  line-height: 1;
-}
-.qb-choice-value { min-width: 0; overflow-wrap: normal; }
-.qb-choice-expression { white-space: nowrap; }
-@media screen and (max-width: 370px) {
-  .qb-choice-expression { white-space: normal; }
-}
-.qb-choice-value > bdi[dir="ltr"] { white-space: nowrap; }
-.qb-choice-card:not(:disabled):hover { background: #f2f8f5; border-color: #6fa397; transform: none; }
-.qb-choice-card:focus-visible, .qb-choice-card:has(:focus-visible) { outline: 2px solid #17665d; outline-offset: 2px; }
-.qb-choice-card[aria-pressed="true"], .qb-choice-card:has(input:checked) { border-color: #17665d; background: #eef7f2; box-shadow: inset 0 0 0 1px #17665d; }
-.qb-choice-card[aria-pressed="true"] .qb-choice-letter, .qb-choice-card:has(input:checked) .qb-choice-letter { background: #17665d; color: #fff; }
-.qb-choice-grid .qb-choice-card:disabled { opacity: 1; cursor: default; }
-.qb-choice-grid .qb-choice-card.qb-choice-correct { background: #edf8ee; border-color: #287240; box-shadow: none; }
-.qb-choice-grid .qb-choice-card.qb-choice-wrong { background: #fff0f0; border-color: #ad333d; box-shadow: none; }
-.qb-choice-correct .qb-choice-letter { background: #287240; color: #fff; }
-.qb-choice-wrong .qb-choice-letter { background: #ad333d; color: #fff; }
-.qb-choice-outcome { margin-inline-start: auto; font-weight: 800; }
-.qb-choice-outcome[hidden] { display: none; }
-.qb-choice-correct .qb-choice-outcome { color: #287240; }
-.qb-choice-wrong .qb-choice-outcome { color: #ad333d; }
-.qb-choice-sr, .qb-choice-card > input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.qb-choice-card.qb-choice-multiple { position: relative; cursor: pointer; }
-.qb-choice-multiple .qb-choice-outcome { visibility: hidden; color: #17665d; }
-.qb-choice-multiple:is(:has(:checked),.qb-choice-correct,.qb-choice-wrong) .qb-choice-outcome { visibility: visible; }
-.qb-choice-paper li, .qb-choice-reference {
-  display: flex;
-  align-items: baseline;
-  gap: .55em;
-  min-width: 0;
-  margin: 0;
-}
-.qb-choice-paper li { break-inside: avoid; }
-.qb-choice-paper .qb-choice-letter, .qb-choice-reference .qb-choice-letter {
-  background: #fff;
-  color: #143e45;
-  border: 1px solid currentColor;
-  align-self: center;
-}
-.qb-choice-reference { display: inline-flex; vertical-align: middle; }
-@media screen and (max-width: 600px) {
-  .qb-choice-grid { grid-template-columns: minmax(0,1fr); }
-}
-@media print {
-  .qb-choice-paper .qb-choice-letter, .qb-choice-reference .qb-choice-letter { color: #151515; background: transparent; }
-  .qb-choice-grid { break-inside: avoid; gap: .25em 1em; }
-}
-</style>
+<link rel="stylesheet" href="./qabas-choices.css?v=choice-circles"><script src="./qabas-choices.js?v=choice-circles"></script>
 <style id="qabas-platform-search">.qabas-search-dialog :is(a,button,input):focus-visible {
   outline:2px solid #17665d; outline-offset:3px;
 }
@@ -1490,8 +1395,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-progress-report.js?v=curriculum-icons"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
 <script src="./qabas-privacy.js?v=actions"></script>
-<link rel="stylesheet" href="./qabas-report.css?v=footer-report">
-<script src="./qabas-report.js?v=footer-report"></script>
+<link rel="stylesheet" href="./qabas-report.css?v=choice-circles">
+<script src="./qabas-report.js?v=choice-circles"></script>
 <script src="./qabas-report-transfer.js?v=pending-match"></script>
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
 <script src="./qabas-class-reports.js?v=pending-match"></script>
@@ -1499,7 +1404,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
 <script src="./qabas-class-report-ui.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
-<script src="./qabas-report-pdf.js?v=journey-report"></script>
+<script src="./qabas-report-pdf.js?v=choice-circles"></script>
 <style>
 .grade-select {
   display: grid;
@@ -1804,13 +1709,9 @@ function renderGrade(id) {
     {parent:['timss','رحلة '+QabasStudyName.name],icon:id==='timss4'?'grade-four':'grade-eight',description:'اختر مادة للبدء.'});
 }
 
-const qabasChoiceLetters = ['أ','ب','ج','د','هـ','و','ز','ح','ط','ي'];
-const qabasChoiceLetter = index => qabasChoiceLetters[index] || String(index+1);
 const qabasChoiceId = (q,index) => q.optionIds?.[index] || (q.id || 'option')+'-option-'+(index+1);
 
-function qabasChoiceContent(index,markup) {
-  return `<span class="qb-choice-letter">${qabasChoiceLetter(index)}</span><span class="qb-choice-value">${markup}</span>`;
-}
+const qabasChoiceContent=QabasChoices.content;
 
 function qabasChoiceGrid(values,render,{tag='div',className='',single=false,label='خيارات الإجابة'}={}) {
   return `<${tag} class="qb-choice-grid ${className}${single?' qb-choice-stack':''}" dir="rtl"${tag==='div'?' role="group"':''} aria-label="${label}">${values.map(render).join('')}</${tag}>`;
@@ -1888,15 +1789,14 @@ function qabasRevealChoices(container,q,picked) {
 }
 
 function qabasChoiceReference(q,index) {
-  if (!Number.isInteger(index) || !q.options?.[index]) return '';
-  return `<span class="qb-choice-reference">${qabasChoiceContent(index,qabasQuestionChoice(q,q.options[index]))}</span>`;
+  if (!Number.isInteger(index) || !q.options || !Object.hasOwn(q.options,index)) return '';
+  return QabasChoices.reference(index,qabasQuestionChoice(q,q.options[index]));
 }
 
 function qabasSelectionReferences(q,values) {
   const keys=values.map(math4Normalize);
-  const references=q.selection.map((value,i)=>keys.includes(math4Normalize(value))
-    ? `<span class="qb-choice-reference">${qabasChoiceContent(i,qabasQuestionChoice(q,value))}</span>` : '').filter(Boolean);
-  return references.length===keys.length?references.join('، '):'';
+  const references=q.selection.flatMap((value,i)=>keys.includes(math4Normalize(value))?[[i,qabasQuestionChoice(q,value)]]:[]);
+  return references.length===keys.length?QabasChoices.references(references):'';
 }
 
 function qabasAnswerKey(q) {
@@ -1904,7 +1804,7 @@ function qabasAnswerKey(q) {
     const references=qabasSelectionReferences(q,q.answerRule.slice(1));
     if (references) return references;
   }
-  return q.answerRule? `<b>${math4Safe(math4Key(q.answerRule))}</b>` : qabasChoiceReference(q,q.answer);
+  return qabasChoiceReference(q,q.answer) || (q.answerRule? `<b>${math4Safe(math4Key(q.answerRule))}</b>` : '');
 }
 
 function qabasReportedChoice(q,selected,label) {
@@ -1912,8 +1812,11 @@ function qabasReportedChoice(q,selected,label) {
     return q.selection?qabasSelectionReferences(q,q.answerRule.slice(1)):qabasChoiceReference(q,q.answer);
   }
   if (label==='إجابة الطالب') {
-    return q.selection && typeof selected==='string'
-      ? qabasSelectionReferences(q,selected.split(/[،,؛;]/)) : qabasChoiceReference(q,selected);
+    if (q.selection) {
+      const values=Array.isArray(selected)?selected:typeof selected==='string'?selected.split(/[،,؛;]/):[];
+      return qabasSelectionReferences(q,values);
+    }
+    return qabasChoiceReference(q,selected);
   }
   return '';
 }
@@ -7674,6 +7577,16 @@ function assessmentPartValues(q,value) {
   return [old[1]==='النساء'?'السيدات':old[1],raw.slice(old[0].length)];
 }
 
+function assessmentPartChoiceKeys(part) {
+  return part.multiple?part.answerRule.slice(1):part.acceptedKeys || [part.key];
+}
+
+function assessmentChoiceDetail(detail) {
+  if (!detail?.options || !detail.values?.length) return '';
+  const markup=qabasSelectionReferences({selection:detail.options},detail.values);
+  return markup && detail.note?markup+' <small>'+math4Safe(detail.note)+'</small>':markup;
+}
+
 function assessmentPartAnswer(part) {
   return part.key ?? arNum(part.number)+(part.unit?' '+(part.unit==='يوم'?'أيام':part.unit):'');
 }
@@ -7745,7 +7658,11 @@ function gradeAssessmentParts(q,value) {
     const feedback=status==='empty'?'لم تُسجّل إجابة.'
       :status==='unverified'?'تعذّر التحقق آليًا. '+part.feedback:part.feedback;
     const displayedResponse=part.drawing?assessmentDrawingSummary(part.drawing,response):response;
-    return {label:assessmentPartLabels[index],prompt:math4Display(part.prompt),comparison:part.comparison,response:displayedResponse,answer,status,feedback,
+    const options=part.options;
+    const choiceKeys=options?assessmentPartChoiceKeys(part):undefined;
+    const selectedChoices=options && response?(part.multiple?String(response).split(/[،,؛;]/):[response]):undefined;
+    return {label:assessmentPartLabels[index],prompt:math4Display(part.prompt),comparison:part.comparison,
+      options,choiceKeys,selectedChoices,choiceCondition:part.distinctFrom!==undefined,response:displayedResponse,answer,status,feedback,
       points:status==='correct'?max:0,max,verifiedMax:status==='unverified'?0:max};
   });
   const points=parts.reduce((sum,part)=>sum+part.points,0);
@@ -9180,7 +9097,7 @@ function assessmentQuestionDetails(q,prefix='',index=0) {
       : q.type==='match'?math4PaperMatching(q)
         : q.options || q.selection ? qabasPaperChoices(q) : ''}
     <details data-bank-solution><summary>${q.rubric ? 'الإجابة ومعايير التصحيح الذاتي' : 'الإجابة والتفسير'}</summary>
-      ${assessmentCompound(q)?.parts.some(part=>part.comparison)?assessmentPaperParts(q,true):''}
+      ${assessmentCompound(q)?.parts.some(part=>part.comparison||part.options)?assessmentPaperParts(q,true):''}
       ${q.type === 'written' ? (openRubrics[q.id]?.model || q.modelAnswer?`<p>${math4Safe(openRubrics[q.id]?.model || q.modelAnswer)}</p>`:'') : `<p>${q.options || q.answerRule?qabasAnswerKey(q):`<strong>${q.correctAnswer || ''}</strong>`}</p>`}
       ${q.explanation?`<p>${q.explanation}</p>`:''}
       ${q.rubric ? `<ul class="guide-list">${q.rubric.map(([score, criterion]) =>
@@ -13651,7 +13568,8 @@ function printWorksheetQuestion(q,index,key=false,{report=false,section=''}={}) 
   const response=compound?assessmentPaperParts(q,key):q.type==='match'?math4PaperMatching(q):
     q.options || q.selection?qabasPaperChoices(q,key):key||report?'':QabasQuestionView.paperSpace(responseQuestion);
   const rubric=openRubrics[q.id];
-  const answer=key && !compound?(!q.paperOnly && (q.answerRule || q.options)?qabasAnswerKey(q):math4Safe(rubric?.model || publicModelAnswer(q))):'';
+  const answer=key && !compound?((q.options || q.selection?qabasAnswerKey(q):'') ||
+    (!q.paperOnly && q.answerRule?qabasAnswerKey(q):math4Safe(rubric?.model || publicModelAnswer(q)))):'';
   return `<li class="worksheet-question" data-question="${math4Safe(q.id)}"${splitAtParts?' data-paper-flow="parts"':''}>
     ${section?`<h3 class="qprint-section">${qbEscape(section)}</h3>`:''}
     ${report?'':`<div class="worksheet-question-heading"><div class="worksheet-question-label">
@@ -13898,14 +13816,14 @@ function reviewAnswers(st) {
       <p>${row.prompt}</p>
       ${assessmentInstructionMarkup(row.question,'report')}${questionDataTable(row.question,true)}
       ${resultAnswerLines(row).map(([label,value,status,detail]) => `<p><strong>${label}:</strong>
-        ${comparisonDiagnosticValue(detail,status) || qabasReportedChoice(row.question,row.selected,label) || math4Safe(value)}</p>`).join('')}
+        ${comparisonDiagnosticValue(detail,status) || assessmentChoiceDetail(detail) || qabasReportedChoice(row.question,row.selected,label) || math4Safe(value)}</p>`).join('')}
 
     </li>`).join('')}</ol>`;
   }
   return `<ol class="guide-list">${st.questions.map((q, i) => `<li>${QabasQuestionView.number(i+1)} <strong>${q.skill}.</strong> ${assessmentOriginBadge(q)}
     <p>${assessmentInteractivePrompt(q)}</p>${assessmentInstructionMarkup(q,'report')}${questionDataTable(q,true)}
     ${assessmentCompound(q)?.parts.some(part=>part.comparison)?diagnosticLines(gradeAssessmentParts(q,st.answers[i])).map(([label,value,status,detail])=>
-      `<p><strong>${label}:</strong> ${comparisonDiagnosticValue(detail,status) || math4Safe(value)}</p>`).join(''):
+      `<p><strong>${label}:</strong> ${comparisonDiagnosticValue(detail,status) || assessmentChoiceDetail(detail) || math4Safe(value)}</p>`).join(''):
       `<p>اختيارك الأول: ${qabasChoiceReference(q,st.answers[i]) || 'لم تُسجّل إجابة'}. الإجابة الصحيحة: ${qabasChoiceReference(q,q.answer)}.</p><p>${q.explanation}</p>`}
   </li>`).join('')}</ol>`;
 }
@@ -16372,9 +16290,9 @@ function diagTextbookReview(row) {
 function diagnosticLines(row) {
   if (row.parts) return [...row.parts.flatMap(part=>[
     [`(${part.label})`,part.prompt,'',part.comparison?{caption:part.comparison.caption || 'المقارنة'}:null],
-    ['إجابة الطالب',part.response || openAnswerStates.empty,part.status,part.comparison?{comparison:part.comparison,value:part.response}:null],
+    ['إجابة الطالب',part.response || openAnswerStates.empty,part.status,part.comparison?{comparison:part.comparison,value:part.response}:{options:part.options,values:part.selectedChoices}],
     ...(part.status==='correct' && normalizeOpenAnswer(part.response)===normalizeOpenAnswer(part.answer)?[]:[
-      ['الإجابة النموذجية',part.answer,'correct',part.comparison?{comparison:part.comparison,value:part.answer}:null]]),
+      ['الإجابة النموذجية',part.answer,'correct',part.comparison?{comparison:part.comparison,value:part.answer}:{options:part.options,values:part.choiceKeys,note:part.choiceCondition?part.answer:''}]]),
     ['التغذية الراجعة',part.feedback],
     ['النقاط',part.status==='unverified'?'تحتاج مراجعة':diagNumber(part.points)+' من '+diagNumber(part.max)],
   ]),['مجموع نقاط السؤال',diagNumber(row.points)+' من '+diagNumber(row.max)+
@@ -16503,8 +16421,8 @@ function showAssessmentPartFeedback(container,grade) {
     const heading=document.createElement('strong');
     heading.textContent=label;
     p.append(heading,' | ');
-    const comparison=comparisonDiagnosticValue(detail,status);
-    if (comparison) p.insertAdjacentHTML('beforeend',comparison);
+    const answer=comparisonDiagnosticValue(detail,status) || assessmentChoiceDetail(detail);
+    if (answer) p.insertAdjacentHTML('beforeend',answer);
     else p.append(arNum(value));
     return p;
   });
@@ -16519,7 +16437,7 @@ function diagQuestion(row) {
       ${!row.parts && (row.question.options || row.question.selection)?qabasPaperChoices(row.question,true,row.selected):''}
       <div class="qreport-answer">${diagnosticLines(row).filter(([,value])=>value).map(([label,value,partStatus,detail])=>{
         const style=label==='إجابة الطالب'?(partStatus || row.status):['الإجابة الصحيحة','الإجابة النموذجية','التفسير النموذجي'].includes(label)?'correct':'';
-        return `<p${style?` class="qprint-state-line ${style}"`:label==='التغذية الراجعة'?' class="qprint-feedback"':''}><b>${label}:</b> ${comparisonDiagnosticValue(detail,partStatus) || qabasReportedChoice(row.question,row.selected,label) || diagText(value)}</p>`;
+        return `<p${style?` class="qprint-state-line ${style}"`:label==='التغذية الراجعة'?' class="qprint-feedback"':''}><b>${label}:</b> ${comparisonDiagnosticValue(detail,partStatus) || assessmentChoiceDetail(detail) || qabasReportedChoice(row.question,row.selected,label) || diagText(value)}</p>`;
       }).join('')}</div></div></section>`;
 }
 function diagHistoryView(history) {
@@ -16908,11 +16826,11 @@ function assessmentPaperParts(q,key=false) {
     <p><strong>(${assessmentPartLabels[i]})</strong> ${math4Safe(QabasQuestionInstructions.cleanPrompt(QabasQuestionView.prompt(math4Display(part.prompt))))}</p>
     ${assessmentPartInstruction(compound,part,key?'key':'paper')}
     ${part.drawing?assessmentDrawingBoard(part.drawing,false,key):part.options?qabasChoiceGrid(part.options,(option,j)=>{
-      const correct=key && math4Normalize(option)===math4Normalize(part.key);
+      const correct=key && assessmentPartChoiceKeys(part).some(value=>math4Normalize(option)===math4Normalize(value));
       return `<li${correct?' class="qprint-choice-correct"':''}>${qabasChoiceContent(j,math4Safe(option))}${correct?' ✓':''}</li>`;
     },{tag:'ul',className:'worksheet-options qb-choice-paper'}):key?'':
       QabasQuestionView.paperSpace(q,part)}
-    ${key?`<p class="qprint-model">${math4Safe(assessmentPartAnswer(part))} <small> | درجة المطلب ${diagNumber(part.points ?? 1)}</small></p>
+    ${key?`<p class="qprint-model">${assessmentChoiceDetail({options:part.options,values:part.options?assessmentPartChoiceKeys(part):[],note:part.distinctFrom!==undefined?part.key:''}) || math4Safe(assessmentPartAnswer(part))} <small> | درجة المطلب ${diagNumber(part.points ?? 1)}</small></p>
       ${part.feedback?`<p>${math4Safe(part.feedback)}</p>`:''}`:''}
     </div>`).join('')}</div>`;
 }
