@@ -1464,7 +1464,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=progress-layout"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=home-priorities"></script><script src="./qabas-role-ui.js?v=home-priorities"></script>
+<script src="./qabas-roles.js?v=daily-copy"></script><script src="./qabas-role-ui.js?v=home-priorities"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=home-priorities">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
@@ -1651,7 +1651,7 @@ const sections = [
   {id:'simulation', ...assessmentDisplay.simulation, subtitle:'اختر المادة وأجب عن الأسئلة على الشاشة', cls:'timss'},
   {id:'mastery', title:'خطوات حلّ المسألة', subtitle:'ست خطوات للتفكير المنظّم', cls:'story'},
   {id:'games', title:'العب وتعلّم', subtitle:'لعبة جولة النجوم في الرياضيات والعلوم', cls:'math'},
-  {id:'daily', title:'تحدي اليوم', subtitle:'سؤال يومي لكل مسار دراسي', cls:'timss'},
+  {id:'daily', title:'تحدي اليوم', subtitle:QabasRoles.description(QabasRoles.entry('daily')), cls:'timss'},
   {id:'progress', title:'رحلة تقدمي', subtitle:'نتائج محاولاتك المكتملة على هذا المتصفح', cls:'story'},
   {id:'teachers', title:'دليل المعلم', cls:'community'},
   {id:'privacy', title:'خصوصيتك', cls:'community'},
@@ -11253,7 +11253,7 @@ function qbTick() {
 const qbRouteLink=(code,path,label)=>actionButton('qb-'+code+'-'+path,label);
 const qbWeekdays=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const qbDescriptions=[
-  ['daily','daily','تحدي اليوم','سؤال مدرسي بحسب توقيت البحرين.'],
+  ['daily','daily','تحدي اليوم',QabasRoles.description(QabasRoles.entry('daily'))],
   ['lessons','companion',QabasRoles.learningCompanion.title,'افهم الدرس وتمرّن على المهارة.'],
   ['map','map','خريطة أدائي','تقدير الإتقان وأدلة كل مهارة.'],
   ['mistakes','review','أخطائي','راجع الإجابات واختر سؤالًا مكافئًا.'],
@@ -11762,11 +11762,17 @@ function qbNextIndependentExercise(reasoning=false) {
     if (!reasoning) document.getElementById('qbIndependentExercise').textContent='حلّ تمرينًا آخر';
   } else document.getElementById(reasoning?'qbReasoningStatus':'qbIndependentStatus').textContent=QabasPracticeCycle.exhausted;
 }
+function qbDailyScheduleText() {
+  const {hour,days}=qbScheduleConfig();
+  const time=arNum(hour%12||12)+':٠٠ '+(hour<12?'صباحًا':'مساءً');
+  const schoolWeek=days.length===5 && [0,1,2,3,4].every(day=>days.includes(day));
+  const period=schoolWeek?'من الأحد إلى الخميس':'أيام '+days.map(day=>qbWeekdays[day]).join('، ');
+  return 'يتجدّد السؤال الساعة '+time+'، '+period+'.';
+}
 function renderQbDaily(path) {
   const now=new Date();
   const days=qbSchoolDays(now);
-  const schedule=qbScheduleConfig();
-  qbPage(path,'تحدي اليوم',`<p>يتجدّد السؤال الساعة ${arNum(String(schedule.hour).padStart(2,'0'))}:٠٠ بتوقيت البحرين، أيام ${schedule.days.map(day=>qbWeekdays[day]).join('، ')}.</p>
+  qbPage(path,'تحدي اليوم',`<p>${qbDailyScheduleText()}</p>
     <div class="qb-toolbar"><label>اختر يومًا<select id="qbDailySelect" onchange="qbOpenDaily()">
       ${days.map((day,i)=>`<option value="${day}">${i===0?'أحدث تحدٍ | ':''}${qbDate.format(day*qbDay)}</option>`).join('')}</select></label>
       <button class="btn secondary" type="button" onclick="qbOpenDaily(true)">تحدي الاستدلال الأسبوعي</button></div><div id="qbStudy"></div>`);
@@ -11937,7 +11943,7 @@ function qbTeacherDraw() {
       <button class="btn secondary" type="button" onclick="qbClassEnd=0;document.getElementById('qbClassTime').textContent=''">أوقف المؤقت</button></div>
       <p id="qbClassTime" role="timer"></p>
       <details><summary>موعد التحدي المدرسي</summary><form class="qb-toolbar" onsubmit="qbSaveSchedule(event)">
-        <label>ساعة البحرين <input name="hour" type="number" min="0" max="23" value="${qbScheduleConfig().hour}" required></label>
+        <label>ساعة تجديد التحدي <input name="hour" type="number" min="0" max="23" value="${qbScheduleConfig().hour}" required></label>
         ${qbWeekdays.map((day,i)=>`<label><input type="checkbox" name="days" value="${i}"${qbScheduleConfig().days.includes(i)?' checked':''}> ${day}</label>`).join('')}
         <button class="btn secondary" type="submit">احفظ الموعد</button></form></details></section></div>
       <section class="learning-box"><h3>التقويم الصفي | ${qbEscape(group.name)}</h3>
@@ -12844,7 +12850,7 @@ function renderParents() {
   const services = [
     ['training', 'التدريب في المنزل', 'اختر الصف والمادة وابدأ التدريب.'],
     ['paper-assessment', assessmentDisplay.worksheet.title, 'اطبع اختبارًا وراجعا نموذج الإجابة بعد الحل.'],
-    ['daily', 'تحدي اليوم', 'حلّا سؤالًا قصيرًا وناقشا طريقة الحل.']
+    ['daily', 'تحدي اليوم', QabasRoles.description(QabasRoles.entry('daily'))]
   ];
   showLearningPage('guide', `<section id="familyGuide" aria-label="خدمات الأسرة">
     ${routeCards(services,'خدمات الأسرة')}
@@ -13602,11 +13608,9 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
 
 function renderActivityMenu(mode) {
   if (mode==='games') return showLearningPage('games',subjectChoices('games',true));
-  const intro = {
-    daily: 'اختر مسارك لتجيب عن سؤال اليوم. يتغيّر السؤال يوميًا بتوقيت البحرين.',
-    simulation: 'اختر المادة ثم حدّد نطاق الأسئلة وعددها. العدد الافتراضي ١٠ بحسب المتاح، ويظهر التصحيح في نهاية الاختبار.',
-  };
-  showLearningPage(mode, `<section class="training-banner"><p>${intro[mode]}</p>${subjectChoices(mode)}</section>
+  const intro=mode==='daily'?qbDailyScheduleText():
+    'اختر المادة ثم حدّد نطاق الأسئلة وعددها. العدد الافتراضي ١٠ بحسب المتاح، ويظهر التصحيح في نهاية الاختبار.';
+  showLearningPage(mode, `<section class="training-banner"><p>${intro}</p>${subjectChoices(mode)}</section>
     <div class="learning-grid">${learningBox('تدرّب بطريقتك',
       actionButton('games','العب وتعلّم') +
       actionButton('progress','رحلة تقدمي') + masteryCard())}</div>`);
@@ -13639,7 +13643,7 @@ function dailyQuestions(id) {
 
 function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, scope = null) {
   const auditedMath = id === 'timss4math' && mode === 'simulation';
-  showLearningPage(mode, `<div class="challenge"><div id="challengeBody"></div></div>
+  showLearningPage(mode, `${mode==='daily'?'<p>'+qbDailyScheduleText()+'</p>':''}<div class="challenge"><div id="challengeBody"></div></div>
     ${scope?`<p>${math4Safe(assessmentScopeLabel(scope))}</p>`:''}
     <div class="learning-grid">${learningBox('تابع التدريب', actionButton(mode, 'اختيار مسار آخر') +
       (scope?.skills?QabasDiagnostics.link(id,scope.skills,'setup','إعداد المهارات',scope):scope?`<a class="btn secondary" href="#${assessmentBankEntry(assessmentScopeBankRoute(scope),mode)}">تعديل الاختيار</a>`

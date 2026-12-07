@@ -1,5 +1,6 @@
 (() => {
   const preference='qabas-roles-v1';
+  const dailyDescription='سؤال جديد كل يوم دراسي.';
   const roles=Object.freeze({
     teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميّز', icon:'role-teacher.svg',
       mission:'أُمكّن طلابي، وأنمّي قدراتهم، وأصنع فرص النجاح.', welcome:'مرحبًا بك يا صانع التميز',
@@ -61,7 +62,7 @@
     ['simulation','الاختبار الإلكتروني','simulation','assess','tps','simple','اختبار بالتصحيح الإلكتروني.'],
     ['paper-assessment','الاختبار الورقي','paper','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.'],
     ['mastery','خطواتي نحو الإتقان','mastery','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
-    ['daily','تحدي اليوم','daily','explore','ps','simple','تحديات قصيرة بحسب المادة.',50],
+    ['daily','تحدي اليوم','daily','explore','ps','simple',dailyDescription,50],
     ['games','الألعاب التعليمية','games','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.'],
     ['fourth-math-games','ألعاب رياضيات الصف الرابع','games','explore','tps','full','سباق المعرفة ومغامرة كنوز الأعداد.'],
     ['progress',{parent:'رحلة تقدّم ابني',student:'رحلة تقدمي'},'progress','progress','ps','simple',{parent:'تابع تقدّم ابنك التعليمي، وتعرّف على نقاط قوته والمهارات التي تحتاج إلى دعم.',student:'مراجعة المحاولات المحفوظة على الجهاز.'},58,'تقارير إتقان نتائج'],
@@ -91,7 +92,7 @@
     student:[grades,[
       ['learning-hub~learn','أتعلّم وأتدرّب','الدروس والتدريبات.','training'],games,
       ['learning-hub~test','أختبر نفسي','الاختبارات والتشخيص.','simulation'],labs,
-      ['daily','تحدّي اليوم','تحديات تعليمية متجددة.','daily'],
+      ['daily','تحدّي اليوم',dailyDescription,'daily'],
       ['progress','أتابع تقدّمي','نتائجي وتقاريري.','progress'],
       ['mastery','خطواتي نحو الإتقان','طوّر مهاراتك خطوة بخطوة.','mastery'],study
     ],[transfer('نقل تقدّمي التعليمي'),...services]],
@@ -132,7 +133,7 @@
       ['qb-mistakes','مراجعة الأخطاء','practice','tps','مراجعة الإجابات والتدريب على أسئلة مكافئة.'],
       ['qb-sim','التقويم والاختبارات','assess','tps','اختيار نوع الاختبار والتشخيص.'],
       ['qb-games','عالم ألعاب قَبَس','explore','tps','ألعاب بحسب الصف والمادة.'],
-      ['qb-daily','التحدي المدرسي','explore','ps','التحديات اليومية والأسبوعية.'],
+      ['qb-daily','التحدي المدرسي','explore','ps',dailyDescription],
       ['qb-diagnostic','تشخيص المهارات','assess','tps','اختيار مهارة أو أكثر لتحديد خطوات التدريب.'],
       ['qb-lessons',learningCompanion.title,'practice','tps',learningCompanion.description],
       ['qb-map','خريطة الإتقان','progress','tps','قراءة الأدلة ودرجات الإتقان المتوفرة.']
