@@ -17,8 +17,18 @@ const server=http.createServer((req,res)=>{
 const out=process.env.QABAS_SLOTS_OUT;
 const route='timss4math';
 const ids=['timss4math-approved-key-30','timss4math-approved-key-32','timss4math-source-memo1-multiply-6',
-  'm4-11-4','timss4math-source-memo1-add-16','timss4math-source-ch1-9'];
-const widths=[['4'],['2'],['1','1','1'],['1'],['2','2'],['1','1']];
+  'm4-11-4','timss4math-source-memo1-add-16','timss4math-source-ch1-9','timss4math-source-memo2-5','timss4math-reviewed-04-39-13'];
+const widths=[['4'],['2'],['1','1','1'],['1'],['2','2'],['1','1'],['2','2'],['2']];
+const arithmeticCases=[
+  ['\u2066١٢ + ٣٤ = □\u2069',['١٢','+','٣٤','=','slot']],
+  ['□ − ٨٧ = ٢٣',['slot','−','٨٧','=','٢٣']],
+  ['٤ × □ = ٢٨',['٤','×','slot','=','٢٨']],
+  ['\u2067٦٤ ÷ ١٦ = □\u2069',['٦٤','÷','١٦','=','slot']],
+  ['\u202e٦٤ ÷ □ = ١٦\u202c',['٦٤','÷','slot','=','١٦']],
+  ['\u202d٦٤ ÷ □ = ١٦\u202c',['٦٤','÷','slot','=','١٦'],'ltr'],
+  ['\u2066x + ١٢ = □\u2069',['x','+','١٢','=','slot'],'ltr'],
+  ['\u2066١٧ − □ = ١٢\u2069',['١٧','−','slot','=','١٢'],'ltr',{mathDirection:'ltr'}]
+];
 
 async function measure(locator){
   const measured=await locator.evaluateAll(nodes=>nodes.map(el=>{
@@ -70,7 +80,7 @@ async function main(){
       const questions=page.locator('.worksheet-page .worksheet-question');
       for(const [i,question] of (await questions.all()).entries()){
         const slots=question.locator('.qview-answer-slot');
-        assert.deepEqual(await slots.evaluateAll(nodes=>nodes.map(node=>node.dataset.answerWidth)),widths[i],ids[i]);
+        if(widths[i]) assert.deepEqual(await slots.evaluateAll(nodes=>nodes.map(node=>node.dataset.answerWidth)),widths[i],ids[i]);
         assert.equal(await question.locator('[data-answer-lines]').count(),0,ids[i]);
         assert.doesNotMatch(await question.textContent(),/[□▢☐]/u,ids[i]);
         await measure(slots);
@@ -89,10 +99,44 @@ async function main(){
         const blank=math.querySelector('.qview-answer-slot').getBoundingClientRect();
         const mask=document.querySelector('.worksheet-page .qview-packed-number');
         const start=word(mask.firstChild,'٥٦'), end=word(mask.lastChild,'٨');
-        return {ltr:minuend.right<subtrahend.left&&subtrahend.right<blank.left,
+        return {rtl:minuend.left>subtrahend.right&&subtrahend.left>blank.right,
           packed:start.right<end.left,sameLine:Math.abs((minuend.top+minuend.bottom)-(blank.top+blank.bottom))<minuend.height};
       });
-      assert.deepEqual(direction,{ltr:true,packed:true,sameLine:true});
+      assert.deepEqual(direction,{rtl:true,packed:true,sameLine:true});
+      const ordered=await page.evaluate(cases=>{
+        const panel=document.createElement('section');
+        panel.id='arithmetic-visual-check';
+        panel.dir='rtl';
+        panel.style.cssText='padding:12px;font-size:24px;line-height:1.6';
+        document.body.append(panel);
+        return cases.map(([expression,terms,direction='rtl',question={}])=>{
+          const row=document.createElement('div');
+          row.innerHTML=QabasQuestionView.embeddedText('أكمل. '+expression,question);
+          panel.append(row);
+          const math=row.querySelector('.qview-inline-math');
+          const walker=document.createTreeWalker(math,NodeFilter.SHOW_TEXT);
+          const nodes=[];
+          while(walker.nextNode()) nodes.push(walker.currentNode);
+          const rect=(node,start,length)=>{
+            const range=new Range();
+            range.setStart(node,start);range.setEnd(node,start+length);
+            return range.getBoundingClientRect();
+          };
+          const digits=[];
+          const bounds=terms.map(term=>{
+            if(term==='slot') return math.querySelector('.qview-answer-slot').getBoundingClientRect();
+            const node=nodes.find(node=>node.data.includes(term));
+            const start=node.data.indexOf(term);
+            if(term.length>1) digits.push(rect(node,start,1).left<rect(node,start+term.length-1,1).left);
+            return rect(node,start,term.length);
+          });
+          return {expression,passed:digits.every(Boolean)&&bounds.slice(1).every((box,index)=>
+            direction==='rtl'?bounds[index].left>=box.right-0.5:bounds[index].right<=box.left+0.5)};
+        });
+      },arithmeticCases);
+      assert.deepEqual(ordered.filter(result=>!result.passed),[]);
+      if(out) await page.locator('#arithmetic-visual-check').screenshot({path:path.join(out,'arithmetic-'+width+'.png'),style:'.qabas-float-action {visibility:hidden}'});
+      await page.locator('#arithmetic-visual-check').evaluate(panel=>panel.remove());
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       if(out) await first.screenshot({path:path.join(out,'screen-'+width+'.png'),style:'.qabas-float-action {visibility:hidden}'});
 

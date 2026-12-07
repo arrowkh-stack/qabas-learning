@@ -30,8 +30,57 @@
   const slotNumber=n=>Math.max(1,Math.min(slotWidths.length,Number(n)||2));
   const slotMarker=n=>String.fromCharCode(slotBase+slotNumber(n)-1);
   const markerWidth=glyph=>slotWidths[glyph.charCodeAt(0)-slotBase]||0;
-  const mathMarks=/[+−×÷=<>≤≥*/⁄]|&(?:lt|gt);/u;
+  const mathMarks=/[+−×÷=<>≤≥*/⁄-]|&(?:lt|gt);/u;
   const leadingInstruction=/(?:[.؟?:：؛]|\n)\s*$/u;
+
+  const isolateMath=(text,direction)=> (direction==='rtl'?'\u2067':'\u2066')+text+'\u2069';
+  const horizontalTokens=/<\/?[a-z][^>]*>|&(?:lt|gt);|[()+−×÷=<>≤≥*/-]/giu;
+  const numberOnly=/^[\d٠-٩۰-۹□▢☐_\s.,،٫٬⁄/%٪()+−×÷=<>≤≥*⁰¹²³⁴⁵⁶⁷⁸⁹-]+$/u;
+
+  // Isolate each operand so its digits keep their order in the reading direction.
+  function horizontalMath(source,direction) {
+    const tokens=[];
+    let depth=0,start=0;
+    for(const match of source.matchAll(horizontalTokens)) {
+      const value=match[0],index=match.index;
+      if(value==='(') {depth++;continue;}
+      if(value===')') {if(--depth<0) return '';continue;}
+      if(depth || /^<\/?[a-z]/iu.test(value)) continue;
+      if(value==='/'&&!/\s\/\s/u.test(source.slice(index-1,index+2))) continue;
+      const term=source.slice(start,index).trim();
+      if(!term) continue; // A leading sign belongs to its operand.
+      tokens.push(term,value==='<'?'&lt;':value==='>'?'&gt;':value);
+      start=index+value.length;
+    }
+    const last=source.slice(start).trim();
+    if(depth||!tokens.length||!last) return '';
+    tokens.push(last);
+    const expression=tokens.map((token,index)=>{
+      if(index%2) return direction==='rtl'?'\u200f '+token+' \u200f':'\u200e '+token+' \u200e';
+      if(token.startsWith('(')&&token.endsWith(')')) {
+        const group=horizontalMath(token.slice(1,-1),direction);
+        if(group) return isolateMath('('+group+')',direction);
+      }
+      return isolateMath(token,'ltr');
+    }).join('');
+    return isolateMath(expression,direction);
+  }
+
+  function expressionOrder(value,requested) {
+    const wrapped=/^[\u2066-\u2068][\s\S]*\u2069$/u.test(value);
+    const inner=wrapped?value.slice(1,-1):value;
+    const override=/^([\u202a\u202b\u202d\u202e])([\s\S]*)\u202c$/u.exec(inner);
+    const original=override?override[2]:inner;
+    const explicit=requested==='ltr'||requested==='rtl'?requested:'';
+    const authoredDirection=/[\u202a-\u202e]/u.test(original) || /^<[^>]+\sdir=["'](?:rtl|ltr)["']/iu.test(original);
+    const groupedRtl=value.startsWith('\u2067') && /[\u2066-\u2068]/u.test(inner);
+    if (!explicit && (authoredDirection || groupedRtl)) return value;
+    const logical=original.replace(/\p{Bidi_Control}/gu,'');
+    const text=logical.replace(/<\/?[a-z][^>]*>/giu,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    if(!explicit && !numberOnly.test(text)) return value;
+    const direction=explicit || (override && /[\u202a\u202d]/u.test(override[1])?'ltr':'rtl');
+    return horizontalMath(logical,direction) || value;
+  }
 
   function embeddedMarkup(value,question={},mode='prompt') {
     const text=String(value??'');
@@ -69,18 +118,20 @@
       }).join('');
     }
     function expression(value,standalone,punctuation='') {
-      // Keep all operands in logical order in sources explicitly marked left-to-right.
-      const inner=value.slice(1,-1);
-      const text=value.startsWith('\u2066')&&!/[\u2066-\u2069\u202a-\u202e]/u.test(inner)
-        ?'\u2066\u202d'+inner+'\u202c\u2069':value;
+      const text=expressionOrder(value,question.mathDirection);
       return '<span class="qview-math-scroll'+(standalone?' qview-math-standalone':'')+'">'+
         '<span class="qview-inline-math">'+boxes(text)+'</span>'+punctuation+'</span>';
     }
-    let depth=0,start=0,previous=0,output='';
+    let start=0,previous=0,output='';
+    const ends=[];
     for(let i=0;i<text.length;i++) {
       const character=text[i];
-      if ('\u2066\u2067\u2068'.includes(character)) { if(depth++===0) start=i; }
-      else if(character==='\u2069'&&depth&&--depth===0) {
+      if (/[\u2066-\u2068\u202a\u202b\u202d\u202e]/u.test(character)) {
+        if(!ends.length) start=i;
+        ends.push(character>='\u2066'?'\u2069':'\u202c');
+      } else if(character===ends.at(-1)) {
+        ends.pop();
+        if(ends.length) continue;
         const token=text.slice(start,i+1);
         if (!token.match(answerSlots) || !mathMarks.test(token)) continue;
         const before=text.slice(previous,start);
@@ -92,7 +143,7 @@
     }
     if (previous) return output+boxes(text.slice(previous));
     // Some source transcriptions use ordinary spaces instead of directional isolates.
-    const candidate=/(?:[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)(?:(?:[+−×÷=<>≤≥*/⁄-]|&(?:lt|gt);)\s*[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)+/gu;
+    const candidate=/(?:[+−-]?[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)(?:(?:[+−×÷=<>≤≥*/⁄-]|&(?:lt|gt);)\s*[+−-]?[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)+/gu;
     return text.split(/(<[^>]*>)/u).map(part=>{
       if(part.startsWith('<')) return part;
       let start=0,result='';
@@ -100,7 +151,7 @@
         const value=match[0];
         if(!value.match(answerSlots)) continue;
         const before=part.slice(start,match.index);
-        result+=boxes(before)+expression('\u2066'+digits(value.trimEnd())+'\u2069',mode==='prompt'&&leadingInstruction.test(before))+value.slice(value.trimEnd().length);
+        result+=boxes(before)+expression(digits(value.trimEnd()),mode==='prompt'&&leadingInstruction.test(before))+value.slice(value.trimEnd().length);
         start=match.index+value.length;
       }
       return result+boxes(part.slice(start));

@@ -61,7 +61,7 @@ body button.qabas-confirm-answer:focus-visible{outline:2px solid #17665d;outline
   background:transparent; text-indent:0;
 }
 .qview-answer-slot.qview-slot-packed { margin-inline:0; inline-size:1.18em; }
-.qview-inline-math { display:inline-block; max-inline-size:none; white-space:nowrap; text-indent:0; unicode-bidi:isolate; }
+.qview-inline-math { display:inline-block; max-inline-size:none; white-space:nowrap; text-align:start; text-indent:0; unicode-bidi:isolate; }
 .qview-math-scroll {
   display:inline-block; max-inline-size:100%; overflow-x:auto; vertical-align:middle;
   text-align:start; text-align-last:auto; text-indent:0; scrollbar-width:thin;

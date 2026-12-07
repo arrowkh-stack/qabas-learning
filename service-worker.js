@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-answer-slots-r1';
+const version='2026-12-07-qabas-arithmetic-order-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -67,6 +67,7 @@ paths.push('./qabas-curriculum-art.js?v=semantic-icons','./qabas-curriculum-icon
 paths.push('./qabas-question-view.js?v=answer-slots','./qabas-question-view.css?v=answer-slots',
   './qabas-report-pdf.js?v=answer-slots','./qabas-vector-pdf.js?v=answer-slots',
   './qabas-print-game.js?v=answer-slots','./qabas-report.js?v=answer-slots');
+paths.push('./qabas-question-view.js?v=arithmetic-order','./qabas-question-view.css?v=arithmetic-order');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

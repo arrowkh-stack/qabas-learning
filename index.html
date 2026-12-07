@@ -1373,12 +1373,12 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=journey-report"></script>
 <link rel="stylesheet" href="./labs/report.css?v=live-labs">
-<link rel="stylesheet" href="./qabas-question-view.css?v=answer-slots">
+<link rel="stylesheet" href="./qabas-question-view.css?v=arithmetic-order">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
 <script src="./qabas-question-visuals.js?v=actions"></script>
 <script src="./qabas-question-display-marks.js"></script>
-<script src="./qabas-question-view.js?v=answer-slots"></script>
+<script src="./qabas-question-view.js?v=arithmetic-order"></script>
 <script src="./qabas-question-instructions.js"></script>
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
@@ -16746,7 +16746,7 @@ function assessmentInteractivePrompt(q) {
 
 function assessmentPartPromptMarkup(q,part,prompt) {
   const text=QabasQuestionInstructions.cleanPrompt(QabasQuestionView.prompt(math4Display(prompt)));
-  return math4ReadMarkup({...part,grade:q.grade,subject:q.subject},math4Safe(text));
+  return math4ReadMarkup({...part,grade:q.grade,subject:q.subject,mathDirection:part.mathDirection??q.mathDirection},math4Safe(text));
 }
 
 function assessmentInstructionMarkup(q,mode='screen') {
