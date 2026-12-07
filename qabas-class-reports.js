@@ -266,15 +266,17 @@
     const backup=JSON.parse(await blob.text()), ids=new Set(existing.map(row=>row.id));
     if(backup.format!=='qabas-class-report-backup'||backup.schema!==1||!Array.isArray(backup.classes)||backup.classes.length>30)
       throw Error('backup-format');
-    const prepared=[];
-    let size=0;
+    const prepared=[], backupIds=new Set();
+    let size=0, skipped=0;
     for(const value of backup.classes){
       const {group,state,files}=value||{};
       if(!group||typeof group.id!=='string'||!/^[\w-]{1,80}$/u.test(group.id)||
          typeof group.name!=='string'||!group.name.trim()||group.name.length>60||!Array.isArray(group.students)||group.students.length>100||
          !Array.isArray(group.archives)||group.archives.length>40||
          !Array.isArray(state?.entries)||state.entries.length>20000||!Array.isArray(files))throw Error('backup-validation');
-      if(ids.has(group.id))throw Error('backup-existing-class');
+      if(backupIds.has(group.id))throw Error('backup-validation');
+      backupIds.add(group.id);
+      if(ids.has(group.id)){skipped++;continue;}
       if(ids.size>=30)throw Error('backup-class-limit');
       const roster=new Set();
       for(const student of group.students){
@@ -327,6 +329,7 @@
       rematchState(restored,group);
       prepared.push({group,state:restored,originals});
     }
+    if(!prepared.length)return {groups:[],skipped};
     const db=await open();
     await new Promise((resolve,reject)=>{
       const tx=db.transaction(['classes','files'],'readwrite');
@@ -337,7 +340,7 @@
       }
       tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);
     });
-    return prepared.map(value=>value.group);
+    return {groups:prepared.map(value=>value.group),skipped};
   }
   const api=Object.freeze({get,add,assign,assignGroup,rematch,undo,remove,removeStudent,removeClass,section,file,unique,
     match,sameContent,processFile,rematchState,pending,pendingGroup,exportBackup,restoreBackup});

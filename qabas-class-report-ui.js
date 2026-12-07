@@ -348,18 +348,20 @@
     }
     function confirmClassRestore(input){
       QabasActionDialog.open({title:'استعادة نسخة احتياطية',
-        message:'تُضاف الصفوف الجديدة، وتبقى الصفوف الموجودة.',
+        message:'تُضاف الصفوف الجديدة. تُتجاوز الصفوف الموجودة بالمعرّف نفسه وتبقى بياناتها الحالية محفوظة.',
         safe:'رجوع',accept:'استعادة',icon:'save',async onAccept(_dialog,errorNotice){
           try{
             if(!available())throw Error('teacher');
-            const restored=await store.restoreBackup(input,adapter.groups());
-            if(!available()||!adapter.restore(restored)){
+            const {groups:restored,skipped}=await store.restoreBackup(input,adapter.groups());
+            if(restored.length&&(!available()||!adapter.restore(restored))){
               await Promise.allSettled(restored.map(row=>store.removeClass(row.id)));
               throw Error('storage');
             }
+            const status=document.getElementById('qbTeachNotice');
+            if(status)QabasActionDialog.notify(status,
+              'الصفوف المستعادة: '+n(restored.length)+' · الصفوف الموجودة التي جرى تجاوزها: '+n(skipped),'positive');
           }catch(error){
             const reasons={
-              'backup-existing-class':'تحتوي النسخة على صف موجود بالفعل في هذا المتصفح. لم يُستبدل أي صف.',
               'backup-class-limit':'تتجاوز الاستعادة الحد الأقصى وهو ٣٠ صفًا.',
               'backup-size':'حجم النسخة أكبر من الحد المسموح.',
               'backup-format':'صيغة الملف أو إصدار النسخة غير مدعوم.',
