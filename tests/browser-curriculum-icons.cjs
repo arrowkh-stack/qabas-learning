@@ -4,11 +4,14 @@ const http=require('node:http');
 const path=require('node:path');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 const registry=require('../qabas-curriculum-icons.js');
+const ledger=require('../docs/curriculum-icon-audit.json');
+const audit=new Map(ledger.lessons.map(row=>[row.path+'/'+row.lesson,row]));
+const labAudit=new Map(ledger.lessons.map(row=>[row.experimentId,row]));
 const root=path.resolve(__dirname,'..'),mount='/qabas-learning/';
 const courses=['timss4math','timss4science','timss8math','timss8science'];
 const math4='place-value add-subtract statistics patterns multiply-one-digit multiply-two-digits division plane-shapes spatial-rotation measurement fractions hundred-grid-decimal'.split(' ');
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css',
-  '.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.wasm':'application/wasm'};
+  '.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.wasm':'application/wasm'};
 const server=http.createServer((request,response)=>{
   const {pathname}=new URL(request.url,'http://localhost');
   const file=path.resolve(root,decodeURIComponent(pathname.slice(mount.length))||'index.html');
@@ -23,7 +26,8 @@ async function checkCards(cards,key,expected){
   const actual=await cards.evaluateAll((nodes,key)=>nodes.map(card=>{
     const art=card.querySelector('[data-qabas-art]');
     return {key:card.dataset[key],art:art?.dataset.qabasArt,sheet:art?.dataset.topicSheet,
-      vector:art?.classList.contains('qabas-curriculum-art')&&getComputedStyle(art,'::before').content!=='none',
+      vector:art?.matches('svg.qabas-semantic-art')?art.getBBox().width>0:
+        art?.classList.contains('qabas-curriculum-art')&&getComputedStyle(art,'::before').content!=='none',
       drawable:art?.getBoundingClientRect().width>0&&art?.getBoundingClientRect().height>0,
       background:art&&getComputedStyle(art).backgroundImage};
   }),key);
@@ -63,23 +67,29 @@ async function main(){
         await page.goto(base);
         const inventory=await page.evaluate(()=>{
           const lists={timss4math:grade4MathLessons,timss8math:math8Lessons,timss4science:grade4ScienceLessons,timss8science:science8Lessons};
-          return Object.fromEntries(Object.entries(lists).map(([course,lessons])=>[course,{
-            chapters:[...new Set(lessons.map(lesson=>lesson.chapterId))],
-            lessons:lessons.map(lesson=>lesson.id),
-            skills:qbPathSkills(course).map(({key,label,lessonId,chapterId})=>({key,label,lessonId,chapterId})),
-          }]));
+          return Object.fromEntries(Object.entries(lists).map(([course,lessons])=>{
+            const skills=new Map(qbPathSkills(course).map(({key,lessonId,chapterId})=>[key,{key,lessonId,chapterId}]));
+            for(const q of assessmentScopedPool({path:course,semester:0})){
+              const key=QabasDiagnostics.skill(q).primary;
+              if(!skills.has(key)) skills.set(key,{key,lessonId:q.lessonId,chapterId:q.chapterId});
+            }
+            return [course,{chapters:[...new Set(lessons.map(lesson=>lesson.chapterId))],
+              lessons:lessons.map(lesson=>lesson.id),skills:[...skills.values()]}];
+          }));
         });
         for(const [course,{chapters,lessons,skills}] of Object.entries(inventory)){
           const chapterArt=chapters.map(id=>registry.chapter(course,id));
-          assert(chapterArt.every(key=>registry.art(key)),course);
+          assert(chapterArt.every(Boolean),course);
           assert.equal(new Set(chapterArt).size,chapters.length,course);
           assert(lessons.every(id=>registry.lesson(course,id)),course);
+          assert.deepEqual(skills.map(skill=>skill.key).sort(),ledger.skills.filter(skill=>skill.path===course).map(skill=>skill.id).sort(),course);
           assert(skills.every(skill=>registry.skill(course,skill)),course);
           catalog[course]={chapters:chapters.length,lessons:lessons.length,skills:skills.length};
         }
         let checked=0,experiments=0;
         for(const course of courses){
-          const chapterArt=id=>registry.chapter(course,id), lessonArt=id=>registry.lesson(course,id);
+          const chapterArt=id=>ledger.chapters.find(row=>row.path===course&&row.chapter===Number(id))?.icon,
+            lessonArt=id=>audit.get(course+'/'+id)?.icon.lesson;
           const bank=course.replace(/^timss([48])(math|science)$/,'grade$1-$2-bank');
           await page.goto(base+'#'+bank);
           const chapters=page.locator('#science4Questions [data-bank-chapter]');
@@ -96,9 +106,11 @@ async function main(){
           await groups.first().waitFor();
           const art=await groups.evaluateAll(nodes=>nodes.map(group=>[group.dataset.qmdChapter,group.querySelector('summary [data-qabas-art]').dataset.qabasArt]));
           for(const [id,glyph] of art) assert.equal(glyph,chapterArt(id)||'bank');
-          await groups.first().locator('summary').click();
-          const skills=await groups.first().locator('[data-qmd-skill]').evaluateAll(nodes=>nodes.map(node=>[node.value,node.parentNode.querySelector('[data-qabas-art]')?.dataset.qabasArt]));
-          for(const [key,glyph] of skills) assert.equal(glyph,registry.skill(course,inventory[course].skills.find(skill=>skill.key===key)));
+          for(const group of await groups.all()) {
+            await group.locator('summary').click();
+            const skills=await group.locator('[data-qmd-skill]').evaluateAll(nodes=>nodes.map(node=>[node.value,node.parentNode.querySelector('[data-qabas-art]')?.dataset.qabasArt]));
+            for(const [key,glyph] of skills) assert.equal(glyph,ledger.skills.find(skill=>skill.path===course&&skill.id===key)?.icon,key);
+          }
           await page.goto(base+'#qb-lessons-'+course);
           const picker=page.locator('#qbLessonSelect + .lesson-picker-menu');
           await picker.locator('summary').click();
@@ -114,11 +126,12 @@ async function main(){
               await card.click();
               const items=page.locator('#qLabExperiments:visible a.q-lab-card');
               assert(await items.count());
-              const illustrated=await items.evaluateAll(nodes=>nodes.filter(node=>
-                !!node.getAttribute('href')&&!!node.querySelector('[data-lab-symbol]:not([data-lab-symbol="steps"]),[data-qabas-art]')
-              ).length);
-              assert.equal(illustrated,await items.count());
-              experiments+=illustrated;
+              const actual=await items.evaluateAll(nodes=>nodes.map(node=>[node.hash.split('=')[1],
+                node.querySelector('[data-qabas-art]')?.dataset.qabasArt]));
+              for (const [id,icon] of actual) {
+                assert.equal(icon,labAudit.get(id||'water')?.icon.experiment,course+'/'+id);
+              }
+              experiments+=actual.length;
             }
           }
         }
@@ -126,6 +139,26 @@ async function main(){
           const pic=new Image();pic.src='icons/'+name+'.webp';await pic.decode();return [pic.naturalWidth,pic.naturalHeight];
         })));
         assert(sizes.every(([width,height])=>width>=600&&height>=400));
+        await page.goto(base+'docs/curriculum-icon-gallery.html');
+        const gallery=page.locator('#cards .icon-card');
+        await gallery.first().waitFor();
+        assert.equal(await gallery.count(),222);
+        assert(await gallery.evaluateAll(nodes=>nodes.every(node=>{
+          const art=[...node.querySelectorAll('[data-qabas-art]')];
+          return art.length===2&&art.every(el=>el.getBoundingClientRect().width>0);
+        })));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await page.locator('#view').selectOption('chapters');
+        assert.equal(await gallery.count(),43);
+        await page.locator('#view').selectOption('skills');
+        assert.equal(await gallery.count(),305);
+        await page.locator('#view').selectOption('lessons');
+        await page.locator('#path').selectOption('timss8math');
+        await page.locator('#query').fill('الكرة');
+        const target=gallery.filter({hasText:'مساحة سطح الكرة وحجمها'});
+        await target.waitFor();
+        assert.deepEqual(await target.locator('[data-qabas-art]').evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt)),['sphere-measure','sphere-measure']);
+        if(out) await screenshot(page,'#cards','gallery-sphere-'+width+'-'+theme);
         console.log([width,theme,role,checked+' curriculum cards',experiments+' experiment cards'].join(' | '));
         await context.close();
       }
@@ -135,7 +168,7 @@ async function main(){
     const page=await context.newPage();
     await page.goto(base+'#qb-labs-timss4math~review=s2');
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000});
-    const cache=await page.evaluate(async()=>Promise.all(['qabas-curriculum-icons.js','icons/qabas-topic-icons.webp'].map(url=>caches.match(url).then(Boolean))));
+    const cache=await page.evaluate(async()=>Promise.all(['qabas-curriculum-icons.js?v=semantic-icons','qabas-curriculum-art.js?v=semantic-icons','icons/qabas-topic-icons.webp','docs/curriculum-icon-audit.json'].map(url=>caches.match(url).then(Boolean))));
     assert(cache.every(Boolean));
     const decimal=page.locator('[data-lab-unit="12"] [data-qabas-art]');
     await decimal.waitFor();

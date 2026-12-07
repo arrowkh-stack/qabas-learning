@@ -16,7 +16,7 @@
     const known=new Map(qbPathSkills(path).map(({items,...s})=>[s.key,s]));
     for (const q of assessmentScopedPool({path,semester:0})) {
       const key=skill(q).primary;
-      if (!known.has(key)) known.set(key,{key,label:q.skillName || q.lesson || q.skill,semester:q.semester,chapter:q.chapter,chapterId:q.chapterId,lessonId:q.lessonId});
+      if (!known.has(key)) known.set(key,{key,label:q.skillName || (key.startsWith("skill:")?key.slice(6):q.lesson || q.skill),semester:q.semester,chapter:q.chapter,chapterId:q.chapterId,lessonId:q.lessonId});
     }
     return known;
   }

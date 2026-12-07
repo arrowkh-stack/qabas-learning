@@ -25,15 +25,15 @@ test('review registry reconciles the four lesson indexes without implying instit
   assert.equal(new Set(catalog.map(lab=>lab.id)).size,222);
   assert.equal(registry.length,222);
   const {automaticObservations}=await import('../labs/review.mjs');
-  const {labTile}=await import('../labs/lab-identity.mjs');
+  const icons=require('../qabas-curriculum-icons.js');
   const ids=new Set(decisions.labs.map(lab=>lab.id));
   assert.equal(ids.size,catalog.length+2);
   assert(catalog.every(lab=>ids.has(lab.id)));
   assert(decisions.labs.filter(lab=>lab.mergeInto).every(lab=>ids.has(lab.mergeInto)));
   assert.equal(automaticObservations.size,catalog.length-3);
   assert.deepEqual(catalog.filter(lab=>!automaticObservations.has(lab.id)).map(lab=>lab.id).sort(),['probability-bag','water','wave']);
-  assert.match(labTile('dot-plot','dots'),/data-lab-symbol="plot"/);
-  assert.match(labTile('two-step-balance','algebra'),/data-lab-symbol="balance"/);
+  assert.equal(icons.experiment('timss4math','3-4','dot-plot'),'dot-data');
+  assert.equal(icons.experiment('timss8math','8-2','two-step-balance'),'balance-scale');
   assert(coverage.every(row=>row.lab&&row.implementation.scientific==='verified_scope'));
   assert(registry.every(row=>row.bookPagesVerified&&!row.humanApproved));
   assert(!coverage.some(row=>row.status==='APPROVED'));

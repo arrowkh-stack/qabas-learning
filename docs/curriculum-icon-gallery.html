@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض أيقونات المحتوى التعليمي | قَبَس</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../qabas-icons.css?v=semantic-icons">
+<script src="../qabas-curriculum-art.js?v=semantic-icons" defer></script>
+<script src="../qabas-curriculum-icons.js?v=semantic-icons" defer></script>
+<script src="../qabas-icons.js?v=semantic-icons" defer></script>
+<style>
+:root { color-scheme:light; --page:#f1f6f2; --card:#fffdf6; --ink:#153e47; --muted:#486567; --line:#b9cdc1; }
+:root[data-theme="dark"] { color-scheme:dark; --page:#112832; --card:#1b3441; --ink:#effaf5; --muted:#bad2d3; --line:#4a6a70; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--page); font:400 1rem/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif; }
+main { margin-inline:auto; inline-size:min(100%,80rem); padding:clamp(.85rem,3vw,2.5rem); }
+h1,h2,h3,p { margin-block:.25em; }
+a { color:inherit; }
+.controls { display:flex; flex-wrap:wrap; align-items:end; gap:.65rem; margin-block:1rem; }
+label { display:grid; gap:.2rem; min-inline-size:0; }
+input,select,button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:.65rem; padding:.45rem .65rem; min-block-size:2.7rem; max-inline-size:100%; }
+.search { flex:1 1 14rem; min-inline-size:0; }
+#cards { display:grid; gap:.65rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); align-items:start; }
+.icon-card { margin:0; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.95rem; background:var(--card); min-inline-size:0; overflow-wrap:break-word; }
+.icon-card small { color:var(--muted); }
+.icon-card .rows { display:grid; gap:.45rem; margin-block:.45rem; }
+.icon-card .entry { display:flex; align-items:center; gap:.75rem; }
+.icon-card .entry .qabas-icon-tile { flex:none; }
+.icon-card details { padding-block-start:.3rem; border-block-start:1px solid var(--line); }
+.icon-card summary { cursor:pointer; }
+.icon-card code { direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; font-size:.8em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../">قَبَس للتعلّم</a>
+    <h1>معرض أيقونات المحتوى التعليمي</h1>
+    <p>راجع رسوم الفصول والدروس والمهارات والتجارب، وافتح تفاصيل البطاقة لقراءة سبب اختيارها.</p>
+  </header>
+  <div class="controls">
+    <label>المسار <select id="path"><option value="">كل المسارات</option></select></label>
+    <label>المحتوى <select id="view"><option value="lessons">الدروس والتجارب</option><option value="chapters">الفصول</option><option value="skills">المهارات</option></select></label>
+    <label class="search">البحث <input type="search" id="query"></label>
+    <button type="button" id="appearance" aria-pressed="false">الوضع الليلي</button>
+  </div>
+  <p id="count" role="status"></p>
+  <section id="cards" aria-label="نتائج المعرض"></section>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+  const cards=document.getElementById('cards'),count=document.getElementById('count');
+  const path=document.getElementById('path'),view=document.getElementById('view'),query=document.getElementById('query');
+  const appearance=document.getElementById('appearance');
+  const ar=value=>String(value).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function setTheme(dark) {
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    appearance.setAttribute('aria-pressed',dark);
+    appearance.textContent=dark?'الوضع النهاري':'الوضع الليلي';
+  }
+  setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+  appearance.onclick=()=>setTheme(appearance.getAttribute('aria-pressed')!=='true');
+  let data;
+  try {
+    const response=await fetch('./curriculum-icon-audit.json');
+    if (!response.ok) throw Error(response.status);
+    data=await response.json();
+  } catch {
+    count.textContent='تعذّر تحميل سجل الأيقونات.';
+    return;
+  }
+  for (const [key,title] of Object.entries(data.scope)) path.add(new Option(title,key));
+  const topic=(icon,text)=>'<div class="entry">'+QabasIcons.tile(icon)+'<span>'+escape(text)+'</span></div>';
+  const labLink=row=>'../#qb-labs-'+row.path+'~review='+encodeURIComponent(row.experimentId);
+  const details=row=>'<details><summary>سبب الاختيار والأيقونات السابقة</summary><p>'+escape(row.reason.lesson)+'</p><p>'+
+    escape(row.reason.experiment)+'</p><p>قبل المراجعة · <code>'+escape(row.previous.lesson)+'</code> · <code>'+
+    escape(row.previous.experiment)+'</code></p><p>'+escape(row.review.semantic)+' · '+escape(row.review.visual)+'</p></details>';
+  const normalize=value=>value.replace(/[أإآ]/g,'ا').replace(/[٠-٩]/g,digit=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+  const match=row=>{
+    if (path.value&&row.path!==path.value) return false;
+    const terms=[row.chapterTitle,row.lessonTitle,row.experimentTitle,row.title,row.lesson,data.scope[row.path]];
+    return normalize(terms.filter(Boolean).join(' ')).includes(normalize(query.value.trim()));
+  };
+  function render() {
+    const rows=data[view.value].filter(match);
+    count.textContent=ar(rows.length)+' من '+ar(data[view.value].length);
+    cards.innerHTML=rows.map(row=>view.value==='lessons'
+      ? '<article class="icon-card" data-icon-lesson="'+row.path+'/'+row.lesson+'"><small>'+escape(data.scope[row.path])+
+        ' · '+escape(row.chapterTitle)+' · '+ar(row.lesson)+'</small><div class="rows">'+topic(row.icon.lesson,row.lessonTitle)+
+        '<a class="entry" href="'+labLink(row)+'">'+QabasIcons.tile(row.icon.experiment)+'<span>'+escape(row.experimentTitle)+'</span></a></div>'+details(row)+'</article>'
+      : '<article class="icon-card"><small>'+escape(data.scope[row.path])+'</small>'+topic(row.icon,row.title)+
+        '<p>'+escape(row.reason)+'</p></article>').join('');
+  }
+  document.querySelector('.controls').addEventListener('input',render);
+  render();
+});
+</script>
+</body>
+</html>

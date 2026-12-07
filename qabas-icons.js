@@ -42,6 +42,8 @@
 
   const curriculumArt=new Set(['geometry','ruler','fractions','energy','heat','animal','body','density','water-state']);
   function html(name) {
+    const semantic=globalThis.QabasCurriculumArt?.html(name);
+    if (semantic) return semantic;
     const topic=globalThis.QabasCurriculumIcons?.art(name);
     if (topic) return '<span class="qabas-art qabas-topic-art" data-qabas-art="'+name+'" data-topic-sheet="'+topic.sheet+
       '" aria-hidden="true" style="--q-art-x:'+topic.x+'%;--q-art-y:'+topic.y+'%"></span>';

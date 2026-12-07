@@ -206,3 +206,8 @@
   block-size:1.35rem;
   flex:none;
 }
+
+.qabas-semantic-art { overflow:visible; }
+.q-lab-tile > .qabas-art { inline-size:90%; block-size:90%; }
+
+.qabas-inline-topic > .qabas-semantic-art { background:var(--q-icon-fill); border-radius:.25rem; }

@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-choice-circles-r1';
+const version='2026-12-07-qabas-semantic-icons-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -8,7 +8,7 @@ const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qaba
   './icons/map-teacher-tools.svg','./icons/map-vision.svg','./icons/map-grade-four.svg',
   './icons/map-timss.svg','./icons/map-grade-eight.svg','./icons/map-teacher-guide.svg',
   './games/bahrain-knowledge-drive.html','./qabas-icons.js?v=drive-resume','./games/drive-audio.js?v=drive-resume','./games/drive-session.js?v=drive-resume','./qabas-science-games.js?v=drive-resume','./qabas-progress-data.js?v=drive-resume','./qabas-install.js?v=card-layout','./qabas-install.css',
-  './labs/identity.js','./labs/models.mjs','./labs/catalog.mjs','./labs/review.mjs?v=game-classification','./labs/report.mjs?v=axes','./labs/report-model.mjs','./labs/report.css?v=live-labs','./labs/visuals.mjs','./labs/prism.mjs','./labs/learn.mjs','./labs/expansion-content.mjs','./labs/expansion-lessons.mjs','./labs/expansion-models.mjs','./labs/expansion-visuals.mjs','./labs/review.css','./labs/spatial-models.mjs','./labs/spatial-view.mjs','./labs/spatial-renderer.mjs','./labs/spatial-turtle.mjs','./labs/oxygen-route.mjs',
+  './docs/curriculum-icon-gallery.html','./docs/curriculum-icon-audit.json','./labs/identity.js','./labs/models.mjs','./labs/catalog.mjs','./labs/review.mjs?v=game-classification','./labs/report.mjs?v=axes','./labs/report-model.mjs','./labs/report.css?v=live-labs','./labs/visuals.mjs','./labs/prism.mjs','./labs/learn.mjs','./labs/expansion-content.mjs','./labs/expansion-lessons.mjs','./labs/expansion-models.mjs','./labs/expansion-visuals.mjs','./labs/review.css','./labs/spatial-models.mjs','./labs/spatial-view.mjs','./labs/spatial-renderer.mjs','./labs/spatial-turtle.mjs','./labs/oxygen-route.mjs',
   './labs/science-photos/marsh.webp','./labs/science-photos/turtle.webp','./labs/science-photos/seastar.webp','./labs/science-photos/mushroom.webp','./labs/science-photos/fossil.webp','./labs/anatomy/digestive.webp','./labs/cell-photos/leaf.webp','./labs/cell-photos/cheek.webp',
   './labs/science-photos/meniscus.webp','./labs/science-photos/indicator.webp','./labs/science-photos/convex.webp',
   './labs/planet-photos/sun.webp','./labs/planet-photos/mercury.webp','./labs/planet-photos/venus.webp','./labs/planet-photos/earth.webp','./labs/planet-photos/mars.webp','./labs/planet-photos/jupiter.webp','./labs/planet-photos/saturn.webp','./labs/planet-photos/uranus.webp','./labs/planet-photos/neptune.webp',
@@ -55,12 +55,15 @@ paths.push('./qabas-diagnostics.js?v=workspace','./qabas-diagnostics.css?v=works
 paths.push('./qabas-roles.js?v=family-dashboard','./qabas-family.js?v=family-dashboard','./qabas-family.css?v=family-dashboard','./qabas-cards.css?v=family-dashboard','./qabas-diagnostics.js?v=family-dashboard');
 paths.push('./qabas-roles.js?v=teacher-navigation','./qabas-role-ui.js?v=teacher-navigation','./qabas-roles.css?v=teacher-navigation');
 paths.push('./qabas-curriculum-icons.js','./icons/qabas-topic-icons.webp',
-  './qabas-icons.js?v=curriculum-icons','./qabas-icons.css?v=curriculum-icons','./qabas-diagnostics.js?v=curriculum-icons',
+  './qabas-icons.js?v=curriculum-icons','./qabas-icons.css?v=curriculum-icons','./qabas-diagnostics.js?v=semantic-icons',
   './qabas-diagnostics.css?v=curriculum-icons','./qabas-family.js?v=curriculum-icons','./qabas-roles.js?v=curriculum-icons',
   './qabas-progress-report.js?v=curriculum-icons','./labs/review.mjs?v=curriculum-icons','./labs/card-icons.mjs?v=curriculum-icons');
 paths.push('./qabas-choices.js?v=choice-circles','./qabas-choices.css?v=choice-circles',
   './qabas-report.css?v=choice-circles','./qabas-report.js?v=choice-circles','./qabas-report-pdf.js?v=choice-circles',
   './qabas-vector-pdf.js?v=choice-circles','./qabas-print-game.js?v=choice-circles');
+paths.push('./qabas-curriculum-art.js?v=semantic-icons','./qabas-curriculum-icons.js?v=semantic-icons',
+  './qabas-icons.js?v=semantic-icons','./qabas-icons.css?v=semantic-icons','./qabas-progress-report.js?v=semantic-icons',
+  './labs/review.mjs?v=semantic-icons','./labs/card-icons.mjs?v=semantic-icons','./labs/lab-identity.mjs?v=semantic-icons');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

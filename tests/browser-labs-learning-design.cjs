@@ -13,7 +13,7 @@ async function run(){
    const open=async(route)=>{await page.goto(base+'index.html#qb-labs-'+route);await lab.locator('.q-lab-workspace').waitFor();};
    await page.goto(base+'index.html#qb-labs-timss4science~review=s1');
    await lab.locator('[data-lab-unit="3"]').click();
-   assert(await lab.locator('[data-lab-symbol="thermometer"]').count());
+   assert(await lab.locator('[data-lab-symbol="phase-changes"]').count());
    await open('timss4math~review=place');
    assert.equal(await lab.locator('[data-prediction]').count(),0);
    assert(await lab.locator('[data-capture]').isHidden());

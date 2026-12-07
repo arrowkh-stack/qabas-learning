@@ -23,6 +23,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يميّز قيمة الرقم عند ثبات الرقم وتغيير المنزلة."
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "place-value",
+      "rationale": "مكعبات منازل النظام العشري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -49,6 +55,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة الأعداد في دورات الآحاد والألوف والملايين"
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "place-value",
+      "rationale": "مكعبات منازل النظام العشري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -76,6 +88,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أفهم المطالبة، أخطط للجمع، أحسب كلفة عنصرين، وأتحقق بإعادة الطرح."
+    },
+    "iconReview": {
+      "previous": "companion",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -102,6 +120,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "المقارنة بدءًا من المنازل الأعلى"
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "compare-number",
+      "rationale": "بطاقتا عدد وبينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -128,6 +152,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الترتيب تصاعديًا أو تنازليًا باستخدام القيمة المنزلية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "number-line",
+      "rationale": "خط أعداد مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -154,6 +184,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقريب عدد كلي إلى المنزلة المطلوبة"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimation",
+      "rationale": "عددان متقاربان وسهم تقريب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -181,6 +217,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار جدول ادخار منتظم لتتبع عدد الأيام حتى الهدف، مع تحقق بالضرب والقسمة."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -208,6 +250,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تطبيق الإبدال والتجميع والعنصر المحايد وقواعد الطرح"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "add-subtract",
+      "rationale": "علامتا الجمع والطرح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -235,6 +283,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقدير ناتج الجمع أو الطرح بالتقريب"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -262,6 +316,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "المقارنة بين الإجابة الدقيقة والتقدير للتخطيط، عند ثبات قاعدة تقريب السعرين."
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -288,6 +348,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إيجاد مجموع الأعداد الكلية بإعادة التجميع"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-add",
+      "rationale": "جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -314,6 +380,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب الفرق والتحقق بالجمع"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-subtract",
+      "rationale": "طرح رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -340,6 +412,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إعادة التجميع عبر أكثر من منزلة فيها صفر"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-subtract",
+      "rationale": "طرح رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -367,6 +445,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تنظيم المشاهدات في جدول تكراري"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "tally-data",
+      "rationale": "جدول بعلامات العدّ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -393,6 +477,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز مقاييس الوصف والقيم البعيدة بعد الترتيب"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "center-data",
+      "rationale": "مؤشر مركز على تدريج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -420,6 +510,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استخدام جدول يربط عدد الأيام وعدد البطاقات لما تتكرر الزيادة يوميًا بالمقدار نفسه."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -446,6 +542,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة عدد النقاط التي تمثل تكرار قيمة"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "dot-data",
+      "rationale": "نقاط رصد مرسومة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -473,6 +575,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة التدريج ومقارنة أعمدة أو فروقها"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "statistics",
+      "rationale": "أعمدة بيانية منفصلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -500,6 +608,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة سلسلتين عند الفئة نفسها"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "double-bars",
+      "rationale": "مجموعتان من الأعمدة المقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -527,6 +641,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة الاتجاه والتغير بين قيم متتالية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "line-data",
+      "rationale": "نقاط مرتبة موصولة بخط مكسّر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -554,6 +674,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إحصاء النواتج الممكنة بطريقة منظمة"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -581,6 +707,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "وصف إمكانية وقوع الحدث بناءً على المعطيات"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "probability-bag",
+      "rationale": "كيس يحوي كرات سحب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -608,6 +740,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ربط كميتين محسوسـتين برمز العملية وكتابة جملة مساواة صحيحة للقيمتين."
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -635,6 +773,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز تعبير حسابي عن جملة عددية تحتوي على علاقة؛ زر يظهر المساواة وناتجها."
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-expression",
+      "rationale": "متغيّر وعدد في تعبير جبري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -662,6 +806,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل جانبي للمجموع والجزء المعلوم والجزء المجهول؛ طول الشريط يتناسب مع القيمة."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "tape-model",
+      "rationale": "شريط مقسّم إلى معلوم ومجهول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -689,6 +839,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استعمال قاعدة جمع أو طرح لإكمال جدول"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -716,6 +872,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استعمال قاعدة ضرب أو قسمة لإكمال جدول"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -743,6 +905,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ترجمة الزيادة والنقص إلى تعبير بمتغير ثم التعويض بقيمة معروفة."
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-add",
+      "rationale": "متغيّر مع عملية جمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -770,6 +938,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إيجاد المجهول بالعملية العكسية والتحقق"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -797,6 +971,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ترجمة تكرار المجموعات أو تقسيمها إلى تعبير ضرب أو قسمة"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-multiply",
+      "rationale": "متغيّر مع عملية ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -824,6 +1004,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استنتاج قاعدة واحدة من أزواج المدخلات والمخرجات، ثم اختبار صلاحيتها على السطر الأخير."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -850,6 +1036,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز عوامل عدد ومضاعفات عدد"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "factor-array",
+      "rationale": "مصفوفة صفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -876,6 +1068,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استعمال القيمة المنزلية لحساب حاصل الضرب"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "decimal-shift",
+      "rationale": "عددان وسهم لنقل المنزلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -903,6 +1101,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التحقق من معقولية حاصل ضرب بحدّي أقرب عشرات محيطة للعامل المتغيّر."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -930,6 +1134,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقريب العامل المكوّن من رقمين إلى أقرب عشرة، وتثبيت العامل المكوّن من رقم واحد."
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -956,6 +1166,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب الناتج دون إعادة التجميع"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -982,6 +1198,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب الناتج مع إعادة تجميع الآحاد أو العشرات"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1009,6 +1231,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار رسم صفوف أو عمليات ضرب لعدّ مجموعات الأشياء المتساوية."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "factor-array",
+      "rationale": "مصفوفة صفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1036,6 +1264,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استعمال القيمة المنزلية لحساب حاصل ضرب عدد كبير في عدد من رقم واحد وجمع النواتج الجزئية."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1063,6 +1297,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الصفر في منزلة وسطية جزء من كتابة العدد"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1090,6 +1330,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تحويل مضاعف العشرة إلى عدد العشرات مضروبًا في ١٠ ثم إعادة تجميع الناتج."
+    },
+    "iconReview": {
+      "previous": "multiply",
+      "approved": "decimal-shift",
+      "rationale": "عددان وسهم لنقل المنزلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1117,6 +1363,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقريب العاملين إلى أقرب عشرة ثم ضرب القيم المقربة ومقارنتها بالناتج الدقيق."
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1144,6 +1396,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل الضرب بتوزيعه على عشرات العامل الثاني وآحاده، ثم جمع الناتجين الجزئيين. الأعداد جميعها صحيحة."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "tape-model",
+      "rationale": "شريط مقسّم إلى معلوم ومجهول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1170,6 +1428,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "جمع النواتج الجزئية مع محاذاة المنازل"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1197,6 +1461,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ضرب عدد ثلاثي الأرقام في عاملي الآحاد والعشرات من العدد الآخر ثم جمع الجزأين."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1224,6 +1494,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "توزيع ضرب عامل من رقمين على جزأي قيمته المنزلية ثم جمع حصيلتي الضرب"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1250,6 +1526,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إيجاد خارج القسمة والباقي وتفسيرهما"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "division-remainder",
+      "rationale": "مجموعتان متساويتان وقطعة باقية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1277,6 +1559,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قسمة مضاعفات المنازل باستخدام حقائق القسمة"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "decimal-division",
+      "rationale": "قسمة على قوة للعشرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1304,6 +1592,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التخمين ثم التحقق لكلفة أربع هدايا من نوعين ثابتَي السعر، ومقارنتها بالميزانية."
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1331,6 +1625,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار عدد متناغم لإيجاد خارج تقريبي"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "estimate-division",
+      "rationale": "تقريب يليه خارج قسمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1358,6 +1658,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قسمة عدد على رقم واحد بالقيمة المنزلية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1385,6 +1691,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار القسمة لتوزيع عدد على سعة مركبة ثابتة واحتساب مركبة إضافية عند وجود باقٍ."
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "division-remainder",
+      "rationale": "مجموعتان متساويتان وقطعة باقية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1412,6 +1724,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقسيم المقسوم منزلًا منزلًا للحصول على خارج من ثلاثة أرقام، والتحقق بإعادة الضرب."
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1439,6 +1757,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إثبات الصفر في موضعه في خارج القسمة"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1466,6 +1790,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار مجسّم وتحديد الصفة المرتبطة بنوع قاعدته أو سطحه، مع رسم موضّح للمكعب والأسطوانة والمخروط والكرة."
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "solid-collection",
+      "rationale": "مجسّمات متعددة تضم مكعّبًا وأسطوانة وكرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1493,6 +1823,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز المضلعات من عدد أضلاعها المستقيمة والرؤوس، والتحقق من أن الدائرة خارج هذه الفئة."
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "plane-shapes",
+      "rationale": "مثلث ودائرة ومستطيل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1520,6 +1856,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تكرار ترتيب أربعة ألوان، وتحديد موضع العنصر داخل الدورة باستخدام موضعه."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "patterns",
+      "rationale": "وحدات من نمط متكرر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1546,6 +1888,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز الزوايا بمقارنتها بالزاوية القائمة"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "angles",
+      "rationale": "أضلاع وعلامتا زاويتين مختلفتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1572,6 +1920,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تصنيف مثلث وفق خاصية تحددها المعطيات"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "triangle",
+      "rationale": "مثلث بارتفاع داخلي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1599,6 +1953,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تحدد النماذج المصورة خصائص أضلاع وزوايا المربع والمستطيل ومتوازي الأضلاع وشبه المنحرف."
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "quadrilateral",
+      "rationale": "شكل رباعي تبرز رؤوسه الأربعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1626,6 +1986,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تحديد نقطة على تدريج عددي متساوي الوحدات مع تفسير العدد بالانتقال من الصفر."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "number-line",
+      "rationale": "خط أعداد مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1653,6 +2019,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "القطعة لها نقطتا نهاية، والشعاع له نقطة بداية ويستمر في اتجاه واحد، والمستقيم يمتد في الاتجاهين."
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "line-ray",
+      "rationale": "مستقيم وقطعة مستقيمة وشعاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1680,6 +2052,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء قائمة بالأزواج المختلفة من ألوان محددة دون تكرار الزوج نفسه بترتيب معكوس."
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "ordered-pairs",
+      "rationale": "قائمة مرئية لعناصر مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1707,6 +2085,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة الزوج المرتب بالانتقال الأفقي ثم الرأسي"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "coordinate-grid",
+      "rationale": "شبكة إحداثية عليها نقطة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1734,6 +2118,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تحويل مثلث على شبكة بدوران قائم عن الأصل أو انعكاس أو انسحاب"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "transformations",
+      "rationale": "شكلان وسهم تحول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1761,6 +2151,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يتطابق مثلثان إذا اتفقت الأبعاد المناظرة، ويمكن تحريكهما أو تدويرهما دون تغيير التطابق."
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "congruence",
+      "rationale": "مثلثان متطابقان بعلامة ضلع متناظر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1788,6 +2184,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة صورة انعكاسية عبر محور؛ تطابق كل زوج من النقاط بعد الطي يؤكد التماثل."
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1815,6 +2217,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء مستقيمين متعامدين والتحقق من الزاوية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "perpendicular",
+      "rationale": "مستقيمان بزاوية قائمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1842,6 +2250,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء مستقيم مواز والتحقق من ثبات البعد"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "parallel",
+      "rationale": "مستقيمان متوازيان بعلامتين متناظرتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1869,6 +2283,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء مربع متتابع بأضلاع متساوية وزوايا قائمة، باستخدام مؤشر قائم وتدريج متساوي."
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "square-construction",
+      "rationale": "مربع بأضلاع متساوية وعلامة زاوية قائمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1896,6 +2316,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء مستطيل متتابع بطول وعرض مستقلين، مع تعامد الأضلاع المتجاورة وتساوي المتقابلة."
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "rectangle-construction",
+      "rationale": "مستطيل وعلامة إنشاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1922,6 +2348,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار وحدة مناسبة والتحويل في النظام المتري"
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "measurement",
+      "rationale": "مسطرة مدرّجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1948,6 +2380,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "جمع الأطوال حول الشكل مع الحفاظ على الوحدة الخطية"
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "perimeter",
+      "rationale": "حد المستطيل وأجزاؤه الخارجية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1974,6 +2412,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يقارن مساحة مستطيلات لها محيط ثابت."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "area-multiplication",
+      "rationale": "شبكة مساحية من مربعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2000,6 +2444,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار اللتر أو الملليلتر والتحويل بينهما"
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "cylinder-measure",
+      "rationale": "مخبار مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2027,6 +2477,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "توحيد وحدات الطول بالسنتيمتر لتحديد الأجسام الموافقة لمعلومة مقارنة."
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "logic-filter",
+      "rationale": "مصفاة مرئية لاستبعاد الحالات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2053,6 +2509,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار الغرام أو الكيلوغرام والتحويل بينهما"
+    },
+    "iconReview": {
+      "previous": "scale",
+      "approved": "mass-scale",
+      "rationale": "كفة ميزان كتلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2079,6 +2541,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب عدد مكعبات الوحدة بوحدات مكعبة"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "cube-units",
+      "rationale": "صندوق مقسّم إلى وحدات مكعّبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2105,6 +2573,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب الزمن المنقضي والتحويل بين الساعات والدقائق"
+    },
+    "iconReview": {
+      "previous": "clock",
+      "approved": "clock-face",
+      "rationale": "ساعة بعقربين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2131,6 +2605,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز البسط والمقام من أجزاء متساوية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-strip",
+      "rationale": "شريط من أربعة أجزاء متساوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2158,6 +2638,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "رسم مجموعة مقسمة بالتساوي، وتعليل أخذ الكسر بعدد الصفوف والأجزاء المتساوية."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-groups",
+      "rationale": "مجموعة ومجموعة جزئية مظللة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2184,6 +2670,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تعيين الكسر بتدريج من أجزاء متساوية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "fraction-line",
+      "rationale": "كسر على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2210,6 +2702,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التحقق من التكافؤ بضرب البسط والمقام أو قسمتهما بالعامل نفسه"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-equivalence",
+      "rationale": "شريطان متساويا الطول بقسمتين مختلفتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2236,6 +2734,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "المقارنة باستخدام نماذج أو كسور مكافئة"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-compare",
+      "rationale": "كسران بينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2262,6 +2766,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "جمع البسطين مع ثبات المقام"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-add",
+      "rationale": "كسران ورمز الجمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2288,6 +2798,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "طرح البسطين مع ثبات المقام"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-subtract",
+      "rationale": "كسران ورمز الطرح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2315,6 +2831,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل الواحدات الكاملة والجزء الكسري بقيمة واحدة"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "mixed-fraction",
+      "rationale": "عدد كلي بجانب كسر اعتيادي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2342,6 +2864,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار القسمة لإيجاد كسر من مجموعة، والتحقق بجدول المجموعات المتساوية."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-groups",
+      "rationale": "مجموعة ومجموعة جزئية مظللة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2368,6 +2896,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمييز الأعشار والأجزاء من مئة بالقيمة أو النموذج"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-grid",
+      "rationale": "شريطان كل منهما مقسّم إلى أعشار",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2395,6 +2929,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل وحدات كاملة وأعشار الوحدة الأخيرة؛ نحافظ على الجزء الصحيح في الصيغتين."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "mixed-decimal",
+      "rationale": "وحدات وأعشار بتمثيل عددي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2422,6 +2962,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء نموذج لأشرطة بأعشار الوحدة للتعبير عن كمية مكونة من جزأين ومقارنتها بحد."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-grid",
+      "rationale": "شريطان كل منهما مقسّم إلى أعشار",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2448,6 +2994,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قراءة الأجزاء العشرية على تدريج منتظم"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "decimal-line",
+      "rationale": "كسر عشري على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2475,6 +3027,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة المنازل بدءًا من اليسار حسب الكتابة العددية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "decimal-compare",
+      "rationale": "عددان عشريان وبينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2501,6 +3059,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يمثّل أجزاء مئة من وحدة ثابتة في صيغتين."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2528,6 +3092,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل الجزء من مئة ككسر وعدد عشري وعدد كسري مكافئ، مع اختزال الجزء الكسري."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2555,6 +3125,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التقريب إلى منزلة محددة"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimation",
+      "rationale": "عددان متقاربان وسهم تقريب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2582,6 +3158,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقريب عددين عشريين إلى أقرب عدد صحيح قبل الجمع أو الطرح للحصول على تقدير."
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2608,6 +3190,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "محاذاة المنازل والفاصلة في الجمع"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-add",
+      "rationale": "جمع رأسي بفاصلة عشرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2634,6 +3222,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "محاذاة المنازل والفاصلة وإعادة التجميع في الطرح"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-subtract",
+      "rationale": "طرح رأسي بفاصلة عشرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2661,6 +3255,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يقارن بين خلية ورقة خضراء وخلية حيوانية نموذجية من حيث تراكيب محددة."
+    },
+    "iconReview": {
+      "previous": "cell",
+      "approved": "cells",
+      "rationale": "خلية وتراكيبها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2689,6 +3289,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار عينات نبات أخضر وحيوان وفطر، ومقارنة طريقة التغذي ومجموعة العينة ضمن الأمثلة الثلاثة."
+    },
+    "iconReview": {
+      "previous": "life",
+      "approved": "kingdoms",
+      "rationale": "عينات خلية ونبات وفطر للمقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2716,6 +3322,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "هل يكفي وجود الماء وحده إذا غاب الضوء؟"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "photosynthesis",
+      "rationale": "ورقة نبات تستقبل ضوء الشمس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2744,6 +3356,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التصنيف قائم على وجود عمود فقري"
+    },
+    "iconReview": {
+      "previous": "turtle",
+      "approved": "marine-animals",
+      "rationale": "سمكة ونجم بحر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2772,6 +3390,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "عند ثبات حجم العينة يمكن أن تختلف كتلتها بسبب اختلاف المادة"
+    },
+    "iconReview": {
+      "previous": "scale",
+      "approved": "density",
+      "rationale": "كتلتان لمقارنة خواص المادة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2799,6 +3423,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يحدد حالة الماء النقي بعد الاتزان بعيدًا عن درجات تحول الحالة."
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "phase-changes",
+      "rationale": "تمثيل تغير حالات المادة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2827,6 +3457,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نهار المكان المواجه للشمس وليل في الجهة المحجوبة"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "day-night",
+      "rationale": "الأرض بنصفين مضاء ومظلم مع حركة الدوران",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2854,6 +3490,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يستدل على ترتيب الكواكب من الشمس باستخدام متوسط بُعدها."
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "solar-system",
+      "rationale": "الشمس والكواكب في مدارات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2882,6 +3524,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تتبع مراحل نوعية من وظائف أجهزة الجسم الأربعة"
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "body-systems",
+      "rationale": "مجموعة أعضاء من أجهزة الجسم",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2910,6 +3558,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ربط الكالسيوم والحديد والفوسفور بأمثلة أدوارها في الجسم كما يوردها كتاب الطالب"
+    },
+    "iconReview": {
+      "previous": "food",
+      "approved": "balanced-diet",
+      "rationale": "طبق مقسّم إلى مجموعات غذائية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2937,6 +3591,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أيٌّ من مكونات المستنقع يمكن أن ينمو ويتكاثر؟"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "pond-ecosystem",
+      "rationale": "بركة ومكونات بيئتها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2964,6 +3624,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إلى أي كائن تنتقل الطاقة التي تحصل عليها الجرادة من العشب؟"
+    },
+    "iconReview": {
+      "previous": "food",
+      "approved": "food-chain",
+      "rationale": "سهام تربط نباتًا بمستهلكات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2992,6 +3658,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التكيّف البنيوي للسباحة في السلحفاة البحرية، مع مقارنة وظيفة الزعنفة والدرع"
+    },
+    "iconReview": {
+      "previous": "turtle",
+      "approved": "adaptation",
+      "rationale": "حيوان وتراكيب تكيّفه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3020,6 +3692,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "جفاف المستنقع يقلل الحيز المائي المتاح في المنطقة الافتراضية"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "ecosystem-change",
+      "rationale": "ماء ونبات يتأثر بكمية الماء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3048,6 +3726,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "انزلاق على سطح أفقي ومقاومة عكس اتجاه الحركة"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "friction",
+      "rationale": "عربة وسهم معاكس واتصال بسطح خشن",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3076,6 +3760,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قوة ثابتة في اتجاه الإزاحة"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "work-energy",
+      "rationale": "جسم وسهما قوة وإزاحة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3104,6 +3794,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "توصيل بين جسمين متلامسين، وتسوية حرارية لجسمين بسعتين متماثلتين داخل نموذج معزول"
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "thermal-energy",
+      "rationale": "أداة قياس حراري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3132,6 +3828,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أشعة محورية متوازية تلتقي في بؤرة عدسة محدبة رقيقة مثالية"
+    },
+    "iconReview": {
+      "previous": "optic",
+      "approved": "optics",
+      "rationale": "منشور يتغير اتجاه الضوء عنده",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3160,6 +3862,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة نوعية لنفاذ الماء في عينتي تربة، مع ثبات ارتفاع العمود والماء المضاف، واعتبار أثر البنية والرطوبة والضغط."
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "soil-water",
+      "rationale": "قطرة تتخلل طبقتي تربة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3188,6 +3896,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثل الخطوات قالبًا غائرًا في رسوبيات تتماسك بعد تحلل الجزء الذي ترك الطبعة"
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "fossil",
+      "rationale": "طبعة لولبية محفوظة في صخر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3216,6 +3930,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تطبيق خطوات أفهم، أخطط، أحلّ، أتحقق على مقارنة كلفتين من سعر أساسي وكلفة لكل كيلومتر."
+    },
+    "iconReview": {
+      "previous": "companion",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3244,6 +3964,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تصف الصفة المميزة مجموعة جزئية من عالم أعداد محدد؛ النموذج يفحص عناصر العالم ويبرز عناصر المجموعة."
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "set-builder",
+      "rationale": "أقواس مجموعة وعناصر داخلها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3272,6 +3998,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تكون أ مجموعة جزئية من ب إذا انتمى كل عضو في أ إلى ب"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "subset",
+      "rationale": "مجموعة داخل مجموعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3300,6 +4032,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الفرق أ ناقص ب يستبعد عناصر ب من أ"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "set-difference",
+      "rationale": "تظليل الجزء الواقع خارج تقاطع مجموعتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3328,6 +4066,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تجزئة استبيان إلى منطقتي الانتماء الفردي والتقاطع والخارج، وجمع كل منطقة مرة واحدة."
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "sets",
+      "rationale": "دائرتان متقاطعتان لتمثيل ڤن",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3356,6 +4100,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الكسر نسبي إذا كان بسطه ومقامه عددين صحيحين والمقام غير صفري"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3384,6 +4134,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "على مستقيم الأعداد نقارن القيم، مع بسطين من −٧ إلى ٧ ومقامين موجبين ٤ و٨"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "fraction-line",
+      "rationale": "كسر على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3412,6 +4168,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نضرب البسطين والمقامين ثم نبسّط"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-multiply",
+      "rationale": "كسران ورمز الضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3440,6 +4202,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قسمة كسر على كسر غير صفري تكافئ ضرب الأول في مقلوب الثاني"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-divide",
+      "rationale": "كسران ورمز القسمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3468,6 +4236,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "لجمع أو طرح أرباع وأسداس، نحولها إلى أجزاء من اثني عشر ثم نجمع أو نطرح البسطين."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-add",
+      "rationale": "كسران ورمز الجمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3496,6 +4270,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "في س + ب/٤ = ج/٤، نطرح ب/٤ من الطرفين مع الحفاظ على مقام مشترك."
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3524,6 +4304,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل مجموع الأعداد الفردية المتتالية بمربع يكبر صفًا وعمودًا في كل خطوة."
+    },
+    "iconReview": {
+      "previous": "pattern",
+      "approved": "patterns",
+      "rationale": "وحدات من نمط متكرر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3551,6 +4337,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ماذا يزيد عندما نغيّر الأس مع تثبيت الأساس؟"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "powers",
+      "rationale": "أس صغير أعلى العدد الأساسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3578,6 +4370,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "كيف تتغير قيمة العدد إذا زاد أس العشرة واحدًا وثبت المعامل؟"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "scientific-notation",
+      "rationale": "معامل مضروب في عشرة مرفوعة لأس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3605,6 +4403,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "هل يتضاعف ضلع المربع حين تتضاعف مساحته؟"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "square-root",
+      "rationale": "علامة الجذر فوق عدد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3633,6 +4437,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نجد مربعين كاملين متتاليين يحيطان بالعدد، ثم نحصر الجذر بين العددين الصحيحين المقابلين."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "square-root",
+      "rationale": "علامة الجذر فوق عدد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3661,6 +4471,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "عكس تسلسل عمليتين بالترتيب العكسي، والتأكد بإعادة تطبيق العمليات الأصلية."
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "reverse-plan",
+      "rationale": "سهم رجوع بين حالتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3689,6 +4505,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الأمثلة المعروضة أعداد حقيقية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "number-sets",
+      "rationale": "مجموعات عددية متداخلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3716,6 +4538,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "كيف يتغيّر طول الوتر إذا مددت أحد الضلعين القائمين؟"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "pythagoras",
+      "rationale": "مثلث قائم وعلاقات أضلاعه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3744,6 +4572,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مسافة بين نقطتين وفق فيثاغورس على الضلعين الأفقي والرأسي"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "coordinate-distance",
+      "rationale": "نقطتان إحداثيتان والقطعة الواصلة بينهما",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3772,6 +4606,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "معدل الوحدة يقسم الكيلومترات على الساعات ويعبّر عن المسافة في ساعة واحدة"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "ratio-table",
+      "rationale": "جدول نسبة يبيّن عامل التحويل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3800,6 +4640,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة الفروق الأولى لمدخلات متتابعة؛ الفرق الثابت في النموذج يدل على العلاقة الخطية."
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "linear-functions",
+      "rationale": "مسار خطي على محورين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3828,6 +4674,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "في تناسب مقاماه غير صفريين، يتساوى حاصل ضرب كل بسط في المقام المقابل"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "proportion",
+      "rationale": "مثلثان متناسبا الأضلاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3856,6 +4708,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يرسم نموذج صفوف مقاعد مع ممر"
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "seating-plan",
+      "rationale": "صفوف مقاعد مرسومة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3884,6 +4742,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تشابه مثلثين قائمين بعد ضرب جميع الأضلاع بالعامل الموجب نفسه"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "proportion",
+      "rationale": "مثلثان متناسبا الأضلاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3912,6 +4776,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تكبير أو تصغير مركزي من الأصل"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "dilation",
+      "rationale": "مثلثان متشابهان بمقياسين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3940,6 +4810,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقياس رسم خريطة: طول الرسم بالسنتيمتر × عدد الكيلومترات لكل سنتيمتر"
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "measurement",
+      "rationale": "مسطرة مدرّجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3968,6 +4844,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "في شبكة مئة خلية، العدد الملوّن من مئة يحدد الكسر والتمثيل العشري والنسبة المئوية المتكافئة."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "percent-equivalence",
+      "rationale": "القيمة نفسها ككسر اعتيادي وعشري ونسبة مئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3996,6 +4878,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "التناسب المئوي يربط الجزء بالكل كما تربط النسبة ب١٠٠."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4024,6 +4912,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إيجاد ١٥٪ أو ٢٥٪ بجمع أجزاء يسهل حسابها أو باستخدام الربع."
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4052,6 +4946,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تقريب النسبة والكمية إلى قيم متوافقة ثم حساب نسبة تقريبية."
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4080,6 +4980,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الجواب المعقول لنسبة تقع بين ٢٠٪ و٣٠٪ يجب أن يقع بين حدي القيمتين بعد تطبيقهما على الكل."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4107,6 +5013,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "هل فرق ٢٠ يعطي نسبة التغير نفسها في كل موقف؟"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "percent-change",
+      "rationale": "سهم تغيّر وعلامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4135,6 +5047,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تتقابل الزوايا المتساوية بالرأس؛ زاويتان متجاورتان على مستقيم مجموعهما ١٨٠°"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "angle-crossing",
+      "rationale": "مستقيمان متقاطعان وقوس زاوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4163,6 +5081,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استبعاد أشكال لا تحقق القيود الهندسية حتى يبقى المثلث الموافق لها."
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "logic-filter",
+      "rationale": "مصفاة مرئية لاستبعاد الحالات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4191,6 +5115,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إنشاء مثلث من الضلع وزاويتين مجاورتين له"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "triangle",
+      "rationale": "مثلث بارتفاع داخلي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4219,6 +5149,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يُجزّأ مضلع محدب من رأس واحد إلى ن − ٢ من المثلثات؛ مجموع الزوايا الداخلية ١٨٠° × (ن − ٢)"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "polygon-angles",
+      "rationale": "مضلع مقسّم إلى مثلثات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4247,6 +5183,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "المضلعات المتطابقة متساوية القياسات المناظرة؛ التدوير يغيّر الوضع والتكبير يغيّر الأطوال."
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "congruence",
+      "rationale": "مثلثان متطابقان بعلامة ضلع متناظر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4275,6 +5217,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يكون للمستطيل غير المربع محورا تماثل، وللمربع أربعة، وللمثلث المتساوي الأضلاع ثلاثة"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4303,6 +5251,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الانعكاس حول محور أفقي أو رأسي يحفظ الأطوال ويغيّر إشارة الإحداثي العمودي على المحور"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4331,6 +5285,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الانسحاب يضيف الإزاحة الأفقية والرأسية نفسها إلى كل رأس من المثلث"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "translation",
+      "rationale": "مثلث وصورته المزاحة دون دوران",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4358,6 +5318,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أيّهما ينمو أسرع عند مضاعفة نصف القطر، المحيط أم المساحة؟"
+    },
+    "iconReview": {
+      "previous": "circle",
+      "approved": "circle-measure",
+      "rationale": "محيط دائرة ونصف قطر بلا تظليل قطاعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4386,6 +5352,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نصف حاصل ضرب طولي القطرين المتعامدين للمعيّن والطائرة الورقية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "kite-area",
+      "rationale": "شكل طائرة ورقية يظهر قطراه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4414,6 +5386,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "عد المربعات المحاذية لأضلاع شبكة من أصغرها إلى الأكبر، وإضافة مجاميع الأحجام."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "area-multiplication",
+      "rationale": "شبكة مساحية من مربعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4442,6 +5420,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مساحة حرف L في النموذج تساوي مساحة المستطيل الخارجي مطروحًا منها المستطيل المقتطع"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "composite-area",
+      "rationale": "شكل مركّب وحد داخلي يحدد الأجزاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4470,6 +5454,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إظهار الأوجه والأحرف والرؤوس لمكعّب ومنشور ثلاثي وهرم رباعي من رؤوس متصلة"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "solid-collection",
+      "rationale": "مجسّمات متعددة تضم مكعّبًا وأسطوانة وكرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4497,6 +5487,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يربط عدد مكعبات الوحدة في الطبقة بعدد الطبقات والحجم."
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "prism-layers",
+      "rationale": "طبقتان منفصلتان من منشور",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4525,6 +5521,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حجم هرم أو مخروط يساوي ثلث مساحة القاعدة في الارتفاع العمودي"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "pyramid-cone",
+      "rationale": "هرم بقاعدة مضلّعة ومخروط بقاعدة دائرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4553,6 +5555,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "شبكة منشور مستطيل مغلق ومساحته تساوي مجموع المستطيلات الستة"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "prism-net",
+      "rationale": "شبكة منشور من ستة أوجه مستطيلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4581,6 +5589,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أربعة مثلثات قائمة الارتفاع على أضلاع القاعدة المربعة"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "pyramid-net",
+      "rationale": "مربع قاعدة وأربعة أوجه مثلثة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4609,6 +5623,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "في كرة مثالية، مساحة السطح ٤πنق² والحجم ٤πنق³/٣"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "sphere-measure",
+      "rationale": "كرة بخط استواء ونصف قطر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4637,6 +5657,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تُجمع معاملات الحدود المتشابهة وتبقى الثوابت مستقلة"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "algebra-expression",
+      "rationale": "متغيّر وعدد في تعبير جبري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4665,6 +5691,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تبقى المساواة محفوظة بطرح الكمية نفسها من الطرفين، ثم قسمة الطرفين على المعامل الموجب"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4693,6 +5725,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ترجمة كلفة ثابتة وكلفة لكل وحدة إلى معادلة ص = أ × س + ب، مع إظهار كيف تتكوّن مع المعطيات المتغيرة."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4721,6 +5759,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نطرح الحد المتغيّر نفسه من الطرفين ثم نعزل المجهول"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4749,6 +5793,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "اختيار قيمة مرشحة في معادلة ذات خطوتين ثم حساب يسارها ومقارنته بالهدف."
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4777,6 +5827,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل جهة الحل على مستقيم الأعداد وبيان تضمين الحد بنقطة مغلقة أو استثنائه بنقطة مفتوحة."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "inequality",
+      "rationale": "خط أعداد بنقطة مفتوحة وجهة حل مظلّلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4805,6 +5861,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قسمة طرفي متباينة على معامل سالب تستلزم عكس رمز المتباينة؛ يُختبر الاتجاه بصور القيم."
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "inequality",
+      "rationale": "خط أعداد بنقطة مفتوحة وجهة حل مظلّلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4832,6 +5894,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ما الذي يظل ثابتًا من حد إلى الحد التالي؟"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "sequence",
+      "rationale": "ثلاث بطاقات عددية تكوّن متتابعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4860,6 +5928,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "العلاقة دالة عندما يكون لكل مدخل مخرج وحيد"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "function-map",
+      "rationale": "أسهم مراسلة من المدخل إلى المخرج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4887,6 +5961,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يربط جدول القيم والمستقيم ويحل مثالًا بالبحث عن مدخل يحقق قيمة خرج."
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "linear-functions",
+      "rationale": "مسار خطي على محورين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4914,6 +5994,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ماذا يعني عبور الرسم إلى أسفل المحور عند اتجاهنا نحو اليمين؟"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "slope",
+      "rationale": "مثلث يوضح التغيّر الرأسي والأفقي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4941,6 +6027,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "عندما يتضاعف المدخل، ماذا يحدث للمخرج؟"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "direct-variation",
+      "rationale": "مستقيم يمرّ بنقطة الأصل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4969,6 +6061,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الميل يضبط تغير ص لكل وحدة في س، والمقطع الصادي هو قيمة ص عند س = ٠."
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "slope-intercept",
+      "rationale": "مستقيم ونقطة تقاطعه مع المحور الرأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4996,6 +6094,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ماذا تمثّل نقطة التقاء المستقيمين؟"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "equation-system",
+      "rationale": "مستقيمان ونقطة تقاطعهما",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5024,6 +6128,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نماذج نقاط ذات ارتباط موجب أو سالب أو دون علاقة خطية واضحة"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "scatter-data",
+      "rationale": "نقاط مبعثرة في المستوى بلا خطوط بينها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5052,6 +6162,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تكوين أشكال من مربعات متصلة ضلعًا بضلع، وحذف الأشكال المكافئة بالدوران أو الانعكاس لتعداد الأشكال المختلفة."
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "composite-area",
+      "rationale": "شكل مركّب وحد داخلي يحدد الأجزاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5080,6 +6196,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ضرب وحيدات حد موجبة يضرب المعاملات ويجمع الأسس للمتغير ذي الأساس نفسه."
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "monomial-multiply",
+      "rationale": "وحيدتا حد ورمز الضرب مع الأسس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5108,6 +6230,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قسمة وحيدات حد تطرح الأسس عند تساوي الأساس"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "monomial-divide",
+      "rationale": "وحيدتا حد ورمز القسمة مع الأسس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5136,6 +6264,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "رفع وحيدة الحد لقوة يرفع معاملها لتلك القوة ويضرب أس المتغير في الأس الخارجي."
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "powers",
+      "rationale": "أس صغير أعلى العدد الأساسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5164,6 +6298,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تنظيم قراءات فردية في جدول تكراري بفترات غير متداخلة للتحقق من عددها في كل فئة."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5191,6 +6331,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "إلى أي فئة تنتمي قراءة تقع عند الحد بين فئتين؟"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "histogram",
+      "rationale": "أعمدة متلاصقة تمثل فئات كمية متجاورة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5219,6 +6365,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "قطاع فئة في مجموع من ٢٠ قراءة"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "pie-chart",
+      "rationale": "قطاعات تعكس أجزاء بيانات في دائرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5246,6 +6398,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "أي مقياس يتغير أكثر عند زيادة قيمة كبيرة؟"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "center-data",
+      "rationale": "مؤشر مركز على تدريج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5274,6 +6432,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "المدى الربيعي يساوي الربيع الأعلى ناقص الأدنى"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "box-plot",
+      "rationale": "صندوق وسيط وطرفان",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5302,6 +6466,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تسع قراءات مرتبة"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "box-plot",
+      "rationale": "صندوق وسيط وطرفان",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5330,6 +6500,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "للأعداد الصحيحة من منزلتين، العشرات ساق والآحاد أوراق مرتبة"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "stem-and-leaf",
+      "rationale": "عمود ساق وأوراق رقمية مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5358,6 +6534,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "نقارن تمثيلين للبيانات نفسها، ونختار الأعمدة لمقارنة الفئات أو التمثيل الخطي لإظهار نمو قيمة عبر الزمن."
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "chart-choice",
+      "rationale": "رسمان مختلفان لمقارنة طرق التمثيل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5386,6 +6568,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "لكل اختيار في المجموعة الأولى جميع اختيارات المجموعة الثانية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-tree",
+      "rationale": "فروع تتجه إلى نهايات النواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5414,6 +6602,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "القرصان مستقلان ولكل منهما أربع خانات متكافئة"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5441,6 +6635,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "هل يساوي تكرار الستة دائمًا سدس الرميات؟"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "chance",
+      "rationale": "أداة عشوائية تمثل النتائج الممكنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5469,6 +6669,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تمثيل أربع محاولات مستقلة متكافئة بجدول من ستة عشر مسارًا ممكنًا وعدّ المسارات الموافقة."
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5497,6 +6703,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حصة فئة في عينة تمثيلية × حجم المجتمع تعطي تقديرًا للمجتمع، ويُعرض أثر تحيّز الاختيار على التقدير."
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "survey-sample",
+      "rationale": "جزء مختار من مجموعة مشاهدات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5524,6 +6736,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يستنتج علاقة التركيز الكتلي بكتلة المذاب وحجم المحلول النهائي."
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "solution",
+      "rationale": "دورق فيه محلول وجسيمات مذابة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5551,6 +6769,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير نتائج الكواشف والرقم الهيدروجيني"
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "acid-base",
+      "rationale": "دورقان بقيمتين على جانبي التعادل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5578,6 +6802,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ربط بنية الجزء بوظيفته وتتبع مسار الدم"
+    },
+    "iconReview": {
+      "previous": "flow",
+      "approved": "circulation",
+      "rationale": "القلب والدورة الدموية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5606,6 +6836,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الجلد السليم حاجز فطري"
+    },
+    "iconReview": {
+      "previous": "cell",
+      "approved": "immunity",
+      "rationale": "درع يعبّر عن دفاعات الجسم",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5633,6 +6869,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يربط موضع العضو بوظيفته ويحدّد الموقع الرئيس لامتصاص المغذّيات."
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "digestion",
+      "rationale": "القناة الهضمية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5661,6 +6903,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير آليات التنفس والإخراج"
+    },
+    "iconReview": {
+      "previous": "lungs",
+      "approved": "lungs",
+      "rationale": "زوج رئتين والقصبة الهوائية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5689,6 +6937,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير الظواهر باستخدام مواضع الأجرام وحركتها"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "lunar-cycle",
+      "rationale": "أقراص للقمر بإضاءات مختلفة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5717,6 +6971,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "مقارنة وسائل الرصد وتنظيم الأجرام بحسب المقياس"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "star-light",
+      "rationale": "نجم وشعاع يتجه إلى راصد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5744,6 +7004,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير تغيرات الحالة باستخدام نموذج الجسيمات"
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "thermal-energy",
+      "rationale": "أداة قياس حراري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5771,6 +7037,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "استنتاج أثر المساحة والعمق في الضغط وتفسير الطفو"
+    },
+    "iconReview": {
+      "previous": "pressure",
+      "approved": "force-pressure",
+      "rationale": "سهم قوة عمودي على كتلة فوق سطح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5798,6 +7070,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "يربط الطول الموجي بالتردد عند ثبات سرعة الانتشار."
+    },
+    "iconReview": {
+      "previous": "wave",
+      "approved": "wave-length",
+      "rationale": "موجة وعلامة بُعد أفقي بين قمتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5826,6 +7104,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير سلوك الصوت والضوء بالاستناد إلى الوسط"
+    },
+    "iconReview": {
+      "previous": "wave",
+      "approved": "sound-wave",
+      "rationale": "مكبر صوت وجبهات موجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5854,6 +7138,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "ربط نوع النسيج ووظائف الجلد بالحركة"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "muscle-arm",
+      "rationale": "ساعد وعضلة ناشطة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5882,6 +7172,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير عمل الجهاز الهيكلي ونقل الإشارات"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "joint",
+      "rationale": "عظمتان متصلتان بالمفصل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5910,6 +7206,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "البنكرياس يستجيب لارتفاع سكر الدم بإفراز الإنسولين في مسار تعليمي مبسّط؛ لا كميات أو عتبات سريرية."
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "endocrine",
+      "rationale": "بنكرياس وإشارة هرمونية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5938,6 +7240,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "الترتيب بعد الولادة يوضّح تغير القدرات والحاجة إلى الدعم، من الرضاعة والطفولة إلى المراهقة والرشد والتقدم في السن"
+    },
+    "iconReview": {
+      "previous": "life",
+      "approved": "life-stages",
+      "rationale": "هيئتان بحجمين لمرحلتين عمريتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5966,6 +7274,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير تباين الضغط وقراءة قياسات الطقس"
+    },
+    "iconReview": {
+      "previous": "pressure",
+      "approved": "air-pressure",
+      "rationale": "جبل ومستويان للضغط مع الارتفاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5994,6 +7308,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "طريق ممهد يسمح بجريان ماء المطر حاملًا رواسب"
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "runoff-pollution",
+      "rationale": "ملوث يتحرّك مع جريان الماء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6021,6 +7341,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "تفسير الحركة وحساب السرعة من المسافة والزمن"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "uniform-motion",
+      "rationale": "عربة ونقاط تفصلها مسافات متساوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6048,6 +7374,12 @@
       "technical": "browser_passed_emulation",
       "approval": "awaiting_review",
       "targetConcept": "حساب التسارع والاستدلال عليه من البيانات"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "acceleration",
+      "rationale": "منحنى صاعد يعبّر عن زيادة السرعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   }
 ]

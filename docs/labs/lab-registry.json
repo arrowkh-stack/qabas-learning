@@ -32,6 +32,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "place-value",
+      "rationale": "مكعبات منازل النظام العشري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -67,6 +73,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -102,6 +114,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "area-multiplication",
+      "rationale": "شبكة مساحية من مربعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -138,6 +156,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "cell",
+      "approved": "cells",
+      "rationale": "خلية وتراكيبها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -174,6 +198,12 @@
       "scientific": "طابقت المفهوم مع صفحة كتاب الطالب، وتحققت من حدود النموذج بمصدر علمي مستقل",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "solar-system",
+      "rationale": "الشمس والكواكب في مدارات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -211,6 +241,12 @@
       "scientific": "طابقت المفهوم مع صفحة كتاب الطالب، وتحققت من حدود النموذج بمصدر علمي مستقل",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "phase-changes",
+      "rationale": "تمثيل تغير حالات المادة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -248,6 +284,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "digestion",
+      "rationale": "القناة الهضمية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -285,6 +327,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "solution",
+      "rationale": "دورق فيه محلول وجسيمات مذابة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -321,6 +369,12 @@
       "scientific": "طابقت المفهوم مع صفحة كتاب الطالب، وتحققت من حدود النموذج بمصدر علمي مستقل",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "wave",
+      "approved": "wave-length",
+      "rationale": "موجة وعلامة بُعد أفقي بين قمتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -357,6 +411,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "prism-layers",
+      "rationale": "طبقتان منفصلتان من منشور",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -394,6 +454,12 @@
       "scientific": "سُجلت القيم المرجعية وحدود النموذج قبل البرمجة",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "linear-functions",
+      "rationale": "مسار خطي على محورين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -424,6 +490,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "compare-number",
+      "rationale": "بطاقتا عدد وبينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -454,6 +526,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "center-data",
+      "rationale": "مؤشر مركز على تدريج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -484,6 +562,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "dot-data",
+      "rationale": "نقاط رصد مرسومة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -514,6 +598,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "division-remainder",
+      "rationale": "مجموعتان متساويتان وقطعة باقية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -544,6 +634,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "perimeter",
+      "rationale": "حد المستطيل وأجزاؤه الخارجية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -574,6 +670,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "cube-units",
+      "rationale": "صندوق مقسّم إلى وحدات مكعّبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -604,6 +706,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-equivalence",
+      "rationale": "شريطان متساويا الطول بقسمتين مختلفتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -634,6 +742,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-grid",
+      "rationale": "شريطان كل منهما مقسّم إلى أعشار",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -665,6 +779,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "square-root",
+      "rationale": "علامة الجذر فوق عدد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -696,6 +816,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "pythagoras",
+      "rationale": "مثلث قائم وعلاقات أضلاعه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -727,6 +853,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "percent-change",
+      "rationale": "سهم تغيّر وعلامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -758,6 +890,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "circle",
+      "approved": "circle-measure",
+      "rationale": "محيط دائرة ونصف قطر بلا تظليل قطاعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -789,6 +927,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "sequence",
+      "rationale": "ثلاث بطاقات عددية تكوّن متتابعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -820,6 +964,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "slope",
+      "rationale": "مثلث يوضح التغيّر الرأسي والأفقي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -851,6 +1001,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "direct-variation",
+      "rationale": "مستقيم يمرّ بنقطة الأصل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -882,6 +1038,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "photosynthesis",
+      "rationale": "ورقة نبات تستقبل ضوء الشمس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -913,6 +1075,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "food",
+      "approved": "food-chain",
+      "rationale": "سهام تربط نباتًا بمستهلكات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -944,6 +1112,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "acid-base",
+      "rationale": "دورقان بقيمتين على جانبي التعادل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -975,6 +1149,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "pressure",
+      "approved": "force-pressure",
+      "rationale": "سهم قوة عمودي على كتلة فوق سطح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1006,6 +1186,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "uniform-motion",
+      "rationale": "عربة ونقاط تفصلها مسافات متساوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1037,6 +1223,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "acceleration",
+      "rationale": "منحنى صاعد يعبّر عن زيادة السرعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1067,6 +1259,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "place",
+      "approved": "place-value",
+      "rationale": "مكعبات منازل النظام العشري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1097,6 +1295,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "number-line",
+      "rationale": "خط أعداد مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1127,6 +1331,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimation",
+      "rationale": "عددان متقاربان وسهم تقريب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1157,6 +1367,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "factor-array",
+      "rationale": "مصفوفة صفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1187,6 +1403,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "decimal-shift",
+      "rationale": "عددان وسهم لنقل المنزلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1217,6 +1439,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-strip",
+      "rationale": "شريط من أربعة أجزاء متساوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1247,6 +1475,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "fraction-line",
+      "rationale": "كسر على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1277,6 +1511,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-compare",
+      "rationale": "كسران بينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1307,6 +1547,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-add",
+      "rationale": "كسران ورمز الجمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1337,6 +1583,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-subtract",
+      "rationale": "كسران ورمز الطرح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1367,6 +1619,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "decimal-line",
+      "rationale": "كسر عشري على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1397,6 +1655,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-add",
+      "rationale": "جمع رأسي بفاصلة عشرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1427,6 +1691,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-subtract",
+      "rationale": "طرح رأسي بفاصلة عشرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1458,6 +1728,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "powers",
+      "rationale": "أس صغير أعلى العدد الأساسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1489,6 +1765,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "scientific-notation",
+      "rationale": "معامل مضروب في عشرة مرفوعة لأس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1520,6 +1802,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "equation-system",
+      "rationale": "مستقيمان ونقطة تقاطعهما",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1551,6 +1839,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "pond-ecosystem",
+      "rationale": "بركة ومكونات بيئتها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1582,6 +1876,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز مسار المراحل الست في خمسة مقاسات Chrome محاكية",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "thermal-energy",
+      "rationale": "أداة قياس حراري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1612,6 +1912,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-add",
+      "rationale": "جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1642,6 +1948,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-subtract",
+      "rationale": "طرح رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1672,6 +1984,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "column-subtract",
+      "rationale": "طرح رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1702,6 +2020,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1732,6 +2056,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1762,6 +2092,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1792,6 +2128,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "angles",
+      "rationale": "أضلاع وعلامتا زاويتين مختلفتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1822,6 +2164,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "triangle",
+      "rationale": "مثلث بارتفاع داخلي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1852,6 +2200,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "measurement",
+      "rationale": "مسطرة مدرّجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1882,6 +2236,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "vial",
+      "approved": "cylinder-measure",
+      "rationale": "مخبار مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1912,6 +2272,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "scale",
+      "approved": "mass-scale",
+      "rationale": "كفة ميزان كتلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1942,6 +2308,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "clock",
+      "approved": "clock-face",
+      "rationale": "ساعة بعقربين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -1973,6 +2345,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "histogram",
+      "rationale": "أعمدة متلاصقة تمثل فئات كمية متجاورة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2004,6 +2382,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "center-data",
+      "rationale": "مؤشر مركز على تدريج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2035,6 +2419,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "chance",
+      "rationale": "أداة عشوائية تمثل النتائج الممكنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2066,6 +2456,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "flow",
+      "approved": "circulation",
+      "rationale": "القلب والدورة الدموية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2097,6 +2493,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "fraction-line",
+      "rationale": "كسر على خط أعداد الوحدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2128,6 +2530,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "ratio-table",
+      "rationale": "جدول نسبة يبيّن عامل التحويل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2159,6 +2567,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "proportion",
+      "rationale": "مثلثان متناسبا الأضلاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2190,6 +2604,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "measurement",
+      "rationale": "مسطرة مدرّجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2221,6 +2641,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "algebra-expression",
+      "rationale": "متغيّر وعدد في تعبير جبري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2252,6 +2678,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2283,6 +2715,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2314,6 +2752,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "pie-chart",
+      "rationale": "قطاعات تعكس أجزاء بيانات في دائرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2345,6 +2789,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "box-plot",
+      "rationale": "صندوق وسيط وطرفان",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2376,6 +2826,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "stem-and-leaf",
+      "rationale": "عمود ساق وأوراق رقمية مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2407,6 +2863,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-tree",
+      "rationale": "فروع تتجه إلى نهايات النواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2438,6 +2900,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "day-night",
+      "rationale": "الأرض بنصفين مضاء ومظلم مع حركة الدوران",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2469,6 +2937,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "friction",
+      "rationale": "عربة وسهم معاكس واتصال بسطح خشن",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2500,6 +2974,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "thermometer",
+      "approved": "thermal-energy",
+      "rationale": "أداة قياس حراري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2531,6 +3011,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "optic",
+      "approved": "optics",
+      "rationale": "منشور يتغير اتجاه الضوء عنده",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2562,6 +3048,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "lungs",
+      "approved": "lungs",
+      "rationale": "زوج رئتين والقصبة الهوائية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2593,6 +3085,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "muscle-arm",
+      "rationale": "ساعد وعضلة ناشطة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2624,6 +3122,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "joint",
+      "rationale": "عظمتان متصلتان بالمفصل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2654,6 +3158,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "statistics",
+      "rationale": "أعمدة بيانية منفصلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2684,6 +3194,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "double-bars",
+      "rationale": "مجموعتان من الأعمدة المقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2714,6 +3230,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "line-data",
+      "rationale": "نقاط مرتبة موصولة بخط مكسّر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2744,6 +3266,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2774,6 +3302,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2804,6 +3338,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "balance",
+      "approved": "balance-scale",
+      "rationale": "ميزان كفتين للمساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2834,6 +3374,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "coordinate-grid",
+      "rationale": "شبكة إحداثية عليها نقطة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2864,6 +3410,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "perpendicular",
+      "rationale": "مستقيمان بزاوية قائمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2894,6 +3446,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "parallel",
+      "rationale": "مستقيمان متوازيان بعلامتين متناظرتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2924,6 +3482,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "mixed-fraction",
+      "rationale": "عدد كلي بجانب كسر اعتيادي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2954,6 +3518,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "decimal-compare",
+      "rationale": "عددان عشريان وبينهما علامة مقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -2984,6 +3554,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimation",
+      "rationale": "عددان متقاربان وسهم تقريب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3015,6 +3591,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "turtle",
+      "approved": "marine-animals",
+      "rationale": "سمكة ونجم بحر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3046,6 +3628,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "scale",
+      "approved": "density",
+      "rationale": "كتلتان لمقارنة خواص المادة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3077,6 +3665,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "motion",
+      "approved": "work-energy",
+      "rationale": "جسم وسهما قوة وإزاحة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3108,6 +3702,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "lunar-cycle",
+      "rationale": "أقراص للقمر بإضاءات مختلفة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3139,6 +3739,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "planets",
+      "approved": "star-light",
+      "rationale": "نجم وشعاع يتجه إلى راصد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3170,6 +3776,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "wave",
+      "approved": "sound-wave",
+      "rationale": "مكبر صوت وجبهات موجة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3201,6 +3813,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "pressure",
+      "approved": "air-pressure",
+      "rationale": "جبل ومستويان للضغط مع الارتفاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3232,6 +3850,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "kite-area",
+      "rationale": "شكل طائرة ورقية يظهر قطراه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3263,6 +3887,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "composite-area",
+      "rationale": "شكل مركّب وحد داخلي يحدد الأجزاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3294,6 +3924,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "solid-collection",
+      "rationale": "مجسّمات متعددة تضم مكعّبًا وأسطوانة وكرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3325,6 +3961,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "pyramid-cone",
+      "rationale": "هرم بقاعدة مضلّعة ومخروط بقاعدة دائرية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3356,6 +3998,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "prism-net",
+      "rationale": "شبكة منشور من ستة أوجه مستطيلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3387,6 +4035,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "pyramid-net",
+      "rationale": "مربع قاعدة وأربعة أوجه مثلثة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3418,6 +4072,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "sphere-measure",
+      "rationale": "كرة بخط استواء ونصف قطر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3448,6 +4108,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "arithmetic",
+      "approved": "add-subtract",
+      "rationale": "علامتا الجمع والطرح",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3478,6 +4144,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3508,6 +4180,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "tally-data",
+      "rationale": "جدول بعلامات العدّ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3538,6 +4216,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3568,6 +4252,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "probability-bag",
+      "rationale": "كيس يحوي كرات سحب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3598,6 +4288,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "decimal-division",
+      "rationale": "قسمة على قوة للعشرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3628,6 +4324,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "estimate-division",
+      "rationale": "تقريب يليه خارج قسمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3658,6 +4360,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3689,6 +4397,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "coordinate-distance",
+      "rationale": "نقطتان إحداثيتان والقطعة الواصلة بينهما",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3720,6 +4434,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "proportion",
+      "rationale": "مثلثان متناسبا الأضلاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3751,6 +4471,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "dilation",
+      "rationale": "مثلثان متشابهان بمقياسين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3782,6 +4508,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "angle-crossing",
+      "rationale": "مستقيمان متقاطعان وقوس زاوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3813,6 +4545,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "polygon-angles",
+      "rationale": "مضلع مقسّم إلى مثلثات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3844,6 +4582,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3875,6 +4619,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "translation",
+      "rationale": "مثلث وصورته المزاحة دون دوران",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3906,6 +4656,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3937,6 +4693,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3968,6 +4730,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-multiply",
+      "rationale": "كسران ورمز الضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -3999,6 +4767,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-divide",
+      "rationale": "كسران ورمز القسمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4030,6 +4804,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-add",
+      "rationale": "كسران ورمز الجمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4061,6 +4841,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4092,6 +4878,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "square-root",
+      "rationale": "علامة الجذر فوق عدد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4123,6 +4915,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "number-sets",
+      "rationale": "مجموعات عددية متداخلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4154,6 +4952,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "percent-equivalence",
+      "rationale": "القيمة نفسها ككسر اعتيادي وعشري ونسبة مئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4185,6 +4989,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "life",
+      "approved": "kingdoms",
+      "rationale": "عينات خلية ونبات وفطر للمقارنة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4216,6 +5026,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "body-systems",
+      "rationale": "مجموعة أعضاء من أجهزة الجسم",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4247,6 +5063,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "food",
+      "approved": "balanced-diet",
+      "rationale": "طبق مقسّم إلى مجموعات غذائية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4278,6 +5100,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "turtle",
+      "approved": "adaptation",
+      "rationale": "حيوان وتراكيب تكيّفه",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4309,6 +5137,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plant",
+      "approved": "ecosystem-change",
+      "rationale": "ماء ونبات يتأثر بكمية الماء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4340,6 +5174,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "soil-water",
+      "rationale": "قطرة تتخلل طبقتي تربة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4371,6 +5211,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "fossil",
+      "rationale": "طبعة لولبية محفوظة في صخر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4402,6 +5248,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "cell",
+      "approved": "immunity",
+      "rationale": "درع يعبّر عن دفاعات الجسم",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4433,6 +5285,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "organs",
+      "approved": "endocrine",
+      "rationale": "بنكرياس وإشارة هرمونية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4464,6 +5322,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "life",
+      "approved": "life-stages",
+      "rationale": "هيئتان بحجمين لمرحلتين عمريتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4495,6 +5359,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "layers",
+      "approved": "runoff-pollution",
+      "rationale": "ملوث يتحرّك مع جريان الماء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4525,6 +5395,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "solid",
+      "approved": "solid-collection",
+      "rationale": "مجسّمات متعددة تضم مكعّبًا وأسطوانة وكرة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4555,6 +5431,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "plane-shapes",
+      "rationale": "مثلث ودائرة ومستطيل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4585,6 +5467,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "quadrilateral",
+      "rationale": "شكل رباعي تبرز رؤوسه الأربعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4615,6 +5503,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "number-line",
+      "rationale": "خط أعداد مدرّج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4645,6 +5539,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "line-ray",
+      "rationale": "مستقيم وقطعة مستقيمة وشعاع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4675,6 +5575,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "transformations",
+      "rationale": "شكلان وسهم تحول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4705,6 +5611,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "congruence",
+      "rationale": "مثلثان متطابقان بعلامة ضلع متناظر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4735,6 +5647,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "angle",
+      "approved": "reflection",
+      "rationale": "شكل وصورته على جانبي محور التماثل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4765,6 +5683,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "square-construction",
+      "rationale": "مربع بأضلاع متساوية وعلامة زاوية قائمة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4795,6 +5719,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "perimeter",
+      "approved": "rectangle-construction",
+      "rationale": "مستطيل وعلامة إنشاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4826,6 +5756,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4857,6 +5793,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "inequality",
+      "rationale": "خط أعداد بنقطة مفتوحة وجهة حل مظلّلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4888,6 +5830,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "inequality",
+      "rationale": "خط أعداد بنقطة مفتوحة وجهة حل مظلّلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4919,6 +5867,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "function-map",
+      "rationale": "أسهم مراسلة من المدخل إلى المخرج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4950,6 +5904,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "slope-intercept",
+      "rationale": "مستقيم ونقطة تقاطعه مع المحور الرأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -4981,6 +5941,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "plot",
+      "approved": "scatter-data",
+      "rationale": "نقاط مبعثرة في المستوى بلا خطوط بينها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5012,6 +5978,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "monomial-multiply",
+      "rationale": "وحيدتا حد ورمز الضرب مع الأسس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5043,6 +6015,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "monomial-divide",
+      "rationale": "وحيدتا حد ورمز القسمة مع الأسس",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5074,6 +6052,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "exponent",
+      "approved": "powers",
+      "rationale": "أس صغير أعلى العدد الأساسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5105,6 +6089,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "box-plot",
+      "rationale": "صندوق وسيط وطرفان",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5136,6 +6126,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "chart-choice",
+      "rationale": "رسمان مختلفان لمقارنة طرق التمثيل",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5167,6 +6163,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5198,6 +6200,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "survey-sample",
+      "rationale": "جزء مختار من مجموعة مشاهدات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5228,6 +6236,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "equations",
+      "rationale": "طرفان وعلامة مساواة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5258,6 +6272,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-expression",
+      "rationale": "متغيّر وعدد في تعبير جبري",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5288,6 +6308,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-add",
+      "rationale": "متغيّر مع عملية جمع",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5318,6 +6344,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "equation",
+      "approved": "algebra-multiply",
+      "rationale": "متغيّر مع عملية ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5348,6 +6380,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "function-table",
+      "rationale": "عمودا مدخل ومخرج وسهم قاعدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5378,6 +6416,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5408,6 +6452,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5438,6 +6488,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-one-digit",
+      "rationale": "ضرب رأسي في رقم واحد",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5468,6 +6524,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "multiply",
+      "approved": "decimal-shift",
+      "rationale": "عددان وسهم لنقل المنزلة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5498,6 +6560,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5528,6 +6596,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5558,6 +6632,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "multiply-two-digits",
+      "rationale": "ضرب رأسي في عدد من رقمين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5588,6 +6668,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5618,6 +6704,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "division",
+      "approved": "long-division",
+      "rationale": "رمز القسمة المطوّلة وخارجها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5648,6 +6740,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "mixed-decimal",
+      "rationale": "وحدات وأعشار بتمثيل عددي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5678,6 +6776,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-decimal",
+      "rationale": "كسر اعتيادي وكسره العشري المكافئ",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5708,6 +6812,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5739,6 +6849,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "companion",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5770,6 +6886,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "set-builder",
+      "rationale": "أقواس مجموعة وعناصر داخلها",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5801,6 +6923,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "subset",
+      "rationale": "مجموعة داخل مجموعة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5832,6 +6960,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "set-difference",
+      "rationale": "تظليل الجزء الواقع خارج تقاطع مجموعتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5863,6 +6997,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "sets",
+      "approved": "sets",
+      "rationale": "دائرتان متقاطعتان لتمثيل ڤن",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5894,6 +7034,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "pattern",
+      "approved": "patterns",
+      "rationale": "وحدات من نمط متكرر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5925,6 +7071,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "reverse-plan",
+      "rationale": "سهم رجوع بين حالتين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5956,6 +7108,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "linear-functions",
+      "rationale": "مسار خطي على محورين",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -5987,6 +7145,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "seating-plan",
+      "rationale": "صفوف مقاعد مرسومة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6018,6 +7182,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6049,6 +7219,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6080,6 +7256,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6111,6 +7293,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "percent",
+      "rationale": "علامة النسبة المئوية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6142,6 +7330,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "logic-filter",
+      "rationale": "مصفاة مرئية لاستبعاد الحالات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6173,6 +7367,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "triangle",
+      "approved": "triangle",
+      "rationale": "مثلث بارتفاع داخلي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6204,6 +7404,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "graph",
+      "approved": "congruence",
+      "rationale": "مثلثان متطابقان بعلامة ضلع متناظر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6234,6 +7440,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "companion",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6264,6 +7476,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6294,6 +7512,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "estimate",
+      "approved": "estimate-sum",
+      "rationale": "علامة التقريب مع جمع رأسي",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6324,6 +7548,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6354,6 +7584,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "tape-model",
+      "rationale": "شريط مقسّم إلى معلوم ومجهول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6384,6 +7620,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "number",
+      "approved": "estimate-product",
+      "rationale": "تقريب يليه حاصل ضرب",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6414,6 +7656,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "factor-array",
+      "rationale": "مصفوفة صفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6444,6 +7692,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "tape-model",
+      "rationale": "شريط مقسّم إلى معلوم ومجهول",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6474,6 +7728,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6504,6 +7764,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "route",
+      "approved": "division-remainder",
+      "rationale": "مجموعتان متساويتان وقطعة باقية",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6534,6 +7800,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "patterns",
+      "rationale": "وحدات من نمط متكرر",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6564,6 +7836,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "ordered-pairs",
+      "rationale": "قائمة مرئية لعناصر مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6594,6 +7872,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "ruler",
+      "approved": "logic-filter",
+      "rationale": "مصفاة مرئية لاستبعاد الحالات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6624,6 +7908,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-groups",
+      "rationale": "مجموعة ومجموعة جزئية مظللة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6654,6 +7944,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "fraction-groups",
+      "rationale": "مجموعة ومجموعة جزئية مظللة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6684,6 +7980,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "fraction",
+      "approved": "decimal-grid",
+      "rationale": "شريطان كل منهما مقسّم إلى أعشار",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6715,6 +8017,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "area-multiplication",
+      "rationale": "شبكة مساحية من مربعات",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6746,6 +8054,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "checklist",
+      "approved": "checklist",
+      "rationale": "قائمة خطوات مرتبة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6777,6 +8091,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "area",
+      "approved": "composite-area",
+      "rationale": "شكل مركّب وحد داخلي يحدد الأجزاء",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6808,6 +8128,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "bars",
+      "approved": "table-data",
+      "rationale": "جدول بيانات بصفوف وأعمدة",
+      "ledger": "../curriculum-icon-audit.json"
     }
   },
   {
@@ -6839,6 +8165,12 @@
       "scientific": "طابقت المهارة وقيود النموذج مع المراجع قبل التنفيذ",
       "browser": "اجتاز اختبار Chrome على خمسة مقاسات محاكاة",
       "approval": "بانتظار المراجعة البشرية"
+    },
+    "iconReview": {
+      "previous": "chance",
+      "approved": "outcome-table",
+      "rationale": "جدول للنواتج",
+      "ledger": "../curriculum-icon-audit.json"
     }
   }
 ]

@@ -38,7 +38,7 @@
   function mountLabIcons(root=document) {
     const targets=[...root.querySelectorAll('[data-progress-lab-icon]:not([data-progress-lab-ready])')];
     if(!targets.length) return;
-    artwork??=import('./labs/card-icons.mjs?v=curriculum-icons').catch(()=>null);
+    artwork??=import('./labs/card-icons.mjs?v=semantic-icons').catch(()=>null);
     void artwork.then(module=>{
       if(!module) return;
       for (const target of targets) {
