@@ -264,16 +264,18 @@
   async function restoreBackup(blob,existing){
     if(!blob||blob.size>maxBackup*1.5)throw Error('backup-size');
     const backup=JSON.parse(await blob.text()), ids=new Set(existing.map(row=>row.id));
-    if(backup.format!=='qabas-class-report-backup'||backup.schema!==1||!Array.isArray(backup.classes)||backup.classes.length+ids.size>30)
+    if(backup.format!=='qabas-class-report-backup'||backup.schema!==1||!Array.isArray(backup.classes)||backup.classes.length>30)
       throw Error('backup-format');
     const prepared=[];
     let size=0;
     for(const value of backup.classes){
       const {group,state,files}=value||{};
-      if(!group||typeof group.id!=='string'||!/^[\w-]{1,80}$/u.test(group.id)||ids.has(group.id)||
+      if(!group||typeof group.id!=='string'||!/^[\w-]{1,80}$/u.test(group.id)||
          typeof group.name!=='string'||!group.name.trim()||group.name.length>60||!Array.isArray(group.students)||group.students.length>100||
          !Array.isArray(group.archives)||group.archives.length>40||
          !Array.isArray(state?.entries)||state.entries.length>20000||!Array.isArray(files))throw Error('backup-validation');
+      if(ids.has(group.id))throw Error('backup-existing-class');
+      if(ids.size>=30)throw Error('backup-class-limit');
       const roster=new Set();
       for(const student of group.students){
         if(typeof student?.id!=='string'||!/^[\w-]{1,80}$/u.test(student.id)||student.id in Object.prototype||roster.has(student.id)||
@@ -282,7 +284,7 @@
       }
       function validSession(session){
         return session&&typeof session.phase==='string'&&Array.isArray(session.skills)&&session.skills.length<=20&&
-          session.skills.every(skill=>typeof skill==='string'&&skill.length<=80)&&
+          session.skills.every(skill=>typeof skill==='string'&&skill.length<=500)&&
           (session.measurement==null||QabasReportTransfer.paths.includes(session.measurement.path)&&
             Array.isArray(session.measurement.ids)&&session.measurement.ids.length===session.skills.length&&
             session.measurement.ids.every(id=>typeof id==='string'&&id.length<=140));

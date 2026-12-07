@@ -349,12 +349,37 @@
     function confirmClassRestore(input){
       QabasActionDialog.open({title:'استعادة نسخة احتياطية',
         message:'تُضاف الصفوف الجديدة، وتبقى الصفوف الموجودة.',
-        safe:'رجوع',accept:'استعادة',icon:'save',async onAccept(){
-          if(!available())throw Error('teacher');
-          const restored=await store.restoreBackup(input,adapter.groups());
-          if(!available()||!adapter.restore(restored)){
-            await Promise.allSettled(restored.map(row=>store.removeClass(row.id)));
-            throw Error('storage');
+        safe:'رجوع',accept:'استعادة',icon:'save',async onAccept(_dialog,errorNotice){
+          try{
+            if(!available())throw Error('teacher');
+            const restored=await store.restoreBackup(input,adapter.groups());
+            if(!available()||!adapter.restore(restored)){
+              await Promise.allSettled(restored.map(row=>store.removeClass(row.id)));
+              throw Error('storage');
+            }
+          }catch(error){
+            const reasons={
+              'backup-existing-class':'تحتوي النسخة على صف موجود بالفعل في هذا المتصفح. لم يُستبدل أي صف.',
+              'backup-class-limit':'تتجاوز الاستعادة الحد الأقصى وهو ٣٠ صفًا.',
+              'backup-size':'حجم النسخة أكبر من الحد المسموح.',
+              'backup-format':'صيغة الملف أو إصدار النسخة غير مدعوم.',
+              'backup-validation':'بيانات أحد الصفوف غير متوافقة مع صيغة الاستعادة.',
+              'backup-student':'توجد بيانات طالب غير متوافقة في النسخة.',
+              'backup-session':'بيانات جلسة تقويم مفتوحة غير متوافقة.',
+              'backup-archive':'بيانات جلسة تقويم مؤرشفة غير متوافقة.',
+              'backup-file':'أحد التقارير المرفقة بالنسخة مفقود أو غير صالح.',
+              'backup-integrity':'تعذّر التحقق من سلامة أحد التقارير المرفقة.',
+              'backup-entry':'أحد سجلات التقارير غير متوافق مع النسخة.',
+              'teacher':'أعد فتح الاستعادة من مسار المعلم.',
+              'storage':'تعذّر حفظ قائمة الصفوف في المتصفح.',
+              ConstraintError:'يوجد سجل صف في تخزين المتصفح يتعارض مع النسخة.',
+              QuotaExceededError:'المساحة المتاحة في المتصفح لا تكفي لاستعادة النسخة.',
+              SyntaxError:'تعذّرت قراءة محتوى ملف النسخة الاحتياطية.'
+            };
+            errorNotice.hidden=false;
+            QabasActionDialog.notify(errorNotice,reasons[error?.message]||reasons[error?.name]||
+              'تعذّرت الكتابة في تخزين تقارير الصفوف في المتصفح.','danger');
+            return false;
           }
         }});
     }
