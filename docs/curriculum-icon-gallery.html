@@ -21,7 +21,7 @@ a { color:inherit; }
 label { display:grid; gap:.2rem; min-inline-size:0; }
 input,select,button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:.65rem; padding:.45rem .65rem; min-block-size:2.7rem; max-inline-size:100%; }
 .search { flex:1 1 14rem; min-inline-size:0; }
-#cards { display:grid; gap:.65rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); align-items:start; }
+#cards { display:grid; gap:.65rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr)); align-items:start; }
 .icon-card { margin:0; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.95rem; background:var(--card); min-inline-size:0; overflow-wrap:break-word; }
 .icon-card small { color:var(--muted); }
 .icon-card .rows { display:grid; gap:.45rem; margin-block:.45rem; }
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     count.textContent=ar(rows.length)+' من '+ar(data[view.value].length);
     cards.innerHTML=rows.map(row=>view.value==='lessons'
       ? '<article class="icon-card" data-icon-lesson="'+row.path+'/'+row.lesson+'"><small>'+escape(data.scope[row.path])+
-        ' · '+escape(row.chapterTitle)+' · '+ar(row.lesson)+'</small><div class="rows">'+topic(row.icon.lesson,row.lessonTitle)+
+        ' · '+escape(row.chapterTitle)+' · <bdi dir="ltr">'+ar(row.lesson)+'</bdi></small><div class="rows">'+topic(row.icon.lesson,row.lessonTitle)+
         '<a class="entry" href="'+labLink(row)+'">'+QabasIcons.tile(row.icon.experiment)+'<span>'+escape(row.experimentTitle)+'</span></a></div>'+details(row)+'</article>'
       : '<article class="icon-card"><small>'+escape(data.scope[row.path])+'</small>'+topic(row.icon,row.title)+
         '<p>'+escape(row.reason)+'</p></article>').join('');

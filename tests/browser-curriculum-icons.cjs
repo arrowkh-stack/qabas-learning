@@ -157,6 +157,7 @@ async function main(){
         await page.locator('#query').fill('الكرة');
         const target=gallery.filter({hasText:'مساحة سطح الكرة وحجمها'});
         await target.waitFor();
+        assert.equal(await target.locator('bdi[dir=ltr]').textContent(),'٧-١٠');
         assert.deepEqual(await target.locator('[data-qabas-art]').evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasArt)),['sphere-measure','sphere-measure']);
         if(out) await screenshot(page,'#cards','gallery-sphere-'+width+'-'+theme);
         console.log([width,theme,role,checked+' curriculum cards',experiments+' experiment cards'].join(' | '));
