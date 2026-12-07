@@ -295,11 +295,19 @@
       const batch=store.unique(), result={added:0,duplicate:0,review:0,failed:0,messages:[]};
       panel='import';show();
       try{
+        if(files.length===1 && await isClassBackup(files[0])){
+          if(available()){
+            notice('هذا الملف نسخة احتياطية للصفوف.');
+            confirmClassRestore(files[0]);
+          }
+          return;
+        }
         for(const [i,file] of files.entries()){
           if(!adapter.currentGroup())break;
           notice(`معالجة الملف ${n(i+1)} من ${n(files.length)}`);
           await new Promise(resolve=>setTimeout(resolve,0));
           try{
+            if(files.length>1 && await isClassBackup(file))throw Error('class-backup');
             const data=await transfer.read(file);
             const current=adapter.currentGroup();
             if(!current)break;
@@ -307,7 +315,7 @@
             for(const key of ['added','duplicate','review'])result[key]+=counts[key];
           }catch(error){
             result.failed++;
-            result.messages.push(file.name+' · '+(failures[error.name]||failures[error.message]||'الملف غير صالح، أو لا يمكن قراءة بياناته.'));
+            result.messages.push(file.name+' · '+((error.message==='class-backup'?'اختر نسخة الصفوف وحدها لاستعادتها.':failures[error.name]||failures[error.message])||'الملف غير صالح، أو لا يمكن قراءة بياناته.'));
           }
         }
         summary=result;
@@ -332,6 +340,23 @@
             target.querySelector('details')?.setAttribute('open','');
           }});
       }finally{busy=false;activeImports.delete(group.id);}
+    }
+    async function isClassBackup(file){
+      if(!/\.json$/i.test(file.name))return false;
+      const header=await file.slice(0,512).text();
+      return /^\s*\{\s*"format"\s*:\s*"qabas-class-report-backup"/u.test(header);
+    }
+    function confirmClassRestore(input){
+      QabasActionDialog.open({title:'استعادة نسخة احتياطية',
+        message:'تُضاف الصفوف الجديدة، وتبقى الصفوف الموجودة.',
+        safe:'رجوع',accept:'استعادة',icon:'save',async onAccept(){
+          if(!available())throw Error('teacher');
+          const restored=await store.restoreBackup(input,adapter.groups());
+          if(!available()||!adapter.restore(restored)){
+            await Promise.allSettled(restored.map(row=>store.removeClass(row.id)));
+            throw Error('storage');
+          }
+        }});
     }
     function htmlNode(html){
       const node=document.createElement('section');
@@ -533,14 +558,7 @@
       if(field.matches('[data-cr-select]'))field.checked?selected.add(field.value):selected.delete(field.value);
       if(field.matches('[data-cr-restore]')&&field.files[0]&&!busy){
         const input=field.files[0];field.value='';
-        confirm('استعادة نسخة احتياطية','تُضاف الصفوف الجديدة. تبقى الصفوف الموجودة، وتُرفض النسخة إذا تكررت المعرّفات.',
-          'استعادة',async()=>{
-            const restored=await store.restoreBackup(input,adapter.groups());
-            if(!adapter.restore(restored)){
-              await Promise.allSettled(restored.map(group=>store.removeClass(group.id)));
-              throw Error('storage');
-            }
-          });
+        confirmClassRestore(input);
       }
     });
     shell.addEventListener('input',event=>{
