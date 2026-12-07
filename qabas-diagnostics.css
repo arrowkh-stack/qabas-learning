@@ -211,3 +211,34 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
   .qperf details > summary:hover { transform:translateY(-2px); box-shadow:0 .35rem .85rem #153d501e; }
   .qperf details > summary:hover .qabas-icon-tile { transform:rotate(0) scale(1.06); }
 }
+
+/* The numbered journey uses the same interactive tiles as the lesson workspace. */
+.q-mastery-map { max-inline-size:62rem; margin-inline:auto; }
+.q-mastery-scope { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; }
+.q-mastery-scope h3,.q-mastery-scope p { margin-block:0; }
+.q-mastery-scope p { color:var(--muted); }
+.q-mastery-phases,.q-mastery-steps { list-style:none; padding:0; margin:0; }
+.q-mastery-phases { display:grid; gap:clamp(.65rem,2vw,1rem); }
+.q-mastery-phases > li + li { padding-block-start:.7rem; border-block-start:1px solid var(--interior-line); }
+.q-mastery-phases h3 { margin-block:0 .4rem; font-size:var(--q-ui-section-title,1.12rem); }
+.q-mastery-steps { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr; gap:.45rem .65rem; }
+.q-mastery-steps > li { min-inline-size:0; }
+.q-mastery-steps a { block-size:100%; min-block-size:3.6rem; }
+.q-mastery-steps a.q-mastery-priority { border-inline-start:.2rem solid var(--q-ui-accent); }
+#detailView:has(#qabasMasteryMap) > .detail-head h2:focus-visible { outline:2px solid var(--q-ui-accent); outline-offset:.18rem; border-radius:.2rem; }
+.q-mastery-label { min-inline-size:0; display:grid; gap:.05rem; line-height:1.5; }
+.q-mastery-number {
+  display:grid;
+  place-items:center;
+  inline-size:1.6rem;
+  block-size:1.6rem;
+  border:1px solid var(--interior-line);
+  border-radius:50%;
+  background:var(--interior-ivory);
+  font-size:.8rem;
+  font-weight:700;
+}
+.teacher-guide-grid > :last-child:nth-child(odd) { grid-column:1 / -1; }
+@media (min-width:44rem) {
+  .q-mastery-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}

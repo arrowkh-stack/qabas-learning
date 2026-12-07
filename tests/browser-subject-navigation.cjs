@@ -134,8 +134,12 @@ async function main(){
           assert.equal(await page.locator('#challengeBody .challenge-counter').textContent(),saved);
           await go('timss-about');
           await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
-          await page.getByText('مجالات الاختبار بحسب الصف والمادة',{exact:true}).click();
-          assert.equal(await page.locator('.subject-extra[open] .learning-box').count(),4);
+          await page.locator('#studyContent summary').click();
+          const studyScope=page.locator('#familyStudyScope');
+          for(const id of ['timss4math','timss4science','timss8math','timss8science']){
+            await studyScope.selectOption(id);
+            assert.equal(await page.locator('[data-family-study-scope]:visible').getAttribute('data-family-study-scope'),id);
+          }
         }
         await context.close();
       }

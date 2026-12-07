@@ -3,7 +3,7 @@
   const storeKey='qabas-navigation-v1';
   const gameReturnKey='qabas-navigation-game-return';
   const filterFields=[
-    'input[type="search"]','#qbLessonSelect','#qbDailySelect','#qbMapTerm','#familyStudyScope',
+    'input[type="search"]','#qbLessonSelect','#qbDailySelect','#qbMapTerm','#familyStudyScope','#masterySubject',
     '.family-filters :is(input,select)','[data-cr-filters] :is(input,select)',
     '[data-qperf-term]','[data-family-format]','[data-progress-report-format]',
   ].join(',');

@@ -49,7 +49,7 @@ async function main(){
       assert.match(await challenges.last().locator('.quiz-feedback').innerText(),/كمّية الضوء/);
       await noOverflow();
       await guide.locator('a[href="#family-mastery"]').click();
-      await page.getByRole('heading',{name:'رحلتي في التعلّم'}).waitFor();
+      await page.getByRole('heading',{name:'رحلة ابني في التعلّم'}).waitFor();
       await page.locator('#detailView a[href="#mastery"]').click();
       const steps=page.locator('.family-steps li');
       await steps.first().waitFor();

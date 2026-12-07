@@ -61,7 +61,7 @@
     ['training','التدريب','training','practice','tps','simple','تدريبات ومصادر بحسب المادة.'],
     ['simulation','الاختبار الإلكتروني','simulation','assess','tps','simple','اختبار بالتصحيح الإلكتروني.'],
     ['paper-assessment','الاختبار الورقي','paper','assess','tps','simple','طباعة أو تنزيل اختبار من المسار المختار.'],
-    ['mastery',{parent:'خطوات حلّ المسألة',student:'خطواتي نحو الإتقان',teacher:'خطواتي نحو الإتقان'},'mastery','practice','tps','full','التدرّب على خطوات التفكير المنظّم.'],
+    ['mastery',{parent:'خطوات حلّ المسألة',student:'خطواتي نحو الإتقان',teacher:'خطوات الطلبة نحو الإتقان'},'mastery','practice','tps','full',{parent:'طبّقا خطوات حلّ المسألة الست.',student:'اختر خطوة مناسبة من رحلة التعلّم.',teacher:'وجّه الطلبة إلى أدوات التشخيص والتدريب والمتابعة.'}],
     ['family-mastery','خطواتي نحو الإتقان','mastery','family','p','simple','خطّطا للتدريب وتابعا التقدّم.'],
     ['daily','تحدي اليوم','daily','explore','ps','simple',dailyDescription,50],
     ['games','الألعاب التعليمية','games','explore','tps','full','التعلّم من خلال اللعب في الرياضيات والعلوم.'],

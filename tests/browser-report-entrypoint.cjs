@@ -115,7 +115,7 @@ async function main(){
         if(role==='teacher'){
           await page.goto(base+'#teachers');
           const grid=page.locator('.teacher-guide-grid');
-          assert.equal(await grid.locator(':scope > .learning-box').count(),3);
+          assert.equal(await grid.locator(':scope > .family-disclosure').count(),3);
           const dimensions=await grid.evaluate(node=>[node.clientWidth,node.lastElementChild.getBoundingClientRect().width,node.scrollWidth]);
           assert.ok(Math.abs(dimensions[0]-dimensions[1])<2&&dimensions[2]<=dimensions[0]+2,JSON.stringify(dimensions));
           const gap=await grid.evaluate(node=>document.querySelector('.qr-trigger').getBoundingClientRect().top-node.getBoundingClientRect().bottom);
