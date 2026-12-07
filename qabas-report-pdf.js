@@ -5,7 +5,7 @@
   const literal=new Set(['معرّف السؤال','معرّف النشاط','إصدار المنصة','رابط المحتوى']);
   const wide=new Set(['القسم','رابط المحتوى']);
   const knownTags=new Set('div section article h2 h3 h4 p span b strong i em small code sub sup br ul ol li figure figcaption table thead tbody tr td th colgroup col img bdi math mrow mi mn mo mfrac msqrt svg g path line rect circle ellipse polygon polyline text tspan defs marker clipPath'.toLowerCase().split(' '));
-  const attributes=new Set('dir class width height alt colspan rowspan role viewBox preserveAspectRatio xmlns x y x1 y1 x2 y2 cx cy r rx ry d points fill fill-opacity stroke stroke-width stroke-linejoin stroke-dasharray stroke-linecap opacity transform font-size font-weight font-family text-anchor dominant-baseline textLength lengthAdjust dx dy id marker-end marker-start markerWidth markerHeight refX refY orient clip-path'.toLowerCase().split(' '));
+  const attributes=new Set('dir class width height alt colspan rowspan role viewBox preserveAspectRatio xmlns data-answer-width x y x1 y1 x2 y2 cx cy r rx ry d points fill fill-opacity stroke stroke-width stroke-linejoin stroke-dasharray stroke-linecap opacity transform font-size font-weight font-family text-anchor dominant-baseline textLength lengthAdjust dx dy id marker-end marker-start markerWidth markerHeight refX refY orient clip-path'.toLowerCase().split(' '));
   const ltr=value=>'\u2066'+value+'\u2069';
   const digits=value=>QabasPrint.digits(value);
   function cleanMarkup(markup) {
@@ -65,6 +65,8 @@
   function compose(node,cell=false) {
     if(node.nodeType===Node.TEXT_NODE) return node.textContent;
     if(node.localName==='br') return '\n';
+    if(node.classList?.contains('qview-answer-slot')) return QabasQuestionView.slotMarker(node.dataset.answerWidth);
+    if(node.classList?.contains('qview-inline-math')) return Array.from(node.childNodes,child=>compose(child,cell)).join('').replace(/ /g,'\u00a0');
     if(node.classList?.contains('qabas-comparison-slot') && !node.textContent.trim()) return ' ◯ ';
     if(node.localName==='mfrac'||node.classList?.contains('math4-fraction'))
       return ltr(Array.from(node.children,composedText).join('/'));
@@ -84,7 +86,10 @@
     function read(node) {
       if (node.nodeType===Node.TEXT_NODE) {pending+=node.textContent;return;}
       const tag=node.localName;
-      if (node.matches?.('.worksheet-question-label,.qd-tags,.assessment-origin[data-origin]')) {
+      if (node.matches?.('.qview-math-standalone')) {
+        flush();
+        blocks.push({text:composedText(node).trim(),equation:true});
+      } else if (node.matches?.('.worksheet-question-label,.qd-tags,.assessment-origin[data-origin]')) {
         flush();
         const isolated=node.matches('.assessment-origin[data-origin]');
         const badge=isolated?node:node.querySelector('.assessment-origin[data-origin]');
@@ -261,7 +266,7 @@
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=choice-circles')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=answer-slots')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
@@ -310,9 +315,9 @@
     let ctx,y,activeQuestion;
     function rect(x,top,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,top,w,h);}
     function font(size,bold,heading=false) {ctx.font=(bold?'600 ':'400 ')+size+'px "'+(heading?fonts.heading:fonts.body)+'",Tahoma,sans-serif';}
-    function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right'}={}) {
+    function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right',maxWidth}={}) {
       font(size,bold,heading);ctx.direction='rtl';ctx.textBaseline='top';ctx.textAlign=align;
-      ctx.fillStyle=color;ctx.fillText(QabasStudyName.isolated(value),x,top);
+      ctx.fillStyle=color;ctx.fillText(QabasStudyName.isolated(value),x,top,maxWidth);
     }
     function imageAt(image,x,top,w,h,upscale=1) {
       const scale=Math.min(w/image.naturalWidth,h/image.naturalHeight,upscale);
@@ -502,6 +507,7 @@
       if(block.writingLines) return writingStep(block)*block.writingLines+8;
       if(block.options) return optionRows(block).reduce((sum,row)=>sum+row.height,0);
       if(block.section) return 58;
+      if(block.equation) return 38;
       return lines(block.text,26,body-12,block.bold).length*38;
     }
     function circle(letter,x,top,correct) {
@@ -660,6 +666,8 @@
           const [maxWidth,h]=imageSize(block.image);
           if(y+h+14>bottom) {page();if(label) heading('تابع '+label);}
           y+=imageAt(block.image,(width-maxWidth)/2,y,maxWidth,h,2)+14;
+        } else if(block.equation) {
+          ensure(38);text(block.text,right,y,{maxWidth:body});y+=38;
         } else if (block.sourceBadge) {
           const rows=sourceTitleRows(block);
           ensure(38*rows.length+(block.keepNext?firstHeight(blocks[i+1]):0));

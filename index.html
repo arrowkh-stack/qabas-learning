@@ -874,7 +874,7 @@ body:not(.entry-mode) .interior-brand {
   .math4-division i { padding-inline:.3em; align-self:end; font-style:normal; }
   .math4-fraction { display:inline-grid; grid-template-rows:auto auto; text-align:center; vertical-align:middle;
     margin-inline:.1em; font-size:.86em; line-height:1.05; }
-  .math4-fraction span:first-child { border-bottom:1px solid currentColor; padding-inline:.15em; }
+  .math4-fraction > span:first-child { border-bottom:1px solid currentColor; padding-inline:.15em; }
   .math4-mixed { white-space:nowrap; unicode-bidi:isolate; }
   .science4-filter-controls { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .7rem; }
   .science4-filter-controls label { flex: 1 1 14rem; min-width: 0; font-weight: 700; }
@@ -1373,12 +1373,12 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=journey-report"></script>
 <link rel="stylesheet" href="./labs/report.css?v=live-labs">
-<link rel="stylesheet" href="./qabas-question-view.css">
+<link rel="stylesheet" href="./qabas-question-view.css?v=answer-slots">
 <link rel="stylesheet" href="./qabas-question-visuals.css">
 <script src="./qabas-media-layout.js"></script>
 <script src="./qabas-question-visuals.js?v=actions"></script>
 <script src="./qabas-question-display-marks.js"></script>
-<script src="./qabas-question-view.js"></script>
+<script src="./qabas-question-view.js?v=answer-slots"></script>
 <script src="./qabas-question-instructions.js"></script>
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
@@ -1404,7 +1404,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
 <script src="./qabas-class-report-ui.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
-<script src="./qabas-report-pdf.js?v=choice-circles"></script>
+<script src="./qabas-report-pdf.js?v=answer-slots"></script>
 <style>
 .grade-select {
   display: grid;
@@ -1755,7 +1755,7 @@ function qabasQuestionChoice(q,value) {
     return `<img class="qvisual-option" src="${math4Safe(media.src)}" alt="${math4Safe(media.alt || value)}">`;
   }
   const text=arNum(value);
-  const markup=math4ReadMarkup(q,math4Safe(text));
+  const markup=math4ReadMarkup(q,math4Safe(text),'option');
   return /[□√∛]|\u2067|[٠-٩] *[/+×÷=−]/u.test(text) ? `<span class="qb-choice-expression">${markup}</span>` : markup;
 }
 
@@ -1827,7 +1827,7 @@ function qabasGameChoices(container,order,original,format,choose) {
     `data-option-id="option-${original.indexOf(order[i])+1}"`),{single:qabasLongChoices(values)});
   const cards=[...container.querySelectorAll('.qb-choice-card')];
   for (const [i,card] of cards.entries()) {
-    card.querySelector('.qb-choice-value').textContent=values[i];
+    card.querySelector('.qb-choice-value').innerHTML=QabasQuestionView.embeddedText(values[i],{},'option');
     card.onclick=()=>choose(order[i],card);
   }
 }
@@ -9336,12 +9336,14 @@ function math4Display(value) {
 }
 const math4Safe = value => String(value).replace(/[&<>"']/g,
   char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
-function math4ReadMarkup(question,text) {
+function math4ReadMarkup(question,text,mode='prompt') {
   if (![4,8].includes(question.grade) || question.subject!=='رياضيات') return text;
-  return text.replace(/(?:([٠-٩]+)\u00a0)?([٠-٩]+|□)[/⁄]([٠-٩]+|□)/g,(_match,whole,num,den)=>{
-    const fraction=`<span class="math4-fraction" role="math" aria-label="${num} على ${den}" dir="ltr"><span>${num}</span><span>${den}</span></span>`;
+  const fractions=text.replace(/(?:([٠-٩]+)\u00a0)?([٠-٩]+|[□▢☐])[/⁄]([٠-٩]+|[□▢☐])/g,(_match,whole,num,den)=>{
+    const names=[num,den].map(value=>/[□▢☐]/u.test(value)?'خانة فارغة':value);
+    const fraction=`<span class="math4-fraction" role="math" aria-label="${names[0]} على ${names[1]}" dir="ltr"><span>${num}</span><span>${den}</span></span>`;
     return whole?`<span class="math4-mixed" dir="ltr">${whole} ${fraction}</span>`:fraction;
   });
+  return QabasQuestionView.embeddedMarkup(fractions,question,mode);
 }
 const math4Normalize = value => QabasNumericAnswer.normalize(value)
   .replace(/×/g,'*').replace(/[÷⁄]/g,'/');
@@ -9890,7 +9892,7 @@ function math4Interaction(q,choose,onInput) {
       ? `<input id="${fieldId}" aria-labelledby="${fieldId}-prompt" type="text" dir="ltr" inputmode="${String(part.number).includes('/')?'text':'decimal'}" maxlength="28" autocomplete="off" oninput="${onInput}">`
       : `<textarea id="${fieldId}" aria-labelledby="${fieldId}-prompt" dir="auto" rows="${QabasQuestionView.textRows(q,part)}" maxlength="2000" oninput="${onInput}"></textarea>`;
     const prompt=part.comparison?part.comparison.caption:part.prompt;
-    return `<fieldset class="assessment-part" data-assessment-part><legend id="${fieldId}-prompt"><b>${assessmentPartLabels[i]}</b> ${math4Safe(QabasQuestionInstructions.cleanPrompt(QabasQuestionView.prompt(math4Display(prompt))))}</legend>
+    return `<fieldset class="assessment-part" data-assessment-part><legend id="${fieldId}-prompt"><b>${assessmentPartLabels[i]}</b> ${assessmentPartPromptMarkup(q,part,prompt)}</legend>
       ${assessmentPartInstruction(compound,part)}${controls}${part.unit?`<span class="assessment-part-unit">${part.unit}</span>`:''}</fieldset>`;
   }).join('')}</div>`;
   if (openRubrics[q.id]?.numeric) return math4AnswerInput('inputmode="decimal" oninput="'+onInput+'"');
@@ -16738,8 +16740,13 @@ function assessmentDisplayPrompt(q) {
 
 function assessmentInteractivePrompt(q) {
   const prompt=assessmentDisplayPrompt(q);
-  const visible=QabasQuestionInstructions.cleanPrompt(prompt);
+  const visible=QabasQuestionInstructions.cleanPrompt(prompt.includes('[[')?math4Display(prompt):prompt);
   return math4ReadMarkup(q,prompt===q.prompt?visible:math4Safe(visible));
+}
+
+function assessmentPartPromptMarkup(q,part,prompt) {
+  const text=QabasQuestionInstructions.cleanPrompt(QabasQuestionView.prompt(math4Display(prompt)));
+  return math4ReadMarkup({...part,grade:q.grade,subject:q.subject},math4Safe(text));
 }
 
 function assessmentInstructionMarkup(q,mode='screen') {
@@ -16804,7 +16811,10 @@ function questionDataTable(q,interactive=false,{zoom=true}={}) {
 
 function assessmentTableMarkup(table,escape=false) {
   const [head,...rows]=table;
-  const display=cell=>escape?math4Safe(cell):cell;
+  const display=cell=>{
+    const markup=escape?math4Safe(cell):cell;
+    return /^[\s\d٠-٩۰-۹□▢☐_.٫،-]+$/u.test(cell)?QabasQuestionView.embeddedMarkup(markup,{},'table'):markup;
+  };
   return QabasQuestionVisuals.frame('table',
     `<table class="science4-question-table"><thead><tr>${head.map(cell => `<th scope="col">${display(cell)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${display(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
@@ -16826,11 +16836,11 @@ function assessmentPaperParts(q,key=false) {
     <div class="qabas-comparison-row"><strong class="qabas-comparison-part-label">(${assessmentPartLabels[i]})</strong>${QabasQuestionView.comparison(part.comparison,key?{answer:part.key,status:'correct'}:{})}</div>
     ${key && part.feedback?`<p>${math4Safe(part.feedback)}</p>`:''}
     </div>`:`<div>
-    <p><strong>(${assessmentPartLabels[i]})</strong> ${math4Safe(QabasQuestionInstructions.cleanPrompt(QabasQuestionView.prompt(math4Display(part.prompt))))}</p>
+    <p><strong>(${assessmentPartLabels[i]})</strong> ${assessmentPartPromptMarkup(q,part,part.prompt)}</p>
     ${assessmentPartInstruction(compound,part,key?'key':'paper')}
     ${part.drawing?assessmentDrawingBoard(part.drawing,false,key):part.options?qabasChoiceGrid(part.options,(option,j)=>{
       const correct=key && assessmentPartChoiceKeys(part).some(value=>math4Normalize(option)===math4Normalize(value));
-      return `<li${correct?' class="qprint-choice-correct"':''}>${qabasChoiceContent(j,math4Safe(option))}${correct?' ✓':''}</li>`;
+      return `<li${correct?' class="qprint-choice-correct"':''}>${qabasChoiceContent(j,qabasQuestionChoice(q,option))}${correct?' ✓':''}</li>`;
     },{tag:'ul',className:'worksheet-options qb-choice-paper'}):key?'':
       QabasQuestionView.paperSpace(q,part)}
     ${key?`<p class="qprint-model">${assessmentChoiceDetail({options:part.options,values:part.options?assessmentPartChoiceKeys(part):[],note:part.distinctFrom!==undefined?part.key:''}) || math4Safe(assessmentPartAnswer(part))} <small> | درجة المطلب ${diagNumber(part.points ?? 1)}</small></p>

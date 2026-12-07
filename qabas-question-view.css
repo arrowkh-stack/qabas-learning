@@ -54,3 +54,24 @@ body button.qabas-confirm-answer:focus-visible{outline:2px solid #17665d;outline
   .worksheet-parts .qabas-comparison-row{margin-block:0 1mm}
   .qabas-comparison-slot{--comparison-size:10mm;border-width:.65pt;font-size:15pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+.qview-answer-slot {
+  display:inline-block; box-sizing:border-box; inline-size:var(--q-slot-width,1.86em); block-size:1.17em;
+  margin-inline:.045em; border:1px solid currentColor; border-radius:.17em; vertical-align:-.19em;
+  background:transparent; text-indent:0;
+}
+.qview-answer-slot.qview-slot-packed { margin-inline:0; inline-size:1.18em; }
+.qview-inline-math { display:inline-block; max-inline-size:none; white-space:nowrap; text-indent:0; unicode-bidi:isolate; }
+.qview-math-scroll {
+  display:inline-block; max-inline-size:100%; overflow-x:auto; vertical-align:middle;
+  text-align:start; text-align-last:auto; text-indent:0; scrollbar-width:thin;
+}
+.qview-math-standalone { display:block; inline-size:fit-content; margin-block:.12em; }
+.math4-fraction .qview-answer-slot { block-size:1.1em; vertical-align:middle; }
+@media print {
+  .qview-answer-slot { inline-size:max(6mm,var(--q-slot-width,1.86em)); block-size:1.28em; border-width:.65pt; }
+  .qview-answer-slot.qview-slot-packed { inline-size:max(5mm,1.18em); }
+  .qview-math-scroll { overflow:visible; break-inside:avoid; }
+}
+
+.qview-packed-number { unicode-bidi:isolate; white-space:nowrap; }

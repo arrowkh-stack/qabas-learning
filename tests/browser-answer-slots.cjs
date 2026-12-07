@@ -1,0 +1,143 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http=require('node:http');
+const path=require('node:path');
+const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
+const root=path.resolve(__dirname,'..'),mount='/qabas-learning/';
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
+  '.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.wasm':'application/wasm'};
+const server=http.createServer((req,res)=>{
+  const {pathname}=new URL(req.url,'http://localhost');
+  const file=path.resolve(root,decodeURIComponent(pathname.slice(mount.length))||'index.html');
+  if(!pathname.startsWith(mount)||!file.startsWith(root+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())
+    return res.writeHead(404).end();
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});
+  fs.createReadStream(file).pipe(res);
+});
+const out=process.env.QABAS_SLOTS_OUT;
+const route='timss4math';
+const ids=['timss4math-approved-key-30','timss4math-approved-key-32','timss4math-source-memo1-multiply-6',
+  'm4-11-4','timss4math-source-memo1-add-16','timss4math-source-ch1-9'];
+const widths=[['4'],['2'],['1','1','1'],['1'],['2','2'],['1','1']];
+
+async function measure(locator){
+  const measured=await locator.evaluateAll(nodes=>nodes.map(el=>{
+    const rect=el.getBoundingClientRect();
+    const c=getComputedStyle(el);
+    const math=el.closest('.qview-inline-math');
+    return {width:rect.width,height:rect.height,em:parseFloat(c.fontSize),border:parseFloat(c.borderTopWidth),
+      math:math?.getBoundingClientRect().height||0,display:c.display};
+  }));
+  assert(measured.length);
+  for(const slot of measured){
+    assert(slot.width>14&&slot.height>11&&slot.height<=slot.em*1.35&&slot.border>0&&slot.display==='inline-block',
+      JSON.stringify(slot));
+    assert(!slot.math||slot.math<slot.em*4,JSON.stringify(slot));
+  }
+  return measured;
+}
+async function main(){
+  if(out) fs.mkdirSync(out,{recursive:true});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base=process.env.QABAS_RELEASE_URL||'http://127.0.0.1:'+server.address().port+mount;
+  const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME});
+  try {
+    for(const [width,theme] of [[320,'dark'],[768,'light'],[1366,'light']]){
+      const context=await browser.newContext({viewport:{width,height:900},colorScheme:theme,serviceWorkers:'block',
+        reducedMotion:'reduce',acceptDownloads:true});
+      await context.addInitScript(theme=>{
+        localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'teacher'}));
+        localStorage.setItem('qabas-appearance',theme);
+      },theme);
+      const page=await context.newPage(),errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.goto(base+'#grade4-math-bank');
+      const bank=await page.evaluate(({route,ids})=>{
+        const found=ids.map(id=>qbQuestion(route,id));
+        if(found.some(q=>!q)) throw Error('Missing canonical source item');
+        window.checkedSlotQuestions=found;
+        return {chapter:found[0].chapterId,lesson:found[0].lessonId,id:found[0].id};
+      },{route,ids});
+      if(bank.chapter&&bank.lesson){
+        await page.locator('[data-bank-chapter="'+bank.chapter+'"]').click();
+        await page.locator('[data-bank-lesson="'+bank.lesson+'"]').click();
+        const question=page.locator('[data-bank-question="'+bank.id+'"]');
+        await question.locator(':scope > summary').click();
+        assert.equal(await question.locator('summary .qview-answer-slot').count(),1);
+      }
+      await page.evaluate(route=>renderWorksheet(route,0,window.checkedSlotQuestions),route);
+      await page.evaluate(()=>document.fonts.ready);
+      const questions=page.locator('.worksheet-page .worksheet-question');
+      for(const [i,question] of (await questions.all()).entries()){
+        const slots=question.locator('.qview-answer-slot');
+        assert.deepEqual(await slots.evaluateAll(nodes=>nodes.map(node=>node.dataset.answerWidth)),widths[i],ids[i]);
+        assert.equal(await question.locator('[data-answer-lines]').count(),0,ids[i]);
+        assert.doesNotMatch(await question.textContent(),/[□▢☐]/u,ids[i]);
+        await measure(slots);
+      }
+      const first=questions.first(), block=first.locator('.qview-math-standalone');
+      assert.equal(await block.count(),1);
+      const direction=await page.evaluate(()=>{
+        const q=document.querySelector('.worksheet-page .worksheet-question');
+        const math=q.querySelector('.qview-inline-math');
+        function word(node,value){
+          const range=document.createRange(),index=node.textContent.indexOf(value);
+          range.setStart(node,index);range.setEnd(node,index+value.length);
+          return range.getBoundingClientRect();
+        }
+        const before=math.firstChild, minuend=word(before,'٤٨٠٩'), subtrahend=word(before,'٥٣٢');
+        const blank=math.querySelector('.qview-answer-slot').getBoundingClientRect();
+        const mask=document.querySelector('.worksheet-page .qview-packed-number');
+        const start=word(mask.firstChild,'٥٦'), end=word(mask.lastChild,'٨');
+        return {ltr:minuend.right<subtrahend.left&&subtrahend.right<blank.left,
+          packed:start.right<end.left,sameLine:Math.abs((minuend.top+minuend.bottom)-(blank.top+blank.bottom))<minuend.height};
+      });
+      assert.deepEqual(direction,{ltr:true,packed:true,sameLine:true});
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(out) await first.screenshot({path:path.join(out,'screen-'+width+'.png'),style:'.qabas-float-action {visibility:hidden}'});
+
+      if(width===1366){
+        const downloads=page.locator('.qdoc-dialog[open]');
+        await page.evaluate(()=>openWorksheetDocument('download'));
+        await downloads.locator('[data-qdoc-preview]').click();
+        const save=downloads.locator('[data-preview-save]:visible');
+        await save.waitFor({timeout:25000});
+        const [download]=await Promise.all([page.waitForEvent('download'),save.click()]);
+        assert.equal(await download.failure(),null);
+        if(out) await download.saveAs(path.join(out,'worksheet-vector.pdf'));
+        await downloads.locator('[data-qdoc-cancel]').click();
+        await page.evaluate(async()=>{
+          await QabasPrint.ready(QabasPrint.prepare(document.querySelector('.worksheet-page'),{title:'الاختبار الورقي',subject:'رياضيات الصف الرابع'}));
+        });
+        await page.emulateMedia({media:'print'});
+        const onPaper=await measure(page.locator('.qprint-generic .qview-answer-slot'));
+        assert(onPaper[0].width>onPaper[1].width&&onPaper[1].width>=22);
+        const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
+        assert(pdf.toString('ascii',0,4)==='%PDF');
+        if(out) fs.writeFileSync(path.join(out,'worksheet-print.pdf'),pdf);
+        await page.emulateMedia({media:'screen'});
+        await page.evaluate(()=>QabasPrint.clear());
+      }
+
+      await page.evaluate(route=>{
+        const scope=assessmentReadScope(0,'',route);
+        renderActivity('simulation',route,0,'filtered',false,scope);
+        startChallenge(route,'simulation',0,'filtered',scope);
+        Object.assign(challengeState,{questions:window.checkedSlotQuestions,answers:[],i:0,finished:false});
+        drawChallenge();
+      },route);
+      const quiz=page.locator('#challengeBody');
+      assert.equal(await quiz.locator('.qview-answer-slot').count(),1);
+      await measure(quiz.locator('.qview-answer-slot'));
+      const input=quiz.locator('input[type=text]').first();
+      assert(await input.isVisible());
+      await input.fill('٤٢٧٧');
+      assert.equal(await input.inputValue(),'٤٢٧٧');
+      assert(await page.evaluate(()=>math4Correct(window.checkedSlotQuestions[0], '٤٢٧٧')));
+      assert.deepEqual(errors,[]);
+      await context.close();
+      console.log(width+' '+theme+': bank, worksheet and electronic assessment slots passed');
+    }
+  }finally{await browser.close();server.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -31,11 +31,11 @@
       <h2 class="qprint-section">التوصية التعليمية</h2><p>${escape(report.recommendation)}</p><p><b>تحدي نهاية اللعبة</b> ${digits(report.mastery)}</p>
       ${report.detailed?'<h2 class="qprint-section">سجل جميع الاستجابات</h2>':''}${report.detailed?(report.records.length?report.records.map((row,index)=>`
       <article class="qprint-game-record ${row.status}"><h3>${QabasQuestionView.number(index+1)} | ${escape(row.skill)} ${status(row.status)}</h3>
-        <p><b>${escape(QabasQuestionView.prompt(row.prompt))}</b></p>${row.hints!==undefined?'<p>'+(row.hints?'بمساعدة · التلميحات المستخدمة: '+digits(row.hints):'إجابة مستقلة')+'</p>':''}${row.instruction?`<p class="qabas-question-instruction">${escape(row.instruction)}</p>`:''}${row.visual?`<div class="qprint-game-visual">${QabasQuestionVisuals.game(row.visual)}</div>`:''}
+        <p><b>${QabasQuestionView.embeddedText(QabasQuestionView.prompt(row.prompt))}</b></p>${row.hints!==undefined?'<p>'+(row.hints?'بمساعدة · التلميحات المستخدمة: '+digits(row.hints):'إجابة مستقلة')+'</p>':''}${row.instruction?`<p class="qabas-question-instruction">${escape(row.instruction)}</p>`:''}${row.visual?`<div class="qprint-game-visual">${QabasQuestionVisuals.game(row.visual)}</div>`:''}
         ${row.choices?.length>1?`<ul class="worksheet-options qb-choice-paper">${row.choices.map((option,i)=>{
           const checked=option===row.student, correct=option===row.answer;
           const note=checked&&correct?'اختيار الطالب والإجابة الصحيحة':checked?'اختيار الطالب':correct?'الإجابة الصحيحة':'';
-          return '<li class="'+(checked?'qreport-selected ':'')+(correct?'qprint-choice-correct':'')+'">'+QabasChoices.content(i,escape(digits(option)))+(note?' <span class="qreport-choice-note">'+note+'</span>':'')+'</li>';
+          return '<li class="'+(checked?'qreport-selected ':'')+(correct?'qprint-choice-correct':'')+'">'+QabasChoices.content(i,QabasQuestionView.embeddedText(digits(option),{},'option'))+(note?' <span class="qreport-choice-note">'+note+'</span>':'')+'</li>';
         }).join('')}</ul>`:''}
         <p class="qprint-state-line ${row.status}"><b>إجابة الطالب</b> ${escape(row.student || states[row.status].label)}</p>
         ${row.status==='correct'?'':`<p class="qprint-state-line correct"><b>الإجابة الصحيحة</b> ${escape(row.answer)}</p>`}

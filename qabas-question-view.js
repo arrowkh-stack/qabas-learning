@@ -24,6 +24,91 @@
     return !!(q.sourceQuestionImage && !q.answerRule && !q.options && !q.selection);
   }
 
+  const answerSlots=/[□▢☐]|_{3,}/gu;
+  const slotWidths=[1.52,1.86,2.42,2.98,3.54,4.10,4.66,5.22];
+  const slotBase=0xe100;
+  const slotNumber=n=>Math.max(1,Math.min(slotWidths.length,Number(n)||2));
+  const slotMarker=n=>String.fromCharCode(slotBase+slotNumber(n)-1);
+  const markerWidth=glyph=>slotWidths[glyph.charCodeAt(0)-slotBase]||0;
+  const mathMarks=/[+−×÷=<>≤≥*/⁄]|&(?:lt|gt);/u;
+  const leadingInstruction=/(?:[.؟?:：؛]|\n)\s*$/u;
+
+  function embeddedMarkup(value,question={},mode='prompt') {
+    const text=String(value??'');
+    if (!text.match(answerSlots)) return text;
+    const plain=text.replace(/<[^>]*>|\p{Bidi_Control}/gu,'');
+    const count=(plain.match(answerSlots)||[]).length;
+    const rule=question.answerRule;
+    const scalar=['number','decimal','fraction','rational','g8-equivalent','g8-decimal','g8-decimal-value'].includes(rule?.[0]);
+    const values=mode==='option'?[]:count===1 && (scalar || question.number!==undefined)
+      ?[scalar?rule[1]:question.number]:rule?.[0]==='any-list' && Array.isArray(rule[1])?rule[1]:[];
+    const oneCharacter=/(?:رقمًا? (?:واحدًا?|مفقودًا?)|رقم واحد|رمز العملية|علامة العملية|(?:ضع|اختر|اكتب) (?:العملية|عمليتين))/u.test(plain) ||
+      ['symbol','operation','operator','compare'].includes(rule?.[0]);
+    let index=0;
+    function slots(part) {
+      return part.replace(answerSlots,(match,offset,chunk)=>{
+        const sample=String(values[index++]??'').trim();
+        const packed=/[٠-٩۰-۹\d□▢☐]/u.test((chunk[offset-1]||'')+(chunk[offset+match.length]||''));
+        const numeric=/^[-−+]?\d+(?:[./٫]\d+)?$/u.test(latin(sample));
+        const size=slotNumber(packed||oneCharacter?1:numeric?Array.from(sample).length:2);
+        const compact=packed?' qview-slot-packed':'';
+        return '<span class="qview-answer-slot'+compact+'" data-answer-width="'+size+'" style="--q-slot-width:'+
+          slotWidths[size-1]+'em" role="img" aria-label="خانة إجابة فارغة"></span>';
+      });
+    }
+    function boxes(value) {
+      return value.split(/(<[^>]*>)/u).map(part=>{
+        if(part.startsWith('<')) return part;
+        let previous=0,result='';
+        for(const run of part.matchAll(/[\d٠-٩۰-۹□▢☐]{2,}/gu)) {
+          if(!run[0].match(answerSlots) || !/[\d٠-٩۰-۹]/u.test(run[0])) continue;
+          result+=slots(part.slice(previous,run.index))+'<bdi class="qview-packed-number" dir="ltr">\u202d'+slots(run[0])+'\u202c</bdi>';
+          previous=run.index+run[0].length;
+        }
+        return result+slots(part.slice(previous));
+      }).join('');
+    }
+    function expression(value,standalone,punctuation='') {
+      // Keep all operands in logical order in sources explicitly marked left-to-right.
+      const inner=value.slice(1,-1);
+      const text=value.startsWith('\u2066')&&!/[\u2066-\u2069\u202a-\u202e]/u.test(inner)
+        ?'\u2066\u202d'+inner+'\u202c\u2069':value;
+      return '<span class="qview-math-scroll'+(standalone?' qview-math-standalone':'')+'">'+
+        '<span class="qview-inline-math">'+boxes(text)+'</span>'+punctuation+'</span>';
+    }
+    let depth=0,start=0,previous=0,output='';
+    for(let i=0;i<text.length;i++) {
+      const character=text[i];
+      if ('\u2066\u2067\u2068'.includes(character)) { if(depth++===0) start=i; }
+      else if(character==='\u2069'&&depth&&--depth===0) {
+        const token=text.slice(start,i+1);
+        if (!token.match(answerSlots) || !mathMarks.test(token)) continue;
+        const before=text.slice(previous,start);
+        const standalone=mode==='prompt'&&leadingInstruction.test(before);
+        const trailing=standalone&&/^[.،؛؟!?]/u.test(text.slice(i+1))?text[i+1]:'';
+        output+=boxes(before)+expression(token,standalone,trailing);
+        previous=i+1+trailing.length;
+      }
+    }
+    if (previous) return output+boxes(text.slice(previous));
+    // Some source transcriptions use ordinary spaces instead of directional isolates.
+    const candidate=/(?:[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)(?:(?:[+−×÷=<>≤≥*/⁄-]|&(?:lt|gt);)\s*[0-9٠-٩۰-۹□▢☐_]+(?:[٫.,][0-9٠-٩۰-۹]+)?\s*)+/gu;
+    return text.split(/(<[^>]*>)/u).map(part=>{
+      if(part.startsWith('<')) return part;
+      let start=0,result='';
+      for(const match of part.matchAll(candidate)) {
+        const value=match[0];
+        if(!value.match(answerSlots)) continue;
+        const before=part.slice(start,match.index);
+        result+=boxes(before)+expression('\u2066'+digits(value.trimEnd())+'\u2069',mode==='prompt'&&leadingInstruction.test(before))+value.slice(value.trimEnd().length);
+        start=match.index+value.length;
+      }
+      return result+boxes(part.slice(start));
+    }).join('');
+  }
+
+  const embeddedText=(value,question,mode)=>embeddedMarkup(escape(value),question,mode);
+
   function answerStyle(q,part=null) {
     const entry=part || q;
     if (entry.options || entry.selection || entry.type==='match' || entry.answerRule?.[0]==='match') return 'none';
@@ -92,7 +177,7 @@
       (disabled?' disabled':'')+'>'+confirmAnswerLabel+'</button>';
   }
 
-  globalThis.QabasQuestionView=Object.freeze({label,number,prompt,rawSource,answerStyle,paperSpace,textRows,image,confirmAnswerLabel,confirmAnswerButton,
+  globalThis.QabasQuestionView=Object.freeze({label,number,prompt,rawSource,embeddedMarkup,embeddedText,slotMarker,markerWidth,answerStyle,paperSpace,textRows,image,confirmAnswerLabel,confirmAnswerButton,
     get comparisonInstruction(){return globalThis.QabasQuestionInstructions.response.symbol;},
     comparisonPart,comparison,comparisonGlyph});
 })();

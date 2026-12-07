@@ -114,10 +114,12 @@
   const bidiControls=/\p{Bidi_Control}/gu;
   const numericPercents=/[٠-٩۰-۹0-9]+(?:[٫.][٠-٩۰-۹0-9]+)?٪/gu;
   const isolatePercents=value=>value.replace(numericPercents,number=>'\u2066\u202d'+number+'\u202c\u2069');
+  const slotWidth=char=>globalThis.QabasQuestionView?.markerWidth(char)||0;
   function runs(value,direction,select) {
     const source=isolatePercents(value);
-    const embedding=bidi.getEmbeddingLevels(source,direction);
-    const reordered=bidi.getReorderedIndices(source,embedding);
+    const layout=source.replace(/[\ue100-\ue107]/g,slot=>'\ufffc');
+    const embedding=bidi.getEmbeddingLevels(layout,direction);
+    const reordered=bidi.getReorderedIndices(layout,embedding);
     const position=new Map(reordered.map((index,order)=>[index,order]));
     const groups=[];
     let offset=0;
@@ -125,10 +127,10 @@
       const index=offset;
       offset+=char.length;
       if(!char.replace(bidiControls,'')) continue;
-      const level=embedding.levels[index], font=select(char);
+      const level=embedding.levels[index], slot=slotWidth(char), font=slot?'answer-slot':select(char);
       let group=groups.at(-1);
-      if(group?.level!==level||group.font!==font||group.end!==index) {
-        group={level,font,order:position.get(index),text:'',start:index,end:index};
+      if(slot||group?.level!==level||group.font!==font||group.end!==index) {
+        group={level,font,order:position.get(index),text:'',start:index,end:index,slot};
         groups.push(group);
       }
       group.text+=char;
@@ -164,6 +166,7 @@
       return {size,shaped,width:shaped.reduce((n,part)=>n+part.width,0)};
     }
     shapeRun(part,size,drawing) {
+      if(part.slot) {part.width=part.slot*size;return;}
       const {font,units,pdfFont}=this.faces.get(part.font);
       const {hb}=this;
       const buffer=new hb.Buffer();
@@ -205,6 +208,7 @@
       const {size,shaped}=this.shape(value,true);
       let left=Infinity,right=-Infinity,top=-Infinity,bottom=Infinity,advance=0;
       for (const part of shaped) {
+        if(part.slot) {advance+=part.width;continue;}
         const {pdfFont,units}=this.faces.get(part.font);
         const factor=size/units;
         for (const glyph of part.glyphs) {
@@ -233,6 +237,12 @@
       if(scale<1) this.doc.scale(scale,1,{origin:[start,baseline]});
       for(const part of shaped) {
         part.x=start;
+        start+=part.width;
+        if(part.slot) {
+          this.doc.save().lineWidth(1.35).strokeColor(this.fillStyle)
+            .roundedRect(part.x+1,baseline-size*.80,part.width-2,size*1.05,3).stroke().restore();
+          continue;
+        }
         const {font,units}=this.faces.get(part.font);
         for(const glyph of part.glyphs) {
           if(glyph.glyphId!==null) continue;
@@ -240,11 +250,11 @@
           if(path) this.doc.save().translate(part.x+glyph.x,baseline-glyph.y).scale(size/units,-size/units)
             .path(path).fill(this.fillStyle).restore();
         }
-        start+=part.width;
       }
       this.doc.transform(1,0,0,-1,0,this.doc.page.height);
       this.doc.addContent('BT');
       for(const part of shaped.sort((a,b)=>a.start-b.start)) {
+        if(part.slot) continue;
         const {pdfFont}=this.faces.get(part.font);
         this.doc.page.fonts[pdfFont.id]??=pdfFont.ref();
         this.doc.addContent('/'+pdfFont.id+' '+coordinate(size)+' Tf');
