@@ -70,7 +70,6 @@
     ['guide','مساندة التعلّم في المنزل','family','family','p','simple','إرشادات وتدريب للأسرة.',12,'ركن أولياء الأمور الأسرة الأهل الوالدين'],
     ['teachers','دليل المعلم','teacher-guide','professional','t','full','التخطيط والاستفادة من أدوات قَبَس.',30],
     ['qb-teacher','صفوفي','teacher-tools','professional','t','full','الطلبة والتقارير وتقدّم الصف والتدخلات التعليمية.',12,'مركز أدوات المعلم إدارة الصفوف'],
-    ['institution','الإنجازات المؤسسية','achievement','professional','t','full','مؤشرات مجمعة دون أسماء الطلبة.'],
     ['qb-teacher-worksheet','إعداد الاختبار الورقي','paper','professional','t','full','اختيار المهارات وإعداد نموذج مطابق.',62,'أوراق العمل نموذج الإجابة'],
     ['privacy','الخصوصية والأمان','privacy','services','tps','full','التحكّم في البيانات المحلية وفهم حدود التخزين.',90],
     ['qb-settings','إعدادات القراءة','settings','services','tps','full','تكبير النص وتقليل الحركة.'],
@@ -105,8 +104,7 @@
       ['qb-teacher~class','التقارير والتحليل','تابع تقدّم الطلبة والصف.','report'],
       ['qb-teacher~interventions','التدخلات التعليمية','تابع التدخلات والقياسات المقارنة.','review']
     ],[...grades,games,labs,
-      ['teachers','دليل المعلم','وظّف أدوات المنصة في التعليم.','teacher-guide'],
-      ['institution','الإنجازات المؤسسية','تابع المؤشرات المؤسسية.','achievement']
+      ['teachers','دليل المعلم','وظّف أدوات المنصة في التعليم.','teacher-guide']
     ],[study,transfer('نقل التقدّم'),...services]],
     parent:[[
       ['progress','رحلة تقدّم ابني','تابع نتائج ابنك ونقاط قوته وأولوياته التعليمية.','family-progress'],
@@ -167,6 +165,7 @@
   const allowed=(route,as=role)=>{
     if(/^#?(?:qb-parent-timss|progress~(?:family-|reports$))/.test(route))return as==='parent';
     const id=route.replace(/^#/,'');
+    if(idFor(route)==='institution')return as==='teacher';
     if(id.startsWith('learning-hub~'))return Boolean(journey(id,as));
     return !entry(route)||level(entry(route),as)!=='hidden';
   };

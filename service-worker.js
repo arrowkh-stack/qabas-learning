@@ -1,4 +1,4 @@
-const version='2026-12-07-qabas-subject-icons-r1';
+const version='2026-12-07-qabas-teacher-navigation-r1';
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -50,6 +50,7 @@ paths.push('./qabas-cards.css?v=balanced-cards','./qabas-family.css?v=balanced-c
   './labs/review.css?v=balanced-cards','./labs/review.mjs?v=balanced-cards','./qabas-diagnostics.css?v=balanced-cards');
 paths.push('./qabas-roles.js?v=daily-copy','./qabas-cards.css?v=route-pairs');
 paths.push('./qabas-icons.js?v=subject-icons','./qabas-family.js?v=subject-icons');
+paths.push('./qabas-roles.js?v=teacher-navigation','./qabas-role-ui.js?v=teacher-navigation','./qabas-roles.css?v=teacher-navigation');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

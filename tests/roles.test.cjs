@@ -82,6 +82,16 @@ test('classifies shared and role-specific routes including a link with query dat
 });
 
 
+test('keeps institutional records teacher-only and outside navigation',()=>{
+  for(const role of ['teacher','student','parent']){
+    const roles=load(new Map([[preference,JSON.stringify({role})]]));
+    assert.equal(roles.entry('institution'),undefined);
+    assert.ok(roles.visible().every(tool=>tool.route!=='institution'));
+    assert.ok(roles.destinations().flat().every(([route])=>route!=='institution'));
+    assert.equal(roles.allowed('#institution',role),role==='teacher');
+  }
+});
+
 test('activates a new role in the same document and retains each data namespace',()=>{
   const profile='qabas-pdf-student-v1';
   const data=new Map([[profile,'learner'],[preference,JSON.stringify({role:'student'})]]);

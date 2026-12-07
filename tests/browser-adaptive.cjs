@@ -86,7 +86,7 @@ async function main(){
      await start.press('Enter');
      const roleGuide=page.locator('#homeView .qabas-guide');
      await roleGuide.waitFor();
-     assert.equal(await roleGuide.locator('nav [data-qabas-destination]').count(),{student:15,parent:11,teacher:19}[role]);
+     assert.equal(await roleGuide.locator('nav [data-qabas-destination]').count(),{student:15,parent:11,teacher:18}[role]);
      assert.equal(await roleGuide.locator('nav a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
      assert.equal(await roleGuide.locator('nav a[href="#progress"]').count(),role==='teacher'?0:1);
      assert.equal(await chooser.count(),0);
@@ -228,11 +228,12 @@ async function main(){
          const bank='grade'+grade+'-'+subject+'-bank';
          const bankEntry='#'+bank+'~intent=worksheet';
          assert.equal(await detail.locator('a[href="'+bankEntry+'"]').count(),0);
-         const card=subjectCards.filter({has:page.locator('[data-qabas-art="'+subject+'"]')});
+         const card=subjectCards.and(detail.locator('a[href="#'+subjectRoute+'"]'));
+         const artwork=await page.evaluate(path=>QabasIcons.subject(path),subjectRoute);
          assert.match(await card.innerText(),new RegExp(name));
          await card.click();
          assert.equal(await page.evaluate(()=>location.hash),'#'+subjectRoute);
-         await detail.locator('.qpath-heading [data-qabas-art="'+subject+'"]').waitFor();
+         await detail.locator('.qpath-heading [data-qabas-art="'+artwork+'"]').waitFor();
          const subjectLink=detail.locator('a[href="'+bankEntry+'"]').and(detail.getByRole('link',{name:'الاختبار الورقي',exact:true}));
          await subjectLink.waitFor();
          assert.equal(await subjectLink.getAttribute('href'),bankEntry);

@@ -1464,8 +1464,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=progress-layout"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=daily-copy"></script><script src="./qabas-role-ui.js?v=home-priorities"></script>
-<link rel="stylesheet" href="./qabas-roles.css?v=home-priorities">
+<script src="./qabas-roles.js?v=teacher-navigation"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
+<link rel="stylesheet" href="./qabas-roles.css?v=teacher-navigation">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
 <script src="./qabas-practice-cycle.js"></script>
@@ -17659,7 +17659,7 @@ function qabasReportContext({detail,route,path,activity,paper,activeLab},{q,kind
 }
 
 function buildPlatformSearchIndex() {
-  const entries=QabasRoles.visible().map(tool=>({title:QabasRoles.title(tool),href:tool.route==='institution'?'./institution.html':'#'+tool.route,
+  const entries=QabasRoles.visible().map(tool=>({title:QabasRoles.title(tool),href:'#'+tool.route,
     keywords:tool.keywords+' '+QabasRoles.description(tool),category:QabasRoles.labels[tool.group]}));
   const groups=[
     ['timss4math',grade4MathLessons,math4Core],

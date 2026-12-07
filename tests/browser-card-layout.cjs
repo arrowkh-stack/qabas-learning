@@ -32,7 +32,7 @@ const guideRoutes={
   student:['timss4','timss8','learning-hub~learn','games','learning-hub~test','learning-hub~labs','daily','progress','mastery',
     'timss','progress-transfer','story','install','privacy','qb-settings'],
   teacher:['qb-teacher','learning-hub~assessment-tools','qb-teacher-worksheet','learning-hub~banks','qb-teacher~import',
-    'qb-teacher~class','qb-teacher~interventions','timss4','timss8','games','learning-hub~labs','teachers','institution',
+    'qb-teacher~class','qb-teacher~interventions','timss4','timss8','games','learning-hub~labs','teachers',
     'timss','progress-transfer','story','install','privacy','qb-settings'],
   parent:['progress','guide','progress~reports','timss4','timss8','progress-transfer','timss','story','install','privacy','qb-settings']
 };
@@ -99,9 +99,6 @@ async function verifyHomeLinks(page,base,role){
     if(route==='install'){
       await page.locator('.qabas-install-guide[open]').waitFor();
       await page.getByRole('button',{name:'إغلاق دليل التثبيت',exact:true}).click();
-    }else if(route==='institution'){
-      await page.waitForURL('**/institution.html');
-      await page.locator('#aggregate').waitFor();
     }else{
       await page.waitForURL(url=>url.hash==='#'+route);
       await page.locator('#detailView.active h2').waitFor();
@@ -173,6 +170,13 @@ function geometry(){
       if(grid.classList.contains('qabas-balanced-cards')){
         const start=Math.min(...row.map(box=>box.left)),end=Math.max(...row.map(box=>box.right));
         if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center card row '+grid.className);
+      }
+    }
+    if(grid.matches('[data-home-tier="learning"]')&&grid.parentElement.dataset.role==='teacher'&&cards.length===5){
+      if(width>=700&&rows.map(row=>row.length).join()!=='3,2')failures.push('unbalanced teacher learning rows');
+      for(const row of rows){
+        const start=Math.min(...row.map(rect=>rect.left)),end=Math.max(...row.map(rect=>rect.right));
+        if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center teacher learning row');
       }
     }
     if(grid.classList.contains('qabas-route-pairs')&&cards.length===4){
@@ -341,7 +345,8 @@ async function inspectRole(browser,base,role,theme){
         {student:'أحقق التميّز',teacher:'أصنع التميّز',parent:'أساند التميّز'}[role]);
       assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasDestination)),guideRoutes[role]);
       assert.deepEqual(await guide.locator('[data-home-tier]').evaluateAll(nodes=>nodes.map(node=>node.children.length)),
-        {student:[2,8,5],teacher:[7,6,6],parent:[3,4,4]}[role]);
+        {student:[2,8,5],teacher:[7,5,6],parent:[3,4,4]}[role]);
+      assert.equal(await guide.locator('[data-qabas-destination="institution"],a[href*="institution.html"]').count(),0);
       assert.equal(await cards.locator('.icon:empty').count(),0);
       assert.equal(await page.locator('.role-map-dialog').count(),0);
       await guide.locator('nav a').first().focus();
@@ -356,7 +361,16 @@ async function inspectRole(browser,base,role,theme){
         await page.screenshot({path:path.join(out,role+'-'+width+'-full.png'),fullPage:true});
       }
       await record(width,height,'role-guide',width===390||width===1280);
-      if(width===390&&theme==='light')await verifyHomeLinks(page,base,role);
+      if(width===390&&theme==='light'){
+        await page.goto(base+'index.html#privacy',{waitUntil:'domcontentloaded'});
+        await page.locator('#qabasSearchTrigger').click();
+        const search=page.locator('#qabasSearchInput');
+        await search.fill('الإنجازات المؤسسية');
+        assert.equal(await page.locator('#qabasSearchResults a[href*="institution"]').count(),0);
+        assert.equal(await page.locator('#qabasSearchStatus').textContent(),'لا توجد نتائج مطابقة.');
+        await page.keyboard.press('Escape');
+        await verifyHomeLinks(page,base,role);
+      }
       console.log(role,theme,width+'x'+height,'completed');
     }
     return findings;

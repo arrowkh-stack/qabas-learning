@@ -115,7 +115,7 @@
     const plain=value=>QabasPrint.escape(value.replace(/<[^>]*>/g,''));
     const tag=route==='install'?'button':'a';
     const target=tag==='button'?'type="button" data-qabas-install aria-haspopup="dialog"':
-      'href="'+(route==='institution'?'./institution.html':'#'+QabasPrint.escape(route))+'"';
+      'href="#'+QabasPrint.escape(route)+'"';
     const heading=route==='timss'?'رحلة '+QabasStudyName.markup():title;
     return '<'+tag+' class="card home-card" '+target+' data-qabas-destination="'+QabasPrint.escape(route)+'" aria-label="'+plain(title)+'"'+
       (description?' aria-description="'+plain(description)+'"':'')+'><span class="icon qabas-icon-tile" aria-hidden="true">'+
