@@ -107,10 +107,14 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
       await search.fill('');
       assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
       await search.fill(course==='timss4science'&&term===1?'تغير حالة الماء':labs[0].title);
+      const previousQuery=await search.inputValue();
       await content.locator('[data-lab-search-results] .q-lab-card').first().click();
       await content.locator('#lab-review-title').waitFor();
       if(href.endsWith('~classic')) assert.equal(await content.locator('[data-experiment]').getAttribute('data-experiment'),'water');
       await content.locator('.q-lab-back').click();
+      await content.locator('[data-lab-search-results] .q-lab-card').first().waitFor();
+      assert.equal(await search.inputValue(),previousQuery);
+      await search.fill('');
       await content.locator('#qLabExperiments').waitFor();
       assert.equal(await content.locator('[aria-expanded="true"]').count(),1);
       if (process.env.QABAS_LABS_SCREENSHOTS&&course==='timss4science'&&term===1) {

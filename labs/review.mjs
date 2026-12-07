@@ -121,7 +121,8 @@ export function show(container,path,token,adapter) {
     const button=event.target.closest('[data-lab-unit]');
     if (button) selectUnit(Number(button.dataset.labUnit),true);
   });
-  if (groups.has(Number(chapter))) selectUnit(Number(chapter),true);
+  const initialUnit=adapter.restoredUnit??Number(chapter);
+  if (groups.has(initialUnit)) selectUnit(initialUnit,adapter.restoredUnit===undefined);
   search.addEventListener('input',()=>{
     const query=searchText(search.value);
     units.hidden=Boolean(query);

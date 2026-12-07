@@ -4,6 +4,8 @@
 <meta charset='utf-8'><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:">
 <meta name='viewport' content='width=device-width, initial-scale=1'>
 <title>قَبَس للتعلّم</title>
+<script src="./qabas-navigation.js"></script>
+<style media="screen">html[data-qabas-restoring] { overflow-anchor: none } html[data-qabas-restoring] :is(#detailView,#homeView) { visibility: hidden }</style>
 <meta name="description" content="منصة التعليم والتدريب والاستعداد لـ TIMSS 2027. مبادرة تعليمية انطلقت من المعهد الديني الجعفري، لدعم تعلّم طلبة الصفّين الرابع والثامن وتمكين أسرهم ومعلميهم في مملكة البحرين.">
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
@@ -1672,11 +1674,13 @@ function createCard(item, type='section', onSelect) {
 }
 
 function goPage(id) {
-  if(location.hash === '#'+id) route(); else location.hash = id;
+  QabasNavigation.save();
+  if(location.hash.slice(1)===id) route(); else location.hash=id;
 }
-function goHome() {
-  if(!location.hash) route(); else location.hash = '';
+function goBackTo(id) {
+  if(!QabasNavigation.backTo(id)) goPage(id);
 }
+function goHome() { goBackTo(''); }
 
 function renderVision() {
   const themes = [
@@ -1715,7 +1719,7 @@ function renderDetail(section) {
       <div>
         <div class="crumbs">
           <button onclick="goHome()">الصفحة الرئيسية</button>
-          ${section.parent ? `<span>/</span><button onclick="goPage('${section.parent}')">${parentName}</button>` : ''}
+          ${section.parent ? `<span>/</span><button onclick="goBackTo('${section.parent}')">${parentName}</button>` : ''}
           <span>/</span><span>${title}</span>
         </div>
         <h2>${title}</h2>
@@ -1731,7 +1735,7 @@ function renderDetail(section) {
     card.querySelector('.arrow').setAttribute('aria-hidden', 'true');
     grid.appendChild(card);
   }
-  window.scrollTo(0,0);
+  QabasNavigation.pageTop();
 }
 
 
@@ -1767,7 +1771,7 @@ function renderPath(id) {
   detail.classList.add('active');
   challengeState=null;
   detail.innerHTML=`<div class="pathway qpath ${theme.cls}">
-    <div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goPage('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div>
+    <div class="crumbs"><button onclick="goHome()">الصفحة الرئيسية</button> / <button onclick="goBackTo('timss${grade}')">الصف ${x.grade}</button> / ${x.subject}</div>
     <header class="detail-head qpath-heading">
       ${QabasIcons.tile(QabasIcons.subject(id))}
       <div><h2>${subjectTitle(id)}</h2><p>${theme.tag}</p></div>
@@ -1792,7 +1796,7 @@ function renderPath(id) {
     const panel=event.currentTarget;
     if(panel.open&&!panel.querySelector('#challengeBody').hasChildNodes()) startChallenge(id);
   });
-  window.scrollTo(0,0);
+  QabasNavigation.pageTop();
 }
 function subjectLinks(services) {
   return services.filter(([route])=>QabasRoles.allowed(route)).map(([route,title,icon])=>
@@ -11189,6 +11193,7 @@ function requestFinishExam(trigger,skipCurrent=false) {
 
 function leaveDiscardedExam(st,notice) {
   const destination=examReturnRoute(st);
+  QabasNavigation.preserveOnReplace(destination);
   const {[examSourceKey]:discarded,...entry}=history.state||{};
   history.replaceState(entry,'',location.pathname+location.search+destination);
   route();
@@ -11196,7 +11201,8 @@ function leaveDiscardedExam(st,notice) {
   const status=document.createElement('p');
   status.className='exam-cancel-notice qb-no-print';
   status.setAttribute('role','status');
-  current.prepend(status);
+  if(QabasNavigation.restoring) current.append(status);
+  else current.prepend(status);
   requestAnimationFrame(()=>QabasActionDialog.notify(status,notice));
   setTimeout(()=>status.remove(),6000);
 }
@@ -11322,7 +11328,7 @@ function renderQbSavedLabReport(path,token) {
     '<p>تقرير التجربة غير متاح في سجلّ التقدّم المحلي المحدد.</p>');
   const container=document.querySelector('[data-saved-lab-report]');
   if(!container) return;
-  import('./labs/report.mjs?v=class-reports').then(({createLabReport})=>{
+  QabasNavigation.waitFor(import('./labs/report.mjs?v=class-reports').then(({createLabReport})=>{
     if(!container.isConnected||QabasRoles.role!==role) return;
     container.innerHTML=labReportFormat()+'<div class="qdoc-grid qb-no-print">'+
       QabasDocument.card('print','طباعة التقرير','data-saved-report="print"')+
@@ -11339,7 +11345,7 @@ function renderQbSavedLabReport(path,token) {
     for(const action of container.querySelectorAll('[data-saved-report]')) {
       action.onclick=()=>{if(report) exportLabReport(action.dataset.savedReport,report,true);};
     }
-  }).catch(()=>{if(container.isConnected)container.textContent='تعذّر تحميل تقرير التجربة.';});
+  }).catch(()=>{if(container.isConnected)container.textContent='تعذّر تحميل تقرير التجربة.';}));
 }
 function renderQbLabReview(path,token) {
   const role=QabasRoles.role;
@@ -11352,12 +11358,14 @@ function renderQbLabReview(path,token) {
     style.href='./labs/review.css?v=balanced-cards';
     document.head.append(style);
   }
-  Promise.all([import('./labs/review.mjs?v=balanced-cards'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  const restoredUnit=QabasNavigation.state?.labUnit;
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=navigation-restoration'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
     const titles=new Map(lessons.map(lesson=>[lesson.id,lesson.title]));
     show(container,path,token,{
+      restoredUnit,
       lessonTitle:id=>titles.get(id),
       teacher:QabasRoles.advanced,
       icon:QabasIcons.tile,
@@ -11378,7 +11386,7 @@ function renderQbLabReview(path,token) {
     });
   }).catch(()=>{
     if (container.isConnected) container.textContent='تعذّر تحميل المختبرات. تحقّق من اتصالك ثم أعد المحاولة.';
-  });
+  }));
 }
 function qbPage(path,title,body) {
   const printable=['لوحة التعلّم','خريطة أدائي'].includes(title);
@@ -11886,9 +11894,12 @@ function qbMutateClass(operation, redraw=true) {
   return true;
 }
 function renderQbTeacher(panel='') {
+  const view=QabasNavigation.state?.teacher;
+  if(view) qbClassId=view.classId;
+  const selectedPanel=view?.panel||panel;
   const title=QabasRoles.journey('qb-teacher~'+panel)?.[1]||'صفوفي';
   showLearningPage('qb-teacher',`<div class="qb-teacher">
-    <div id="qbTeachContent" data-start-panel="${panel}"></div><p id="qbTeachNotice" role="status"></p>
+    <div id="qbTeachContent" data-start-panel="${selectedPanel}"></div><p id="qbTeachNotice" role="status"></p>
     </div>`,title);
   qbTeacherDraw();
 }
@@ -12606,7 +12617,7 @@ const modes = {
 };
 const subjectTitle = id => `${routesData[id].subject} – الصف ${routesData[id].grade}`;
 const actionButton = (id,label,icon='') => QabasRoles.allowed(id)
-  ? `<button type="button" class="btn secondary" data-role-route="${qbEscape(id)}" onclick="goPage('${id}')">${icon||['progress','progress-transfer'].includes(id)?QabasIcons.html(icon||QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${id==='progress'&&QabasRoles.role==='parent'?'رحلة تقدّم ابني':label}</button>`:'';
+  ? `<button type="button" class="btn secondary" data-role-route="${qbEscape(id)}" onclick="${label.startsWith('العودة إلى')||label==='مسار المادة'?'goBackTo':'goPage'}('${id}')">${icon||['progress','progress-transfer'].includes(id)?QabasIcons.html(icon||QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${id==='progress'&&QabasRoles.role==='parent'?'رحلة تقدّم ابني':label}</button>`:'';
 function assessmentAction(mode,{route,onClick,submit=false,disabled=false,primary=false,label=assessmentDisplay[mode].title}={}) {
   const attributes=`class="btn ${primary?'primary':'secondary'} assessment-action" data-assessment-mode="${mode}"`;
   const content=`<span class="assessment-action-icon" aria-hidden="true">${QabasIcons.html(assessmentDisplay[mode].icon)}</span><span>${label}</span>`;
@@ -12730,7 +12741,7 @@ function showLearningPage(id, body, title = sections.find(item => item.id === id
     <div><div class="crumbs"><button type="button" onclick="goHome()">الصفحة الرئيسية</button> / ${title}</div><h2>${['progress','progress-transfer'].includes(id)?QabasIcons.html(QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${title}</h2>${subtitle?'<p>'+subtitle+'</p>':''}</div>
   </div>${body}`;
   QabasPdfName.initFields(detail);
-  window.scrollTo(0, 0);
+  QabasNavigation.pageTop();
 }
 
 function subjectChoices(prefix, asLinks = false) {
@@ -13144,6 +13155,7 @@ function openAssessmentSelection(path,mode) {
   const bankUrl=new URL(location.href);
   bankUrl.hash=assessmentBankEntry(assessmentScopeBankRoute(scope),assessmentBankIntent());
   history.replaceState(history.state,'',bankUrl);
+  QabasNavigation.syncUrl();
   goPage((mode==='practice'?'worksheet':mode)+'-'+path+suffix+'~'+params);
 }
 function assessmentScopeFromFields(path) {
@@ -13288,7 +13300,7 @@ function assessmentBankHeader(scope,pool) {
   const change=field=>`updateAssessmentBank('${scope.path}','${field}')`;
   const chapters=assessmentBankOptions(assessmentBankChapters(scope),scope.chapter,'كل الفصول',
     chapter=>arNum(chapter.printed??chapter.id)+'. '+chapter.title);
-  return `<section class="training-banner science4-filter assessment-bank" aria-label="خيارات بنك الأسئلة">
+  return `<section class="training-banner science4-filter assessment-bank" data-bank-path="${scope.path}" aria-label="خيارات بنك الأسئلة">
     <div class="science4-filter-controls assessment-bank-primary">
       <label>الفصل الدراسي<select id="${prefix}Semester" onchange="${change('semester')}">
         ${['الفصلان الدراسيان','الأول','الثاني'].map((label,term)=>`<option value="${term}"${term===scope.semester?' selected':''}>${label}</option>`).join('')}
@@ -13316,6 +13328,8 @@ function assessmentBankHeader(scope,pool) {
   </section>`;
 }
 function showAssessmentBank(id,scope) {
+  const bank=QabasNavigation.state?.bank;
+  if(bank?.path===scope.path) scope={...scope,...bank};
   assessmentNormalizeBankScope(scope);
   const {subject,grade}=routesData[scope.path];
   const pool=assessmentScopedPool(scope);
@@ -13594,7 +13608,7 @@ function renderWorksheet(id, semester = 1, custom = null, scope = null, teacherP
         `onclick="renderWorksheet('${id}',${semester});document.querySelector('.worksheet-title').focus()"`)}
       ${scope?.skills?QabasDocument.card('edit','تعديل الاختيار',`href="#${QabasDiagnostics.route(id,scope.skills,'setup',{...scope,mode:'worksheet'})}"`)
         :custom?QabasDocument.card('edit','تعديل الاختيار',`onclick="document.body.classList.remove('print-worksheet');renderQbTeacherWorksheet()"`)
-        :QabasDocument.card('edit','تعديل الاختيار',`href="#${assessmentBankEntry(assessmentScopeBankRoute(scope||{path:id,semester}),'worksheet')}"`)}
+        :QabasDocument.card('edit','تعديل الاختيار',`href="#${assessmentBankEntry(assessmentScopeBankRoute(scope||{path:id,semester}),'worksheet')}" data-qabas-back`)}
     </div>
     <section class="worksheet-page qprint-paper" data-grade="${grade}">
       <div class="worksheet-title" tabindex="-1">${studentHeader}</div>
@@ -13646,7 +13660,7 @@ function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, 
   showLearningPage(mode, `${mode==='daily'?'<p>'+qbDailyScheduleText()+'</p>':''}<div class="challenge"><div id="challengeBody"></div></div>
     ${scope?`<p>${math4Safe(assessmentScopeLabel(scope))}</p>`:''}
     <div class="learning-grid">${learningBox('تابع التدريب', actionButton(mode, 'اختيار مسار آخر') +
-      (scope?.skills?QabasDiagnostics.link(id,scope.skills,'setup','إعداد المهارات',scope):scope?`<a class="btn secondary" href="#${assessmentBankEntry(assessmentScopeBankRoute(scope),mode)}">تعديل الاختيار</a>`
+      (scope?.skills?QabasDiagnostics.link(id,scope.skills,'setup','إعداد المهارات',scope):scope?`<a class="btn secondary" data-qabas-back href="#${assessmentBankEntry(assessmentScopeBankRoute(scope),mode)}">تعديل الاختيار</a>`
         : auditedMath ? actionButton(math4BankRoute(semester),'العودة إلى بنك الأسئلة')
         : id.startsWith('timss8') ? actionButton(assessmentScopeBankRoute({path:id}),'العودة إلى بنك الأسئلة')
         : semester === 2 ? actionButton('grade4-science-bank-s2','العودة إلى بنك الأسئلة') : '') +
@@ -17441,6 +17455,19 @@ const aliases = {partners:'guide', math:'training', science:'training', champion
 const retiredLibraryRoutes = new Set(['library','innovation','motivation']);
 const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science))(?:-s([12]))?~([^#]{1,2500})$/;
 function route() {
+  QabasNavigation.render(activeRoleHistory,renderRoute,{capture:captureNavigationContext});
+}
+function captureNavigationContext(container) {
+  const path=container.querySelector('[data-bank-path]')?.dataset.bankPath;
+  const directory=container.querySelector('[data-lab-unit]')?.closest('#qabasLabReview');
+  const dashboard=container.querySelector('#qbClassReports');
+  return {
+    bank:path?assessmentScopeFromFields(path):undefined,
+    labUnit:directory?Number(directory.querySelector('[data-lab-unit][aria-expanded="true"]')?.dataset.labUnit||0):undefined,
+    teacher:dashboard?{classId:qbClassId,panel:dashboard.querySelector('[data-panel][aria-pressed="true"]')?.dataset.panel}:undefined,
+  };
+}
+function renderRoute() {
   const quickNavigation=document.querySelector('qabas-floating-navigation');
   if(quickNavigation && quickNavigation.parentElement!==document.body) document.body.prepend(quickNavigation);
   let requested = QabasRoles.initial?location.hash.slice(1):'';
@@ -17496,8 +17523,8 @@ function route() {
     home.querySelector('#qabasGuideResume').innerHTML=QabasRoles.role==='student'?(resume||qbResumeLesson()):'';
     detail.classList.remove('active');
     detail.replaceChildren();
-    window.scrollTo(0,0);
-    if(id==='qabas-guide')home.querySelector('#qabasGuideTitle').focus();
+    QabasNavigation.pageTop();
+    if(id==='qabas-guide'&&!QabasNavigation.restoring)home.querySelector('#qabasGuideTitle').focus();
     else if (returning) {
       const heading = home.querySelector('h1');
       heading?.setAttribute('tabindex','-1');
@@ -17546,7 +17573,7 @@ function route() {
     const [, mode, subject] = activity;
     const semester = scope?.semester ?? (mathActivity ? Number(mathActivity[3] || 0) : secondActivity ? 2 : subject.startsWith('timss8') ? 0 : 1);
     if (emptyScope) showLearningPage(mode,`<p>${mode==='simulation'?'لا توجد أسئلة معتمدة للاختبار الإلكتروني ضمن الاختيار الحالي.':'لا توجد أسئلة لهذا الاختيار.'}</p>
-      <a class="btn secondary" href="#${assessmentScopeBankRoute(scope)}">تعديل الاختيار</a>`,`بنك أسئلة ${subjectTitle(subject)}`);
+      <a class="btn secondary" data-qabas-back href="#${assessmentScopeBankRoute(scope)}">تعديل الاختيار</a>`,`بنك أسئلة ${subjectTitle(subject)}`);
     else if (mode === 'worksheet') renderWorksheet(subject,semester,null,scope);
     else if (scope) renderActivity(mode,subject,semester,'filtered',false,scope);
     else renderActivity(mode,subject,semester);
@@ -17557,6 +17584,7 @@ function route() {
   const heading = detail.querySelector('h2');
   heading?.setAttribute('tabindex','-1');
   heading?.focus({preventScroll:true});
+  if(QabasNavigation.restoring) return;
   if(familyReports){
     const reports=detail.querySelector('#qabasFamilyReports h3,.family-empty h3');
     if(reports){reports.tabIndex=-1;reports.focus();}
@@ -17777,6 +17805,7 @@ function markRoleRoute(url=location.href) {
   }
 }
 function showHomeForRole() {
+  QabasNavigation.reset();
   activeRoleHistory=roleHistoryId();
   markRoleRoute(location.pathname+location.search);
   route();
@@ -17824,7 +17853,7 @@ window.addEventListener('hashchange', async event => {
   const entry=history.state?.[roleHistoryKey];
   if(entry&&!sameRoleRoute(entry)) markRoleRoute(location.pathname+location.search);
   else markRoleRoute();
-  if (examRoute.test(location.hash.slice(1))) {
+  if (examRoute.test(location.hash.slice(1)) && history.state?.[examSourceKey]?.exam!==location.hash) {
     const previous=new URL(event.oldURL);
     if (previous.origin===location.origin && previous.pathname===location.pathname && validExamSource(previous.hash)) {
       history.replaceState({...history.state,[examSourceKey]:{exam:location.hash,role:QabasRoles.role,origin:previous.hash}},'');
@@ -17833,6 +17862,9 @@ window.addEventListener('hashchange', async event => {
   window.removeEventListener('beforeunload',warnUnfinishedSimulation);
   route();
   handleRoleServiceRoute();
+});
+window.addEventListener('popstate',()=>{
+  if(QabasNavigation.matchesRenderedRoute()&&!unfinishedSimulation())route();
 });
 window.addEventListener('storage',event=>{
   const st=challengeState;
@@ -17892,6 +17924,7 @@ window.setInterval(() => { qbTick(); qbClassTick(); },1000);
 qbConnectPwa();
 QabasReport.configure(qabasReportPage);
 QabasPrivacyData.onReset(scope=>{
+  QabasNavigation.reset();
   resetLearnerViews(scope);
   const id=location.hash.slice(1);
   if(id.startsWith('progress')&&!id.startsWith('progress-transfer')) route();
