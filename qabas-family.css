@@ -11,10 +11,6 @@
 .family-report-format { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-block:.45rem; }
 .family-report-format select { min-block-size:2.75rem; padding:.25rem .65rem; font:inherit; color:inherit;
   border:1px solid var(--interior-line); border-radius:.55rem; background:var(--interior-ivory); }
-@media (min-width:900px) {
-  .family-panels { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .family-panels > :first-child { grid-column:1 / -1; }
-}
 .family-cards .family-path { padding:.85rem; min-width:0; text-align:center; }
 .family-cards .family-path[aria-current=page] { border-color:var(--interior-line); }
 .family-empty { text-align:center; padding-block:1.5rem; }
@@ -164,4 +160,134 @@
 :root[data-theme="dark"] .qprogress-actions a.qdoc-card { color: var(--q-ink); }
 @media (max-width: 39rem) {
   .qprogress-actions { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Parent pages use the shared card surfaces, with compact disclosure rows. */
+.family-layout {
+  display:grid;
+  gap:var(--q-ui-gap,.9rem);
+  inline-size:100%;
+  max-inline-size:62rem;
+  min-inline-size:0;
+  margin-inline:auto;
+}
+.family-layout > * { min-inline-size:0; margin-block:0; }
+.family-layout > .learning-box,.family-panels > .learning-box { padding:clamp(.85rem,2.15vw,1.25rem); }
+.family-layout h3,.family-layout h4,.family-layout > p { margin-block:0; }
+.family-layout .learning-box > p { margin-block:.45rem; }
+.family-context,.family-context-title { display:flex; gap:.6rem; min-inline-size:0; }
+.family-context { justify-content:space-between; align-items:flex-start; flex-wrap:wrap; }
+.family-context-title { align-items:center; }
+.family-context-title p { margin:0; color:var(--muted); }
+.family-context-title .qabas-icon-tile { flex:none; --q-icon-size:2.7rem; }
+.family-path-picker { min-inline-size:0; inline-size:fit-content; }
+.family-path-picker[open] { inline-size:100%; }
+.family-path-picker > summary {
+  inline-size:fit-content;
+  align-content:center;
+  min-block-size:44px;
+  padding:.4rem .85rem;
+  border:1px solid var(--interior-line);
+  border-radius:var(--q-card-radius,.85rem);
+  background:var(--interior-ivory);
+  font-weight:650;
+}
+.family-path-options {
+  display:grid;
+  gap:.65rem 1rem;
+  margin-block-start:.65rem;
+  padding:.6rem;
+  border:1px solid var(--interior-line);
+  border-radius:var(--q-card-radius,.85rem);
+  background:var(--interior-paper);
+}
+.family-path-options .family-grade { margin-block:0; }
+.family-path-options :is(.family-grade h3,.family-path h4) { font-size:1rem; }
+.family-path-options .family-grade h3 .qabas-icon-tile { --q-icon-size:2.35rem; }
+.family-path-options .family-path p { margin-block:.2rem; font-size:.88rem; }
+.family-path-options .family-path[aria-current=page] { outline:2px solid var(--q-ui-accent); outline-offset:-2px; }
+.family-overview .family-trend { margin-block:.6rem .3rem; }
+.family-panels { align-items:stretch; }
+.family-panels > section { margin-block:0; }
+.family-panels > section .btn { margin-block-start:.25rem; }
+.family-progress .qperf-scope { margin-block:.35rem; }
+.family-progress .family-log > summary { align-content:center; }
+.family-challenges,.family-disclosure-grid { display:grid; gap:.65rem; min-inline-size:0; }
+.family-disclosure-grid { grid-template-columns:minmax(0,1fr); align-items:start; }
+.family-steps { list-style:none; margin:0; padding:0; }
+.family-steps > li { min-inline-size:0; }
+.family-disclosure {
+  color:inherit;
+  border:1px solid var(--interior-line);
+  border-radius:var(--q-ui-panel-radius,1rem);
+  background:var(--interior-paper);
+  box-shadow:var(--q-ui-shadow);
+  min-inline-size:0;
+}
+.family-disclosure > summary {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:.7rem;
+  min-block-size:3.75rem;
+  padding:.6rem .8rem;
+  cursor:pointer;
+  list-style:none;
+  border-radius:inherit;
+}
+.family-disclosure > summary::-webkit-details-marker { display:none; }
+.family-disclosure > summary .qabas-icon-tile { --q-icon-size:2.45rem; }
+.family-disclosure-title { display:grid; gap:.15rem; line-height:1.55; }
+.family-disclosure-title strong { font-family:var(--q-ui-heading); }
+.family-disclosure-title > span { font-size:.88rem; color:var(--muted); }
+.family-disclosure-indicator { color:var(--q-ui-accent); font-size:1.2rem; }
+.family-disclosure[open] .family-disclosure-indicator { transform:rotate(180deg); }
+.family-disclosure-body { padding:.65rem .85rem .85rem; border-block-start:1px solid var(--interior-line); }
+.family-disclosure-body > :first-child { margin-block-start:0; }
+.family-disclosure-body > :last-child { margin-block-end:0; }
+.family-exercise .quiz-feedback:empty { display:none; }
+.family-field { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
+.family-field select {
+  font:inherit;
+  min-block-size:44px;
+  max-inline-size:100%;
+  color:inherit;
+  border:1px solid var(--interior-line);
+  border-radius:var(--q-card-radius,.85rem);
+  background:var(--interior-ivory);
+  padding:.25rem .6rem;
+}
+.family-definitions { display:grid; gap:.55rem; }
+.family-definitions dt { font-weight:700; }
+.family-definitions dd { margin-inline:0; }
+.family-layout .family-record-help { max-inline-size:36rem; box-shadow:none; }
+.family-layout .family-record-help > summary { min-block-size:44px; }
+.family-layout :is(summary,a,button,select):focus-visible { outline:2px solid var(--q-ui-accent); outline-offset:3px; }
+#detailView:has(.family-layout) > .detail-head h2:focus-visible {
+  outline:2px solid var(--q-ui-accent);
+  outline-offset:.2rem;
+  border-radius:.2rem;
+}
+.family-layout [hidden] { display:none !important; }
+@media (hover:hover) {
+  .family-disclosure > summary:hover,.family-path-picker > summary:hover { background:var(--q-ui-hover); }
+}
+@media (min-width:40rem) {
+  .family-disclosure-grid,.family-panels,.family-path-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:62rem) {
+  .family-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:36rem) {
+  .family-progress .qperf-grid { grid-template-columns:minmax(0,1fr); }
+  .family-progress .qperf-domain > summary {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    min-block-size:44px;
+    gap:.25rem .6rem;
+    text-align:start;
+    place-items:center start;
+  }
+  .family-progress .qperf-domain > summary .qabas-icon-tile { grid-row:1 / span 3; --q-icon-size:2.35rem; }
+  .family-progress .qperf-domain > summary :is(bdi,small) { grid-column:2; }
+  .family-progress .qperf-domain > summary > span:last-child { grid-area:1 / 3 / span 3; }
 }

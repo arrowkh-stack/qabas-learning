@@ -1463,10 +1463,10 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=balanced-cards">
-<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=progress-layout"></script>
+<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=family-dashboard"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=teacher-navigation"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
+<script src="./qabas-roles.js?v=family-dashboard"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=teacher-navigation">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
@@ -1483,7 +1483,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=route-pairs"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=family-dashboard"><link rel="stylesheet" href="./qabas-icons.css?v=lab-cards">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1491,9 +1491,9 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=subject-icons"></script>
+<script src="./qabas-family.js?v=family-dashboard"></script>
 <script src="./qabas-progress-report.js?v=balanced-cards"></script>
-<link rel="stylesheet" href="./qabas-family.css?v=balanced-cards">
+<link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
 <script src="./qabas-privacy.js?v=actions"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=footer-report">
 <script src="./qabas-report.js?v=footer-report"></script>
@@ -1753,7 +1753,7 @@ function road() {
     `<span role="listitem">${arNum(i + 1)}. ${step}</span>`).join('')}</div>`;
 }
 function masteryCard() {
-  return `<a class="qabas-mastery-card" href="#mastery" dir="rtl">
+  return `<a class="qabas-mastery-card" href="#${QabasRoles.role==='parent'?'family-mastery':'mastery'}" dir="rtl">
     ${QabasIcons.tile('mastery')}<span class="qabas-mastery-title">خطواتي نحو الإتقان</span>
     <span class="qabas-mastery-arrow" aria-hidden="true">←</span></a>`;
 }
@@ -11801,7 +11801,7 @@ function familyCertificate(path,evidence) {
   const eligible=known.map(skill=>({...skill,...qbAssess(evidence.filter(row=>row.path===path&&row.skill===skill.key)
     .sort((a,b)=>b.date-a.date))})) .filter(skill=>skill.n>0);
   if(!eligible.length) return '';
-  return `<details class="learning-box"><summary>عرض شهادة الإنجاز</summary><section class="qb-intro">
+  return `<details class="learning-box" data-family-section="certificate"><summary>عرض شهادة الإنجاز</summary><section class="qb-intro">
     <h4>شهادة إنجاز في قَبَس</h4><p>توثيق المشاركة التعليمية | ${subjectTitle(path)}</p><p>${qbDate.format(Date.now())}</p>
     <ul>${eligible.map(skill=>`<li>${qbEscape(skill.label)} | ${arNum(skill.n)} أدلة مستقلة</li>`).join('')}</ul>
     <p>${QabasFooter.markup()}</p></section></details>`;
@@ -12799,7 +12799,40 @@ function renderTraining() {
     </section>`);
 }
 
+function renderParentStudyGuide() {
+  const {disclosure}=QabasFamily;
+  const paths=Object.keys(routesData);
+  const content=`<label class="family-field">الصف والمادة <select id="familyStudyScope">
+    ${paths.map(path=>`<option value="${path}">${subjectTitle(path)}</option>`).join('')}</select></label>
+    ${paths.map((path,index)=>`<div data-family-study-scope="${path}"${index?' hidden':''}>
+      ${bars(routesData[path].content)}</div>`).join('')}
+    <p class="source-note">وفق إطار ${QabasStudyName.markup()} الرسمي.</p>`;
+  showLearningPage('timss-about',`<div class="family-layout">
+    <div class="family-disclosure-grid">
+      ${disclosure('التعرّف إلى دراسة TIMSS','timss',
+        '<p>دراسة دولية تُجرى كل أربع سنوات وتقيس تحصيل طلبة الصفّين الرابع والثامن في الرياضيات والعلوم. تساعد نتائجها على تحديد نقاط القوة ومجالات التحسين في الأنظمة التعليمية.</p>'+resource(studyUrl,'عن الدراسة لدى IEA'))}
+      ${disclosure('المجالات المعرفية','diagnostic',`<dl class="family-definitions">
+        <div><dt>المعرفة</dt><dd>تذكّر مفهومًا أو حقيقة أو إجراءً.</dd></div>
+        <div><dt>التطبيق</dt><dd>استخدم ما تعلّمته في مسألة أو موقف.</dd></div>
+        <div><dt>الاستدلال</dt><dd>اربط المعطيات وفسّر استنتاجك بالدليل.</dd></div>
+      </dl>`)}
+      ${disclosure('مجالات المحتوى بحسب الصف والمادة','map',content)}
+      ${disclosure('الجاهزية الرقمية','simulation',`<ul class="guide-list">
+        <li>جرّب مع ابنك التدريب على الجهاز الذي سيستخدمه.</li>
+        <li>اقرآ تعليمات الكتابة والاختيار والسحب قبل الإجابة.</li>
+        <li>اطلب منه مراجعة المعطيات والوحدات قبل الضغط على «${QabasQuestionView.confirmAnswerLabel}».</li>
+      </ul>`)}
+    </div>
+    <div class="family-actions"><a class="btn primary" href="#training">${QabasIcons.html('training')} ابدأ التدريب مع ابنك</a></div>
+  </div>`,'دليل الاستعداد للدراسة');
+  const scope=document.getElementById('familyStudyScope');
+  scope.addEventListener('change',()=>{
+    for(const panel of document.querySelectorAll('[data-family-study-scope]')) panel.hidden=scope.value!==panel.dataset.familyStudyScope;
+  });
+}
+
 function renderAbout() {
+  if(QabasRoles.role==='parent')return renderParentStudyGuide();
   showLearningPage('timss-about', `<div class="learning-grid">
     ${learningBox('ما دراسة TIMSS؟', `<p>دراسة دولية تُجرى كل أربع سنوات لقياس تحصيل طلبة الصفَّين الرابع والثامن في الرياضيات والعلوم. تساعد نتائجها الأنظمة التعليمية على تحديد مجالات القوة والتحسين ومتابعة التغيّر عبر الدورات.</p>${resource(studyUrl,'عن الدراسة لدى IEA')}`)}
     ${learningBox('المعرفة والتطبيق والاستدلال', `<p><strong>المعرفة</strong> تسترجع مفهومًا أو إجراءً.</p><p><strong>التطبيق</strong> تستخدم ما تعلمته في مسألة أو موقف.</p><p><strong>الاستدلال</strong> تربط المعطيات وتستنتج وتفسّر بالدليل.</p>`)}
@@ -12858,68 +12891,110 @@ function renderJourney(id,journey) {
 }
 
 function renderParents() {
-  const services = [
-    ['training', 'التدريب في المنزل', 'اختر الصف والمادة وابدأ التدريب.'],
-    ['paper-assessment', assessmentDisplay.worksheet.title, 'اطبع اختبارًا وراجعا نموذج الإجابة بعد الحل.'],
-    ['daily', 'تحدي اليوم', QabasRoles.description(QabasRoles.entry('daily'))]
+  const {disclosure}=QabasFamily;
+  const services=[
+    ['training','التدريب في المنزل','اختر الصف والمادة.','training'],
+    ['paper-assessment',assessmentDisplay.worksheet.title,'اطبع اختبارًا وراجعا الإجابات بعد الحل.','paper'],
+    ['daily','تحدّي اليوم',QabasRoles.description(QabasRoles.entry('daily')),'daily'],
+    ['family-mastery','خطواتي نحو الإتقان','خطّطا للتدريب وتابعا التقدّم.','mastery']
   ];
-  showLearningPage('guide', `<section id="familyGuide" aria-label="خدمات الأسرة">
+  showLearningPage('guide',`<section id="familyGuide" class="family-layout" aria-label="خدمات الأسرة">
     ${routeCards(services,'خدمات الأسرة')}
-    <div class="family-guide-details">
-      <details><summary>نصائح للتدريب في المنزل</summary>
-        <ul class="guide-list">
-          <li>اتفقا على هدف صغير وجلسة قصيرة ومنتظمة في مكان هادئ.</li>
-          <li>اختارا مهارة في رفيق التعلّم. اطلب من ابنك شرح فكرته، وأعطه وقتًا للمحاولة والمراجعة.</li>
-          <li>شجّع طريقة التفكير والمثابرة، وراجعا النتائج بعد إعادة تدريب مهارة واحدة.</li>
-          <li>تواصل مع المعلم عند تكرار صعوبة بعينها.</li>
-        </ul>${masteryCard()}
-      </details>
-      <details><summary>جرّب مثالًا مع ابنك</summary>
-        <p>اطلب منه أن يشرح طريقة تفكيره قبل الاختيار.</p>
-        <div class="learning-grid">${quiz('math')}${quiz('science')}</div>
-      </details>
-      <details><summary>عن قَبَس و${QabasStudyName.markup()}</summary>
-        <p>${platformIntroduction}</p>
-        <p>تُحفظ نتائج الأنشطة المدمجة على المتصفح والجهاز المستخدمين.</p>
-        ${actionButton('timss-about','تعرّف إلى '+QabasStudyName.name)}
-      </details>
-    </div>
+    <section class="family-challenges" aria-labelledby="familyChallengeTitle">
+      <h3 id="familyChallengeTitle">تحدّيان مع ابنك</h3>
+      <div class="family-disclosure-grid">
+        ${disclosure('تحدّي الرياضيات',QabasIcons.subject('timss4math'),familyExercise('math'))}
+        ${disclosure('تحدّي العلوم',QabasIcons.subject('timss4science'),familyExercise('science'))}
+      </div>
+    </section>
+    ${disclosure('نصائح للمساندة الأسرية','family',`<ul class="guide-list">
+      <li>اتفقا على هدف صغير ووقت قصير ومنتظم للتدريب.</li>
+      <li>اطلب من ابنك شرح فكرته، وأعطه وقتًا للمحاولة والمراجعة.</li>
+      <li>شجّع مثابرته، وراجعا مهارة واحدة في كل مرة. تواصل مع المعلم إذا تكرّرت الصعوبة.</li>
+    </ul>`)}
+    <div class="family-actions"><a class="btn secondary" href="#mastery">${QabasIcons.html('mastery')} خطوات حلّ المسألة</a>
+      <a class="btn secondary" href="#timss-about">${QabasIcons.html('timss')} دليل الاستعداد للدراسة</a></div>
   </section>`,'مساندة التعلّم في المنزل');
 }
 
+const masteryJourney=['اكتشف مستواك','تعلّم المفهوم','تدرّب على المهارة','تعلّم من خطئك','طبّق ما تعلمته','تحدَّ قدراتك','اختبر إتقانك','تابع تقدّمك','انتقل إلى المستوى التالي'];
+
+function renderFamilyMastery() {
+  showLearningPage('family-mastery',`<div class="family-layout">
+    ${learningBox('رحلتي في التعلّم',`<p>اتفق مع ابنك على خطوة واحدة يبدأ بها، ثم راجعا ما تعلّمه معًا.</p>
+      <ol class="guide-list">${masteryJourney.map(step=>`<li>${step}.</li>`).join('')}</ol>
+      <details><summary>كيف تُحسب نتائج الأداء؟</summary><p>تُقسَم النقاط المكتسبة على النقاط المتاحة في المجال نفسه. تعرض قَبَس النتائج بحسب إطار ${QabasStudyName.markup()}.</p></details>`)}
+    ${routeCards([
+      ['training','تدرّب مع ابنك','ابدآ بمهارة واحدة.','training'],
+      ['mastery','خطوات حلّ المسألة','طبّقا خطوات الحل الست.','mastery'],
+      ['progress','رحلة تقدّم ابني','راجعا النتائج وأولويات التحسين.','family-progress']
+    ],'متابعة التعلّم')}
+  </div>`,'خطواتي نحو الإتقان');
+}
+
+function renderFamilyProblemSolving() {
+  const icons=['bank','companion','diagnostic','map','paper','review'];
+  const descriptions=['أقرأ السؤال كاملًا.','أعيد المسألة بكلماتي.','أبيّن ما سأجيب عنه.','أختار طريقة مناسبة.','أنفّذ خطتي.','أراجع الناتج والوحدات.'];
+  const examples=['أنتبه إلى عدد العلب وعدد الأقلام في كل علبة.','في كل علبة العدد نفسه من الأقلام.',
+    'أريد حساب عدد الأقلام في العلب كلّها.','أستخدم الضرب أو الجمع المتكرّر.','أحسب ٤ × ٦.','أتأكّد من أنني حسبت الأقلام في العلب الأربع.'];
+  showLearningPage('mastery',`<div class="family-layout">
+    <p>اطلب من ابنك شرح تفكيره في كلّ خطوة.</p>
+    <ol class="family-disclosure-grid family-steps" aria-label="خطوات الحل الست" role="list">
+      ${masterySteps.map(([step,tip],index)=>`<li>${QabasFamily.disclosure(arNum(index+1)+'. '+step,icons[index],
+        `<p>${tip}</p><p><strong>في مسألة الأقلام</strong> ${examples[index]}</p>`,{description:descriptions[index]})}</li>`).join('')}
+    </ol>
+    ${QabasFamily.disclosure('طبّق الخطوات مع ابنك','training',familyExercise('steps'),{id:'familyPractice'})}
+  </div>`,'خطوات حلّ المسألة');
+}
+
 function renderMastery() {
-  const journey = ['اكتشف مستواك','تعلّم المفهوم','تدرّب على المهارة','تعلّم من خطئك','طبّق ما تعلمته','تحدَّ قدراتك','اختبر إتقانك','تابع تقدّمك','انتقل إلى المستوى التالي'];
+  if(QabasRoles.role==='parent')return renderFamilyProblemSolving();
   showLearningPage('mastery', `<div class="learning-grid">
     ${learningBox('خطوات الحل الست', `${road()}<p><strong>لا أتدرّب لأجيب فحسب، بل لأتعلّم كيف أفكّر.</strong></p>
       <ol class="guide-list">${masterySteps.map(([step, tip]) => `<li><strong>${step}.</strong> ${tip}</li>`).join('')}</ol>`)}
-    ${learningBox('رحلتي في التعلّم', `<ol class="guide-list">${journey.map(step => `<li>${step}.</li>`).join('')}</ol>
+    ${learningBox('رحلتي في التعلّم', `<ol class="guide-list">${masteryJourney.map(step => `<li>${step}.</li>`).join('')}</ol>
       <details><summary>كيف تُحسب نتائج أدائي؟</summary><p>تُجمع النقاط المكتسبة وتُقسَم على النقاط المتاحة في المجال نفسه. تعرض قَبَس النتائج داخل المنصة بحسب إطار ${QabasStudyName.html(QabasStudyName.name,qbEscape)}.</p></details>
       ${actionButton('training','اختر مسارك')}${actionButton('progress','رحلة تقدمي')}`)}
   </div>`);
 }
 
-function quiz(type) {
-  const math=type==='math';
-  const prompt=math?'يوجد في مكتبة المدرسة ٢٤٠ كتابًا، وأُضيف إليها ١٦٥ كتابًا. ما ناتج تقريب عدد الكتب بعد الإضافة إلى أقرب مئة؟'
-    :'وُضعت نبتتان متماثلتان في مكانين مختلفين. حصلت الأولى على ضوء كافٍ، بينما بقيت الثانية في مكان مظلم. ما المتغير الذي تغيّر في التجربة؟';
-  const values=math?['٣٠٠','٤٠٠','٥٠٠','٦٠٠']:['نوع النبات','كمية الضوء','عدد النباتات','نوع التربة'];
-  return `<article class="learning-box"><h3>${math?'تحدّي الرياضيات':'تحدّي العلوم'}</h3><p>${prompt}</p>
-    ${qabasChoiceGrid(values,(value,i)=>qabasChoiceButton(value,i,`onclick="answerQuiz(this,${i===1},'${type}')"`))}
-    <p class="quiz-feedback" aria-live="polite"></p></article>`;
+const familyExercises={
+  math:{
+    prompt:'يوجد في مكتبة المدرسة ٢٤٠ كتابًا، وأُضيف إليها ١٦٥ كتابًا. ما ناتج تقريب عدد الكتب بعد الإضافة إلى أقرب مئة؟',
+    choices:['٣٠٠','٤٠٠','٥٠٠','٦٠٠'],correct:1,
+    explanation:'المجموع ٤٠٥، وأقرب مئة إليه هي ٤٠٠.',
+    hint:'اجمع العددين، ثم انظر إلى رقم العشرات قبل التقريب.'
+  },
+  science:{
+    prompt:'وُضعت نبتتان متماثلتان في مكانين مختلفين. حصلت الأولى على ضوء كافٍ، بينما بقيت الثانية في مكان مظلم. ما المتغيّر الذي تغيّر في التجربة؟',
+    choices:['نوع النبات','كمية الضوء','عدد النباتات','نوع التربة'],correct:1,
+    explanation:'المتغيّر هو كمّية الضوء التي تتعرّض لها كل نبتة.',
+    hint:'حدّد ما اختلف بين مكان النبتة الأولى ومكان النبتة الثانية.'
+  },
+  steps:{
+    prompt:'في كل علبة ٦ أقلام. كم قلمًا في ٤ علب متماثلة؟',
+    choices:['١٠ أقلام','١٨ قلمًا','٢٤ قلمًا','٣٠ قلمًا'],correct:2,
+    explanation:'في العلب الأربع ٢٤ قلمًا. نضرب ٤ في ٦، أو نجمع ٦ أربع مرات.',
+    hint:'احسب ٦ أقلام لكل علبة، ثم اجمع أعداد الأقلام في العلب الأربع.'
+  }
+};
+
+function familyExercise(type) {
+  const {prompt,choices}=familyExercises[type];
+  return `<div class="family-exercise" data-family-exercise="${type}">
+    <p>${prompt}</p>${qabasChoiceGrid(choices,(value,index)=>
+      qabasChoiceButton(value,index,`onclick="answerFamilyExercise(this,${index})"`))}
+    <p class="quiz-feedback" aria-live="polite"></p></div>`;
 }
 
-function answerQuiz(button,correct,type) {
-  const box=button.closest('.learning-box'), feedback=box.querySelector('.quiz-feedback');
-  const math=type==='math';
-  qabasMarkChoice(button,correct);
+function answerFamilyExercise(button,index) {
+  const exercise=button.closest('[data-family-exercise]');
+  const {correct,explanation,hint}=familyExercises[exercise.dataset.familyExercise];
+  const solved=index===correct;
+  qabasMarkChoice(button,solved);
   button.disabled=true;
-  if (correct) {
-    feedback.textContent=math?'أحسنت! المجموع ٤٠٥، وأقرب تقدير إليه هو ٤٠٠.':'أحسنت! المتغيّر هو كمّية الضوء التي تتعرّض لها كل نبتة.';
-    for (const card of box.querySelectorAll('.qb-choice-card')) card.disabled=true;
-  } else {
-    feedback.textContent=math?'حاول مرة أخرى. اجمع العددين ثم انظر إلى رقم العشرات قبل التقريب.'
-      :'حاول مرة أخرى. حدّد ما اختلف بين مكان النبتة الأولى ومكان النبتة الثانية.';
-  }
+  exercise.querySelector('.quiz-feedback').textContent=solved?explanation:'حاول مرة أخرى. '+hint;
+  if(solved) for(const choice of exercise.querySelectorAll('.qb-choice-card')) choice.disabled=true;
 }
 
 function renderPaperAssessmentMenu() {
@@ -17441,7 +17516,7 @@ function renderProgressTransfer(openGuide=false) {
 }
 
 const learningPages = {
-  'learning-hub':renderLearningHub, training:renderTraining, guide:renderParents, 'timss-about':renderAbout, mastery:renderMastery,
+  'learning-hub':renderLearningHub, training:renderTraining, guide:renderParents, 'timss-about':renderAbout, mastery:renderMastery, 'family-mastery':renderFamilyMastery,
   'paper-assessment':renderPaperAssessmentMenu, progress:() => renderProgress(),
   'progress-transfer':renderProgressTransfer,
   simulation:renderActivityMenu, daily:renderActivityMenu, games:renderActivityMenu,

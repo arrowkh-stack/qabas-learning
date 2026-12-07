@@ -128,8 +128,8 @@ async function main(){
        await page.goto(base+'index.html#guide');
        const guide=detail.locator('#familyGuide');
        const cards=guide.locator('a.home-card');
-       assert.deepEqual(await cards.evaluateAll(links=>links.map(a=>a.hash)),['#training','#paper-assessment','#daily']);
-       assert.equal(await cards.locator('.qabas-icon-tile > [data-qabas-art]').count(),3);
+       assert.deepEqual(await cards.evaluateAll(links=>links.map(a=>a.hash)),['#training','#paper-assessment','#daily','#family-mastery']);
+       assert.equal(await cards.locator('.qabas-icon-tile > [data-qabas-art]').count(),4);
        assert.equal(await guide.locator('details[open]').count(),0);
        assert(await guide.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
        await cards.first().focus();
@@ -138,9 +138,9 @@ async function main(){
        await detail.locator('.training-choice').first().waitFor();
        assert.equal(await detail.locator('.training-choice').count(),4);
        await page.goto(base+'index.html#guide');
-       await guide.getByText('جرّب مثالًا مع ابنك',{exact:true}).click();
+       await guide.getByText('تحدّي الرياضيات',{exact:true}).click();
        await guide.locator('details[open] .qb-choice-card').nth(1).click();
-       assert.match(await guide.locator('details[open] .quiz-feedback').first().innerText(),/أحسنت/);
+       assert.match(await guide.locator('details[open] .quiz-feedback').first().innerText(),/٤٠٥/);
      }
      const remotePrivacyRequests=[];
      const watchPrivacy=request=>{if(/^https?:/.test(request.url())&&!request.url().startsWith(base))remotePrivacyRequests.push(request.url());};

@@ -190,6 +190,15 @@ async function main(){
     await go(page,'progress');
     await page.getByText('تقارير جميع المواد',{exact:true}).click();
     await downloadPdf(page,page.getByRole('button',{name:'تنزيل تقارير جميع المواد PDF'}),'family-complete');
+    await page.getByRole('button',{name:'طباعة تقارير جميع المواد',exact:true}).click();
+    await page.locator('.qdoc-dialog[open] [type=submit]').click();
+    await page.waitForFunction(()=>window.printCount===2);
+    const completeReport=page.locator('.qprint-generic');
+    assert.match(await completeReport.innerText(),/الرياضيات/);
+    assert.match(await completeReport.innerText(),/العلوم/);
+    if(process.env.QABAS_FAMILY_PDF_DIR)
+      await page.pdf({path:path.join(process.env.QABAS_FAMILY_PDF_DIR,'family-all-print.pdf'),preferCSSPageSize:true,printBackground:true});
+    await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     await page.goto(base+'index.html#qb-parent-timss4science');
     await page.locator('.family-log > summary').click();
     await page.locator('.family-log-row').first().waitFor();

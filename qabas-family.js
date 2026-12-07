@@ -23,6 +23,13 @@
   const badges=items=>items.map(item=>'<span class="family-badge">'+content(item)+'</span>').join('');
   const link=(route,label,main=false)=>'<a class="btn '+(main?'primary':'secondary')+'" href="#'+esc(route)+'"><span>'+content(label)+'</span></a>';
 
+  function disclosure(label,icon,body,{description='',className='',id=''}={}) {
+    return '<details class="family-disclosure '+className+'"'+(id?' id="'+id+'"':'')+'><summary>'+
+      QabasIcons.tile(icon)+'<span class="family-disclosure-title"><strong>'+label+'</strong>'+
+      (description?'<span>'+description+'</span>':'')+'</span><span class="family-disclosure-indicator" aria-hidden="true">⌄</span></summary>'+
+      '<div class="family-disclosure-body">'+body+'</div></details>';
+  }
+
   function labRows(data,path,adapter) {
     const activities=[];
     if(path.startsWith('timss4')) {
@@ -182,10 +189,10 @@
       '<li><span>'+label+'</span><meter data-report-tone="info" min="0" max="100" value="'+value+'" aria-label="'+label+'"></meter><strong>'+percent(value)+'</strong></li>').join('')+'</ol>'+
       '<p>'+ (change.change===0?'لا تغيّر مرصود':change.change>0?'تحسّن مرصود':'انخفاض مرصود')+
       ' · '+number.format(Math.abs(change.change))+' نقطة مئوية.</p>':
-      '<p>يظهر اتجاه الأداء بعد قياسين متشابهين، بأسئلة مختلفة يحلّها ابنك دون مساعدة.</p>';
+      '<p>يظهر اتجاه التقدّم بعد قياسين متكافئين يحلّهما ابنك دون مساعدة.</p>';
     const latest=model.activities[0];
-    return '<section class="learning-box"><h3>ملخص المتابعة الأسرية</h3><h4>هل يتقدّم ابني؟</h4>'+chart+
-      (latest?'<p><strong>أحدث نشاط</strong> '+content(latest.title)+' · '+dateText(latest.date)+' · '+scoreText(latest)+'</p>':'')+'</section>';
+    return '<section class="learning-box family-overview" data-family-section="summary"><h3>ملخص المتابعة الأسرية</h3>'+
+      (latest?'<p><strong>أحدث نشاط</strong> '+content(latest.title)+' · '+dateText(latest.date)+' · '+scoreText(latest)+'</p>':'')+chart+'</section>';
   }
   function familyAdvice(path,model){
     const skills=model.all.filter(row=>row.evidence.length).map(row=>({...row,...QabasMastery.suggest(row.evidence)}))
@@ -193,16 +200,14 @@
     const strength=skills.find(row=>row.kind==='extend');
     const priority=skills.find(row=>row.kind==='examples'||row.kind==='review');
     const next=skills[0];
-    return '<section class="learning-box"><h3>ما الذي يحتاج إلى تحسينه؟</h3>'+
+    return '<section class="learning-box" data-family-section="priorities"><h3>أولويات التحسين</h3>'+
+      (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>':'')+
       (strength?'<p><strong>نقطة قوة</strong> '+content(strength.label)+'</p>':'')+
-      (priority?'<p><strong>أولوية للمراجعة</strong> '+content(priority.label)+'</p>':'')+
-      (!strength&&!priority?'<p>تحتاج المتابعة إلى مزيد من الإجابات المستقلة لتحديد نقاط القوة وما يستحق المراجعة.</p>':'')+
-      '<details><summary>المجالات والمهارات بالتفصيل</summary>'+
-      QabasDiagnostics.performance(path,model.all.flatMap(row=>row.evidence),model.all,{history:true,parent:true,trend:model.trend})+
-      '</details></section><section class="learning-box"><h3>كيف أساعد ابني؟</h3>'+
+      (!strength&&!priority?'<p>تتضح الأولويات بعد مزيد من الإجابات المستقلة.</p>':'')+
+      '</section><section class="learning-box" data-family-section="support"><h3>كيف أساعد ابني؟</h3>'+
       '<p>'+QabasDiagnostics.trainingInstruction(next?.kind||'explore',!!next,true)+
       (next&&!priority?' <strong>'+content(next.label)+'</strong>':'')+'</p>'+
-      QabasDiagnostics.nextStep(path,next?.key,next?.kind)+'</section>';
+      QabasDiagnostics.nextStep(path,next?.key,next?.kind,'تدرّب مع ابنك')+'</section>';
   }
   function matchRows(model,filters) {
     return model.activities.filter(row=>(!filters.type||row.type===filters.type)&&
@@ -236,21 +241,27 @@
         .map(skill=>[skill.key,skill.label])),item=>item[0]),
       ...[...new Set(model.activities.flatMap(row=>row.legacy||[]))].map(label=>['label:'+label,label])
     ]:[];
-    const recordDetails='<details class="learning-box family-guide"><summary>عن سجل المتابعة المحلي</summary><p>'+storageNote+'</p>'+
-      (hasResults||sourceAvailable?'<div class="family-actions">'+(hasResults?link('progress-transfer','استيراد التقدّم أو تصدير نسخة احتياطية'):'')+
-      (sourceAvailable?'<button class="btn secondary" type="button" data-family-source>اختيار سجل المتابعة المحلي</button>':'')+'</div>':'')+
-      '<p>إذا شارك أحدٌ ابنك هذا المتصفح، تأكّد من اختيار سجله وملف لعبه.</p>'+
-      (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':'')+
-      '</details>';
-    const reports='<section id="qabasFamilyReports" class="learning-box" aria-label="التقارير"><h3>التقارير</h3>'+reportFormat+
+    const recordDetails=disclosure('عن سجل المتابعة','privacy','<p>'+storageNote+'</p>'+
+      '<div class="family-actions">'+(hasResults?link('progress-transfer','نقل تقدّم ابني'):'')+
+      (sourceAvailable?'<button class="btn secondary" type="button" data-family-source>اختيار سجل المتابعة</button>':'')+'</div>'+
+      (sourceAvailable?'<p>السجل المعروض: '+(QabasRoles.familySource()==='parent'?'سجل الأسرة السابق.':'سجل الطالب على هذا المتصفح.')+'</p>':''),
+      {className:'family-record-help'});
+    const reports='<section id="qabasFamilyReports" class="learning-box" data-family-section="reports"><h3>تقارير التقدّم</h3>'+
+      (hasResults||models.length?reportFormat:'')+
       (hasResults?'<div data-family-report-actions>'+documentActions('filtered')+'</div>':'')+
       (models.length?'<details><summary>تقارير جميع المواد</summary>'+documentActions('all')+'</details>':'')+'</section>';
-    adapter.show('<div class="family-progress">'+(currentPath?'<div class="family-actions">'+
-      (profile?.name?'<strong>'+content(profile.name)+'</strong>':'')+'<h3>'+content(adapter.label(currentPath))+'</h3></div>':'')+
-      '<details class="learning-box family-path-picker"><summary>'+(currentPath?'تغيير الصف أو المادة':'اختر الصف والمادة')+'</summary>'+cards(currentPath,data,adapter)+'</details>'+
-      (hasResults?'<div class="family-panels">'+trends(model)+familyAdvice(currentPath,model)+'</div>':empty(path))+
+    adapter.show('<div class="family-progress family-layout">'+
+      '<div class="family-context" data-family-section="scope">'+
+      (currentPath?'<div class="family-context-title">'+QabasIcons.tile(QabasIcons.subject(currentPath))+
+        '<div><h3>'+content(adapter.label(currentPath))+'</h3>'+
+        (profile?.name?'<p>'+content(profile.name)+'</p>':'')+'</div></div>':'')+
+      '<details class="family-path-picker"><summary>'+(currentPath?'تغيير الصف أو المادة':'اختر الصف والمادة')+'</summary>'+
+        '<div class="family-path-options">'+cards(currentPath,data,adapter)+'</div></details></div>'+
+      (hasResults?trends(model)+'<div class="family-panels">'+familyAdvice(currentPath,model)+'</div>'+
+        QabasDiagnostics.performance(currentPath,model.all.flatMap(row=>row.evidence),model.all,
+          {history:true,parent:true,scopeLabel:'أحدث إجابة لكل سؤال أو مجموعة متكافئة.'}):empty(path))+
       (models.length?reports:'')+
-      (hasResults?'<details class="learning-box family-log"><summary>سجل الأنشطة التعليمية</summary><form class="family-filters qb-no-print">'+
+      (hasResults?'<details class="learning-box family-log" data-family-section="log"><summary>سجل الأنشطة التعليمية</summary><form class="family-filters qb-no-print">'+
         '<label>نوع النشاط<select name="type"><option value="">جميع الأنشطة</option>'+Object.entries(types).map(([id,name])=>
           '<option value="'+id+'">'+esc(name)+'</option>').join('')+'</select></label>'+
         '<label>المهارة<select name="skill"><option value="">جميع المهارات</option>'+skillFilters.map(([key,label])=>
@@ -341,5 +352,5 @@
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope,rows);
   }
 
-  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,unitIcon,export:exportReport});
+  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,unitIcon,disclosure,export:exportReport});
 })();

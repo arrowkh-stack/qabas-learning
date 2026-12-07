@@ -278,15 +278,15 @@
     return rows.filter(row=>row.evidence?.length).map(row=>({...row,...QabasMastery.suggest(row.evidence)}))
       .sort((a,b)=>a.priority-b.priority)[0]||{kind:'explore',key:'',label:''};
   }
-  function nextStep(path,id,kind) {
+  function nextStep(path,id,kind,label='ابدأ النشاط') {
     if(id&&kind==='extend') {
       const lesson=/^\d+-\d+$/.test(id)?id:'';
       const cognitive=['الاستدلال','التطبيق'].find(level=>
         assessmentScopedPool({path,semester:0,lesson,cognitive:level},'simulation').some(q=>skill(q).primary===id));
-      if(lesson&&cognitive) return actionButton(assessmentScopeBankRoute({path,semester:0,lesson,cognitive}),'ابدأ النشاط');
+      if(lesson&&cognitive) return actionButton(assessmentScopeBankRoute({path,semester:0,lesson,cognitive}),label);
     }
-    if(!id||qbLearningPath(path,id)?.items.length) return actionButton('qb-lessons-'+path+(id?'~'+encodeURIComponent(id):''),'ابدأ النشاط');
-    return link(path,[id],'setup','ابدأ النشاط',{per:minimum,mode:'practice'});
+    if(!id||qbLearningPath(path,id)?.items.length) return actionButton('qb-lessons-'+path+(id?'~'+encodeURIComponent(id):''),label);
+    return link(path,[id],'setup',label,{per:minimum,mode:'practice'});
   }
   function nextActivity(path,rows,parent=false,forReport=false) {
     const selected=suggestion(path,rows);
@@ -330,11 +330,11 @@
     return `<section class="learning-box qperf" data-performance><h3>${heading}</h3><p class="qperf-scope">${esc(settings.scopeLabel||term)}</p>
       <div class="qperf-grid">${data.cognition.map((row,index)=>
         `<details class="qperf-domain qperf-domain-${index}"><summary>${QabasIcons.tile(cognitiveIcons[index])}
-          <strong>${row.label}</strong><bdi>${rateText(row)}</bdi>
+          <strong>${row.label}</strong><bdi>${settings.parent&&row.rate===null?'لا توجد أدلة كافية':rateText(row)}</bdi>
           ${row.rate===null?'':'<small>'+scoreText(row)+'</small>'}<span aria-hidden="true">⌄</span></summary>
           <div>${facts(row)}</div></details>`).join('')}</div>
       ${data.unclassified.observed?`<p class="qperf-scope" data-cognitive-unclassified>إجابات بلا تصنيف معرفي موثّق: ${arNum(data.unclassified.count)}. تُحتسب درجاتها في نتيجة النشاط.</p>`:''}
-      ${path?`<details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>تفاصيل أدائي</strong> <span aria-hidden="true">⌄</span></summary>
+      ${path?`<details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>${settings.parent?'تفاصيل أداء ابني':'تفاصيل أدائي'}</strong> <span aria-hidden="true">⌄</span></summary>
         <div><h4>مجالات المحتوى</h4><dl class="qperf-content">${data.content.map(row=>
           `<div><dt>${row.label}</dt><dd class="qreport-data" data-report-tone="${QabasPrint.performance(row.rate)}">${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
         ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+detailSkills(skills,path,settings):''}

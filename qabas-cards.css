@@ -371,28 +371,6 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     font-size: var(--q-ui-copy);
     line-height: 1.5;
   }
-  .family-guide-details {
-    display: grid;
-    gap: var(--q-card-gap);
-    min-inline-size: 0;
-  }
-  .family-guide-details > details {
-    padding: 0 var(--q-ui-space);
-    border: 1px solid var(--q-ui-line);
-    border-radius: var(--q-ui-control-radius);
-    background: var(--q-ui-paper);
-  }
-  .family-guide-details > details[open] { padding-block-end: var(--q-ui-space); }
-  .family-guide-details > details > summary {
-    min-block-size: 2.75rem;
-    padding-block: .55rem;
-    color: var(--q-ui-ink);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .family-guide-details > details > summary::marker { color: var(--q-ui-gold-ink); }
-  .family-guide-details > details .learning-box { box-shadow: none; }
-  .family-guide-details .quiz-feedback:empty { display: none; }
   @media (max-width: 38rem) {
     .qabas-route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
