@@ -11698,8 +11698,11 @@ function qbRenderCompanionDirectory(path,curriculum,state,resume,skills) {
     const selector='['+(data.companionTerm?'data-companion-term="'+data.companionTerm:
       'data-companion-chapter="'+data.companionChapter)+'"]';
     render();
-    directory.querySelector(selector)?.focus({preventScroll:true});
-    if(chapter)document.getElementById('qbCompanionLessonsTitle').scrollIntoView({block:'nearest'});
+    if(chapter){
+      const heading=document.getElementById('qbCompanionLessonsTitle');
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start'});
+    }else directory.querySelector(selector)?.focus({preventScroll:true});
   };
   render();
 }

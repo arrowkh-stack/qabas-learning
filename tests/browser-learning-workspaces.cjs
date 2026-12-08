@@ -58,6 +58,13 @@ async function companion(page,base,path){
     assert.deepEqual(await chapters.evaluateAll(cards=>cards.map(card=>card.dataset.companionChapter)),expected);
   }
   await chapters.first().click();
+  await page.waitForFunction(()=>{
+    const heading=document.getElementById('qbCompanionLessonsTitle');
+    const card=document.querySelector('#qbCompanionLessons [data-companion-lesson]');
+    const dock=document.querySelector('qabas-floating-navigation');
+    const box=card?.getBoundingClientRect(), dockTop=dock?.getBoundingClientRect().top||innerHeight;
+    return document.activeElement===heading&&box&&box.top>=0&&box.bottom<Math.min(innerHeight,dockTop);
+  });
   const expected=await page.evaluate(path=>{
     const open=document.querySelector('[data-companion-chapter][aria-expanded=true]').dataset.companionChapter;
     return assessmentBankLessons({path,semester:1,chapter:open}).map(l=>l.id);
