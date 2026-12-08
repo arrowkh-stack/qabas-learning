@@ -175,7 +175,8 @@
     const priority=skills.find(row=>row.kind==='examples'||row.kind==='review');
     const next=skills[0];
     return '<section class="learning-box" data-family-section="priorities"><h3>أولويات التحسين</h3>'+
-      (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>':'')+
+      (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>'+
+        QabasLearnMaster.link(path,priority.key,'ساعد ابنك على التعلّم'):'')+
       (strength?'<p><strong>نقطة قوة</strong> '+content(strength.label)+'</p>':'')+
       (!strength&&!priority?'<p>تتضح الأولويات بعد مزيد من الإجابات المستقلة.</p>':'')+
       '</section><section class="learning-box" data-family-section="support"><h3>كيف أساعد ابني؟</h3>'+

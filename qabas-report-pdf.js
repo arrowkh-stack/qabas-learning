@@ -86,7 +86,24 @@
     function read(node) {
       if (node.nodeType===Node.TEXT_NODE) {pending+=node.textContent;return;}
       const tag=node.localName;
-      if (node.matches?.('.qview-math-standalone')) {
+      if (node.matches?.('[data-lesson-comparison]')) {
+        flush();
+        blocks.push({lessonComparison:contentBlocks(node)});
+      } else if (node.matches?.('[data-lesson-row]')) {
+        flush();
+        blocks.push({lessonCards:[...node.children].map(card=>({
+          tone:card.dataset.lessonCard,number:card.dataset.lessonNumber,icon:card.hasAttribute('data-lesson-icon'),
+          title:card.querySelector('[data-lesson-title] > span:last-child').textContent,
+          parts:contentBlocks(card.querySelector('[data-lesson-content]'))
+        })),lessonGrade:node.closest('[data-lesson-grade]')?.dataset.lessonGrade});
+      } else if (node.matches?.('[data-lesson-step]')) {
+        flush();
+        blocks.push({lessonStep:node.dataset.lessonStep,verify:node.hasAttribute('data-lesson-verify'),
+          parts:contentBlocks(node.lastElementChild)});
+      } else if (node.matches?.('[data-lesson-check]')) {
+        flush();
+        blocks.push({text:composedText(node).trim(),bold:true});
+      } else if (node.matches?.('.qview-math-standalone')) {
         flush();
         blocks.push({text:composedText(node).trim(),equation:true});
       } else if (node.matches?.('.worksheet-question-label,.qd-tags,.assessment-origin[data-origin]')) {
@@ -282,6 +299,11 @@
     return vector.svg(graphic);
   }
   const prepareBlocks=(blocks,allowMissingArtwork=false)=>Promise.all(blocks.map(async block=>{
+    if (block.lessonComparison) return {...block,lessonComparison:await prepareBlocks(block.lessonComparison,allowMissingArtwork)};
+    if (block.lessonCards) return {...block,lessonCards:await Promise.all(block.lessonCards.map(async card=>({
+      ...card,parts:await prepareBlocks(card.parts,allowMissingArtwork)
+    })))};
+    if (block.lessonStep) return {...block,parts:await prepareBlocks(block.parts,allowMissingArtwork)};
     const {node}=block;
     if (!node) return block;
     const vector=await vectorEngine();
@@ -454,9 +476,9 @@
       const w=Math.min(body,Math.max(440,image.naturalWidth*1.5));
       return [w,Math.min(550,w*image.naturalHeight/image.naturalWidth)];
     }
-    function optionRows(block) {
+    function optionRows(block,span=body) {
       const gap=12, rows=[];
-      const columnWidth=block.compact?0:(body-gap*(block.columns-1))/block.columns;
+      const columnWidth=block.compact?0:(span-gap*(block.columns-1))/block.columns;
       let cells=[], occupied=0;
       const nextRow=()=>{
         if (!cells.length) return;
@@ -465,8 +487,8 @@
       };
       for (const option of block.options) {
         font(24,false);
-        const cell=block.compact?Math.min(body,Math.max(88,Math.ceil(ctx.measureText(option.text).width)+56)):columnWidth;
-        if (cells.length && occupied+gap+cell>body+.001) nextRow();
+        const cell=block.compact?Math.min(span,Math.max(88,Math.ceil(ctx.measureText(option.text).width)+56)):columnWidth;
+        if (cells.length && occupied+gap+cell>span+.001) nextRow();
         occupied+=cell+(cells.length?gap:0);
         cells.push({...option,cell,lines:lines(option.text,24,cell-56)});
       }
@@ -521,6 +543,106 @@
       ctx.fillCenteredText(letter,x,top+17);
     }
     const color=key=>palette[QabasPrint.tone(key)];
+    const lessonGap=12, lessonPadding=17;
+    function lessonParts(blocks,span,size,accent) {
+      return blocks.flatMap(part=>{
+        if (part.lessonStep) {
+          const stepColor=part.verify?QabasPrint.lessonColors.correct:accent;
+          const content=lessonParts(part.parts,span-42,size,stepColor);
+          const height=Math.max(34,content.reduce((sum,item)=>sum+item.height,0))+10;
+          return [{height,draw:(x,top)=>{
+            if(part.verify) rect(x-span,top,span,height-4,stepColor.paper);
+            circle(part.lessonStep,x-18,top,part.verify);
+            let offset=top+2;
+            for(const item of content){item.draw(x-42,offset);offset+=item.height;}
+          }}];
+        }
+        if (part.image) {
+          const height=Math.min(210,span*part.image.naturalHeight/part.image.naturalWidth);
+          return [{height:height+8,draw:(x,top)=>imageAt(part.image,x-span,top,span,height,2)}];
+        }
+        if (part.options) return optionRows(part,span).map(row=>({height:row.height,draw:(rightEdge,top)=>{
+          let x=rightEdge;
+          for(const option of row.cells) {
+            if(option.letter) circle(option.letter,x-19,top,false);
+            option.lines.forEach((line,index)=>text(line,x-47,top+2+index*34,{size:24}));
+            x-=option.cell+12;
+          }
+        }}));
+        if (part.writingLines) return [{height:43,draw:(x,top)=>rect(x-Math.min(300,span),top+34,Math.min(300,span),1,palette.muted)}];
+        if (part.table) return part.table.flatMap((cells,index)=>lessonParts([
+          {text:cells.join('   |   '),bold:index===0}
+        ],span,size,accent));
+        const typeSize=part.equation?size+5:size;
+        const bold=Boolean(part.equation||part.bold);
+        return lines(part.text||'',typeSize,span,bold).map(line=>({
+          height:typeSize+9,draw:(x,top)=>text(line,x,top,{size:typeSize,bold,
+            color:bold?accent.ink:palette.ink,maxWidth:span})
+        }));
+      });
+    }
+    function lessonLayout(card,span,size) {
+      const accent=QabasPrint.lessonColors[card.tone]||QabasPrint.lessonColors.concept;
+      const inset=card.number||card.icon?43:0;
+      const title=lines(card.title,27,span-2*lessonPadding-inset,true);
+      const header=title.length*35+lessonPadding+6;
+      const content=lessonParts(card.parts,span-2*lessonPadding,size,accent);
+      const frame=header+lessonPadding;
+      return {accent,title,header,content,frame,span,card,inset,height:frame+content.reduce((sum,item)=>sum+item.height,0)};
+    }
+    function drawLesson(layout,x,top,height) {
+      const {accent,title,header,content,span,card,inset}=layout;
+      rect(x-span,top,span,height,accent.paper);
+      rect(x-span,top+height-1,span,1,accent.line);
+      rect(x-4,top,4,height,accent.line);
+      if(card.number) circle(card.number,x-lessonPadding-17,top+11,false);
+      else if(card.icon) {
+        const offset=x-lessonPadding-29;
+        if(card.tone==='attention') {
+          rect(offset+11,top+14,3,14,accent.ink);
+          rect(offset+11,top+32,3,3,accent.ink);
+        } else {
+          rect(offset,top+14,25,21,accent.line);
+          rect(offset+2,top+16,21,17,accent.paper);
+          rect(offset+12,top+16,1,17,accent.ink);
+        }
+      }
+      title.forEach((line,index)=>text(line,x-lessonPadding-inset,top+9+index*35,{size:27,bold:true,color:accent.ink}));
+      let offset=top+header;
+      for(const item of content) {item.draw(x-lessonPadding,offset);offset+=item.height;}
+    }
+    function lessonRowLayout(block) {
+      const size=block.lessonGrade==='8'?24:25;
+      const columns=block.lessonCards.length;
+      const span=(body-(columns-1)*lessonGap)/columns;
+      const row=block.lessonCards.map(card=>lessonLayout(card,span,size));
+      const height=Math.max(...row.map(card=>card.height));
+      return {height,row,span,size};
+    }
+    const lessonPageLimit=bottom-margin-120;
+    function lessonRow(block) {
+      const {height,row,span,size}=lessonRowLayout(block);
+      if(height<=lessonPageLimit) {
+        ensure(height+lessonGap);
+        row.forEach((card,index)=>drawLesson(card,right-index*(span+lessonGap),y,height));
+        y+=height+lessonGap;
+        return;
+      }
+      for(const card of block.lessonCards) {
+        const layout=lessonLayout(card,body,size);
+        let content=[],height=layout.frame;
+        const flush=()=>{
+          ensure(height+lessonGap);
+          drawLesson({...layout,content},right,y,height);
+          y+=height+lessonGap;content=[];height=layout.frame;
+        };
+        for(const item of layout.content) {
+          if(content.length && height+item.height>lessonPageLimit) flush();
+          content.push(item);height+=item.height;
+        }
+        flush();
+      }
+    }
     function metricLayout(block) {
       const gap=9, cell=(body-gap*(block.columns-1))/block.columns;
       const rows=[];
@@ -611,7 +733,13 @@
           const height=blocks.slice(i,i+block.answerLength).reduce((sum,part)=>sum+blockHeight(part),0);
           if(height<bottom-margin-180) ensure(height);
         }
-        if (block.section) {
+        if (block.lessonComparison) {
+          const height=block.lessonComparison.reduce((sum,row)=>sum+lessonRowLayout(row).height+lessonGap,0);
+          if(height<=lessonPageLimit) ensure(height);
+          block.lessonComparison.forEach(lessonRow);
+        } else if (block.lessonCards) {
+          lessonRow(block);
+        } else if (block.section) {
           ensure(58+(blocks[i+1]?.questionStart?groupHeight(blocks,i+1):firstHeight(blocks[i+1])));
           heading(block.text,block.tone);
         } else if(block.ring) drawRing(block.ring);

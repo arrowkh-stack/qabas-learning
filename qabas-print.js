@@ -18,6 +18,14 @@
     incomplete:{label:'إجابة غير مكتملة', symbol:'○', color:palette.partial, background:palette.partialBg},
     unverified:{label:'تعذّر التحقق آليًا', symbol:'…', color:palette.empty, background:palette.emptyBg}
   };
+  const lessonColors = Object.freeze({
+    concept:{ink:palette.ink, paper:'#f4f8fa', line:'#a9c2cf'},
+    example:{ink:'#155d55', paper:'#f2f8f6', line:'#a5c9bf'},
+    attention:{ink:palette.goal, paper:'#fdf9ed', line:palette.gold},
+    wrong:{ink:'#9d293b', paper:'#fff5f5', line:'#c98991'},
+    correct:{ink:'#20654c', paper:'#f2f8f3', line:'#91bfaa'},
+    practice:{ink:palette.info, paper:'#f3f8fc', line:'#a8c2d8'}
+  });
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[ch]);
@@ -179,7 +187,7 @@
   }
   window.addEventListener('beforeprint',suggestPreparedName);
   window.addEventListener('afterprint',clear);
-  globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,logo,timssLogo,escape,digits,
+  globalThis.QabasPrint=Object.freeze({institution,fonts,palette,states,lessonColors,logo,timssLogo,escape,digits,
     date,time,duration,elapsed,isolated,percent,performance,timing,metrics,ring,table,tone,glyphs,
     header,footer,setPageNumbers,status,ready,reportContext,documentContent,preview,prepare,print,clear,suggestPreparedName});
 })();

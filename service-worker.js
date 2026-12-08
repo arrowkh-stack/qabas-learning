@@ -1,4 +1,4 @@
-const version='2026-12-08-qabas-clean-question-crops-r2';
+const version='2026-12-08-qabas-learn-master-summary-r1';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -103,6 +103,9 @@ paths.push('./qabas-question-view.js?v=answer-slots','./qabas-question-view.css?
 paths.push('./qabas-question-view.js?v=arithmetic-order','./qabas-question-view.css?v=arithmetic-order');
 paths.push('./qabas-report-pdf.js?v=svg-labels','./qabas-vector-pdf.js?v=svg-labels');
 paths.push('./assessment-official-sources.js?v=clean-crops','./labs/review.css?v=clean-crops',...cleanQuestionCrops);
+paths.push('./qabas-learn-master.css?v=summary-cards','./qabas-learn-master-lessons.js?v=summary-cards','./qabas-learn-master.js?v=summary-cards',
+  './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards',
+  './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -133,7 +136,11 @@ self.addEventListener('fetch',event=>{
     if (request.mode!=='navigate') return (await stored(url.href)) || fetch(request);
     const localGame=url.searchParams.has('science')&&/(?:^|\/)games\/(?:number-treasures|bahrain-knowledge-drive)\.html$/.test(url.pathname)
       ?new URL(url.pathname,url):null;
-    const localPage=async()=>await stored(request)||(localGame?await stored(localGame):null);
+    const localReview=['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&url.search==='?review=learn-master'
+      && [self.registration.scope,new URL('./index.html',self.registration.scope).href].includes(new URL(url.pathname,url).href)
+      ?new URL(url.pathname,url):null;
+    const alternative=localGame||localReview;
+    const localPage=async()=>await stored(request)||(alternative?await stored(alternative):null);
     try {
       const response=await fetch(request);
       if (!response.ok) return (await localPage()) || response;

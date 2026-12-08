@@ -310,6 +310,10 @@
       .sort((a,b)=>a.priority-b.priority)[0]||{kind:'explore',key:'',label:''};
   }
   function nextStep(path,id,kind,label='ابدأ النشاط') {
+    if (id && ['examples','review'].includes(kind)) {
+      const guided=QabasLearnMaster.link(path,id,label);
+      if (guided) return guided;
+    }
     if(id&&kind==='extend') {
       const lesson=/^\d+-\d+$/.test(id)?id:'';
       const cognitive=['الاستدلال','التطبيق'].find(level=>
@@ -351,6 +355,8 @@
           return `<article><h5 class="qabas-inline-topic">${QabasIcons.html(QabasCurriculumIcons.skill(path,row))}<span>${esc(row.label)}</span></h5>${facts(info)}
             ${errors.length?'<ul>'+errors.slice(0,4).map(error=>'<li>'+esc(error)+'</li>').join('')+'</ul>':''}
             ${trend?'<p>الأداء من '+diagPercent(trend.from)+' إلى '+diagPercent(trend.to)+'</p>':''}
+            ${!settings.forReport&&row.evidence?.length&&['examples','review'].includes(QabasMastery.suggest(row.evidence).kind)
+              ?QabasLearnMaster.link(path,row.key,settings.parent?'ساعد ابنك على التعلّم':'راجع شرح المهارة'):''}
             ${QabasRoles.advanced?link(path,[row.key],'setup','إعداد ورقة عمل أو اختبار',{per:minimum,mode:'worksheet'}):''}</article>`;
         }).join('')}</div></details>`).join('');
   }
