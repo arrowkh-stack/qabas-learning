@@ -89,7 +89,7 @@ export function show(container,path,token,adapter) {
       <input type="search" autocomplete="off" placeholder="ابحث عن تجربة أو درس">
     </label>
     <p class="q-lab-visually-hidden" data-lab-search-note role="status"></p>
-    <div class="q-lab-unit-grid qabas-balanced-cards" role="group" aria-label="الفصول في الكتاب">
+    <div class="q-lab-unit-grid qabas-ordered-cards" role="group" aria-label="الفصول في الكتاب">
       ${[...groups.values()].map(group=>labCard({
         title:group.title,icon:globalThis.QabasCurriculumIcons.chapter(path,group.number),
         attributes:`data-lab-unit="${group.number}" aria-expanded="false" aria-controls="qLabExperiments"`,

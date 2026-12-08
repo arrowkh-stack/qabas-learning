@@ -956,25 +956,27 @@ body:not(.entry-mode) .interior-brand {
   .assessment-intent { color:var(--q-ui-muted); font-size:.9em; }
   .grade4-scope-actions button:disabled { opacity: .6; cursor: not-allowed; }
   #science4Questions summary { cursor:pointer; }
-  #science4Questions { display:grid; gap:.85rem; min-inline-size:0; margin-block:1.25rem; }
+  #science4Questions {
+    display:grid; gap:.85rem; inline-size:100%; min-inline-size:0; box-sizing:border-box;
+    margin-block:1.25rem; container:assessment-cards / inline-size;
+  }
   #science4Questions h3 { margin-block:0 .2rem; scroll-margin-block:1rem 4rem; }
   #science4Questions > :is(section,details) { min-inline-size:0; margin:0; }
   #science4Questions > [hidden] { display:none; }
-  #science4Questions { container: assessment-cards / inline-size; }
-  .assessment-curriculum-grid { --q-balanced-gap: clamp(.55rem,1.4vw,.9rem); }
-  @container assessment-cards (min-width:35rem) {
-    .assessment-curriculum-grid { --q-balanced-cols:2; }
+  .assessment-curriculum-grid {
+    --q-ordered-gap:clamp(.55rem,1.4vw,.9rem);
+    grid-auto-rows:1fr;
   }
-  @container assessment-cards (min-width:53rem) {
-    .assessment-curriculum-grid { --q-balanced-cols:3; }
+  @container assessment-cards (min-width:34rem) {
+    .assessment-curriculum-grid { --q-ordered-cols:2; }
   }
-  @container assessment-cards (min-width:69rem) {
-    .assessment-curriculum-grid { --q-balanced-cols:4; }
+  @container assessment-cards (min-width:60rem) {
+    .assessment-curriculum-grid { --q-ordered-cols:3; }
   }
   #science4LessonCards > .assessment-curriculum-grid { margin-block-start:.55rem; }
   .assessment-curriculum-card {
     display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
-    gap:.65rem; padding:.75rem; min-inline-size:0; min-block-size:3.5rem; text-align:start;
+    gap:.65rem; padding:.75rem; margin:0; min-inline-size:0; min-block-size:3.5rem; text-align:start;
     border:1px solid var(--q-ui-line); border-radius:var(--q-ui-control-radius);
     background:var(--q-ui-paper); color:var(--q-ui-ink); font:inherit; cursor:pointer;
   }
@@ -986,7 +988,11 @@ body:not(.entry-mode) .interior-brand {
   }
   :root[data-theme="dark"] #science4Questions .qview-bank-number { color:inherit; }
   .assessment-curriculum-card:focus-visible { outline:2px solid var(--q-ui-accent); outline-offset:2px; }
-  .assessment-curriculum-label { display:grid; gap:.16rem; line-height:1.5; min-inline-size:0; overflow-wrap:break-word; }
+  .assessment-curriculum-label {
+    display:grid; grid-template-rows:1fr auto; align-self:stretch;
+    gap:.16rem; line-height:1.5; min-inline-size:0; overflow-wrap:anywhere;
+  }
+  [data-bank-chapter] > .assessment-curriculum-label { grid-template-rows:auto 1fr auto; }
   .assessment-curriculum-label small { color:var(--q-ui-muted); }
   .assessment-curriculum-card > .assessment-curriculum-icon {
     --q-icon-size:2.55rem; font-size:1.15rem; color:var(--q-card-navy);
@@ -1385,7 +1391,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=family-dashboard"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=ordered-card-grid"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -11236,11 +11242,11 @@ function renderQbLabReview(path,token) {
     const style=document.createElement('link');
     style.id='qabasLabReviewStyle';
     style.rel='stylesheet';
-    style.href='./labs/review.css?v=clean-crops';
+    style.href='./labs/review.css?v=ordered-card-grid';
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=water-card'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=ordered-card-grid'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const lessons={timss4math:grade4MathLessons,timss4science:grade4ScienceLessons,
       timss8math:math8Lessons,timss8science:science8Lessons}[path];
@@ -13490,14 +13496,14 @@ function renderAssessmentBankHierarchy(scope,pool) {
   const extra=pool.filter(q=>!known.has(q.lessonId));
   const enrichment=assessmentEnrichmentItems(pool);
   area.innerHTML=`<h3>فصول الكتاب</h3>
-    <div class="assessment-curriculum-grid qabas-balanced-cards">${chapters.map(item=>{
+    <div class="assessment-curriculum-grid qabas-ordered-cards">${chapters.map(item=>{
       const id=String(item.id);
       return assessmentBankCurriculumCard('chapter',{...item,lessonCount:lessonsByChapter.get(id)?.length||0},
         QabasCurriculumIcons.chapter(path,item.id),assessmentAvailable(byChapter.get(id)||[]),id===chapter);
     }).join('')}</div>
     <section id="science4LessonCards" aria-labelledby="assessmentBankLessonsHeading"${chapter?'':' hidden'}>
       <h3 id="assessmentBankLessonsHeading" tabindex="-1">الدروس</h3>
-      <div class="assessment-curriculum-grid qabas-balanced-cards">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
+      <div class="assessment-curriculum-grid qabas-ordered-cards">${selectedLessons.map(item=>assessmentBankCurriculumCard('lesson',item,
         QabasCurriculumIcons.lesson(path,item.id),
         assessmentAvailable(byLesson.get(item.id)||[]),item.id===lesson)).join('')}</div>
     </section>

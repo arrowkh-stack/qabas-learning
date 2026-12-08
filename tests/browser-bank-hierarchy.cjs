@@ -97,6 +97,45 @@ async function geometry(page){
   assert.deepEqual(problems,[]);
 }
 
+async function orderedGrid(grid,columns) {
+  const sizes=await grid.evaluate(container=>{
+    const bounds=node=>node.getBoundingClientRect();
+    const frame=bounds(container);
+    const style=getComputedStyle(container);
+    return {
+      display:style.display,direction:style.direction,columns:style.gridTemplateColumns.split(' ').length,right:frame.right,
+      cards:[...container.children].map(node=>{
+        const box=bounds(node);
+        const offset=selector=>{
+          const part=bounds(node.querySelector(selector));
+          return [box.right-part.right,part.top-box.top,box.bottom-part.bottom];
+        };
+        return {left:box.left,right:box.right,top:box.top-frame.top,width:box.width,height:box.height,
+          icon:offset('.assessment-curriculum-icon'),title:offset('strong'),
+          count:offset('.assessment-curriculum-label small:last-child'),
+          arrow:offset('.assessment-curriculum-chevron')};
+      })
+    };
+  });
+  assert.equal(sizes.display,'grid');
+  assert.equal(sizes.direction,'rtl');
+  assert.equal(sizes.columns,columns);
+  const [first]=sizes.cards;
+  const near=(a,b)=>Math.abs(a-b)<2;
+  for(const [index,card] of sizes.cards.entries()){
+    const rowStart=sizes.cards[index-index%columns];
+    assert.ok(near(card.width,first.width)&&near(card.height,first.height),'equal card dimensions');
+    assert.ok(near(rowStart.right,sizes.right),'partial rows also start at the right edge');
+    assert.ok(near(card.top,rowStart.top),'row placement');
+    if(index%columns)assert.ok(card.right<sizes.cards[index-1].left,'right-to-left card order and row gap');
+    else if(index)assert.ok(card.top>sizes.cards[index-1].top+first.height,'column gap between rows');
+    assert.ok(near(card.title[1],first.title[1])&&near(card.count[2],first.count[2]),'title and count alignment');
+    assert.ok(card.icon.every((value,i)=>near(value,first.icon[i])),'icon alignment');
+    assert.ok(card.arrow.every((value,i)=>near(value,first.arrow[i])),'arrow alignment');
+  }
+  return sizes.cards.map(({left,right,top,width,height})=>({left,right,top,width,height}));
+}
+
 async function assessmentActions(page,id) {
   const primary=page.locator('.assessment-bank-primary');
   const selection=await page.evaluate(id=>{
@@ -134,7 +173,9 @@ async function main(){
   const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME||undefined});
   const audits=[];
   try{
-    for(const [width,height,theme,role] of [[390,844,'dark','student'],[768,1024,'light','parent'],[1280,900,'dark','teacher'],[320,700,'light','teacher'],[844,390,'dark','parent'],[1920,1080,'light','student']]){
+    for(const [width,height,theme,role,columns] of [[390,844,'dark','student',1],[390,844,'light','student',1],
+      [768,1024,'light','parent',2],[768,1024,'dark','parent',2],[1280,900,'dark','teacher',3],[1280,900,'light','teacher',3],
+      [320,700,'light','teacher',1],[844,390,'dark','parent',2],[1920,1080,'light','student',3]]){
       if(process.env.QABAS_BANK_WIDTH&&width!==Number(process.env.QABAS_BANK_WIDTH))continue;
       const context=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block'});
       await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
@@ -149,7 +190,7 @@ async function main(){
         const primary=page.locator('.assessment-bank-primary');
         await primary.waitFor({timeout:8000}).catch(async error=>{
           const detail=(await page.locator('#detailView').textContent({timeout:3000})||'').trim().slice(0,260);
-          if(out)await page.screenshot({path:path.join(out,'failed-'+id+'-'+width+'.png')});
+          if(out)await page.screenshot({path:path.join(out,'failed-'+id+'-'+width+'-'+theme+'.png')});
           throw Error(id+' at '+width+' '+page.url()+' '+errors.join(' ')+' | '+detail+' | '+error.message);
         });
         assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
@@ -160,7 +201,7 @@ async function main(){
           ['الفصل الدراسي','الفصل في الكتاب','الدرس','البحث في الأسئلة']);
         assert.equal(await page.locator('.grade4-scope-actions > button').count(),3);
         assert.ok(await page.getByRole('button',{name:'تشخيص مهارة أو عدة مهارات'}).isVisible());
-        if(width===1280){
+        if(width===1280&&theme==='dark'){
           for(const semester of [1,2]){
             await primary.locator('[id$=Semester]').selectOption(String(semester));
             await page.waitForURL(url=>id.includes('4')?url.hash.includes('-s'+semester):url.hash.includes('term='+semester));
@@ -188,22 +229,36 @@ async function main(){
           assert.equal(await customization.locator('[data-assessment-filter=origin]').inputValue(),'');
           assert.equal(await customization.getAttribute('open'),null);
         }
+        const grid=page.locator('#science4Questions > .assessment-curriculum-grid');
+        if(out&&[390,768,1280].includes(width)){
+          await primary.locator('[id$=Semester]').selectOption('1');
+          await page.waitForFunction(()=>document.querySelector('.assessment-bank-primary [id$=Semester]')?.value==='1'&&
+            document.querySelectorAll('[data-bank-chapter]').length<=6);
+          await grid.screenshot({path:path.join(out,id+'-chapters-'+width+'-'+theme+'.png'),animations:'disabled'});
+        }
+        const positions=await orderedGrid(grid,columns);
         const chapter=page.locator('[data-bank-chapter]').first();
         await chapter.press('Enter');
+        assert.deepEqual(await orderedGrid(grid,columns),positions,'opening a chapter preserves its grid');
+        const lessonGrid=page.locator('#science4LessonCards .assessment-curriculum-grid');
+        await orderedGrid(lessonGrid,columns);
+        if(out&&[390,768,1280].includes(width)){
+          await lessonGrid.screenshot({path:path.join(out,id+'-lessons-'+width+'-'+theme+'.png'),animations:'disabled'});
+        }
         const lesson=page.locator('[data-bank-lesson]').first();
         await lesson.click();
         await page.locator('#science4LessonPanel').waitFor();
         await geometry(page);
         if(out&&[390,768,1280].includes(width)){
-          await page.locator('.assessment-bank').screenshot({path:path.join(out,id+'-filters-'+width+'.png'),animations:'disabled'});
+          await page.locator('.assessment-bank').screenshot({path:path.join(out,id+'-filters-'+width+'-'+theme+'.png'),animations:'disabled'});
           await page.locator('#science4Questions').scrollIntoViewIfNeeded();
-          await page.screenshot({path:path.join(out,id+'-'+width+'.png'),animations:'disabled'});
+          await page.screenshot({path:path.join(out,id+'-'+width+'-'+theme+'.png'),animations:'disabled'});
         }
         await page.locator('[data-close-topic]').click();
         assert.ok(await page.locator('#science4LessonPanel').isHidden());
         await chapter.click();
         assert.ok(await page.locator('#science4LessonCards').isHidden());
-        if(width===1280)await assessmentActions(page,id);
+        if(width===1280&&theme==='dark')await assessmentActions(page,id);
       }
       assert.deepEqual(errors,[]);
       await context.close();

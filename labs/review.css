@@ -19,10 +19,12 @@
   .q-lab-terms { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @container (min-width: 21rem) {
-  .q-lab-unit-grid,.q-lab-cards { --q-balanced-cols: 2; }
+  .q-lab-unit-grid { --q-ordered-cols: 2; }
+  .q-lab-cards { --q-balanced-cols: 2; }
 }
 @container (min-width: 54rem) {
-  .q-lab-unit-grid,.q-lab-cards { --q-balanced-cols: 3; }
+  .q-lab-unit-grid { --q-ordered-cols: 3; }
+  .q-lab-cards { --q-balanced-cols: 3; }
 }
 body:not(.entry-mode) .detail .q-lab-card,
 .q-lab .q-lab-card {
@@ -48,7 +50,7 @@ body:not(.entry-mode) .detail .q-lab-card,
   touch-action: manipulation;
   transition: transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.q-lab .qabas-balanced-cards .q-lab-card { align-content: start; }
+.q-lab :is(.qabas-balanced-cards,.qabas-ordered-cards) .q-lab-card { align-content: start; }
 .q-lab-card strong { text-decoration: none; text-wrap: balance; }
 .q-lab-card .qabas-icon-tile {
   --q-icon-size: clamp(2.95rem,8cqi,3.9rem);

@@ -128,7 +128,7 @@ function geometry(){
   const overflow=document.scrollingElement.scrollWidth-width;
   if(overflow>2) failures.push('page overflow '+overflow+'px');
   const selector='.qabas-route-cards,.role-grid,.home-card-grid,.game-card-grid,.training-choices,'+
-    '.qabas-balanced-cards,.q-lab-terms,.qdoc-grid';
+    '.qabas-balanced-cards,.qabas-ordered-cards,.q-lab-terms,.qdoc-grid';
   const cardSelector='.home-card,.role-card,.qabas-game-card,.training-choice,.assessment-curriculum-card,'+
     '.q-lab-card,.qprogress-lab-card,.qdoc-card';
   let inspectedCards=0, inspectedGrids=0,maxGridWidth=0,minCardWidth=Infinity,maxTitleLines=0;
@@ -171,6 +171,9 @@ function geometry(){
         const start=Math.min(...row.map(box=>box.left)),end=Math.max(...row.map(box=>box.right));
         if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center card row '+grid.className);
       }
+      if(grid.classList.contains('qabas-ordered-cards')&&
+        (Math.abs(row[0].right-region.right)>2||row.some((box,i)=>i&&box.right>=row[i-1].left)))
+        failures.push('incorrect RTL card alignment '+grid.className);
     }
     if(grid.matches('[data-home-tier="learning"]')&&grid.parentElement.dataset.role==='teacher'&&cards.length===5){
       if(width>=700&&rows.map(row=>row.length).join()!=='3,2')failures.push('unbalanced teacher learning rows');
