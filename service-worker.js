@@ -1,9 +1,11 @@
-const version='2026-12-08-qabas-clean-question-crops-r1';
+const version='2026-12-08-qabas-clean-question-crops-r2';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-11-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-shapes-5-graph.webp',
+  './assets/assessment-questions/timss4science-source-g4s-paper-01-01-graph.webp',
+  './assets/assessment-questions/timss4science-source-g4s-paper-01-03-graph.webp',
   './assets/assessment-questions/timss4science-source-g4s-paper-02-03-graph.webp',
   './assets/assessment-questions/timss4science-source-g4s-paper-03-07-graph.webp',
   './assets/assessment-questions/timss4science-source-g4s-timss-07-10-graph.webp',
@@ -27,6 +29,7 @@ const cleanQuestionCrops=[
   './assets/assessment-questions/timss8math-source-g8-digital-232-18-graph.webp',
   './assets/assessment-questions/timss8math-source-g8-digital-233-19-graph.webp',
   './assets/assessment-questions/timss8science-source-guide-52-45-graph.webp',
+  './assets/assessment-questions/timss8science-source-paper-21-1-graph.webp',
   './assets/assessment-questions/timss8science-source-paper-31-2-graph.webp',
 ];
 const prefix='qabas:'+self.registration.scope+':';
