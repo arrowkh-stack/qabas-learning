@@ -1,4 +1,34 @@
-const version='2026-12-07-qabas-pdf-svg-labels-r1';
+const version='2026-12-08-qabas-clean-question-crops-r1';
+const cleanQuestionCrops=[
+  './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
+  './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
+  './assets/assessment-questions/timss4math-source-memo2-measure-11-graph.webp',
+  './assets/assessment-questions/timss4math-source-memo2-shapes-5-graph.webp',
+  './assets/assessment-questions/timss4science-source-g4s-paper-02-03-graph.webp',
+  './assets/assessment-questions/timss4science-source-g4s-paper-03-07-graph.webp',
+  './assets/assessment-questions/timss4science-source-g4s-timss-07-10-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-089-06-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-098-15-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-102-19-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-123-03-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-144-04-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-145-05-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-154-14-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-157-17-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-177-15-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-179-17-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-203-10-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-209-16-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-211-18-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-213-20-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-215-01-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-217-03-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-226-12-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-232-18-graph.webp',
+  './assets/assessment-questions/timss8math-source-g8-digital-233-19-graph.webp',
+  './assets/assessment-questions/timss8science-source-guide-52-45-graph.webp',
+  './assets/assessment-questions/timss8science-source-paper-31-2-graph.webp',
+];
 const prefix='qabas:'+self.registration.scope+':';
 const cacheName=prefix+version;
 const paths=['./qabas-action-dialog.css','./qabas-action-dialog.js','./','./qabas-icons.js?v=actions','./qabas-icons.css?v=teacher-role','./icons/qabas-icon-family.webp','./icons/teacher-role.webp','./index.html','./assessment-official-sources.js?v=verified-items','./institution.html','./institution.js?v=actions','./institution.css?v=footer', './qabas-floating-navigation.css','./qabas-floating-navigation.js',
@@ -69,6 +99,7 @@ paths.push('./qabas-question-view.js?v=answer-slots','./qabas-question-view.css?
   './qabas-print-game.js?v=answer-slots','./qabas-report.js?v=answer-slots');
 paths.push('./qabas-question-view.js?v=arithmetic-order','./qabas-question-view.css?v=arithmetic-order');
 paths.push('./qabas-report-pdf.js?v=svg-labels','./qabas-vector-pdf.js?v=svg-labels');
+paths.push('./assessment-official-sources.js?v=clean-crops','./labs/review.css?v=clean-crops',...cleanQuestionCrops);
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

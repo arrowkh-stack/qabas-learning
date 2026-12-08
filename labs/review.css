@@ -420,7 +420,7 @@ body:not(.entry-mode) .detail .q-lab-card,
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .q-lab-micrograph .is-zoomed { transform: scale(2); }
 .q-lab-micrograph span {
@@ -674,7 +674,7 @@ body:not(.entry-mode) .detail .q-lab-card,
   border-radius:.65rem; padding:.25rem; overflow-wrap:anywhere;
 }
 .q-organism-samples button[aria-pressed="true"] { box-shadow:inset 0 0 0 2px #b78532; font-weight:700; }
-.q-organism-samples img { inline-size:100%; height:3.6rem; border-radius:.38rem; object-fit:cover; }
+.q-organism-samples img { inline-size:100%; height:3.6rem; border-radius:.38rem; object-fit: contain; }
 .q-organism-photo img { display:block; max-height:15rem; inline-size:100%; object-fit:contain; background:#203538; }
 .q-organism-photo summary { min-block-size:2rem; cursor:pointer; font-size:.82rem; }
 .q-plant[data-light="false"] img { filter:brightness(.60); }
