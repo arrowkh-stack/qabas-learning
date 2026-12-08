@@ -745,6 +745,12 @@
           if(height<=lessonPageLimit) ensure(height);
           block.lessonComparison.forEach(lessonRow);
         } else if (block.lessonCards) {
+          const next=blocks[i+1];
+          if(next?.lessonReference) {
+            const referenceHeight=lines(next.text,19,body-12).length*24;
+            const height=lessonRowLayout(block).height+lessonGap+referenceHeight;
+            if(height<=lessonPageLimit) ensure(height);
+          }
           lessonRow(block);
         } else if (block.section) {
           ensure(58+(blocks[i+1]?.questionStart?groupHeight(blocks,i+1):firstHeight(blocks[i+1])));

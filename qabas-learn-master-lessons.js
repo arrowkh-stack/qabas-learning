@@ -404,5 +404,190 @@ globalThis.QabasLearnMasterLessons = Object.freeze({
     "title": "التسارع",
     "term": 2,
     "chapter": 10
+  },
+  "timss4math|4-1": {
+    "title": "تمثيل الجمل العددية وكتابتها",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-2": {
+    "title": "التعابير والجمل العددية",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-3": {
+    "title": "خطة حل المسألة: تمثيل المسألة",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-4": {
+    "title": "جداول الدوال: جداول الجمع والطرح",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-5": {
+    "title": "جداول الدوال: جداول الضرب والقسمة",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-6": {
+    "title": "تعابير الجمع والطرح الجبرية",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-8": {
+    "title": "تعابير الضرب والقسمة الجبرية",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|4-9": {
+    "title": "اكتشاف قاعدة من جدول",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4math|5-1": {
+    "title": "العوامل والمضاعفات",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-2": {
+    "title": "الضرب في مضاعفات ١٠، ١٠٠، ١٠٠٠",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-3": {
+    "title": "مهارة حل المسألة: معقولية الإجابة",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-4": {
+    "title": "تقدير ناتج الضرب",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-5": {
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقم واحد من دون إعادة التجميع",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-6": {
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقم واحد مع إعادة التجميع",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-7": {
+    "title": "استقصاء حل المسألة: اختيار خطة",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-8": {
+    "title": "الضرب في أعداد كبيرة",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|5-9": {
+    "title": "الضرب مع وجود الأصفار",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4math|6-1": {
+    "title": "الضرب في مضاعفات العشرة",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss4math|6-2": {
+    "title": "تقدير ناتج الضرب",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss4math|6-3": {
+    "title": "خطة حل المسألة: تمثيل المسألة",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss4math|6-4": {
+    "title": "ضرب عدد مكون من رقمين في عدد مكون من رقمين",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss4math|6-5": {
+    "title": "ضرب عدد مكون من ثلاثة أرقام في عدد مكون من رقمين",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss4math|6-6": {
+    "title": "ضرب الأعداد الكبيرة",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|1-1": {
+    "title": "الخطوات الأربع لحل المسألة",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss8math|1-2": {
+    "title": "التعبير عن المجموعة بذكر الصفة المميزة",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss8math|1-3": {
+    "title": "المجموعة الجزئية",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss8math|1-4": {
+    "title": "مجموعة الفرق والمجموعة المتممة",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss8math|1-5": {
+    "title": "خطة حل المسألة (استعمال أشكال ڤن)",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss8math|2-5": {
+    "title": "جمع الأعداد النسبية وطرحها",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8math|2-6": {
+    "title": "حل معادلات تتضمن أعدادًا نسبية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8math|2-7": {
+    "title": "خطة حل المسألة (البحث عن نمط)",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8math|2-8": {
+    "title": "القوى والأسس",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8math|2-9": {
+    "title": "الصيغة العلمية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8math|3-3": {
+    "title": "خطة حل المسألة (الحل العكسي)",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss8math|3-4": {
+    "title": "نظام الأعداد الحقيقية",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss8math|3-5": {
+    "title": "نظرية فيثاغورس",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss8math|3-6": {
+    "title": "هندسة: المسافات في المستوى الإحداثي",
+    "term": 1,
+    "chapter": 3
   }
 });

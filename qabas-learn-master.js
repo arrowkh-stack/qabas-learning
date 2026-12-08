@@ -56,9 +56,12 @@
     if(diagram.type==='columns') {
       const digits=(value,y,color)=>Array.from(value,(digit,index)=>label(digit,330-(value.length-index-1)*32,y,24)).join('')
         .replaceAll('#153d50',color);
+      const partials=(diagram.parts||[]).map((part,i)=>digits(part,123+i*31,'#265e87')).join('');
+      const end=diagram.parts?.length ? 112+diagram.parts.length*31 : 94;
       return svg(diagram.label,label(diagram.operator,355,81,24)+digits(diagram.top,43,'#153d50')+
-        digits(diagram.bottom,81,'#265e87')+'<path d="M100 94H370" stroke="#17645a" stroke-width="2"/>'+
-        digits(diagram.result,124,'#17645a'),143);
+        digits(diagram.bottom,81,'#265e87')+'<path d="M100 94H370" stroke="#17645a" stroke-width="2"/>'+partials+
+        (partials?label('+',355,end-20,24)+'<path d="M100 '+end+'H370" stroke="#17645a" stroke-width="2"/>':'')+
+        digits(diagram.result,end+30,'#17645a'),end+49);
     }
     if(diagram.type==='data-table') {
       const rows=[diagram.headings,...diagram.rows];
@@ -81,6 +84,30 @@
               return '<path d="M'+(at-5)+' '+(y-5)+'l10 10m0-10l-10 10" stroke="#17645a" stroke-width="3"/>';
             }).join('');
         }).join(''),baseline+34);
+    }
+    if(diagram.type==='venn') {
+      const [first,second,universe]=diagram.labels;
+      const [left,shared,right,rest]=diagram.counts;
+      return svg(first+' و'+second+': منطقتا الانتماء الفردي والتقاطع والخارج',
+        '<rect x="25" y="29" width="430" height="174" rx="8" fill="#fff" stroke="#265e87" stroke-width="2"/>'+
+        '<circle cx="180" cy="113" r="70" fill="#cbe8df" stroke="#17645a" stroke-width="2"/>'+
+        '<circle cx="278" cy="113" r="70" fill="#bdcfe5" fill-opacity=".69" stroke="#426f9f" stroke-width="2"/>'+
+        label(universe,240,23,23)+label(first,155,90,23)+label(second,303,90,23)+
+        label(left,155,135,23)+label(shared,229,135,23)+label(right,303,135,23)+label(rest,410,182,23),
+        216,' data-pdf-shaped-labels font-size="23"');
+    }
+    if(diagram.type==='right-triangle') {
+      const [vertical,horizontal]=diagram.legs;
+      const v=Number(QabasNumericAnswer.decimal(vertical));
+      const h=Number(QabasNumericAnswer.decimal(horizontal));
+      const scale=Math.min(218/h,132/v);
+      const rise=v*scale,run=h*scale;
+      const left=240-run/2,top=157-rise;
+      return svg('مثلث قائم، طولا الضلعين '+vertical+' و'+horizontal+'، والوتر '+diagram.hypotenuse,
+        '<path d="M'+left+' '+top+'v'+rise+'h'+run+'z" fill="#e6f2ef" stroke="#17645a" stroke-width="3"/>'+
+        '<path d="M'+left+' 140h17v17" fill="none" stroke="#153d50" stroke-width="2"/>'+
+        label(vertical,left-22,157-rise/2,24)+label(horizontal,240,185,24)+
+        label(diagram.hypotenuse,252,147-rise/2,24),199);
     }
     if(diagram.type==='chart') {
       const baseline=160,left=62,width=390,max=diagram.step*diagram.ticks;
