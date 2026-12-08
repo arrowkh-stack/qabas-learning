@@ -44,6 +44,105 @@
       '<path d="M285 47h30m-30 14h30" stroke="#17645a" stroke-width="3"/>'+
       '<text x="569" y="79" text-anchor="middle" font-size="18" fill="#163b40">'+qbEscape(model.variable)+'</text></svg>';
   }
+  function geometryVisual(diagram,svg,label) {
+    const shape=(d,fill='none',stroke='#17645a',weight=3)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+weight+'"/>';
+    const circle=(x,y,r,fill='#17645a')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+    const box=(x,y,w,h,fill='#def0eb')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="#17645a" stroke-width="2"/>';
+    const arrow=(x,y,d)=>shape('M'+(x-8*d)+' '+(y-5)+'l'+8*d+' 5l'+(-8*d)+' 5','none','#153d50',2);
+    const segments=(x,y,n,fn)=>Array.from({length:n},(_,i)=>fn(x,y,i)).join('');
+    const shaped=' data-pdf-shaped-labels font-size="23"';
+    let body='',height=166;
+    if(diagram.kind==='number-line'){
+      const axis=68,left=42,last=438,spacing=(last-left)/(diagram.labels.length-1);
+      body=shape('M33 '+axis+'H447','none','#153d50',3)+arrow(33,axis,-1)+arrow(447,axis,1);
+      diagram.labels.forEach((value,index)=>{
+        const x=left+index*spacing;
+        body+=shape('M'+x+' '+(axis-6)+'v12','none','#153d50',3);
+        if(value.includes('/')){
+          const [numerator,denominator]=value.split('/');
+          body+=label(numerator,x,98,19)+shape('M'+(x-10)+' 103h20','none','#153d50',1)+label(denominator,x,122,19);
+        }else body+=label(value,x,103,23);
+        if(index===diagram.point)body+=circle(x,axis,6)+label('ن',x,46,23);
+      });
+      height=134;
+    }else if(diagram.kind==='cube-net'){
+      body=[[-1,0],[0,0],[1,0],[2,0],[0,-1],[0,1]].map(([x,y])=>box(182+50*x,59+50*y,50,50)).join('');
+    }else if(diagram.kind==='plane-shapes'){
+      body=shape('M41 116l46-76 45 76z','#def0eb')+box(201,40,75,75)+
+        '<circle cx="378" cy="78" r="39" fill="#e3eef6" stroke="#426f9f" stroke-width="3"/>'+
+        label('مثلث',87,145,23)+label('مربع',238,145,23)+label('دائرة',378,145,23);
+    }else if(diagram.kind==='pattern'){
+      body=segments(51,43,6,(x,y,i)=>box(x+i*64,y,52,66,i%3?'#f5d982':'#8fbcd9'));
+      height=127;
+    }else if(diagram.kind==='angle-types'){
+      body=shape('M128 53l-51 58H143M188 43v68h76M312 42l47 69h67')+
+        shape('M188 95h16v16','none','#9d293b',2)+label('حادّة',89,143,23)+label('قائمة',222,143,23)+label('منفرجة',375,143,23);
+    }else if(diagram.kind==='quadrilaterals'){
+      body=box(46,36,77,77)+box(174,53,125,59)+shape('M384 39l58 38-58 38-58-38z','#def0eb')+
+        label('مربع',85,145,23)+label('مستطيل',237,145,23)+label('معيّن',383,145,23);
+    }else if(diagram.kind==='line-types'){
+      body=shape('M35 37H320 M35 82H320 M35 127H320','none','#153d50',3)+
+        arrow(35,37,-1)+arrow(320,37,1)+circle(35,82,5)+circle(320,82,5)+circle(35,127,5)+arrow(320,127,1)+
+        label('مستقيم',394,43,23)+label('قطعة',394,90,23)+label('شعاع',394,134,23);
+    }else if(diagram.kind==='coordinate'){
+      const [px,py]=diagram.point;
+      const originX=126,originY=199,unit=31;
+      body=segments(originX,originY,6,(x,y,i)=>{
+        const offset=i*unit;
+        return shape('M'+(x+offset)+' '+(y-155)+'v155 M'+x+' '+(y-offset)+'h155','none','#9bbcb3',1)+
+          label(arNum(i),x+offset,y+25,19)+(i?label(arNum(i),x-16,y-offset+6,19):'');
+      })+shape('M126 38v161h167 M120 43l6-10 6 10 M286 193l10 6-10 6','none','#153d50',2)+
+        shape('M126 199h'+(px*unit)+'v'+(-py*unit),'none','#265e87',4)+circle(originX+px*unit,originY-py*unit,7);
+      height=234;
+    }else if(diagram.kind==='transformations'){
+      body=shape('M239 24v118','none','#426f9f',2)+
+        shape('M156 42v84h52z','#def0eb')+shape('M322 42v84h-52z','#def0eb')+
+        label('الأصل',177,153,23)+label('الصورة',304,153,23);
+    }else if(diagram.kind==='congruent'){
+      body=box(78,58,128,64)+box(310,25,64,128);
+    }else if(diagram.kind==='symmetry'){
+      body=box(134,30,212,111)+
+        '<path d="M240 15v142 M118 85h245" stroke="#426f9f" stroke-width="3" stroke-dasharray="9 5"/>';
+    }else if(diagram.kind==='perpendicular'||diagram.kind==='parallel'){
+      const upright=diagram.kind==='perpendicular';
+      body=shape('M74 123H406','none','#153d50',3)+arrow(74,123,-1)+arrow(406,123,1)+
+        (upright?shape('M237 21v126 M237 109h14v14','none','#17645a',3):
+          shape('M74 55H406')+arrow(74,55,-1)+arrow(406,55,1))+
+        circle(237,55,5)+label('م',253,43,23);
+    }else if(diagram.kind==='rectangle'||diagram.kind==='square'||diagram.kind==='area-grid'){
+      const [horizontal,vertical]=diagram.dimensions;
+      const w=Number(QabasNumericAnswer.decimal(horizontal)),h=Number(QabasNumericAnswer.decimal(vertical));
+      const scale=Math.min(258/w,105/h),width=w*scale,rise=h*scale,left=240-width/2;
+      body=box(left,24,width,rise);
+      if(diagram.kind==='area-grid'){
+        body+=segments(left,24,w,(x,y,i)=>shape('M'+(x+i*scale)+' '+y+'v'+rise,'none','#17645a',1))+
+          segments(left,24,h,(x,y,i)=>shape('M'+x+' '+(y+i*scale)+'h'+width,'none','#17645a',1));
+      }else{
+        body+=shape('M'+left+' 37h13V24','none','#9d293b',2)+label(arNum(horizontal)+' سم',240,52+rise,23)+
+          label(arNum(vertical)+' سم',left-45,30+rise/2,23);
+      }
+    }else if(diagram.kind==='blocks'){
+      const [columns,depth,layers]=diagram.dimensions;
+      const w=30*columns,offset=15*depth,rise=24*layers,left=120,top=82;
+      body=shape('M'+left+' '+top+'h'+w+'l'+offset+' '+(-offset)+'h'+(-w)+'z','#eef5f7')+
+        shape('M'+(left+w)+' '+top+'l'+offset+' '+(-offset)+'v'+rise+'l'+(-offset)+' '+offset+'z','#bdd5de')+
+        box(left,top,w,rise)+
+        segments(left,top,columns,(x,y,i)=>shape('M'+(x+i*30)+' '+y+'v'+rise+' M'+(x+i*30)+' '+y+'l'+offset+' '+(-offset),'none','#17645a',1))+
+        segments(left,top,depth,(x,y,i)=>shape('M'+(x+15*i)+' '+(y-15*i)+'h'+w+'v'+rise,'none','#17645a',1))+
+        segments(left,top,layers,(x,y,i)=>shape('M'+x+' '+(y+24*i)+'h'+w+'l'+offset+' '+(-offset),'none','#17645a',1));
+    }else if(diagram.kind==='clock'){
+      const [hour,minute]=diagram.time,cx=240,cy=99;
+      const point=(turn,r)=>[cx+Math.sin(turn*Math.PI*2)*r,cy-Math.cos(turn*Math.PI*2)*r];
+      body='<circle cx="240" cy="99" r="86" fill="#f4f9fb" stroke="#17645a" stroke-width="3"/>'+
+        segments(0,0,12,(_x,_y,i)=>{
+          const [x,y]=point(i/12,62);
+          return label(arNum(i||12),x,y+8,23);
+        })+shape('M240 99L'+point((hour+minute/60)/12,37).join(' '),'none','#153d50',6)+
+        shape('M240 99L'+point(minute/60,51).join(' '),'none','#17645a',4)+circle(cx,cy,4);
+      height=196;
+    }
+    return body?svg(diagram.label,body,height,shaped):'';
+  }
   function methodVisual(method) {
     if(method.model) return printModel(method.model);
     if(!method.diagram) return '';
@@ -53,6 +152,24 @@
       qbEscape(value)+'</text>';
     const diagram=method.diagram;
     const label=(value,x,y,size=17)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#153d50">'+qbEscape(value)+'</text>';
+    if(diagram.type==='geometry')return geometryVisual(diagram,svg,label);
+    if(diagram.type==='fraction-strips'){
+      const strips=diagram.parts.map((parts,i)=>{
+        const width=372/parts;
+        return Array.from({length:parts},(_,j)=>'<rect x="'+(426-width*(j+1))+'" y="'+(17+i*47)+'" width="'+width+
+          '" height="32" fill="'+(j<diagram.filled[i]?'#82bcac':'#f4f9fb')+'" stroke="#17645a" stroke-width="1.6"/>').join('');
+      });
+      return svg(diagram.label,strips.join(''),diagram.parts.length*47+17);
+    }
+    if(diagram.type==='hundred-grid'){
+      const shades=[diagram.shaded].flat(),side=15;
+      const squares=shades.flatMap((shaded,grid)=>Array.from({length:100},(_,i)=>{
+        const x=(shades.length===1?165:68+grid*193)+(i%10)*side,y=14+Math.floor(i/10)*side;
+        return '<rect x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" fill="'+
+          (i<shaded?'#82bcac':'#f4f9fb')+'" stroke="#17645a" stroke-width=".8"/>';
+      })).join('');
+      return svg(diagram.label,squares,178);
+    }
     if(diagram.type==='columns') {
       const digits=(value,y,color)=>Array.from(value,(digit,index)=>label(digit,330-(value.length-index-1)*32,y,24)).join('')
         .replaceAll('#153d50',color);

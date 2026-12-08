@@ -589,5 +589,235 @@ globalThis.QabasLearnMasterLessons = Object.freeze({
     "title": "هندسة: المسافات في المستوى الإحداثي",
     "term": 1,
     "chapter": 3
+  },
+  "timss4math|12-1": {
+    "title": "الأجزاء من عشرة والأجزاء من مئة",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-2": {
+    "title": "الأعداد الكسرية والكسور العشرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-3": {
+    "title": "خطة حل المسألة (إنشاء نموذج)",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-4": {
+    "title": "تمثيل الكسور العشرية على خط الأعداد",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-5": {
+    "title": "مقارنة الكسور العشرية وترتيبها",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-6": {
+    "title": "تكافؤ الكسور الاعتيادية والكسور العشرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-7": {
+    "title": "الكسور العشرية والكسور الاعتيادية والأعداد الكسرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-8": {
+    "title": "تقريب الكسور العشرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-9": {
+    "title": "تقدير نواتج الجمع والطرح",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-10": {
+    "title": "جمع الكسور العشرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|12-11": {
+    "title": "طرح الكسور العشرية",
+    "term": 2,
+    "chapter": 12
+  },
+  "timss4math|10-1": {
+    "title": "وحدات قياس الطول",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-2": {
+    "title": "قياس المحيط",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-3": {
+    "title": "مساحة المستطيل والمربع",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-4": {
+    "title": "وحدات قياس السعة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-5": {
+    "title": "خطة حل المسألة (الاستدلال المنطقي)",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-6": {
+    "title": "وحدات قياس الكتلة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-7": {
+    "title": "تقدير الحجم وقياسه",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|10-8": {
+    "title": "قياس الزمن",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4math|11-1": {
+    "title": "الكسور الاعتيادية بوصفها أجزاء من الكل",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-2": {
+    "title": "خطة حل المسألة (رسم صورة)",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-3": {
+    "title": "تمثيل الكسور الاعتيادية على خط الأعداد",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-4": {
+    "title": "الكسور الاعتيادية المتكافئة",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-5": {
+    "title": "مقارنة الكسور الاعتيادية وترتيبها",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-6": {
+    "title": "جمع الكسور الاعتيادية المتشابهة",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-7": {
+    "title": "طرح الكسور الاعتيادية المتشابهة",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-8": {
+    "title": "الأعداد الكسرية",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|11-9": {
+    "title": "استقصاء حل المسألة (اختيار خطة)",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss4math|7-6": {
+    "title": "استقصاء حل المسألة (اختيار خطة)",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss4math|8-1": {
+    "title": "الأشكال الثلاثية الأبعاد",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|8-2": {
+    "title": "الأشكال الثنائية الأبعاد",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|8-3": {
+    "title": "خطة حل المسألة (البحث عن نمط)",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|8-4": {
+    "title": "الزوايا",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|8-5": {
+    "title": "المثلثات",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|8-6": {
+    "title": "الأشكال الرباعية",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4math|9-1": {
+    "title": "تعيين النقاط على خط الأعداد",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-2": {
+    "title": "المستقيم والقطعة المستقيمة والشعاع",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-3": {
+    "title": "خطة حل المسألة (إنشاء قائمة منظمة)",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-4": {
+    "title": "المستوى الإحداثي",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-5": {
+    "title": "الدوران والانعكاس والانسحاب",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-6": {
+    "title": "تطابق الأشكال",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-7": {
+    "title": "التماثل",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-8": {
+    "title": "إنشاءات هندسية: رسم مستقيم عمودي",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-9": {
+    "title": "إنشاءات هندسية: رسم مستقيم موازٍ",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-10": {
+    "title": "إنشاءات هندسية: رسم المربع",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4math|9-11": {
+    "title": "إنشاءات هندسية: رسم المستطيل",
+    "term": 2,
+    "chapter": 9
   }
 });
