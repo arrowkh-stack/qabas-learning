@@ -55,6 +55,19 @@
     if(diagram.type==='division') {
       const numeral=(value,x,y,ink)=>Array.from(value,(digit,index)=>
         text(digit,x-(value.length-index-1)*22,y,ink)).join('');
+      if (Array.isArray(diagram.rows)) {
+        const start=300-(diagram.dividend.length-1)*22;
+        const work=diagram.rows.map(([value,column,line],index)=>{
+          const y=108+index*28,x=start+column*22;
+          return numeral(value,x,y,index===diagram.rows.length-1?'#20654c':undefined)+
+            (line?text('−',x+27,y,'#9d293b')+'<path d="M'+(x-value.length*22)+' '+(y+5)+'H'+(x+5)+'" stroke="#17645a" stroke-width="2"/>':'');
+        }).join('');
+        const hook=start-24;
+        return svg('القسمة المطولة: المقسوم إلى يمين القوس والمقسوم عليه إلى يساره',
+          '<path d="M'+hook+' 86V48H316" fill="none" stroke="#17645a" stroke-width="2"/>'+
+          numeral(diagram.quotient,300,36,'#17645a')+numeral(diagram.dividend,300,81)+
+          numeral(diagram.divisor,hook-12,81)+work,105+diagram.rows.length*28);
+      }
       return svg('القسمة المطوّلة، المقسوم يمين القوس والمقسوم عليه يساره',
         '<path d="M180 100V48H320 M199 107H300 M199 172H300" fill="none" stroke="#17645a" stroke-width="2"/>'+
         numeral(diagram.divisor,163,81)+numeral(diagram.dividend,297,81)+numeral(diagram.quotient,297,36,'#17645a')+
@@ -225,7 +238,7 @@
       const q=data.practice[state.question];
       const options=q.type==='choice'?'<div class="qlm-options">'+q.options.map((value,index)=>button('choice',
         QabasChoices.content(index,choiceValue(value)),'data-index="'+index+'" aria-pressed="'+(attempt.choice===index)+'" '+(attempt.submitted?'disabled':''))).join('')+'</div>':
-        '<label>إجابتك <input name="qlm-answer" inputmode="numeric" dir="auto" autocomplete="off" value="'+qbEscape(attempt.value)+'" '+(attempt.submitted?'disabled':'')+'></label>';
+        '<label>إجابتك <input name="qlm-answer" inputmode="'+(Number.isInteger(q.answer)?'numeric':'decimal')+'" dir="auto" autocomplete="off" value="'+qbEscape(attempt.value)+'" '+(attempt.submitted?'disabled':'')+'></label>';
       return '<p class="qlm-domain">'+qbEscape(q.domain)+' · '+arNum(state.question+1)+' من '+arNum(data.practice.length)+'</p>'+para(q.prompt)+
         (q.equation?math(q.equation):'')+'<form data-qlm-form>'+options+
         '<div class="q-workspace-actions"><button class="btn primary" type="submit" '+(attempt.submitted||(q.type==='choice'&&attempt.choice===null)?'disabled':'')+'>تأكيد الإجابة</button>'+
@@ -254,8 +267,8 @@
       event.preventDefault();
       const q=data.practice[state.question];
       if (attempt.submitted || (q.type==='choice'?attempt.choice===null:!attempt.value.trim())) return;
-      const parsed=math4Normalize(attempt.value);
-      attempt.correct=q.type==='choice'?attempt.choice===q.answer:/^-?\d+$/.test(parsed)&&Number(parsed)===q.answer;
+      attempt.correct=q.type==='choice'?attempt.choice===q.answer:
+        QabasNumericAnswer.gradeGame({a:q.answer},attempt.value)===true;
       attempt.feedback=q.type==='choice'?q.feedback[attempt.choice]:attempt.correct?q.success:q.hint;
       attempt.submitted=true;
       render(attempt.correct?'[data-qlm="next-question"]':'[data-qlm="retry"]');
