@@ -34,6 +34,11 @@
   const leadingInstruction=/(?:[.؟?:：؛]|\n)\s*$/u;
 
   const isolateMath=(text,direction)=> (direction==='rtl'?'\u2067':'\u2066')+text+'\u2069';
+  const placeValueTerms=value=>{
+    const whole=latin(value);
+    if(!/^\d+$/u.test(whole))return [];
+    return [...whole].flatMap((digit,index)=>digit==='0'?[]:[digits(digit+'0'.repeat(whole.length-index-1))]);
+  };
   const horizontalTokens=/<\/?[a-z][^>]*>|&(?:lt|gt);|[()+−×÷=<>≤≥*/-]/giu;
   const numberOnly=/^[\d٠-٩۰-۹□▢☐_\s.,،٫٬⁄/%٪()+−×÷=<>≤≥*⁰¹²³⁴⁵⁶⁷⁸⁹-]+$/u;
 
@@ -82,9 +87,22 @@
     return horizontalMath(logical,direction) || value;
   }
 
+  // The addition string is authored in descending place order. Keep that order in Arabic text.
+  const expandedCandidate=/[0-9٠-٩۰-۹□▢☐_]+(?:\s*\+\s*[0-9٠-٩۰-۹□▢☐_]+)+(?:\s*=\s*[0-9٠-٩۰-۹□▢☐_]+)?/gu;
+  const expandedRun=value=>horizontalMath(digits(value),'ltr')||isolateMath(digits(value),'ltr');
+  function expandedNumberText(value,{equation=false}={}) {
+    const terms=placeValueTerms(value);
+    const total=latin(value);
+    const text=terms.join(' + ')||(/^0+$/u.test(total)?'٠':'');
+    return text?expandedRun(equation?text+' = '+total:text):'';
+  }
+  const expandedPlaceValue=value=>'<div class="qview-expanded-card"><bdi class="qview-expanded-math" dir="ltr">'+
+    expandedNumberText(value)+'</bdi></div>';
+
   function embeddedMarkup(value,question={},mode='prompt') {
     const text=String(value??'');
-    if (!text.match(answerSlots)) return text;
+    const expanded=question.mathNotation==='expanded-place-value';
+    if (!expanded&&!text.match(answerSlots)) return text;
     const plain=text.replace(/<[^>]*>|\p{Bidi_Control}/gu,'');
     const count=(plain.match(answerSlots)||[]).length;
     const rule=question.answerRule;
@@ -122,6 +140,9 @@
       return '<span class="qview-math-scroll'+(standalone?' qview-math-standalone':'')+'">'+
         '<span class="qview-inline-math">'+boxes(text)+'</span>'+punctuation+'</span>';
     }
+    if(expanded)return text.split(/(<[^>]*>)/u).map(part=>part.startsWith('<')?part:
+      boxes(part.replace(/\p{Bidi_Control}/gu,'').replace(expandedCandidate,run=>
+        '<bdi class="qview-expanded-math" dir="ltr">'+expandedRun(run)+'</bdi>'))).join('');
     let start=0,previous=0,output='';
     const ends=[];
     for(let i=0;i<text.length;i++) {
@@ -228,7 +249,8 @@
       (disabled?' disabled':'')+'>'+confirmAnswerLabel+'</button>';
   }
 
-  globalThis.QabasQuestionView=Object.freeze({label,number,prompt,rawSource,embeddedMarkup,embeddedText,slotMarker,markerWidth,answerStyle,paperSpace,textRows,image,confirmAnswerLabel,confirmAnswerButton,
+  globalThis.QabasQuestionView=Object.freeze({label,number,prompt,rawSource,embeddedMarkup,embeddedText,
+    placeValueTerms,expandedNumberText,expandedPlaceValue,slotMarker,markerWidth,answerStyle,paperSpace,textRows,image,confirmAnswerLabel,confirmAnswerButton,
     get comparisonInstruction(){return globalThis.QabasQuestionInstructions.response.symbol;},
     comparisonPart,comparison,comparisonGlyph});
 })();

@@ -20,7 +20,6 @@
   "examples": [
     {
       "title": "أقرأ عددًا في دورة الملايين",
-      "expression": "٣٠٤٢١٠٦",
       "methods": [
         {
           "title": "أقسم الأرقام إلى دورات",
@@ -33,10 +32,11 @@
             },
             {
               "text": "أكتب القيم غير الصفرية وأجمعها.",
-              "equation": "٣٠٠٠٠٠٠ + ٤٠٠٠٠ + ٢٠٠٠ + ١٠٠ + ٦",
+              "expandedPlaceValue": true,
               "verify": true
             }
-          ]
+          ],
+          "diagram": {"type": "place", "number": "٣٠٤٢١٠٦"}
         }
       ]
     },

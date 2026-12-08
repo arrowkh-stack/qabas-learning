@@ -1,4 +1,4 @@
-const version='2026-12-08-qabas-learning-journey';
+const version='2026-12-08-qabas-place-value';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -107,6 +107,8 @@ paths.push('./qabas-cards.css?v=ordered-card-grid','./labs/review.css?v=ordered-
 paths.push('./qabas-diagnostics.css?v=companion-directory','./labs/review.mjs?v=companion-directory',
   './qabas-learn-master.js?v=companion-directory');
 paths.push('./qabas-learn-master.css?v=learning-journey','./qabas-learn-master.js?v=learning-journey');
+paths.push('./qabas-learn-master.js?v=place-value','./qabas-question-view.js?v=place-value','./qabas-question-view.css?v=place-value',
+  './qabas-report-pdf.js?v=place-value','./qabas-vector-pdf.js?v=place-value');
 paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-lessons.js?v=lesson-library-batch-06','./qabas-learn-master.js?v=lesson-library-batch-06',
   './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards','./qabas-report-pdf.js?v=lesson-library-batch-04',
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');
@@ -135,7 +137,7 @@ self.addEventListener('fetch',event=>{
   url.hash='';
   const known=assets.has(url.href);
   const lessonAsset=url.href.startsWith(self.registration.scope)&&
-    /^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+\.(?:json|pdf)\?v=2026-12-08-r1$/.test(url.href.slice(self.registration.scope.length));
+    /^lesson-summaries\/(?:timss[48](?:math|science)\/\d+-\d+\.(?:json|pdf)\?v=2026-12-08-r1|timss4math\/1-[12]\.(?:json|pdf)\?v=2026-12-08-place-value)$/.test(url.href.slice(self.registration.scope.length));
   if (request.method!=='GET' || (!known && !lessonAsset && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
   event.respondWith((async()=>{
     const stored = entry => caches.match(entry,{cacheName});

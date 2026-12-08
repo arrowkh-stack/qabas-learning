@@ -46,6 +46,77 @@ async function measure(locator){
   }
   return measured;
 }
+async function expandedOrder(locator,terms){
+  const result=await locator.evaluate((node,terms)=>{
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT), text=[];
+    for(let part=walker.nextNode();part;part=walker.nextNode())text.push(part);
+    let offset=0;
+    const joined=text.map(part=>part.data).join('');
+    return terms.map(term=>{
+      if(term==='slot'){
+        const box=node.querySelector('.qview-answer-slot').getBoundingClientRect();
+        return [box.left,box.right,(box.top+box.bottom)/2];
+      }
+      const at=joined.indexOf(term,offset);
+      if(at<0)throw Error('Missing term '+term);
+      offset=at+term.length;
+      let consumed=0;
+      const part=text.find(entry=>{
+        if(at<consumed+entry.length)return true;
+        consumed+=entry.length;
+        return false;
+      });
+      const range=document.createRange();
+      range.setStart(part,at-consumed);
+      range.setEnd(part,at-consumed+term.length);
+      const box=range.getBoundingClientRect();
+      return [box.left,box.right,(box.top+box.bottom)/2];
+    });
+  },terms);
+  assert(result.every(([left,right])=>right>left));
+  assert(result.slice(1).every(([left,,top],index)=>
+    top>result[index][2]+10 || (top>=result[index][2]-10 && left>=result[index][1]-.5)),
+    JSON.stringify({terms,result}));
+}
+async function checkPlaceValue(page,base,width){
+  for(const [skill,terms,table] of [
+    ['1-1',['٤٠٠٠٠٠','٧٠٠٠','٢٠٠','٦٠','٣'],'٤٠٧٢٦٣'],
+    ['1-2',['٣٠٠٠٠٠٠','٤٠٠٠٠','٢٠٠٠','١٠٠','٦'],'٣٠٤٢١٠٦'],
+  ]){
+    await page.goto(base+'#qb-lessons-timss4math~learn='+skill+'&phase=learn');
+    const step=page.locator('[data-qlm="step"]');
+    await step.click();
+    await step.click();
+    await step.click();
+    const card=page.locator('.qlm-stage .qview-expanded-card');
+    const math=card.locator('bdi');
+    assert.equal(await math.getAttribute('dir'),'ltr');
+    await expandedOrder(math,terms);
+    const diagram=page.locator('.qlm-stage svg[role=img]');
+    assert.equal(await diagram.getAttribute('aria-label'),'جدول المنازل للعدد '+table);
+    const printedDigits=(await diagram.locator('text').allTextContents()).filter(text=>/^\p{Nd}$/u.test(text));
+    assert.equal(printedDigits.join(''),table);
+    await page.getByText('عرض ملخص الدرس',{exact:true}).click();
+    await expandedOrder(page.locator('.qlm-reader .qview-expanded-math'),terms);
+    if(out)await card.screenshot({path:path.join(out,'place-'+skill+'-'+width+'.png'),
+      style:'.qabas-float-action {visibility:hidden}'});
+    if(width===1366){
+      await page.evaluate(async skill=>{
+        const data=await (await fetch('lesson-summaries/timss4math/'+skill+'.json')).json();
+        await QabasPrint.ready(QabasPrint.prepare(QabasLearnMaster.summary(data,4),{title:data.title,subject:'الرياضيات'}));
+      },skill);
+      await page.emulateMedia({media:'print'});
+      await expandedOrder(page.locator('.qprint-generic .qview-expanded-math'),terms);
+      if(out)await page.pdf({path:path.join(out,'place-'+skill+'-print.pdf'),preferCSSPageSize:true,printBackground:true});
+      await page.emulateMedia({media:'screen'});
+      await page.evaluate(()=>QabasPrint.clear());
+    }
+  }
+  await page.goto(base+'#grade4-math-bank-s1~chapter=1&lesson=1-1');
+  const question=page.locator('[data-bank-question="timss4math-source-ch1-12"]');
+  await question.locator(':scope > summary').click();
+  await expandedOrder(question.locator('.qview-expanded-math').first(),['٢٠٠٠','slot','٣٠','٩','٢٧٣٩']);
+}
 async function main(){
   if(out) fs.mkdirSync(out,{recursive:true});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -61,6 +132,7 @@ async function main(){
       },theme);
       const page=await context.newPage(),errors=[];
       page.on('pageerror',error=>errors.push(error.message));
+      await checkPlaceValue(page,base,width);
       await page.goto(base+'#grade4-math-bank');
       const bank=await page.evaluate(({route,ids})=>{
         const found=ids.map(id=>qbQuestion(route,id));

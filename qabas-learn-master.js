@@ -5,7 +5,8 @@
   const contentCache = new Map();
   const views = new WeakMap();
   const revision = '2026-12-08-r1';
-  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+revision;
+  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+
+    (path==='timss4math'&&['1-1','1-2'].includes(skill)?'2026-12-08-place-value':revision);
   function lesson(path, skill) {
     return Object.hasOwn(QabasLearnMasterLessons,path+'|'+skill)?QabasLearnMasterLessons[path+'|'+skill]:undefined;
   }
@@ -46,10 +47,14 @@
   const glossary = data => '<dl class="qlm-terms">'+data.terms.map(([term,meaning])=>
     '<div class="qlm-teaching-card" data-qlm-tone="concept" style="'+toneStyle('concept')+'"><dt>'+qbEscape(term)+
       '</dt><dd>'+qbEscape(meaning)+'</dd></div>').join('')+'</dl>';
-  const stepsMarkup = steps => steps.length?'<ol class="qlm-steps" role="list">'+steps.map((step,index)=>
+  const stepMath=(step,method)=>step.expandedPlaceValue?QabasQuestionView.expandedPlaceValue(method.diagram.number):
+    step.equation?math(step.equation):'';
+  const exampleMath=(example,method)=>example.expression?math(example.expression):
+    method.diagram?.type==='place'?'<bdi class="qlm-equation" dir="ltr">'+qbEscape(arNum(method.diagram.number))+'</bdi>':'';
+  const stepsMarkup = (steps,method) => steps.length?'<ol class="qlm-steps" role="list">'+steps.map((step,index)=>
     '<li><b class="qlm-summary-number" aria-hidden="true">'+arNum(index+1)+'</b><div>'+
       (step.verify?'<strong class="qlm-step-check">تحقّق من صحة الحل</strong>':'')+
-      para(step.text)+(step.equation?math(step.equation):'')+'</div></li>').join('')+'</ol>':'';
+      para(step.text)+stepMath(step,method)+'</div></li>').join('')+'</ol>':'';
   function printModel(model) {
     const dots=(count,start)=>Array.from({length:count},(_,i)=>
       '<circle cx="'+(start+i%5*36)+'" cy="'+(35+Math.floor(i/5)*40)+'" r="11"/>').join('');
@@ -433,14 +438,22 @@
         text('ق',338,137,'#265e87')+text('نق',229,56,'#17645a'),202);
     }
     if(diagram.type==='place') {
-      const heading=(label,x,y)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" fill="#153d50">'+qbEscape(label)+'</text>';
-      const places=['مئات','عشرات','آحاد','مئات','عشرات','آحاد'];
-      return svg('جدول المنازل بدورتَي الألوف والآحاد',heading('دورة الألوف',124,26)+heading('دورة الآحاد',356,26)+
-        diagram.digits.map((digit,index)=>{
-          const x=10+index*77,fill=index<3?'#f8f1df':'#eaf2f5';
-          return '<rect x="'+x+'" y="37" width="73" height="73" rx="4" fill="'+fill+'" stroke="#9bbcb3"/>'+
-            heading(places[index],x+36,61)+text(digit,x+44,94,index===2?'#795825':'#153d50');
-        }).join(''),124);
+      const numerals=arNum(diagram.number),cycles=Math.ceil(numerals.length/3);
+      const names=['الآحاد','الألوف','الملايين'];
+      const colors=['#e1f1e7','#fbf0ce','#e3edf5'];
+      const places=['مئات','عشرات','آحاد'];
+      const column=450/(cycles*3),digits=numerals.padStart(cycles*3,' ');
+      const groups=Array.from({length:cycles},(_,index)=>{
+        const cycle=cycles-index-1,x=15+index*3*column;
+        return '<rect x="'+x+'" y="12" width="'+(column*3)+'" height="106" rx="5" fill="'+colors[cycle]+
+          '" stroke="#9bbcb3"/>'+label('دورة '+names[cycle],x+1.5*column,36,20)+
+          places.map((place,i)=>{
+            const left=x+i*column,middle=left+column/2;
+            return '<path d="M'+left+' 50h'+column+' M'+left+' 50v68" stroke="#9bbcb3"/>'+
+              label(place,middle,74,17)+label(digits[index*3+i].trim(),middle,102,22);
+          }).join('');
+      }).join('');
+      return svg('جدول المنازل للعدد '+numerals,groups,129,' data-pdf-shaped-labels font-size="18"');
     }
     if(diagram.type==='kite') {
       return svg('معيّن يبيّن القطرين المتعامدين',
@@ -483,11 +496,11 @@
     const steps=method=>method.steps.map((step,index)=>
       '<div data-lesson-step="'+arNum(index+1)+'"'+(step.verify?' data-lesson-verify':'')+'>'+
       '<b class="qlm-summary-number" aria-hidden="true">'+arNum(index+1)+'</b>'+
-      '<div>'+(step.verify?'<strong data-lesson-check>تحقّق من صحة الحل</strong>':'')+para(step.text)+(step.equation?math(step.equation):'')+'</div></div>').join('');
+      '<div>'+(step.verify?'<strong data-lesson-check>تحقّق من صحة الحل</strong>':'')+para(step.text)+stepMath(step,method)+'</div></div>').join('');
     body.innerHTML = row(card('attention','تذكّر · فكرة الدرس',para(data.idea),{icon:'companion'}))+
       concepts.reduce((html,card,index)=>index%2?html:html+row(...concepts.slice(index,index+2)),'')+
       data.examples.map(example=>example.methods.map(method=>row(card('example',example.title+' · '+method.title,
-        (example.expression?math(example.expression):'')+methodVisual(method)+steps(method),{icon:'math'}))).join('')).join('')+
+        exampleMath(example,method)+methodVisual(method)+steps(method),{icon:'math'}))).join('')).join('')+
       data.misconceptions.map(item=>'<section class="qlm-summary-comparison" data-lesson-comparison>'+
         row(card('attention','انتبه',para(item.prompt)+(item.equation?math(item.equation):''),{icon:'review'}))+
         row(card('wrong','✕ خطأ',(item.wrongEquation?math(item.wrongEquation):'')+para(item.wrong)),
@@ -607,10 +620,10 @@
       const examplePicker=data.examples.length>1?'<div class="q-workspace-actions">'+data.examples.map((e,i)=>
         button('example',qbEscape(e.title),'data-index="'+i+'" aria-pressed="'+(i===state.example)+'"')).join('')+'</div>':'';
       return examplePicker+tone('example','<h4>'+qbEscape(example.title)+'</h4>'+
-        (example.expression?math(example.expression):'')+
+        exampleMath(example,method)+
         (example.methods.length>1?'<div class="q-workspace-actions">'+example.methods.map((m,i)=>button('method',qbEscape(m.title),'data-index="'+i+'" aria-pressed="'+(i===state.method)+'"')).join('')+'</div>':'')+
         '<p class="qlm-method-title">'+qbEscape(method.title)+'</p>'+
-        stepsMarkup(visible)+(method.model&&state.step?modelMarkup(method.model,matching):state.step?methodVisual(method):'')+
+        stepsMarkup(visible,method)+(method.model&&state.step?modelMarkup(method.model,matching):state.step?methodVisual(method):'')+
         (method.labRoute?actionButton(method.labRoute,'افتح التجربة المرتبطة'):'')+
         (state.step<method.steps.length?'<div class="q-workspace-actions">'+button('step',state.step?'أظهر الخطوة التالية':'أظهر الخطوة الأولى',blocked?'disabled':'',true)+'</div>':''));
     }

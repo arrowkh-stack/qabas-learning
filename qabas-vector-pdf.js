@@ -281,6 +281,9 @@
       this.doc.addContent('ET').restore();
     }
     fillRect(x,y,w,h) { this.doc.rect(x,y,w,h).fill(this.fillStyle); }
+    roundedRect(x,y,w,h,r,fill,stroke) {
+      this.doc.save().lineWidth(1).roundedRect(x,y,w,h,r).fillAndStroke(fill,stroke).restore();
+    }
     beginPath() {}
     arc(x,y,r,start,end) {
       const point=angle=>[x+r*Math.cos(angle),y+r*Math.sin(angle)];

@@ -106,6 +106,9 @@
       } else if (node.matches?.('[data-lesson-reference]')) {
         flush();
         blocks.push({text:composedText(node).trim(),lessonReference:true});
+      } else if (node.matches?.('.qview-expanded-card')) {
+        flush();
+        blocks.push({expandedPlace:composedText(node).trim()});
       } else if (node.matches?.('.qview-math-standalone')) {
         flush();
         blocks.push({text:composedText(node).trim(),equation:true});
@@ -286,7 +289,7 @@
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
       globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=svg-labels')).then(()=>QabasVectorPdf)
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=place-value')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }
@@ -340,8 +343,8 @@
     let ctx,y,activeQuestion;
     function rect(x,top,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,top,w,h);}
     function font(size,bold,heading=false) {ctx.font=(bold?'600 ':'400 ')+size+'px "'+(heading?fonts.heading:fonts.body)+'",Tahoma,sans-serif';}
-    function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right',maxWidth}={}) {
-      font(size,bold,heading);ctx.direction='rtl';ctx.textBaseline='top';ctx.textAlign=align;
+    function text(value,x,top,{size=26,bold=false,color=palette.ink,heading=false,align='right',maxWidth,direction='rtl'}={}) {
+      font(size,bold,heading);ctx.direction=direction;ctx.textBaseline='top';ctx.textAlign=align;
       ctx.fillStyle=color;ctx.fillText(QabasStudyName.isolated(value),x,top,maxWidth);
     }
     function imageAt(image,x,top,w,h,upscale=1) {
@@ -532,6 +535,7 @@
       if(block.writingLines) return writingStep(block)*block.writingLines+8;
       if(block.options) return optionRows(block).reduce((sum,row)=>sum+row.height,0);
       if(block.section) return 58;
+      if(block.expandedPlace) return 54;
       if(block.equation) return 38;
       return lines(block.text,26,body-12,block.bold).length*38;
     }
@@ -547,8 +551,18 @@
     }
     const color=key=>palette[QabasPrint.tone(key)];
     const lessonGap=9, lessonPadding=13;
+    function drawExpandedPlace(value,x,top,span,size) {
+      const colors=QabasPrint.lessonColors.correct;
+      font(size,true);
+      ctx.direction='ltr';
+      const width=Math.min(span,Math.ceil(ctx.measureText(value).width)+34);
+      const center=x-span/2;
+      ctx.roundedRect(center-width/2,top,width,size+17,8,colors.paper,colors.line);
+      text(value,center,top+6,{size,bold:true,color:colors.ink,align:'center',direction:'ltr',maxWidth:width-26});
+    }
     function lessonParts(blocks,span,size,accent) {
       return blocks.flatMap(part=>{
+        if(part.expandedPlace)return [{height:size+26,draw:(x,top)=>drawExpandedPlace(part.expandedPlace,x,top,span,size+5)}];
         if (part.lessonStep) {
           const stepColor=part.verify?QabasPrint.lessonColors.correct:accent;
           const content=lessonParts(part.parts,span-42,size,stepColor);
@@ -807,6 +821,8 @@
           const [maxWidth,h]=imageSize(block.image);
           if(y+h+14>bottom) {page();if(label) heading('تابع '+label);}
           y+=imageAt(block.image,(width-maxWidth)/2,y,maxWidth,h,2)+14;
+        } else if(block.expandedPlace) {
+          ensure(54);drawExpandedPlace(block.expandedPlace,right,y,body,31);y+=54;
         } else if(block.equation) {
           ensure(38);text(block.text,right,y,{maxWidth:body});y+=38;
         } else if (block.sourceBadge) {

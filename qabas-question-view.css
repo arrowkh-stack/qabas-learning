@@ -75,3 +75,31 @@ body button.qabas-confirm-answer:focus-visible{outline:2px solid #17665d;outline
 }
 
 .qview-packed-number { unicode-bidi:isolate; white-space:nowrap; }
+.qview-expanded-math { direction:ltr; unicode-bidi:isolate; }
+.qview-expanded-card {
+  box-sizing:border-box;
+  inline-size:fit-content;
+  max-inline-size:100%;
+  margin:.35rem auto;
+  padding:.32rem .75rem;
+  border:1px solid #77aa98;
+  border-radius:.65rem;
+  background:#edf6f2;
+  color:#155d55;
+  text-align:center;
+  font-size:clamp(.92rem,3.7vw,1.15rem);
+  font-weight:700;
+  line-height:1.55;
+  print-color-adjust:exact;
+}
+.qview-expanded-card .qview-expanded-math { display:block; text-align:center; }
+@media screen and (max-width:360px) {
+  .qview-expanded-card { padding-inline:.4rem; font-size:.82rem; }
+}
+@media screen {
+  :root[data-theme="dark"] .qview-expanded-card:not(.qprint-generic *) {
+    background:var(--q-night-correct-bg);
+    border-color:var(--q-night-green);
+    color:var(--q-night-green);
+  }
+}

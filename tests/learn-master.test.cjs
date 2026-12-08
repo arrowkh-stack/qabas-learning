@@ -43,3 +43,29 @@ test('refuses unverified, cross-linked and unpublished lessons',()=>{
   assert.equal(QabasLearnMaster.verified({...data,references:{student:{pages:'١٢٢'}}},'timss4math','4-7'),false);
   assert.equal(QabasLearnMaster.lesson('timss4science','7-90'),undefined);
 });
+test('expanded whole numbers follow descending place order and omit zero terms',()=>{
+  const sandbox={};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../qabas-question-view.js'),'utf8'),sandbox);
+  const view=sandbox.QabasQuestionView;
+  const plain=text=>text.replace(/\p{Bidi_Control}/gu,'');
+  assert.equal(plain(view.expandedNumberText('٤٠٧٢٦٣')),'٤٠٠٠٠٠ + ٧٠٠٠ + ٢٠٠ + ٦٠ + ٣');
+  assert.equal(plain(view.expandedNumberText('۳۰۴۲۱۰۶')),'٣٠٠٠٠٠٠ + ٤٠٠٠٠ + ٢٠٠٠ + ١٠٠ + ٦');
+  assert.equal(plain(view.expandedNumberText('7004020')),'٧٠٠٠٠٠٠ + ٤٠٠٠ + ٢٠');
+  assert.equal(plain(view.expandedNumberText('100002')),'١٠٠٠٠٠ + ٢');
+  assert.equal(plain(view.expandedNumberText('000')),'٠');
+  assert.equal(view.expandedNumberText('١٫٢٣'),'');
+  assert.match(view.expandedPlaceValue('407263'),/dir="ltr"/);
+  const prompt='أكمل. ٢٠٠٠ + □ + ٣٠ + ٩ = ٢٧٣٩';
+  const expanded=view.embeddedText(prompt,{mathNotation:'expanded-place-value'});
+  assert.match(expanded,/qview-expanded-math" dir="ltr"/);
+  assert.equal(expanded.match(/aria-label="خانة إجابة فارغة"/g).length,1);
+  assert.doesNotMatch(view.embeddedText('أكمل. ٢٠٠٠ − □ = ٩'),/qview-expanded-math/);
+  for(const id of ['1-1','1-2']){
+    const lesson=require('../lesson-summaries/timss4math/'+id+'.json');
+    const method=lesson.examples[0].methods[0];
+    assert.equal(method.diagram.type,'place');
+    assert(method.steps.some(step=>step.expandedPlaceValue&&!step.equation));
+    assert.equal(Array.from(view.placeValueTerms(method.diagram.number)).join(' + '),
+      plain(view.expandedNumberText(method.diagram.number)));
+  }
+});
