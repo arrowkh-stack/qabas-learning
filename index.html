@@ -6909,10 +6909,11 @@ function assessmentDrawingBoard(board,interactive=false,withSolution=false) {
   if (board.model) return QabasQuestionVisuals.frame('drawing',
     assessmentModelVisual(board.model,withSolution?board.model.example:'',withSolution?'key':'paper'));
   if (board.marks) return assessmentMarkGrid(board,withSolution?'key':'paper');
-  const width=drawingOffset(board.columns)+12,height=drawingOffset(board.rows)+12;
+  const anchors=board.anchors || [];
+  const width=drawingOffset(board.columns)+(anchors.some(([x])=>x===board.columns)?24:12);
+  const height=drawingOffset(board.rows)+(anchors.some(([,y])=>y===board.rows)?24:12);
   const vertical=Array.from({length:board.columns+1},(_,x)=>drawingLine([[x,0],[x,board.rows]]));
   const horizontal=Array.from({length:board.rows+1},(_,y)=>drawingLine([[0,y],[board.columns,y]]));
-  const anchors=board.anchors || [];
   const label=(x,y,value)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" fill="#163c42">${math4Safe(value)}</text>`;
   const marked=anchors.map(([x,y,name])=>
     `<circle cx="${drawingOffset(x)}" cy="${drawingOffset(y)}" r="3" fill="#163c42"/>${label(drawingOffset(x)+8,drawingOffset(y)+14,name)}`).join('');

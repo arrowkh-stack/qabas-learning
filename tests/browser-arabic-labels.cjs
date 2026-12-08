@@ -69,6 +69,20 @@ async function main(){
       await step.click();
       const figure=page.locator('[data-qlm-stage] svg[data-pdf-shaped-labels]');
       assert.deepEqual(await figure.locator('text').allTextContents(),['الوسيلة','التكرار','الحافلة','٦','المشي','٤','السيارة','٥']);
+      const clipped=await page.evaluate(()=>{
+        const testBoard=document.createElement('div');
+        testBoard.innerHTML=assessmentDrawingBoard({title:'شبكة الاختبار',columns:6,rows:6,anchors:[[3,6,'م'],[6,2,'ظ']]});
+        document.body.append(testBoard);
+        const svg=testBoard.querySelector('svg');
+        const {width,height}=svg.viewBox.baseVal;
+        const cut=[...svg.querySelectorAll('text')].filter(label=>{
+          const box=label.getBBox();
+          return box.x<0||box.y<0||box.x+box.width>width||box.y+box.height>height;
+        }).map(label=>label.textContent);
+        testBoard.remove();
+        return cut;
+      });
+      assert.deepEqual(clipped,[]);
       if(output)await figure.screenshot({path:path.join(output,'lesson-'+width+'-'+theme+'.png')});
       if(width===1366&&theme==='light'){
         const result=await verify(page);
