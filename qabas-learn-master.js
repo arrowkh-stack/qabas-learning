@@ -47,11 +47,64 @@
   function methodVisual(method) {
     if(method.model) return printModel(method.model);
     if(!method.diagram) return '';
-    const svg=(label,body,height)=>'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="'+height+
-      '" viewBox="0 0 480 '+height+'" role="img" aria-label="'+qbEscape(label)+'" data-report-size="wide">'+body+'</svg>';
+    const svg=(label,body,height,attributes='')=>'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="'+height+
+      '" viewBox="0 0 480 '+height+'" role="img" aria-label="'+qbEscape(label)+'" data-report-size="wide"'+attributes+'>'+body+'</svg>';
     const text=(value,x,y,ink='#153d50')=>'<text x="'+x+'" y="'+y+'" text-anchor="end" font-size="28" fill="'+ink+'">'+
       qbEscape(value)+'</text>';
     const diagram=method.diagram;
+    const label=(value,x,y,size=17)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#153d50">'+qbEscape(value)+'</text>';
+    if(diagram.type==='columns') {
+      const digits=(value,y,color)=>Array.from(value,(digit,index)=>label(digit,330-(value.length-index-1)*32,y,24)).join('')
+        .replaceAll('#153d50',color);
+      return svg(diagram.label,label(diagram.operator,355,81,24)+digits(diagram.top,43,'#153d50')+
+        digits(diagram.bottom,81,'#265e87')+'<path d="M100 94H370" stroke="#17645a" stroke-width="2"/>'+
+        digits(diagram.result,124,'#17645a'),143);
+    }
+    if(diagram.type==='data-table') {
+      const rows=[diagram.headings,...diagram.rows];
+      const width=448/diagram.headings.length;
+      return svg(diagram.label,rows.map((row,y)=>row.map((value,x)=>{
+        const left=464-width*(x+1),top=9+y*35;
+        return '<rect x="'+left+'" y="'+top+'" width="'+width+'" height="35" fill="'+(y?'#f7fbfc':'#deeee9')+
+          '" stroke="#9bbcb3"/>'+label(value,left+width/2,top+23);
+      }).join('')).join(''),18+rows.length*35);
+    }
+    if(diagram.type==='dot-plot') {
+      const x=index=>55+index*370/Math.max(1,diagram.labels.length-1);
+      const baseline=36+Math.max(...diagram.counts)*21;
+      return svg(diagram.label,'<path d="M35 '+baseline+'H445" stroke="#153d50" stroke-width="2"/>'+
+        diagram.labels.map((value,i)=>{
+          const at=x(i);
+          return '<path d="M'+at+' '+(baseline-4)+'v8" stroke="#153d50" stroke-width="2"/>'+
+            label(value,at,baseline+24,19)+Array.from({length:diagram.counts[i]},(_,j)=>{
+              const y=baseline-(j+1)*21;
+              return '<path d="M'+(at-5)+' '+(y-5)+'l10 10m0-10l-10 10" stroke="#17645a" stroke-width="3"/>';
+            }).join('');
+        }).join(''),baseline+34);
+    }
+    if(diagram.type==='chart') {
+      const baseline=160,left=62,width=390,max=diagram.step*diagram.ticks;
+      const x=index=>left+(index+.5)*width/diagram.labels.length;
+      const y=value=>baseline-value/max*125;
+      const grid=Array.from({length:diagram.ticks+1},(_,i)=>{
+        const value=i*diagram.step;
+        return '<path d="M'+left+' '+y(value)+'H452" stroke="#abbfc9" stroke-width="1"/>'+label(arNum(value),41,y(value)+7,24);
+      }).join('');
+      const colors=['#17645a','#426f9f'];
+      const series=diagram.series.map((values,band)=>{
+        const color=colors[band];
+        if(diagram.style==='line') return '<polyline points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+
+          '" fill="none" stroke="'+color+'" stroke-width="3"/>'+values.map((v,i)=>
+          '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+color+'"/>').join('');
+        const bar=diagram.series.length===1?25:17;
+        return values.map((v,i)=>'<rect x="'+(x(i)+(band-diagram.series.length/2)*bar)+
+          '" y="'+y(v)+'" width="'+bar+'" height="'+(baseline-y(v))+'" fill="'+color+'"/>').join('');
+      }).join('');
+      return svg(diagram.label,grid+'<path d="M62 27V160H452" fill="none" stroke="#153d50" stroke-width="2"/>'+series+
+        diagram.labels.map((name,i)=>label(name,x(i),189,24)).join('')+(diagram.legend||[]).map((name,i)=>
+          '<circle cx="'+(211+i*155)+'" cy="216" r="6" fill="'+colors[i]+'"/>'+label(name,145+i*155,222,24)).join(''),
+        diagram.legend?233:201,' data-pdf-shaped-labels font-size="24"');
+    }
     if(diagram.type==='division') {
       const numeral=(value,x,y,ink)=>Array.from(value,(digit,index)=>
         text(digit,x-(value.length-index-1)*22,y,ink)).join('');

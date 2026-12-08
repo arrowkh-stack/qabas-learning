@@ -179,5 +179,230 @@ globalThis.QabasLearnMasterLessons = Object.freeze({
     "title": "موجات الصوت وموجات الضوء",
     "term": 2,
     "chapter": 6
+  },
+  "timss4math|1-7": {
+    "title": "استقصاء حل المسألة: اختيار خطة",
+    "term": 1,
+    "chapter": 1
+  },
+  "timss4math|2-1": {
+    "title": "الجبر: خصائص الجمع وقواعد الطرح",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|2-2": {
+    "title": "تقدير المجموع والفرق",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|2-3": {
+    "title": "مهارة حل المسألة: التقدير أو الإجابة الدقيقة",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|2-4": {
+    "title": "جمع الأعداد الكلية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|2-5": {
+    "title": "طرح الأعداد الكلية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|2-6": {
+    "title": "الطرح مع وجود الأصفار",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4math|3-1": {
+    "title": "جمع البيانات وتنظيمها",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-2": {
+    "title": "المنوال والوسيط والقيم المتطرفة",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-3": {
+    "title": "خطة حل المسألة: إنشاء جدول",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-4": {
+    "title": "التمثيل بالنقاط",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-5": {
+    "title": "قراءة التمثيل بالأعمدة",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-6": {
+    "title": "قراءة التمثيل بالأعمدة المزدوجة",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-7": {
+    "title": "التمثيل بالخطوط",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-8": {
+    "title": "تحديد النواتج الممكنة",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4math|3-9": {
+    "title": "الاحتمال",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4science|2-1": {
+    "title": "المملكة النباتية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4science|2-2": {
+    "title": "المملكة الحيوانية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss4science|3-1": {
+    "title": "وصف المادة",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss4science|4-1": {
+    "title": "الأرض والشمس والقمر",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4science|4-2": {
+    "title": "النظام الشمسي والنجوم والبروج السماوية",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss4science|5-1": {
+    "title": "الهضم والإخراج والتنفس والدوران",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4science|5-2": {
+    "title": "الغذاء والصحة والمرض",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss4science|8-1": {
+    "title": "القوى والحركة",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4science|8-2": {
+    "title": "الشغل والطاقة",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss4science|9-1": {
+    "title": "الحرارة",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4science|9-2": {
+    "title": "الضوء",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss4science|10-1": {
+    "title": "الماء والتربة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss4science|10-2": {
+    "title": "موارد من الماضي",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8science|2-1": {
+    "title": "الدم والدورة الدموية",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8science|2-2": {
+    "title": "المناعة والمرض",
+    "term": 1,
+    "chapter": 2
+  },
+  "timss8science|3-1": {
+    "title": "الجهاز الهضمي والتغذية",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss8science|3-2": {
+    "title": "جهازا التنفس والإخراج",
+    "term": 1,
+    "chapter": 3
+  },
+  "timss8science|4-1": {
+    "title": "الأرض والنظام الشمسي",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8science|4-2": {
+    "title": "الفضاء والنجوم والمجرات",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8science|5-1": {
+    "title": "المادة والحرارة",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8science|5-2": {
+    "title": "سلوك الموائع",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8science|7-1": {
+    "title": "الجلد والعضلات",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8science|7-2": {
+    "title": "الجهاز الهيكلي والجهاز العصبي",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8science|8-1": {
+    "title": "جهازا الغدد الصماء والتكاثر",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8science|8-2": {
+    "title": "مراحل حياة الإنسان",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8science|9-1": {
+    "title": "الغلاف الجوي والطقس",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8science|9-2": {
+    "title": "التلوث",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8science|10-1": {
+    "title": "الحركة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8science|10-2": {
+    "title": "التسارع",
+    "term": 2,
+    "chapter": 10
   }
 });
