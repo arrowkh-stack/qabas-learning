@@ -44,6 +44,7 @@
 .qlm-options { display: grid; gap: .45rem; margin-block: .7rem; }
 .qlm-options button { display: flex; align-items: center; gap: .55rem; text-align: start; white-space: normal; }
 .qlm-stage input { max-inline-size: min(10rem,100%); }
+.qlm-stage svg[role="img"] { display:block; max-inline-size:100%; height:auto; margin-block:.4rem; }
 .qlm-stage .q-workspace-actions { margin-block: .65rem; gap: .5rem; }
 .qlm-stage .btn { min-block-size: 44px; }
 .qlm-summary {
@@ -112,6 +113,9 @@
 .qlm-summary svg[role="img"] { display:block; inline-size:min(100%,32rem); block-size:auto; margin:.3rem auto; }
 .qlm-summary .qlm-summary-reference { color:#405b65; font-size:.89em; margin-block:.6rem 0; }
 .qlm-summary-comparison { break-inside:avoid; }
+.qlm-reader { margin-block:1rem; }
+.qlm-reader > summary { cursor:pointer; font-weight:700; }
+.qlm-reader[open] > summary { margin-block-end:.6rem; }
 @media screen and (max-width: 550px) {
   .qlm-summary-row, .qlm-compare { display:grid; grid-template-columns:minmax(0,1fr); }
 }

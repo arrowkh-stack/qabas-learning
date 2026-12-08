@@ -1,13 +1,28 @@
 (() => {
   const phases = ['تذكّر','تعلّم','انتبه','طبّق'];
   const phaseTargets = ['remember','learn','error','practice'];
-  const localReview = () => ['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname) &&
-    new URLSearchParams(location.search).get('review') === 'learn-master';
+  const contentCache = new Map();
+  const revision = '2026-12-08-r1';
+  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+revision;
   function lesson(path, skill) {
-    const item = QabasLearnMasterLessons[path+'|'+skill];
-    if (item?.status === 'approved' && item.references?.student?.pages &&
-        item.references?.teacher?.reviewed === true && item.references.teacher.pages) return item;
-    if (item?.status === 'textbook-reviewed' && localReview()) return item;
+    return Object.hasOwn(QabasLearnMasterLessons,path+'|'+skill)?QabasLearnMasterLessons[path+'|'+skill]:undefined;
+  }
+  function verified(data,path,skill) {
+    return data?.status==='approved' && data.path===path && data.skill===skill &&
+      data.references?.student?.reviewed===true && Boolean(data.references.student.pages);
+  }
+  function load(path,skill) {
+    const key=path+'|'+skill;
+    if (!contentCache.has(key)) {
+      const pending=fetch(file(path,skill,'json')).then(async response=>{
+        if(!response.ok) throw Error('Lesson summary unavailable');
+        const data=await response.json();
+        if(!verified(data,path,skill)) throw Error('Lesson summary does not match the reviewed index');
+        return data;
+      }).catch(error=>{contentCache.delete(key);throw error;});
+      contentCache.set(key,pending);
+    }
+    return contentCache.get(key);
   }
   const route = (path,skill,phase='') => 'qb-lessons-'+path+'~learn='+encodeURIComponent(skill)+(phase?'&phase='+phase:'');
   const link = (path,skill,label,phase='') => lesson(path,skill) ? actionButton(route(path,skill,phase),label) : '';
@@ -29,13 +44,65 @@
       '<path d="M285 47h30m-30 14h30" stroke="#17645a" stroke-width="3"/>'+
       '<text x="569" y="79" text-anchor="middle" font-size="18" fill="#163b40">'+qbEscape(model.variable)+'</text></svg>';
   }
+  function methodVisual(method) {
+    if(method.model) return printModel(method.model);
+    if(!method.diagram) return '';
+    const svg=(label,body,height)=>'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="'+height+
+      '" viewBox="0 0 480 '+height+'" role="img" aria-label="'+qbEscape(label)+'" data-report-size="wide">'+body+'</svg>';
+    const text=(value,x,y,ink='#153d50')=>'<text x="'+x+'" y="'+y+'" text-anchor="end" font-size="28" fill="'+ink+'">'+
+      qbEscape(value)+'</text>';
+    const diagram=method.diagram;
+    if(diagram.type==='division') {
+      const numeral=(value,x,y,ink)=>Array.from(value,(digit,index)=>
+        text(digit,x-(value.length-index-1)*22,y,ink)).join('');
+      return svg('القسمة المطوّلة، المقسوم يمين القوس والمقسوم عليه يساره',
+        '<path d="M180 100V48H320 M199 107H300 M199 172H300" fill="none" stroke="#17645a" stroke-width="2"/>'+
+        numeral(diagram.divisor,163,81)+numeral(diagram.dividend,297,81)+numeral(diagram.quotient,297,36,'#17645a')+
+        numeral(diagram.firstProduct,275,103)+numeral(diagram.brought,297,137)+numeral(diagram.lastProduct,297,166)+
+        numeral(diagram.remainder,297,205,'#20654c'),218);
+    }
+    if(diagram.type==='circle') {
+      return svg('قطر الدائرة يمرّ بالمركز ونصف القطر يمتدّ من المركز إلى المحيط',
+        '<circle cx="240" cy="103" r="81" fill="#eef5fa" stroke="#265e87" stroke-width="3"/>'+
+        '<path d="M159 103h162" stroke="#265e87" stroke-width="4"/>'+
+        '<path d="M240 103V22" stroke="#17645a" stroke-width="4"/>'+
+        '<circle cx="240" cy="103" r="4" fill="#153d50"/>'+
+        text('ق',338,137,'#265e87')+text('نق',229,56,'#17645a'),202);
+    }
+    if(diagram.type==='place') {
+      const heading=(label,x,y)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="15" fill="#153d50">'+qbEscape(label)+'</text>';
+      const places=['مئات','عشرات','آحاد','مئات','عشرات','آحاد'];
+      return svg('جدول المنازل بدورتَي الألوف والآحاد',heading('دورة الألوف',124,26)+heading('دورة الآحاد',356,26)+
+        diagram.digits.map((digit,index)=>{
+          const x=10+index*77,fill=index<3?'#f8f1df':'#eaf2f5';
+          return '<rect x="'+x+'" y="37" width="73" height="73" rx="4" fill="'+fill+'" stroke="#9bbcb3"/>'+
+            heading(places[index],x+36,61)+text(digit,x+44,94,index===2?'#795825':'#153d50');
+        }).join(''),124);
+    }
+    if(diagram.type==='kite') {
+      return svg('معيّن يبيّن القطرين المتعامدين',
+        '<path d="M98 95L240 17l142 78-142 78z" fill="#eef5fa" stroke="#265e87" stroke-width="3"/>'+
+        '<path d="M98 95h284M240 17v156" fill="none" stroke="#17645a" stroke-width="3" stroke-dasharray="6 4"/>'+
+        '<path d="M240 108h13V95" fill="none" stroke="#153d50" stroke-width="2"/>',185);
+    }
+    if(diagram.type==='wave') {
+      return svg('موجة مستعرضة وموضع السكون والمسافة بين قمتين',
+        '<path d="M32 94h421" stroke="#899fa5" stroke-width="2" stroke-dasharray="4 4"/>'+
+        '<path d="M32 94C71 2 92 2 132 94S194 186 233 94s62-92 100 0 61 92 100 0" fill="none" stroke="#265e87" stroke-width="4"/>'+
+        '<path d="M82 23v20m201-20v20M82 29h201" stroke="#795825" stroke-width="2"/>'+
+        text('طول موجي',229,18,'#795825'),170);
+    }
+    return '';
+  }
   const misconception = item => '<article class="qreport-keep">'+para(item.prompt)+(item.equation?math(item.equation):'')+
     '<div class="qlm-compare"><div class="qlm-correction qlm-wrong"><strong>✕ خطأ</strong>'+para(item.wrong)+
     '</div><div class="qlm-correction qlm-right"><strong>✓ صحيح</strong>'+para(item.right)+(item.fix?math(item.fix):'')+'</div></div></article>';
   const cited = data => qbEscape(data.references.student.title)+'، ص '+qbEscape(data.references.student.pages)+
     (data.references.student.exploration?' · الاستكشاف، ص '+qbEscape(data.references.student.exploration):'')+
-    (data.references.teacher.reviewed?' · دليل المعلم، ص '+qbEscape(data.references.teacher.pages):'');
-  function printable(data,grade) {
+    (data.references.student.lesson?' · رمز الدرس في المصدر '+qbEscape(arNum(data.references.student.lesson)):'')+
+    (data.references.teacher?.reviewed?' · دليل المعلم، ص '+qbEscape(data.references.teacher.pages):'');
+  const solution = q => q.type==='choice'?q.feedback[q.answer]:q.success;
+  function printable(data,grade,includeAnswers=true) {
     const body = document.createElement('div');
     body.className = 'qlm-summary';
     body.dataset.lessonGrade = grade;
@@ -56,7 +123,7 @@
     body.innerHTML = row(card('attention','تذكّر · فكرة الدرس',para(data.idea),{icon:'companion'}))+
       concepts.reduce((html,card,index)=>index%2?html:html+row(...concepts.slice(index,index+2)),'')+
       data.examples.map(example=>example.methods.map(method=>row(card('example',example.title+' · '+method.title,
-        (example.expression?math(example.expression):'')+(method.model?printModel(method.model):'')+steps(method),{icon:'math'}))).join('')).join('')+
+        (example.expression?math(example.expression):'')+methodVisual(method)+steps(method),{icon:'math'}))).join('')).join('')+
       data.misconceptions.map(item=>'<section class="qlm-summary-comparison" data-lesson-comparison>'+
         row(card('attention','انتبه',para(item.prompt)+(item.equation?math(item.equation):''),{icon:'review'}))+
         row(card('wrong','✕ خطأ',(item.wrongEquation?math(item.wrongEquation):'')+para(item.wrong)),
@@ -64,7 +131,9 @@
       data.practice.map((q,index)=>row(card('practice','تدريب · '+q.domain,para(q.prompt)+(q.equation?math(q.equation):'')+
         (q.options?'<div class="qb-choice-references">'+q.options.map((option,i)=>QabasChoices.reference(i,choiceValue(option))).join('')+'</div>':
           '<div class="qview-response-lines" data-answer-lines="1"><span></span></div>'),{number:arNum(index+1)}))).join('')+
-      '<p class="qlm-summary-reference"><strong>المرجع المدرسي</strong> '+cited(data)+'</p>';
+      (includeAnswers&&data.practice.length?row(card('correct','الإجابات والتفسيرات',data.practice.map((q,index)=>
+        '<p><strong>'+arNum(index+1)+'.</strong> '+qbEscape(solution(q))+'</p>').join(''))):'')+
+      '<p class="qlm-summary-reference" data-lesson-reference><strong>المرجع المدرسي</strong> '+cited(data)+'</p>';
     body.querySelectorAll('.qlm-equation').forEach(node=>node.classList.add('qview-math-standalone'));
     return body;
   }
@@ -72,17 +141,33 @@
     const title='ملخص درس '+data.title;
     const options={title,subject:subjectTitle(path),context:'تعلّم وأتقن',timss:false};
     const filenameOptions={type:title,dated:false};
-    const filename=()=>QabasPdfName.filename(filenameOptions);
+    const filename=()=>filenameOptions;
     const output=()=>printable(data,Number(path[5]));
     QabasDocument.open(mode,{documentName:'ملخص الدرس',identity:false,filename,
-      pdf:()=>QabasReportPdf.documentPdf(output(),options),
+      pdf:async()=>{
+        const response=await fetch(file(path,data.skill,'pdf')).catch(()=>null);
+        if(!response?.ok) return QabasReportPdf.documentPdf(output(),options);
+        const blob=await response.blob();
+        if(await blob.slice(0,5).text()!=='%PDF-') throw Error('Invalid lesson PDF');
+        return blob.type==='application/pdf'?blob:new Blob([blob],{type:'application/pdf'});
+      },
       html:()=>QabasPrint.preview(output(),options),
       print:()=>QabasPrint.print(output(),{...options,filename:filenameOptions})});
   }
   const valid = (value,count) => Number.isInteger(value) && value>=0 && value<count;
   function open(path,skill,phase) {
-    const data = lesson(path,skill);
-    if (!data) return false;
+    if (!lesson(path,skill)) return false;
+    const address=location.href;
+    qbPage(path,'تعلّم وأتقن','<p role="status">جارٍ فتح ملخص الدرس…</p>','companion');
+    load(path,skill).then(data=>{
+      if(location.href===address) render(path,skill,phase,data);
+    }).catch(()=>{
+      if(location.href===address) qbPage(path,'تعلّم وأتقن','<p role="status">تعذّر فتح الملخص. حاول مجددًا عند توفّر الاتصال.</p>'+
+        actionButton('qb-lessons-'+path+'~'+encodeURIComponent(skill),'العودة إلى الدرس'),'companion');
+    });
+    return true;
+  }
+  function render(path,skill,phase,data) {
     const course = qbPathSkills(path).find(entry=>entry.key===skill);
     if (!course) return false;
     const storage='learn-master:'+path+'|'+skill;
@@ -103,12 +188,17 @@
     const save=()=>qbWrite(storage,state);
     const label=qbEscape(course.chapter)+' · '+(data.term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني');
     qbPage(path,'تعلّم وأتقن', '<div class="q-learning-workspace qlm"><header><h3>'+qbEscape(data.title)+'</h3><p>'+label+'</p></header>'+
-      (data.status!=='approved'?'<p class="qlm-reference">معاينة محلية بانتظار مراجعة دليل المعلم.</p>':'')+
       (QabasRoles.role==='parent'&&data.family?'<p>'+qbEscape(data.family)+'</p>':'')+
       '<div data-qlm-phases></div><section class="learning-box qlm-stage" data-qlm-stage aria-labelledby="qlm-title"></section>'+
+      '<details class="qlm-reader"><summary>عرض ملخص الدرس</summary><div data-qlm-summary></div></details>'+
       '<p class="qlm-reference">'+cited(data)+'</p><div class="q-workspace-actions">'+button('print','طباعة ملخص الدرس')+
       button('download','تنزيل الملخص PDF')+' '+actionButton('qb-lessons-'+path+'~'+encodeURIComponent(skill),'العودة إلى الدرس')+'</div></div>','companion');
     const root=document.querySelector('.qlm'), stage=root.querySelector('[data-qlm-stage]');
+    const reader=root.querySelector('.qlm-reader');
+    reader.addEventListener('toggle',()=>{
+      const target=reader.querySelector('[data-qlm-summary]');
+      if(reader.open&&!target.firstChild) target.append(printable(data,Number(path[5]),false));
+    });
     const modelMarkup = (model,interactive) => {
       const tokens=count=>Array.from({length:count},(_,index)=>'<span class="qlm-token'+(interactive&&index<state.paired?' paired':'')+'"></span>').join('');
       return '<div class="qlm-model"><div class="qlm-model-sides"><div><strong>الطرف الأول</strong><div class="qlm-tokens" aria-label="'+arNum(model.known)+' قطع وعلبة مجهولة">'+
@@ -127,7 +217,7 @@
       return '<div class="q-workspace-actions">'+data.examples.map((e,i)=>button('example',qbEscape(e.title),'data-index="'+i+'" aria-pressed="'+(i===state.example)+'"')).join('')+'</div>'+
         (example.expression?math(example.expression):'')+
         (example.methods.length>1?'<div class="q-workspace-actions">'+example.methods.map((m,i)=>button('method',qbEscape(m.title),'data-index="'+i+'" aria-pressed="'+(i===state.method)+'"')).join('')+'</div>':'')+
-        stepsMarkup(visible)+(method.model&&state.step?modelMarkup(method.model,matching):'')+
+        stepsMarkup(visible)+(method.model&&state.step?modelMarkup(method.model,matching):state.step?methodVisual(method):'')+
         (method.labRoute?actionButton(method.labRoute,'افتح التجربة المرتبطة'):'')+
         (state.step<method.steps.length?' <div class="q-workspace-actions">'+button('step',state.step?'أظهر الخطوة التالية':'أظهر الخطوة الأولى',blocked?'disabled':'',true)+'</div>':'');
     }
@@ -142,6 +232,7 @@
         (attempt.submitted&&!attempt.correct?button('retry','أعد المحاولة'):'')+'</div></form>'+
         (attempt.feedback?'<p role="status" class="qlm-correction '+(attempt.correct?'qlm-right':'qlm-wrong')+'">'+
           (attempt.correct?'✓ ':'')+qbEscape(attempt.feedback)+(attempt.correct&&q.verification?' '+math(q.verification):'')+'</p>':'')+
+        (attempt.submitted&&!attempt.correct?'<details><summary>الإجابة والتفسير</summary>'+para(solution(q))+'</details>':'')+
         '<div class="q-workspace-actions">'+(state.question>0?button('previous-question','السؤال السابق'):'')+
         (state.question<data.practice.length-1?button('next-question','السؤال التالي'):'')+
         actionButton(QabasDiagnostics.route(path,[skill],'setup'),'انتقل إلى تقويم مستقل')+'</div>';
@@ -195,5 +286,5 @@
     render();
     return true;
   }
-  globalThis.QabasLearnMaster=Object.freeze({lesson,route,link,open,summary:printable});
+  globalThis.QabasLearnMaster=Object.freeze({lesson,verified,route,link,open,summary:printable});
 })();

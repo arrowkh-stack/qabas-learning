@@ -4,33 +4,40 @@ const path=require('node:path');
 const vm=require('node:vm');
 const {test}=require('node:test');
 
-function load(hostname,search,fixture) {
-  const sandbox={location:{hostname,search},URLSearchParams};
+function load() {
+  const sandbox={};
   for (const name of ['qabas-learn-master-lessons.js','qabas-learn-master.js']) {
     vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..',name),'utf8'),sandbox,{filename:name});
   }
-  if (fixture) sandbox.QabasLearnMasterLessons={'timss4math|test':fixture};
   return sandbox;
 }
-test('the published lesson registry excludes draft material',()=>{
-  const {QabasLearnMasterLessons}=load('qabas-bh.github.io','');
-  assert.ok(Object.values(QabasLearnMasterLessons).every(lesson=>lesson.status==='approved'));
-});
-test('shows unfinished content only in the opt-in local review',()=>{
-  const fixture={status:'textbook-reviewed'};
-  for (const [host,search] of [['qabas-bh.github.io','?review=learn-master'],['localhost',''],['example.test','']]) {
-    assert.equal(load(host,search,fixture).QabasLearnMaster.lesson('timss4math','test'),undefined);
+test('all published summaries match a curriculum lesson, a verified source and a standalone PDF',()=>{
+  const {QabasLearnMaster,QabasLearnMasterLessons}=load();
+  const {lessons}=require('../docs/curriculum-icon-audit.json');
+  for(const [key,meta] of Object.entries(QabasLearnMasterLessons)) {
+    const [course,skill]=key.split('|');
+    const book=lessons.find(row=>row.path===course&&row.lesson===skill);
+    const lesson=require('../lesson-summaries/'+course+'/'+skill+'.json');
+    assert.equal(meta.title,book.lessonTitle);
+    assert.equal(meta.term,book.term);
+    assert.equal(meta.chapter,book.chapter);
+    assert.equal(lesson.title,meta.title);
+    assert.equal(QabasLearnMaster.verified(lesson,course,skill),true);
+    assert.deepEqual(lesson.practice.map(q=>q.domain),['المعرفة','التطبيق','الاستدلال']);
+    assert.equal(new Set(lesson.practice.map(q=>q.id)).size,lesson.practice.length);
+    assert.ok(lesson.practice.every(q=>q.type==='choice'
+      ?Number.isInteger(q.answer)&&q.options.length===4&&q.feedback[q.answer]?.startsWith('صحيح')
+      :Number.isFinite(q.answer)&&q.success.length>0));
+    const pdf=fs.readFileSync(path.resolve(__dirname,'../lesson-summaries',course,skill+'.pdf'));
+    assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
   }
-  const {QabasLearnMaster}=load('127.0.0.1','?review=learn-master',fixture);
-  assert.equal(QabasLearnMaster.lesson('timss4math','test'),fixture);
-  assert.equal(QabasLearnMaster.lesson('timss4science','test'),undefined);
 });
-test('requires page references from both school resources for an approved lesson',()=>{
-  const fixture={status:'approved',references:{student:{pages:'١'},teacher:{reviewed:false}}};
-  const {QabasLearnMaster}=load('qabas-bh.github.io','',fixture);
-  assert.equal(QabasLearnMaster.lesson('timss4math','test'),undefined);
-  fixture.references.teacher.reviewed=true;
-  assert.equal(QabasLearnMaster.lesson('timss4math','test'),undefined);
-  fixture.references.teacher.pages='٢';
-  assert.equal(QabasLearnMaster.lesson('timss4math','test'),fixture);
+test('refuses unverified, cross-linked and unpublished lessons',()=>{
+  const {QabasLearnMaster}=load();
+  const data={status:'approved',path:'timss4math',skill:'4-7',references:{student:{pages:'١٢٢',reviewed:true}}};
+  assert.equal(QabasLearnMaster.verified(data,'timss4math','4-7'),true);
+  assert.equal(QabasLearnMaster.verified(data,'timss4science','4-7'),false);
+  assert.equal(QabasLearnMaster.verified({...data,status:'draft'},'timss4math','4-7'),false);
+  assert.equal(QabasLearnMaster.verified({...data,references:{student:{pages:'١٢٢'}}},'timss4math','4-7'),false);
+  assert.equal(QabasLearnMaster.lesson('timss4science','7-90'),undefined);
 });

@@ -103,6 +103,9 @@
       } else if (node.matches?.('[data-lesson-check]')) {
         flush();
         blocks.push({text:composedText(node).trim(),bold:true});
+      } else if (node.matches?.('[data-lesson-reference]')) {
+        flush();
+        blocks.push({text:composedText(node).trim(),lessonReference:true});
       } else if (node.matches?.('.qview-math-standalone')) {
         flush();
         blocks.push({text:composedText(node).trim(),equation:true});
@@ -543,13 +546,13 @@
       ctx.fillCenteredText(letter,x,top+17);
     }
     const color=key=>palette[QabasPrint.tone(key)];
-    const lessonGap=12, lessonPadding=17;
+    const lessonGap=9, lessonPadding=13;
     function lessonParts(blocks,span,size,accent) {
       return blocks.flatMap(part=>{
         if (part.lessonStep) {
           const stepColor=part.verify?QabasPrint.lessonColors.correct:accent;
           const content=lessonParts(part.parts,span-42,size,stepColor);
-          const height=Math.max(34,content.reduce((sum,item)=>sum+item.height,0))+10;
+          const height=Math.max(34,content.reduce((sum,item)=>sum+item.height,0))+7;
           return [{height,draw:(x,top)=>{
             if(part.verify) rect(x-span,top,span,height-4,stepColor.paper);
             circle(part.lessonStep,x-18,top,part.verify);
@@ -569,14 +572,14 @@
             x-=option.cell+12;
           }
         }}));
-        if (part.writingLines) return [{height:43,draw:(x,top)=>rect(x-Math.min(300,span),top+34,Math.min(300,span),1,palette.muted)}];
+        if (part.writingLines) return [{height:39,draw:(x,top)=>rect(x-Math.min(300,span),top+31,Math.min(300,span),1,palette.muted)}];
         if (part.table) return part.table.flatMap((cells,index)=>lessonParts([
           {text:cells.join('   |   '),bold:index===0}
         ],span,size,accent));
         const typeSize=part.equation?size+5:size;
         const bold=Boolean(part.equation||part.bold);
         return lines(part.text||'',typeSize,span,bold).map(line=>({
-          height:typeSize+9,draw:(x,top)=>text(line,x,top,{size:typeSize,bold,
+          height:typeSize+7,draw:(x,top)=>text(line,x,top,{size:typeSize,bold,
             color:bold?accent.ink:palette.ink,maxWidth:span})
         }));
       });
@@ -585,7 +588,7 @@
       const accent=QabasPrint.lessonColors[card.tone]||QabasPrint.lessonColors.concept;
       const inset=card.number||card.icon?43:0;
       const title=lines(card.title,27,span-2*lessonPadding-inset,true);
-      const header=title.length*35+lessonPadding+6;
+      const header=title.length*32+lessonPadding+6;
       const content=lessonParts(card.parts,span-2*lessonPadding,size,accent);
       const frame=header+lessonPadding;
       return {accent,title,header,content,frame,span,card,inset,height:frame+content.reduce((sum,item)=>sum+item.height,0)};
@@ -607,7 +610,7 @@
           rect(offset+12,top+16,1,17,accent.ink);
         }
       }
-      title.forEach((line,index)=>text(line,x-lessonPadding-inset,top+9+index*35,{size:27,bold:true,color:accent.ink}));
+      title.forEach((line,index)=>text(line,x-lessonPadding-inset,top+8+index*32,{size:27,bold:true,color:accent.ink}));
       let offset=top+header;
       for(const item of content) {item.draw(x-lessonPadding,offset);offset+=item.height;}
     }
@@ -733,7 +736,11 @@
           const height=blocks.slice(i,i+block.answerLength).reduce((sum,part)=>sum+blockHeight(part),0);
           if(height<bottom-margin-180) ensure(height);
         }
-        if (block.lessonComparison) {
+        if (block.lessonReference) {
+          const reference=lines(block.text,19,body-12);
+          ensure(reference.length*24);
+          reference.forEach(line=>{text(line,right,y,{size:19,color:palette.muted});y+=24;});
+        } else if (block.lessonComparison) {
           const height=block.lessonComparison.reduce((sum,row)=>sum+lessonRowLayout(row).height+lessonGap,0);
           if(height<=lessonPageLimit) ensure(height);
           block.lessonComparison.forEach(lessonRow);
