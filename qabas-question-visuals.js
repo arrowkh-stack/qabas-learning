@@ -251,7 +251,7 @@
     const text=(value,x,baseline,extra='')=>'<text x="'+x+'" y="'+baseline+'" text-anchor="middle" '+extra+'>'+value+'</text>';
     let content=text('عدد الكتب المقروءة',75,17,'font-weight="700"');
     for(let tick=0;tick<=maximum;tick+=2000){
-      content+=line(left-4,y(tick),right,y(tick),'#b2c5c8')+text(digits(tick),47,y(tick)+4,'style="text-anchor:end"');
+      content+=line(left-4,y(tick),right,y(tick),'#b2c5c8')+chartText(digits(tick),47,y(tick)+4,'end','direction="ltr"');
     }
     years.forEach((year,i)=>{
       content+=line(x(i),top,x(i),bottom,'#c5d4d7')+text(year,x(i),183,'direction="ltr"');

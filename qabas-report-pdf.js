@@ -5,7 +5,7 @@
   const literal=new Set(['معرّف السؤال','معرّف النشاط','إصدار المنصة','رابط المحتوى']);
   const wide=new Set(['القسم','رابط المحتوى']);
   const knownTags=new Set('div section article h2 h3 h4 p span b strong i em small code sub sup br ul ol li figure figcaption table thead tbody tr td th colgroup col img bdi math mrow mi mn mo mfrac msqrt svg g path line rect circle ellipse polygon polyline text tspan defs marker clipPath'.toLowerCase().split(' '));
-  const attributes=new Set('dir class width height alt colspan rowspan role viewBox preserveAspectRatio xmlns data-answer-width x y x1 y1 x2 y2 cx cy r rx ry d points fill fill-opacity stroke stroke-width stroke-linejoin stroke-dasharray stroke-linecap opacity transform font-size font-weight font-family text-anchor dominant-baseline textLength lengthAdjust dx dy id marker-end marker-start markerWidth markerHeight refX refY orient clip-path'.toLowerCase().split(' '));
+  const attributes=new Set('dir class width height alt colspan rowspan role viewBox preserveAspectRatio xmlns data-answer-width data-pdf-shaped-labels data-label-direction direction unicode-bidi x y x1 y1 x2 y2 cx cy r rx ry d points fill fill-opacity stroke stroke-width stroke-linejoin stroke-dasharray stroke-linecap opacity transform font-size font-weight font-family text-anchor dominant-baseline alignment-baseline baseline-shift textLength lengthAdjust dx dy rotate id marker-end marker-start markerWidth markerHeight refX refY orient clip-path'.toLowerCase().split(' '));
   const ltr=value=>'\u2066'+value+'\u2069';
   const digits=value=>QabasPrint.digits(value);
   function cleanMarkup(markup) {
@@ -288,8 +288,8 @@
     vectorReady=Promise.all([
       globalThis.PDFDocument||script('vendor/educational-pdf/pdfkit.js'),
       globalThis.bidi_js||script('vendor/educational-pdf/bidi.js'),
-      globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js')
-    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=place-value')).then(()=>QabasVectorPdf)
+      globalThis.SVGtoPDF||script('vendor/educational-pdf/svg-to-pdfkit.js?v=arabic-labels')
+    ]).then(()=>globalThis.QabasVectorPdf||script('qabas-vector-pdf.js?v=arabic-labels')).then(()=>QabasVectorPdf)
       .catch(error=>{vectorReady=null;throw error;});
     return vectorReady;
   }

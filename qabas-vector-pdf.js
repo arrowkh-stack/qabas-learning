@@ -112,6 +112,8 @@
     };
   }
   const bidiControls=/\p{Bidi_Control}/gu;
+  const arabicLetters=/(?=\p{Script_Extensions=Arabic})\p{L}/u;
+  const numericLabel=/^(?=.*\p{Nd})[\p{Nd}\s.,،٫٬:/+−–°٪%()-]+$/u;
   const numericPercents=/[٠-٩۰-۹0-9]+(?:[٫.][٠-٩۰-۹0-9]+)?٪/gu;
   const isolatePercents=value=>value.replace(numericPercents,number=>'\u2066\u202d'+number+'\u202c\u2069');
   const slotWidth=char=>globalThis.QabasQuestionView?.markerWidth(char)||0;
@@ -297,41 +299,35 @@
     }
     fill() { this.doc.fill(this.fillStyle); }
     stroke() { this.doc.lineWidth(this.lineWidth).stroke(this.strokeStyle); }
+    drawSvgLabel(label,style) {
+      const value=label.textContent.trim().replace(/\s+/gu,' ');
+      const directed=label.getAttribute('data-label-direction');
+      const explicit=label.closest('[direction],[dir]');
+      if(!value||(!directed&&!explicit&&!/[\p{Nd}\p{Bidi_Control}]/u.test(value)&&
+        !arabicLetters.test(value)&&!label.closest('[data-pdf-shaped-labels]')))return false;
+      this.save();
+      this.direction=directed||explicit?.getAttribute('direction')||explicit?.getAttribute('dir')||
+        (arabicLetters.test(value)?'rtl':'ltr');
+      this.fillStyle=style.fill[0];
+      this.font=(style.weight==='bold'?700:400)+' '+style.size+'px "'+style.family+'"';
+      this.textAlign=style.anchor==='middle'?'center':
+        (style.anchor==='end')!==(style.direction==='rtl')?'right':'left';
+      this.textBaseline='alphabetic';
+      this.doc.fillOpacity(style.fill[1]);
+      // The dash between two Arabic-Indic numbers otherwise joins their RTL context.
+      const ordered=this.direction==='ltr'&&numericLabel.test(value)?'\u2066\u202d'+value+'\u202c\u2069':value;
+      this.fillText(ordered,style.x,style.y);
+      this.restore();
+      return true;
+    }
     drawImage(image,x,y,width,height) {
       if(image.svg) {
         const graphic=image.svg.cloneNode(true);
-        const texts=[...graphic.querySelectorAll('text')];
-        const shaped=graphic.hasAttribute('data-pdf-shaped-labels');
-        const labels=shaped?texts:[];
-        const labelColor=graphic.getAttribute('fill')||this.fillStyle;
-        const labelSize=Number(graphic.getAttribute('font-size'))||13;
-        labels.forEach(label=>label.remove());
-        if(!shaped) {
-          // The SVG renderer encodes these controls as visible missing glyphs.
-          for(const label of texts) {
-            const walker=graphic.ownerDocument.createTreeWalker(label,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_CDATA_SECTION);
-            for(let node=walker.nextNode();node;node=walker.nextNode()) {
-              node.data=node.data.replace(bidiControls,'');
-            }
-          }
-        }
         graphic.setAttribute('width',String(width));
         graphic.setAttribute('height',String(height));
-        SVGtoPDF(this.doc,graphic,x,y,{width,height,assumePt:true,fontCallback:(family,bold)=>
-          /Kufi/i.test(family)?'heading':bold?'strong':'body'});
-        if(labels.length){
-          const scale=width/image.naturalWidth;
-          this.save();
-          this.font='400 '+labelSize*scale+'px "IBM Plex Sans Arabic"';
-          this.textBaseline='alphabetic';
-          for(const label of labels){
-            this.direction=label.dataset.labelDirection||'rtl';
-            this.fillStyle=label.getAttribute('fill')||labelColor;
-            this.textAlign={middle:'center',end:'right'}[label.getAttribute('text-anchor')]||'left';
-            this.fillText(label.textContent,x+Number(label.getAttribute('x'))*scale,y+Number(label.getAttribute('y'))*scale);
-          }
-          this.restore();
-        }
+        SVGtoPDF(this.doc,graphic,x,y,{width,height,assumePt:true,
+          fontCallback:(family,bold)=>/Kufi/i.test(family)?'heading':bold?'strong':'body',
+          textCallback:(label,style)=>this.drawSvgLabel(label,style)});
       } else {
         this.doc.image(image.png,x,y,{width,height});
       }

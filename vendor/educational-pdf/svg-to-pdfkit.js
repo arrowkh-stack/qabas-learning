@@ -609,7 +609,7 @@ var SVGtoPDF = function(doc, svg, x, y, options) {
       return dy1 - dy2;
     }
     function getTextPos(font, size, text) {
-      let encoded = font.encode('' + text), hex = encoded[0], pos = encoded[1], data = [];
+      let encoded = font.encode(('' + text).replace(/\p{Bidi_Control}/gu, '')), hex = encoded[0], pos = encoded[1], data = [];
       for (let i = 0; i < hex.length; i++) {
         let unicode = font.unicode ? font.unicode[parseInt(hex[i], 16)] : [text.charCodeAt(i)];
         data.push({
@@ -2412,7 +2412,19 @@ var SVGtoPDF = function(doc, svg, x, y, options) {
         if (masked) {
           group = docBeginGroup(getPageBBox());
         }
-        this.drawTextInDocument(isClip, isMask);
+        // Allow the caller to shape ordinary labels in SVG coordinates, after applying transforms.
+        const plainLabel = textCallback && !obj.children.length && this._x.length <= 1 && this._y.length <= 1 &&
+          this._dx.length <= 1 && this._dy.length <= 1 && !this._defRot && !this.attr('textLength');
+        const visibleLabel = plainLabel && !isClip && !isMask && this.get('visibility') !== 'hidden';
+        const fill = visibleLabel && this.getFill(isClip, isMask);
+        const drawn = Array.isArray(fill?.[0]) && !this.getStroke(isClip, isMask) && textCallback(obj, {
+            x: (this._x[0] || 0) + (this._dx[0] || 0),
+            y: (this._y[0] || 0) + (this._dy[0] || 0) +
+              getBaseline(this._font.font, this._font.size, this.get('alignment-baseline') || this.get('dominant-baseline'), this.get('baseline-shift')),
+            fill, anchor: this.get('text-anchor'), direction: this.get('direction'),
+            family: this.get('font-family'), size: this._font.size, weight: this.get('font-weight')
+          });
+        if (!drawn) this.drawTextInDocument(isClip, isMask);
         if (group) {
           docEndGroup(group);
           docInsertGroup(group);
@@ -2431,6 +2443,7 @@ var SVGtoPDF = function(doc, svg, x, y, options) {
         fontCallback = options.fontCallback,
         imageCallback = options.imageCallback,
         colorCallback = options.colorCallback,
+        textCallback = options.textCallback,
         documentCallback = options.documentCallback,
         precision = Math.ceil(Math.max(1, options.precision)) || 3,
         groupStack = [],

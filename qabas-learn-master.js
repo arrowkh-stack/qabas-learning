@@ -4,9 +4,8 @@
   const phaseIcons = ['review','companion','warning','training'];
   const contentCache = new Map();
   const views = new WeakMap();
-  const revision = '2026-12-08-r1';
-  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+
-    (path==='timss4math'&&['1-1','1-2'].includes(skill)?'2026-12-08-place-value':revision);
+  const revision = '2026-12-08-arabic-labels';
+  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+revision;
   function lesson(path, skill) {
     return Object.hasOwn(QabasLearnMasterLessons,path+'|'+skill)?QabasLearnMasterLessons[path+'|'+skill]:undefined;
   }
@@ -301,7 +300,7 @@
     const diagram=method.diagram;
     const label=(value,x,y,size=17)=>{
       const numeric=/^[+−-]?[٠-٩0-9]+(?:[٫.–/][٠-٩0-9]+)?[°٪]?$/u.test(value);
-      const direction=numeric?' direction="ltr" unicode-bidi="isolate" data-label-direction="ltr"':'';
+      const direction=numeric?' direction="ltr" unicode-bidi="isolate-override" data-label-direction="ltr"':'';
       return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#153d50"'+direction+'>'+qbEscape(value)+'</text>';
     };
     if(diagram.type==='geometry')return geometryVisual(diagram,svg,label);
