@@ -62,9 +62,19 @@
           const [numerator,denominator]=value.split('/');
           body+=label(numerator,x,98,19)+shape('M'+(x-10)+' 103h20','none','#153d50',1)+label(denominator,x,122,19);
         }else body+=label(value,x,103,23);
-        if(index===diagram.point)body+=circle(x,axis,6)+label('ن',x,46,23);
+        if(index===diagram.point&&!diagram.direction)body+=circle(x,axis,6)+label('ن',x,46,23);
       });
+      if(diagram.direction){
+        const x=left+diagram.point*spacing;
+        const right=diagram.direction==='right',end=right?448:32;
+        body+=shape('M'+x+' '+axis+'H'+end,'none','#17645a',5)+arrow(end,axis,right?1:-1)+
+          '<circle cx="'+x+'" cy="'+axis+'" r="7" fill="'+(diagram.closed?'#17645a':'#fff')+'" stroke="#17645a" stroke-width="3"/>';
+      }
       height=134;
+    }else if(diagram.kind==='crossed-lines'){
+      const rise=55,run=rise/Math.tan(68*Math.PI/180);
+      body=shape('M100 83H380M'+(240-run)+' 138L'+(240+run)+' 28')+
+        label('٦٨°',277,71,22)+label('٦٨°',201,107,22)+label('١١٢°',198,59,22);
     }else if(diagram.kind==='cube-net'){
       body=[[-1,0],[0,0],[1,0],[2,0],[0,-1],[0,1]].map(([x,y])=>box(182+50*x,59+50*y,50,50)).join('');
     }else if(diagram.kind==='plane-shapes'){
@@ -143,6 +153,123 @@
     }
     return body?svg(diagram.label,body,height,shaped):'';
   }
+  function coordinateVisual(diagram,svg,label) {
+    const transforming=diagram.type==='grid-transform';
+    const moved=transforming?diagram.points.map(([x,y])=>diagram.mode==='reflect'
+      ?[-x,y]:[x+diagram.offset[0],y+diagram.offset[1]]):[];
+    const points=[...diagram.points,...moved];
+    const left=Math.min(-3,...points.map(([x])=>x)),right=Math.max(4,...points.map(([x])=>x));
+    const bottom=Math.min(-2,...points.map(([,y])=>y)),top=Math.max(4,...points.map(([,y])=>y));
+    const unit=Math.min(48,174/(top-bottom),328/(right-left));
+    const x=value=>240+(value-(right+left)/2)*unit;
+    const y=value=>28+(top-value)*unit;
+    const line=(a,b,color,width,dash='')=>'<path d="M'+x(a[0])+' '+y(a[1])+'L'+x(b[0])+' '+y(b[1])+
+      '" fill="none" stroke="'+color+'" stroke-width="'+width+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+    const dot=([a,b])=>'<circle cx="'+x(a)+'" cy="'+y(b)+'" r="4.3" fill="#17645a" stroke="#fff" stroke-width="1"/>';
+    const numeral=value=>arNum(value).replace('-','−');
+    let body='';
+    for(let a=left;a<=right;a++){
+      body+=line([a,bottom],[a,top],'#c2d4db',1);
+      if(a&&Math.abs(a)%2===0)body+=label(numeral(a),x(a),y(0)+17,15);
+    }
+    for(let b=bottom;b<=top;b++){
+      body+=line([left,b],[right,b],'#c2d4db',1);
+      if(b&&Math.abs(b)%2===0)body+=label(numeral(b),x(0)-16,y(b)+5,15);
+    }
+    body+=line([left,0],[right,0],'#153d50',2)+line([0,bottom],[0,top],'#153d50',2)+
+      label('س',x(right)+16,y(0)+6,20)+label('ص',x(0),20,20)+label('٠',x(0)-12,y(0)+16,16);
+    if(transforming){
+      const polygon=(vertices,color,fill)=>'<polygon points="'+vertices.map(([a,b])=>x(a)+','+y(b)).join(' ')+
+        '" stroke="'+color+'" stroke-width="2.5" fill="'+fill+'" fill-opacity=".70"/>';
+      body+=polygon(diagram.points,'#17645a','#b7dcd0')+polygon(moved,'#426f9f','#c3d8ee')+
+        label('الأصل',189,y(bottom)+28,19).replace('#153d50','#17645a')+
+        label('الصورة',286,y(bottom)+28,19).replace('#153d50','#426f9f');
+    }else{
+      (diagram.equations||[]).forEach(([slope,intercept],index)=>{
+        const crossings=[left,right];
+        if(slope)crossings.push((bottom-intercept)/slope,(top-intercept)/slope);
+        const inside=crossings.filter(a=>a>=left-1e-6&&a<=right+1e-6&&
+          slope*a+intercept>=bottom-1e-6&&slope*a+intercept<=top+1e-6).sort((a,b)=>a-b);
+        if(inside.length>=2)body+=line([inside[0],slope*inside[0]+intercept],
+          [inside.at(-1),slope*inside.at(-1)+intercept],index?'#9d5926':'#426f9f',3,diagram.kind==='scatter'?'6 5':'');
+      });
+      body+=diagram.points.map(dot).join('');
+    }
+    const names={reflect:'انعكاس المضلع حول محور الصادات',translate:'المضلع وصورته بعد الانسحاب',
+      line:'نقاط ومستقيم في المستوى الإحداثي',system:'مستقيمان ونقطة تقاطعهما',scatter:'شكل انتشار وخط اتجاه تقريبي'};
+    return svg(names[diagram.mode||diagram.kind],body,y(bottom)+40,' data-pdf-shaped-labels font-size="19"');
+  }
+  function constructionVisual(diagram,svg,label) {
+    const outline=(points,fill='#e6f2ef')=>'<polygon points="'+points.map(point=>point.join(',')).join(' ')+
+      '" stroke="#17645a" stroke-width="3" fill="'+fill+'"/>';
+    if(diagram.type==='constructed-triangle'){
+      const [a,b]=diagram.angles;
+      const tan=angle=>Math.tan(angle*Math.PI/180);
+      const rise=216/(1/tan(a)+1/tan(b)),peak=132+rise/tan(a);
+      return svg('مثلث شُيّد بزاويتين معلومتين وطول الضلع بينهما',
+        outline([[132,138],[348,138],[peak,138-rise]])+label(arNum(a)+'°',153,130,19)+
+        label(arNum(b)+'°',320,130,19)+label(diagram.base,240,162,22),175,' data-pdf-shaped-labels font-size="22"');
+    }
+    const vertices=Array.from({length:diagram.sides},(_,i)=>{
+      const angle=Math.PI*2*i/diagram.sides-Math.PI/2;
+      return [240+76*Math.cos(angle),88+76*Math.sin(angle)];
+    });
+    return svg('مضلع مقسّم إلى مثلثات بأقطار تنطلق من رأس واحد',
+      outline(vertices)+vertices.slice(2,-1).map(([x,y])=>
+        '<path d="M240 12L'+x+' '+y+'" stroke="#426f9f" stroke-width="2.5"/>').join(''),170);
+  }
+  function solidVisual(diagram,svg,label) {
+    const path=(d,fill='#e6f2ef',color='#17645a',dash='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+color+
+      '" stroke-width="2.5"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+    const circle=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#e6f2ef" stroke="#17645a" stroke-width="2.5"/>';
+    const shaped=' data-pdf-shaped-labels font-size="21"';
+    if(diagram.kind==='cylinder-net'){
+      const r=22,run=2*Math.PI*r,left=240-run/2;
+      return svg(diagram.label,path('M'+left+' 56h'+run+'v55h-'+run+'z')+
+        circle(240,34,r)+circle(240,133,r)+label('قاعدتان دائريتان وسطح جانبي',240,180,21),192,shaped);
+    }
+    if(diagram.kind==='square-pyramid-net'){
+      return svg(diagram.label,path('M213 55h54v54h-54z M213 55l27-45 27 45z M267 55l45 27-45 27z M267 109l-27 45-27-45z M213 109l-45-27 45-27z'),166);
+    }
+    if(diagram.kind==='sphere'){
+      return svg(diagram.label,circle(240,79,65)+path('M175 79a65 18 0 0 0 130 0','none','#426f9f')+
+        path('M175 79a65 18 0 0 1 130 0','none','#426f9f','5 4')+path('M240 79h65','none')+
+        '<circle cx="240" cy="79" r="4" fill="#153d50"/>'+label('نصف القطر',273,62,19),155,shaped);
+    }
+    return svg(diagram.label,path('M77 118l55-95 56 95a56 15 0 0 1-111 0z')+
+      path('M77 118a56 15 0 0 1 111 0 M132 23v95h38','none','#426f9f','5 4')+
+      path('M278 107l57-82 68 85-51 25z M335 25l17 110','none')+
+      path('M278 107l49-15 76 18 M335 25v87l26-7','none','#426f9f','5 4')+
+      path('M132 108h9v10 M335 103l8-2v9','none','#9d293b')+
+      label('مخروط',132,158,21)+label('هرم',340,158,21),169,shaped);
+  }
+  function statisticalVisual(diagram,svg,label) {
+    if(diagram.type==='box-plot'){
+      const [minimum,lower,median,upper,maximum]=diagram.values;
+      const x=value=>54+(value-minimum)*372/(maximum-minimum);
+      const ticks=Array.from({length:maximum-minimum+1},(_,index)=>{
+        const value=minimum+index,at=x(value);
+        return '<path d="M'+at+' 98v10" stroke="#153d50"/>'+label(arNum(value),at,129,20);
+      }).join('');
+      return svg(diagram.label,'<path d="M40 103H440 M'+x(minimum)+' 51H'+x(maximum)+' M'+
+        x(minimum)+' 38v26 M'+x(maximum)+' 38v26" stroke="#153d50" stroke-width="2"/>'+
+        '<rect x="'+x(lower)+'" y="28" width="'+(x(upper)-x(lower))+'" height="46" fill="#e6f2ef" stroke="#17645a" stroke-width="3"/>'+
+        '<path d="M'+x(median)+' 28v46" stroke="#17645a" stroke-width="3"/>'+ticks,140);
+    }
+    const colors=['#82bcac','#e4bd62','#8fbcd9'];
+    const point=angle=>[150+70*Math.cos(angle),80+70*Math.sin(angle)].join(' ');
+    let angle=-Math.PI/2;
+    const wedges=diagram.parts.map((percent,index)=>{
+      const last=angle,next=last+percent/100*Math.PI*2;
+      angle=next;
+      return '<path d="M150 80L'+point(last)+'A70 70 0 '+(percent>50?1:0)+' 1 '+point(next)+
+        'Z" fill="'+colors[index]+'" stroke="#153d50" stroke-width="1.5"/>';
+    }).join('');
+    const legend=diagram.labels.map((name,index)=>
+      '<rect x="276" y="'+(26+index*37)+'" width="18" height="18" fill="'+colors[index]+'" stroke="#153d50"/>'+
+      label(name,345,42+index*37,20)+label(arNum(diagram.parts[index])+'٪',427,42+index*37,20)).join('');
+    return svg(diagram.label,wedges+legend,161,' data-pdf-shaped-labels font-size="20"');
+  }
   function methodVisual(method) {
     if(method.model) return printModel(method.model);
     if(!method.diagram) return '';
@@ -151,8 +278,16 @@
     const text=(value,x,y,ink='#153d50')=>'<text x="'+x+'" y="'+y+'" text-anchor="end" font-size="28" fill="'+ink+'">'+
       qbEscape(value)+'</text>';
     const diagram=method.diagram;
-    const label=(value,x,y,size=17)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#153d50">'+qbEscape(value)+'</text>';
+    const label=(value,x,y,size=17)=>{
+      const numeric=/^[+−-]?[٠-٩0-9]+(?:[٫.–/][٠-٩0-9]+)?[°٪]?$/u.test(value);
+      const direction=numeric?' direction="ltr" unicode-bidi="isolate" data-label-direction="ltr"':'';
+      return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#153d50"'+direction+'>'+qbEscape(value)+'</text>';
+    };
     if(diagram.type==='geometry')return geometryVisual(diagram,svg,label);
+    if(diagram.type==='coordinate-series'||diagram.type==='grid-transform')return coordinateVisual(diagram,svg,label);
+    if(diagram.type==='constructed-triangle'||diagram.type==='polygon-fan')return constructionVisual(diagram,svg,label);
+    if(diagram.type==='solid')return solidVisual(diagram,svg,label);
+    if(diagram.type==='sectors'||diagram.type==='box-plot')return statisticalVisual(diagram,svg,label);
     if(diagram.type==='fraction-strips'){
       const strips=diagram.parts.map((parts,i)=>{
         const width=372/parts;
@@ -187,7 +322,7 @@
         const left=464-width*(x+1),top=9+y*35;
         return '<rect x="'+left+'" y="'+top+'" width="'+width+'" height="35" fill="'+(y?'#f7fbfc':'#deeee9')+
           '" stroke="#9bbcb3"/>'+label(value,left+width/2,top+23);
-      }).join('')).join(''),18+rows.length*35);
+      }).join('')).join(''),18+rows.length*35,' data-pdf-shaped-labels font-size="17"');
     }
     if(diagram.type==='dot-plot') {
       const x=index=>55+index*370/Math.max(1,diagram.labels.length-1);
@@ -240,9 +375,11 @@
         if(diagram.style==='line') return '<polyline points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+
           '" fill="none" stroke="'+color+'" stroke-width="3"/>'+values.map((v,i)=>
           '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+color+'"/>').join('');
-        const bar=diagram.series.length===1?25:17;
+        const histogram=diagram.style==='histogram';
+        const bar=histogram?width/diagram.labels.length:diagram.series.length===1?25:17;
         return values.map((v,i)=>'<rect x="'+(x(i)+(band-diagram.series.length/2)*bar)+
-          '" y="'+y(v)+'" width="'+bar+'" height="'+(baseline-y(v))+'" fill="'+color+'"/>').join('');
+          '" y="'+y(v)+'" width="'+bar+'" height="'+(baseline-y(v))+'" fill="'+color+'"'+
+          (histogram?' stroke="#153d50" stroke-width="1"':'')+'/>').join('');
       }).join('');
       return svg(diagram.label,grid+'<path d="M62 27V160H452" fill="none" stroke="#153d50" stroke-width="2"/>'+series+
         diagram.labels.map((name,i)=>label(name,x(i),189,24)).join('')+(diagram.legend||[]).map((name,i)=>

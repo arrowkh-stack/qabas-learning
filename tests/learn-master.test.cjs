@@ -14,6 +14,8 @@ function load() {
 test('all published summaries match a curriculum lesson, a verified source and a standalone PDF',()=>{
   const {QabasLearnMaster,QabasLearnMasterLessons}=load();
   const {lessons}=require('../docs/curriculum-icon-audit.json');
+  assert.deepEqual(Object.keys(QabasLearnMasterLessons).sort(),
+    lessons.map(({path,lesson})=>path+'|'+lesson).sort());
   for(const [key,meta] of Object.entries(QabasLearnMasterLessons)) {
     const [course,skill]=key.split('|');
     const book=lessons.find(row=>row.path===course&&row.lesson===skill);

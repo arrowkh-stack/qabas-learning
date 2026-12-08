@@ -819,5 +819,295 @@ globalThis.QabasLearnMasterLessons = Object.freeze({
     "title": "إنشاءات هندسية: رسم المستطيل",
     "term": 2,
     "chapter": 9
+  },
+  "timss8math|6-1": {
+    "title": "علاقات الزوايا والمستقيمات",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-2": {
+    "title": "خطة حل المسألة (استعمال الاستدلال المنطقي)",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-3": {
+    "title": "إنشاءات هندسية: رسم مثلث",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-4": {
+    "title": "المضلعات والزوايا",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-5": {
+    "title": "المضلعات المتطابقة",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-6": {
+    "title": "التماثل",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-7": {
+    "title": "الانعكاس",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|6-8": {
+    "title": "الانسحاب",
+    "term": 1,
+    "chapter": 6
+  },
+  "timss8math|9-1": {
+    "title": "المتتابعات",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-2": {
+    "title": "الدوال",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-3": {
+    "title": "تمثيل الدوال الخطية",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-4": {
+    "title": "ميل المستقيم",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-5": {
+    "title": "التغير الطردي",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-6": {
+    "title": "معادلة المستقيم بدلالة الميل والمقطع الصادي",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-7": {
+    "title": "أنظمة المعادلات",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-8": {
+    "title": "شكل الانتشار",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-9": {
+    "title": "خطة حل المسألة (إنشاء نموذج)",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-10": {
+    "title": "ضرب وحيدات الحد",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-11": {
+    "title": "قسمة وحيدات الحد",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|9-12": {
+    "title": "قوى وحيدات الحد",
+    "term": 2,
+    "chapter": 9
+  },
+  "timss8math|10-1": {
+    "title": "خطة حل المسألة (إنشاء جدول)",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-2": {
+    "title": "المدرجات التكرارية",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-3": {
+    "title": "القطاعات الدائرية",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-4": {
+    "title": "مقاييس النزعة المركزية والمدى",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-5": {
+    "title": "مقاييس التشتت",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-6": {
+    "title": "التمثيل بالصندوق وطرفيه",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-7": {
+    "title": "التمثيل بالساق والورقة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|10-8": {
+    "title": "اختيار طريقة التمثيل المناسبة",
+    "term": 2,
+    "chapter": 10
+  },
+  "timss8math|11-1": {
+    "title": "عد النواتج",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss8math|11-2": {
+    "title": "احتمال الأحداث المركبة",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss8math|11-3": {
+    "title": "الاحتمال النظري والاحتمال التجريبي",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss8math|11-4": {
+    "title": "خطة حل المسألة (تمثيل مسألة)",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss8math|11-5": {
+    "title": "استعمال المعاينة في التنبؤ",
+    "term": 2,
+    "chapter": 11
+  },
+  "timss8math|4-1": {
+    "title": "النسبة والمعدل",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-2": {
+    "title": "العلاقة الخطية",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-3": {
+    "title": "حل التناسبات",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-4": {
+    "title": "خطة حل المسألة (رسم شكل)",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-5": {
+    "title": "المضلعات المتشابهة",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-6": {
+    "title": "التكبير والتصغير",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|4-7": {
+    "title": "مقياس الرسم ومقياس النموذج",
+    "term": 1,
+    "chapter": 4
+  },
+  "timss8math|5-1": {
+    "title": "الكسور الاعتيادية والعشرية والنسب المئوية",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|5-2": {
+    "title": "الجبر: التناسب المئوي",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|5-3": {
+    "title": "إيجاد النسبة المئوية ذهنيًا",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|5-4": {
+    "title": "النسبة المئوية والتقدير",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|5-5": {
+    "title": "مهارة حل المسألة (التحقق من معقولية الجواب)",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|5-6": {
+    "title": "النسبة المئوية للتغير",
+    "term": 1,
+    "chapter": 5
+  },
+  "timss8math|7-3": {
+    "title": "خطة حل المسألة (حل مسألة أبسط)",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8math|7-7": {
+    "title": "حجم الهرم والمخروط",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8math|7-8": {
+    "title": "مساحة سطح المنشور والأسطوانة",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8math|7-9": {
+    "title": "مساحة سطح الهرم",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8math|7-10": {
+    "title": "مساحة سطح الكرة وحجمها",
+    "term": 2,
+    "chapter": 7
+  },
+  "timss8math|8-1": {
+    "title": "تبسيط التعابير الجبرية",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-2": {
+    "title": "حل معادلات ذات خطوتين",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-3": {
+    "title": "كتابة معادلات ذات خطوتين",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-4": {
+    "title": "حل معادلات تتضمن متغيرات في طرفيها",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-5": {
+    "title": "خطة حل المسألة (التخمين والتحقق)",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-6": {
+    "title": "المتباينات",
+    "term": 2,
+    "chapter": 8
+  },
+  "timss8math|8-7": {
+    "title": "حل المتباينات",
+    "term": 2,
+    "chapter": 8
   }
 });
