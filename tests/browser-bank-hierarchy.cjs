@@ -20,7 +20,7 @@ const out=process.env.QABAS_BANK_LAYOUT_OUT;
 async function auditCurriculum(page,id,semester){
   const failures=await page.evaluate(({id,semester})=>{
     const [prefix]=assessmentBankFields[id];
-    const curr=assessmentBankCurriculum(id);
+    const curr=qbCurriculum(id);
     const field=suffix=>document.getElementById(prefix+suffix);
     const chapters=curr.chapters.filter(ch=>ch.semester===semester);
     const list=()=>document.getElementById('science4LessonCards');

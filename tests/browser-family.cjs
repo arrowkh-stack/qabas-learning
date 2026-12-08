@@ -116,10 +116,13 @@ async function main(){
     assert.equal(await stats(page,'timss8science'),0);
     await role(page,'student');
     await go(page,'qb-lessons-timss4math');
+    await page.locator('[data-companion-chapter]').first().click();
+    await page.locator('[data-companion-lesson]:visible').first().click();
     const journey=page.locator('#qbJourney');
+    await journey.locator('[data-companion-tool=solve]').click();
     assert.equal(await journey.locator('[data-lesson-step]:visible').count(),1);
     assert.equal(await journey.locator('[data-lesson-guide] button').count(),6);
-    assert.equal(await journey.locator('[data-lesson-guide] [aria-current="step"]').innerText(),'١\nأقرأ');
+    assert.equal(await journey.locator('[data-lesson-guide] [aria-current="step"] strong').innerText(),'أقرأ');
     await journey.getByRole('button',{name:'التالي',exact:true}).click();
     assert.match(await journey.locator('[data-lesson-step-status]').innerText(),/٢/);
     await journey.getByRole('button',{name:'السابق',exact:true}).click();

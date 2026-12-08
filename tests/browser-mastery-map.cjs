@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
 const course='timss8science';
 const shared=[
   ['qb-diagnostic-'+course,'#qmdPlanner'],
-  ['qb-lessons-'+course+'~view=concept','#qbConcept[open]'],
+  ['qb-lessons-'+course+'~view=concept','#qbConcept:visible'],
   ['qb-lessons-'+course+'~view=practice','#qbIndependentExercise:visible'],
   ['qb-mistakes-'+course,'.qb-page'],
   ['qb-labs-'+course,'#qabasLabReview .q-lab-directory'],

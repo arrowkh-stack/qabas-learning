@@ -633,5 +633,6 @@
     render();
     return true;
   }
-  globalThis.QabasLearnMaster=Object.freeze({lesson,verified,route,link,open,summary:printable});
+  const lessonIdea=(path,skill)=>load(path,skill).then(data=>data.idea);
+  globalThis.QabasLearnMaster=Object.freeze({lesson,verified,route,link,open,lessonIdea,summary:printable});
 })();

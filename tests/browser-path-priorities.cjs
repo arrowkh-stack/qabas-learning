@@ -90,7 +90,7 @@ async function main(){
               await page.waitForFunction(expected=>location.hash===expected,hrefs[0]);
               if(role==='parent') await page.locator('.family-progress').waitFor();
               if(role==='teacher') await page.locator('#qbTeachContent').waitFor();
-              if(role==='student') await page.locator('#qbLessonSelect').waitFor({state:'attached'});
+              if(role==='student') await page.locator('.qb-companion').waitFor({state:'attached'});
             }
             results.push(record);
           }

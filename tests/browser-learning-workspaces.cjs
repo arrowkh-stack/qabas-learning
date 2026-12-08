@@ -30,60 +30,124 @@ async function position(page){
 }
 
 async function companion(page,base,path){
-  await page.goto(base+'#qb-lessons-'+path);
+  const route='#qb-lessons-'+path;
+  await page.goto(base+route);
+  const picker=page.locator('.qb-companion-picker');
   const journey=page.locator('#qbJourney');
-  await journey.waitFor();
+  await picker.waitFor();
   assert.equal(await page.locator('#detailView h2').textContent(),'رفيق التعلّم');
-  const heights=await journey.locator('.qb-prep-grid > *').evaluateAll(cards=>cards.map(card=>card.getBoundingClientRect().height));
-  assert.ok(Math.abs(heights[0]-heights[1])<2);
-  const picker=page.locator('.qb-companion-picker .lesson-picker-menu');
-  await picker.locator('summary').click();
-  if(await picker.locator('[data-lesson-search]').count()){
-    const filter=picker.locator('[data-lesson-search]');
-    await filter.fill('لا يوجد درس بهذه الكلمات');
-    await picker.locator('[data-lesson-empty]').waitFor();
-    await filter.fill('');
+  const settings=page.locator('.qb-companion-settings');
+  await settings.locator('summary').click();
+  await settings.locator('#qbMotion').check();
+  assert(await page.evaluate(()=>document.documentElement.classList.contains('qb-motion')));
+  await settings.locator('summary').click();
+  const search=picker.locator('[data-companion-search]');
+  const takeScreenshot=async(name,area)=>{
+    if(process.env.QABAS_COMPANION_OUT)await area.screenshot({
+      path:require('node:path').join(process.env.QABAS_COMPANION_OUT,path+'-'+page.viewportSize().width+'-'+name+'.png'),animations:'disabled'
+    });
+  };
+  await search.fill('لا يوجد درس بهذه الكلمات');
+  await picker.getByText('لا توجد دروس تطابق البحث.').waitFor();
+  await search.fill('');
+  const chapters=picker.locator('[data-companion-chapter]');
+  const lessons=picker.locator('[data-companion-lesson]:visible');
+  for(const term of [2,1]){
+    await picker.locator('[data-companion-term="'+term+'"]').click();
+    const expected=await page.evaluate(({path,term})=>assessmentBankChapters({path,semester:term}).map(c=>String(c.id)),{path,term});
+    assert.deepEqual(await chapters.evaluateAll(cards=>cards.map(card=>card.dataset.companionChapter)),expected);
   }
-  await picker.locator('[data-lesson-option]').nth(1).click();
-  const skill=await page.locator('#qbLessonSelect').inputValue();
+  await chapters.first().click();
+  const expected=await page.evaluate(path=>{
+    const open=document.querySelector('[data-companion-chapter][aria-expanded=true]').dataset.companionChapter;
+    return assessmentBankLessons({path,semester:1,chapter:open}).map(l=>l.id);
+  },path);
+  assert.deepEqual(await lessons.evaluateAll(cards=>cards.map(card=>card.dataset.companionLesson)),expected);
+  assert(await lessons.first().locator('small bdi').count());
+  await takeScreenshot('directory',picker);
+  await lessons.nth(1).scrollIntoViewIfNeeded();
+  const fromList=await page.evaluate(()=>scrollY);
+  await lessons.nth(1).click();
+  await journey.waitFor();
+  const skill=await journey.getAttribute('data-skill');
+  assert.equal(skill,expected[1]);
+  assert.equal(await journey.locator('[data-companion-tool]').count(),6);
+  assert.equal(await journey.locator('[data-companion-panel]:visible').count(),0);
+  const icons=await journey.locator('[data-companion-tool] [data-qabas-art]').evaluateAll(a=>a.map(node=>node.dataset.qabasArt));
+  assert.equal(new Set(icons).size,6);
+  await takeScreenshot('lesson',journey);
+  await journey.locator('[data-companion-back]').click();
+  await picker.waitFor();
+  await expectRestored(page,fromList);
+  assert(await lessons.nth(1).isVisible());
+  await lessons.nth(1).click();
+  await journey.locator('[data-companion-tool=concept]').click();
+  await journey.locator('#qbConcept:visible').waitFor();
+  assert.equal(await journey.locator('[data-companion-panel]:visible').count(),1);
+  await journey.locator('[data-companion-tool=resources]').click();
+  const school=journey.locator('#qbCompanion-resources');
+  assert.equal(await school.locator('a[target=_blank]').count(),5);
+  await school.getByRole('link',{name:'بنك الأسئلة',exact:true}).click();
+  await page.locator('.assessment-bank-primary [id$=Lesson]').waitFor();
+  assert.equal(await page.locator('.assessment-bank-primary [id$=Lesson]').inputValue(),skill);
+  await page.goBack();
+  await school.waitFor();
+  await journey.locator('[data-companion-tool=learn]').click();
+  await page.locator('.qlm h3').first().waitFor();
+  await page.goBack();
+  await school.waitFor();
+  await journey.locator('[data-companion-tool=diagnostic]').click();
+  await page.locator('#qmdPlanner').waitFor();
+  assert.equal(await page.locator('#qmdPlanner [data-qmd-skill]:checked').first().inputValue(),skill);
+  await page.goBack();
+  await school.waitFor();
+  await journey.locator('[data-companion-tool=challenge]').click();
+  await journey.locator('[data-companion-challenge]').click();
+  await journey.locator('#challengeBody .challenge-counter').waitFor();
+  assert(await page.evaluate(()=>challengeState.questions.length>0));
+  await journey.locator('[data-companion-tool=solve]').click();
   const steps=journey.locator('[data-lesson-step-target]');
   assert.equal(await steps.count(),6);
   assert.equal(await journey.locator('[data-lesson-step]:visible').count(),1);
   assert.equal(await steps.first().getAttribute('aria-current'),'step');
   await journey.locator('[data-lesson-next]').click();
   assert.equal(await steps.nth(1).getAttribute('aria-current'),'step');
+  assert.equal(await steps.first().getAttribute('data-completed'),'');
+  assert.equal(await steps.locator('.qb-step-check:visible').count(),1);
   await steps.nth(4).press('Enter');
+  await takeScreenshot('steps',journey.locator('#qbCompanion-solve'));
   const solve=journey.locator('#qbIndependentExercise');
-  assert.equal(await solve.textContent(),'حلّ تمرينًا');
-  await solve.click();
-  const current=await journey.locator('#qbStudy').getAttribute('data-question');
-  assert.ok(current);
-  await solve.click();
-  const variants=await page.evaluate(({path,skill})=>new Set(qbLearningPath(path,skill).items.map(practiceQuestionKey)).size,{path,skill});
-  const next=await journey.locator('#qbStudy').getAttribute('data-question');
-  if(variants>1)assert.notEqual(next,current);
-  else {
-    assert.equal(next,current);
-    assert.match(await journey.locator('#qbIndependentStatus').innerText(),/استعرضت جميع التمارين/);
+  if(await solve.count()){
+    assert.equal(await solve.textContent(),'حلّ تمرينًا');
+    const before=await page.evaluate(()=>readAttempts().length);
+    await solve.click();
+    const current=await journey.locator('#qbStudy').getAttribute('data-question');
+    assert.ok(current);
+    await solve.click();
+    const variants=await page.evaluate(({path,skill})=>new Set(qbLearningPath(path,skill).items.map(practiceQuestionKey)).size,{path,skill});
+    const next=await journey.locator('#qbStudy').getAttribute('data-question');
+    if(variants>1)assert.notEqual(next,current);
+    else {
+      assert.equal(next,current);
+      assert.match(await journey.locator('#qbIndependentStatus').innerText(),/استعرضت جميع التمارين/);
+    }
+    assert.equal(await page.evaluate(()=>readAttempts().length),before);
+    await steps.last().click();
+    assert.equal(await journey.locator('#qbStudy').isVisible(),false);
+    await steps.nth(4).click();
+    assert.equal(await journey.locator('#qbStudy').isVisible(),true);
   }
-  const exercise=journey.locator('#qbStudy');
-  assert.equal(await exercise.isVisible(),true);
-  await steps.last().click();
-  assert.equal(await exercise.isVisible(),false);
-  await steps.nth(4).click();
-  assert.equal(await exercise.isVisible(),true);
   const y=await position(page);
   await page.evaluate(()=>goPage('privacy'));
   await page.waitForURL('**/#privacy');
   await page.goBack();
   await expectRestored(page,y);
-  assert.equal(await page.locator('#qbLessonSelect').inputValue(),skill);
+  assert.equal(await journey.getAttribute('data-skill'),skill);
   assert.equal(await steps.nth(4).getAttribute('aria-current'),'step');
-  assert.equal(await exercise.getAttribute('data-question'),next);
-
+  assert.equal(await steps.first().getAttribute('data-completed'),'');
   await page.goto(base+'#qb-lessons-'+path+'~'+encodeURIComponent(skill));
   await journey.waitFor();
-  assert.equal(await page.locator('#qbLessonSelect').inputValue(),skill);
+  assert.equal(await journey.getAttribute('data-skill'),skill);
 }
 
 async function planner(page,base,path,teacher,submit){

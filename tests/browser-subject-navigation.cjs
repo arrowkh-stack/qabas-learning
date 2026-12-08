@@ -74,7 +74,7 @@ async function main(){
             }
             if(width===768){
               for(const [href,marker] of [
-                ['qb-lessons-'+id,'.lesson-picker-menu summary'],
+                ['qb-lessons-'+id,'.qb-companion-picker'],
                 ['grade'+grade+'-'+subject+'-bank~intent=simulation','.assessment-intent'],
                 ['grade'+grade+'-'+subject+'-bank~intent=worksheet','.assessment-intent'],
                 ['qb-games-'+id,'a[href="#games-'+id+'"]'],
@@ -106,17 +106,16 @@ async function main(){
         }
         if(role==='student' && width===768){
           await go('qb-lessons-timss4math');
-          const menu=page.locator('#qbLessonSelect + .lesson-picker-menu');
-          await menu.locator('summary').click();
-          await menu.locator('[data-lesson-option]').nth(1).click();
-          const selected=await page.locator('#qbLessonSelect').inputValue();
+          const menu=page.locator('.qb-companion-picker');
+          await menu.locator('[data-companion-chapter]').first().click();
+          await menu.locator('[data-companion-lesson]:visible').nth(1).click();
+          const selected=await page.locator('#qbJourney').getAttribute('data-skill');
           await go('timss4math');
           await page.locator('.qb-journey-card').getByRole('button',{name:'تابع درسَك'}).click();
-          assert.equal(await page.locator('#qbLessonSelect').inputValue(),selected);
-          await page.getByRole('link',{name:'إعدادات القراءة',exact:true}).click();
+          assert.equal(await page.locator('#qbJourney').getAttribute('data-skill'),selected);
+          await page.locator('.qb-companion-settings summary').click();
           await page.locator('.qb-settings').waitFor();
-          await go('qb-lessons-timss4math');
-          await page.getByText('تحدّي الفهم',{exact:true}).first().click();
+          await page.locator('[data-companion-tool=challenge]').click();
           await page.getByRole('button',{name:'ابدأ التدريب',exact:true}).click();
           await page.locator('#challengeBody .challenge-counter').waitFor();
           await go('simulation-timss4science~term=1&count=5');

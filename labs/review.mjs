@@ -56,7 +56,12 @@ function labCard({title,icon,art,href,attributes='',done=false},adapter) {
 }
 
 export function show(container,path,token,adapter) {
-  const entries=[...new Map(catalog.filter(lab=>lab.path===path).map(lab=>[lab.id,lab])).values()];
+  const chapterInfo=new Map((adapter.chapters||[]).map(chapter=>[chapter.id,chapter]));
+  const lessonInfo=new Map((adapter.lessons||[]).map((lesson,index)=>[lesson.id,{lesson,index}]));
+  const entries=[...new Map(catalog.filter(lab=>lab.path===path).map(lab=>[lab.id,lab])).values()].map(lab=>{
+    const record=lessonInfo.get(lab.lesson)?.lesson;
+    return record?{...lab,chapter:chapterInfo.get(record.chapterId)?.title??lab.chapter,term:record.semester}:lab;
+  });
   const classic=token==='classic'?classicExperiments[path]:null;
   const selected=entries.find(lab=>lab.id===(classic?.id||token));
   container.classList.add('q-lab');
@@ -64,7 +69,9 @@ export function show(container,path,token,adapter) {
   const [,termNumber,chapter]=/^s([12])(?:-c(\d+))?$/.exec(token) || [];
   const term=Number(termNumber || 1);
   const groups=new Map();
-  const ordered=entries.filter(lab=>lab.term===term).sort((a,b)=>a.lesson.localeCompare(b.lesson,'en',{numeric:true}));
+  const ordered=entries.filter(lab=>lab.term===term).sort((a,b)=>
+    (lessonInfo.get(a.lesson)?.index??Infinity)-(lessonInfo.get(b.lesson)?.index??Infinity)||
+    a.lesson.localeCompare(b.lesson,'en',{numeric:true}));
   for (const lab of ordered) {
     const number=chapterNumber(lab);
     if (!groups.has(number)) groups.set(number,{number,title:lab.chapter,labs:[]});

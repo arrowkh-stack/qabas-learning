@@ -52,7 +52,7 @@ function cases(role){
   else shared.push(start('progress','#detailView.active'));
   paths.forEach((id,i)=>{
     shared.push(start(id,'.qpath'),start('qb-desk-'+id,'.qpath-board'),
-      start('qb-lessons-'+id,'.lesson-picker-menu'),
+      start('qb-lessons-'+id,'.qb-companion-picker'),
       start('grade'+id[5]+'-'+id.slice(6)+'-bank','.assessment-bank'),
       start('qb-diagnostic-'+id,'#qmdPlanner [data-qmd-chapter] summary'),
       start('qb-sim-'+id,'.subject-cards'),

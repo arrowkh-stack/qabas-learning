@@ -112,10 +112,17 @@ async function main(){
             for(const [key,glyph] of skills) assert.equal(glyph,ledger.skills.find(skill=>skill.path===course&&skill.id===key)?.icon,key);
           }
           await page.goto(base+'#qb-lessons-'+course);
-          const picker=page.locator('#qbLessonSelect + .lesson-picker-menu');
-          await picker.locator('summary').click();
-          const lessonOptions=await picker.locator('[data-lesson-option]').evaluateAll(nodes=>nodes.map(option=>[option.dataset.lessonOption,option.querySelector('[data-qabas-art]')?.dataset.qabasArt]));
-          for(const [key,glyph] of lessonOptions) if(lessonArt(key)) assert.equal(glyph,lessonArt(key));
+          const picker=page.locator('.qb-companion-picker');
+          for(const term of [1,2]){
+            await picker.locator('[data-companion-term="'+term+'"]').click();
+            const topics=picker.locator('[data-companion-chapter]');
+            checked+=await checkCards(topics,'companionChapter',chapterArt);
+            for(const topic of await topics.all()){
+              await topic.click();
+              checked+=await checkCards(picker.locator('#qbCompanionLessons:visible [data-companion-lesson]'),
+                'companionLesson',lessonArt);
+            }
+          }
           for(const term of [1,2]){
             await page.goto(base+'#qb-labs-'+course+'~review=s'+term);
             const cards=page.locator('#qabasLabReview [data-lab-unit]');
