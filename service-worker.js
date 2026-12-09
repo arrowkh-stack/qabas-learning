@@ -1,4 +1,4 @@
-const version='2026-12-09-qabas-functional-actions';
+const version='2026-12-09-qabas-session-icons';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -113,6 +113,7 @@ paths.push('./qabas-learn-master.js?v=arabic-labels','./qabas-question-visuals.j
   './qabas-vector-pdf.js?v=arabic-labels','./vendor/educational-pdf/svg-to-pdfkit.js?v=arabic-labels');
 paths.push('./qabas-icons.js?v=functional-actions','./qabas-action-dialog.js?v=functional-actions',
   './qabas-action-dialog.css?v=functional-actions','./qabas-question-view.js?v=functional-actions','./qabas-document.js?v=functional-actions');
+paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=session-icons');
 paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-lessons.js?v=lesson-library-batch-06','./qabas-learn-master.js?v=lesson-library-batch-06',
   './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards','./qabas-report-pdf.js?v=lesson-library-batch-04',
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');

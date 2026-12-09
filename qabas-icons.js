@@ -78,10 +78,11 @@
   const actionPaths={
     back:'M4 12h16m-7-7 7 7-7 7', close:'m6 6 12 12M18 6 6 18',
     check:'m5 12 4 4L19 6', pending:'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
-    warning:'M12 4 2.5 20h19L12 4Zm0 6v4m0 3h.01', skip:'m15 6-7 6 7 6M5 6v12',
+    warning:'M12 4 2.5 20h19L12 4Zm0 6v4m0 3h.01', skip:'M21 12H7m6-6-6 6 6 6M3 5v14',
     save:'M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6',
-    resume:'m8 5 12 7-12 7V5Z', pause:'M9 5v14m6-14v14', restart:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+    resume:'m8 5 12 7-12 7V5Z', pause:'M9 5v14m6-14v14', restart:'M3 12a9 9 0 1 1 3 6.7M3 4v8h8',
     delete:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7',
+    cancel:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm-3-13 6 6m0-6-6 6',
     stop:'M6 6h12v12H6z', edit:'m4 20 4-1L20 7l-3-3L5 16z',
     view:'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
     next:'M20 12H4m7-7-7 7 7 7', download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
@@ -89,7 +90,7 @@
     copy:'M8 8h12v12H8zM16 8V4H4v12h4', print:'M6 9V4h12v5M6 16H3V9h18v7h-3M6 14h12v6H6z',
     hint:'M9 18h6m-5 3h4m-6-6c0-1-3-3-3-7a7 7 0 0 1 14 0c0 4-3 6-3 7',
     settings:'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4',
-    submit:'M4 10v10h16V10m-4 2-4 4-4-4m4 4V3',
+    submit:'m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13',
     more:'M5 12h.01m6.99 0h.01m6.99 0h.01',
     search:'M16 16l4 4M18 11A7 7 0 1 1 4 11a7 7 0 0 1 14 0',
     upload:'M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4',
@@ -100,7 +101,7 @@
   };
   function action(name) {
     if(!Object.hasOwn(actionPaths,name)) return '';
-    return '<svg class="qabas-action-icon" data-icon-action="'+name+'" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
+    return '<svg class="qabas-action-icon" data-icon-action="'+name+'" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
   }
   globalThis.QabasIcons=Object.freeze({html,tile,subject,forRoute,lesson,mount,action});
   document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});

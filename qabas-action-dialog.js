@@ -5,10 +5,10 @@
     submit:'document', save:'document', print:'document', download:'document', upload:'document', share:'document',
     close:'neutral', back:'neutral', view:'neutral', edit:'neutral', copy:'neutral',
     settings:'neutral', search:'neutral', more:'neutral', pause:'neutral', sound:'neutral', map:'neutral', report:'neutral',
-    delete:'danger', stop:'danger', restart:'neutral',
+    delete:'danger', cancel:'danger', stop:'danger', restart:'neutral',
   };
   const names=[
-    [/^(?:نعم،\s*)?(?:إلغاء|ألغ|إتلاف|تجاهل)/u,'stop'],
+    [/^(?:نعم،\s*)?(?:إلغاء|ألغ|إتلاف|تجاهل)/u,'cancel'],
     [/^(?:نعم،\s*)?(?:حذف|احذف|مسح|امسح)/u,'delete'],
     [/^(?:تسليم|سلم|أرسل الإجابة|إرسال الإجابة)/u,'submit'],
     [/^(?:تنزيل|نزل|تحميل|صدر|تصدير)/u,'download'],
@@ -16,6 +16,7 @@
     [/^(?:حفظ|احفظ|سجل الملاحظة)/u,'save'],
     [/^(?:تخط|تجاوز)/u,'skip'],[/تلميح|مساعدة على الحل/u,'hint'],
     [/^(?:تأكيد|أكد|تحقق من الإجابة|إضافة إلى|فهمت طريقة اللعب)/u,'check'],
+    [/^(?:نعم،\s*)?(?:ابدأ من جديد|أبدأ من جديد|بدء محاولة جديدة|بدء الجولة من جديد)/u,'restart'],
     [/^(?:حل تمرين|ابدأ|أبدأ|بدء|استئناف|استأنف|تابع|أكمل|متابعة|واصل|شغل)/u,'resume'],
     [/^(?:السؤال التالي|المرحلة التالية|الخطوة التالية|التالي|استنتج|أظهر الخطوة)/u,'next'],
     [/^(?:السؤال السابق|المرحلة السابقة|الخطوة السابقة|السابق|رجوع|عودة|العودة|عد إلى)/u,'back'],
@@ -138,6 +139,7 @@
     cancel.dataset.actionPriority=primary==='safe'?'primary':'secondary';
     confirm.textContent=accept;
     confirm.dataset.actionIcon=icon;
+    if(icon!=='check'&&Object.hasOwn(meanings,icon))confirm.dataset.actionKind=icon;
     confirm.dataset.actionTone=tone;
     confirm.dataset.actionPriority=primary==='accept'?'primary':'secondary';
     (primary==='accept'?confirm:cancel).autofocus=true;

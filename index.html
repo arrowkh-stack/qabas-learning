@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=functional-actions"></script><link rel="stylesheet" href="./qabas-action-dialog.css?v=functional-actions"><script src="./qabas-action-dialog.js?v=functional-actions"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=session-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css?v=functional-actions"><script src="./qabas-action-dialog.js?v=session-icons"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -11072,7 +11072,7 @@ function requestFinishExam(trigger,skipCurrent=false) {
   if(incomplete) message+=' لديك '+arNum(incomplete)+' من الإجابات غير المكتملة.';
   if(!remaining&&incomplete) message='يمكنك العودة لإكمال '+arNum(incomplete)+' من الإجابات قبل التسليم.';
   const dialog=QabasActionDialog.open({title:'هل تريد تسليم الاختبار؟',message,body:counts,
-    safe:'العودة إلى الأسئلة',accept:'تسليم الاختبار',primary:needsReview?'safe':'accept',
+    safe:'العودة إلى الأسئلة',accept:'تسليم الاختبار',primary:needsReview?'safe':'accept',icon:'submit',
     trigger,parent:body,className:'exam-finish-dialog',
     onClose(accepted){if(!accepted&&st===challengeState) qbTick();},
     onAccept(dialog){dialog.close('accept');submitElectronicExam(st,answers);}});
@@ -11115,7 +11115,7 @@ function requestExamDiscard(trigger,restart=false) {
   const dialog=QabasActionDialog.open({title:restart?'هل تريد بدء الاختبار من جديد؟':'هل تريد إلغاء الاختبار؟',
     message:'ستفقد جميع إجاباتك في هذا الاختبار، ولن تُحتسب نتيجتك أو تُسجَّل هذه المحاولة ضمن تقدّمك.',
     safe:'متابعة الاختبار',safeIcon:'resume',accept:restart?'نعم، ابدأ من جديد':'نعم، إلغاء الاختبار',
-    tone:'danger',icon:restart?'restart':'stop',trigger,parent:body,className:'exam-cancel-dialog',
+    tone:'danger',icon:restart?'restart':'cancel',trigger,parent:body,className:'exam-cancel-dialog',
     onClose(){if(st===challengeState) qbTick();},
     onAccept(dialog,error){
       if (st!==challengeState || st.finished) return;
@@ -17241,7 +17241,7 @@ function drawChallenge(moveFocus = false) {
         ${submit ? `<button type="button" onclick="requestSkipQuestion(this)">${QabasIcons.action('skip')}تخطَّ السؤال</button>
           <button type="button" class="exam-finish-trigger" data-action-kind="submit" data-action-priority="secondary" onclick="requestFinishExam(this)">تسليم الاختبار</button>` : ''}
         <details class="challenge-session-options"><summary data-action-icon="more">إجراءات الجلسة</summary><button class="btn secondary" type="button" data-action-kind="restart" data-action-intent="danger" onclick="${submit?'requestExamDiscard(this,true)':'requestActivityRestart(this)'}">ابدأ من جديد</button></details>
-      </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${QabasIcons.action('stop')}إلغاء الاختبار</button></div>`:''}`;
+      </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${QabasIcons.action('cancel')}إلغاء الاختبار</button></div>`:''}`;
     if (submit) qbFillInput(el,q,st.answers[st.i], 'nextChallenge');
   }
   qbTick();

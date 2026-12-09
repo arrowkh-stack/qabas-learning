@@ -148,13 +148,18 @@ async function main(){
         await page.locator('#dive').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-portrait.png')});
       }
       const pause=page.locator('#pauseDive');
+      assert.equal(await pause.locator('svg[data-icon-action="pause"]').count(),1);
       await pause.tap();
       const position=(await gameState(page,engine)).pos;
       await page.waitForTimeout(110);
       assert.equal((await gameState(page,engine)).pos,position);
       await page.setViewportSize({width:844,height:390});
       if(engine==='drive') await page.locator('#drivePause [data-drive-resume]').tap();
-      else await pause.tap();
+      else {
+        assert.equal(await pause.locator('svg[data-icon-action="resume"]').count(),1);
+        await pause.tap();
+        assert.equal(await pause.locator('svg[data-icon-action="pause"]').count(),1);
+      }
       assert(await page.evaluate(()=>document.scrollingElement.scrollWidth<=document.documentElement.clientWidth));
       for(let item=1;item<=3;item++) await answerCycle(page,engine,item!==2,item);
       if(process.env.QABAS_GAME_SCREEN_DIR) {

@@ -1,4 +1,4 @@
-<!doctype html><html data-qabas-standalone="game" lang="ar" dir="rtl"><meta charset="utf-8"><script src="../qabas-navigation.js"></script><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../qabas-icons.js?v=functional-actions"></script><link rel="stylesheet" href="../qabas-action-dialog.css?v=functional-actions"><script src="../qabas-action-dialog.js?v=functional-actions"></script><script src="../qabas-theme.js?v=role-home"></script>
+<!doctype html><html data-qabas-standalone="game" lang="ar" dir="rtl"><meta charset="utf-8"><script src="../qabas-navigation.js"></script><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:"><meta name="viewport" content="width=device-width, initial-scale=1"><script src="../qabas-icons.js?v=session-icons"></script><link rel="stylesheet" href="../qabas-action-dialog.css?v=functional-actions"><script src="../qabas-action-dialog.js?v=session-icons"></script><script src="../qabas-theme.js?v=role-home"></script>
 <script src="./play-runtime.js"></script>
 <title>مغامرة كنوز الأعداد</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/pwa/favicon-32.png">
@@ -359,7 +359,10 @@ $('resume').onclick=()=>{profile=key();gameReportStudent=gameStudent();let r=rea
 function updateHud(){$('crystals').innerHTML=QabasIcons.html('gem')+' '+ar(batchCollected)+' / '+ar(need(queue[Math.min(i,queue.length-1)]));$('energy').innerHTML=QabasIcons.html('heart').repeat(energy)+QabasIcons.html('heart-empty').repeat(3-energy);$('energy').setAttribute('aria-label','الأرواح المتبقية '+ar(energy));$('score').innerHTML=QabasIcons.html('daily')+' '+ar(totalCrystals*10+(mode==='test'?0:masteredCount()*100));$('divePearls').textContent=mode==='test'?'أُجيب عنها '+ar(log.length):'صحيحة '+ar(masteredCount());$('diveProgress').textContent='الأسئلة المتبقية '+ar(Math.max(0,baseQueue.length-i));}
 function ping(f=650){if(!audio)return;unlockAudio().then(()=>{if(!ctx||ctx.state!=='running')return;let o=ctx.createOscillator(),v=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f;o.type='triangle';v.gain.setValueAtTime(.11,t);v.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(v);v.connect(ctx.destination);o.start();o.stop(t+.23)})}
 function buildWorld(){platforms=[];gems=[];hazards=[];const seg=620;world=queue.length*seg+760;for(let k=0;k<queue.length;k++){let x=k*seg,n=need(queue[k]),theme=queue[k].j;let high=theme%2?335:350;platforms.push({x,y:440,w:555,h:100},{x:x+175,y:high,w:145,h:18},{x:x+345,y:300,w:125,h:18});let spots=[[90,402],[160,402],[240,high-32],[300,402],[400,268],[440,402],[500,402]];for(let a=0;a<Math.min(7,n+2);a++){let pt=spots[a];gems.push({x:x+pt[0],y:pt[1],q:k,order:a,taken:savedGemIds.includes(k+':'+a)});}if(k%2===0||theme>=2)hazards.push({x:x+350,y:417,phase:k,range:14});hazards.push({x:x+530,y:417,phase:k+2,range:8});if(theme>=4&&k%2===1)hazards.push({x:x+205,y:417,phase:k+4,range:10});}platforms.push({x:queue.length*seg,y:440,w:760,h:100});}
-function beginDive(resume=false,restore=null){unlockAudio();keys.clear();loop.stop();active=false;paused=false;inv=1.2;if(!resume){buildWorld();player=restore?.player || {x:restore?(restore.position ?? check):75,y:390,vx:0,vy:0,ground:false,face:1};camera=clamp(player.x-240,0,world-W);elapsed=restore?.elapsed || 0;}$('diveStage').textContent=stages[queue[Math.min(i,queue.length-1)].j].title+' • '+places[queue[Math.min(i,queue.length-1)].j];$('pauseDive').textContent='إيقاف مؤقت';$('diveHint').textContent=i>=queue.length?'توجه إلى بوابة الإتقان.':'المطلوب: '+ar(need(queue[i]))+' جوهرة • يمكنك تجاوز بعض الجواهر • عند السقوط أجب عن سؤال الإنقاذ.';updateHud();draw();show('dive',()=>{
+function renderDivePause(){
+  $('pauseDive').innerHTML=QabasIcons.action(paused?'resume':'pause')+(paused?' استئناف':' إيقاف مؤقت');
+}
+function beginDive(resume=false,restore=null){unlockAudio();keys.clear();loop.stop();active=false;paused=false;inv=1.2;if(!resume){buildWorld();player=restore?.player || {x:restore?(restore.position ?? check):75,y:390,vx:0,vy:0,ground:false,face:1};camera=clamp(player.x-240,0,world-W);elapsed=restore?.elapsed || 0;}$('diveStage').textContent=stages[queue[Math.min(i,queue.length-1)].j].title+' • '+places[queue[Math.min(i,queue.length-1)].j];renderDivePause();$('diveHint').textContent=i>=queue.length?'توجه إلى بوابة الإتقان.':'المطلوب: '+ar(need(queue[i]))+' جوهرة • يمكنك تجاوز بعض الجواهر • عند السقوط أجب عن سؤال الإنقاذ.';updateHud();draw();show('dive',()=>{
     active=true;
     if(queue[i] && (restore?.pendingQuestion || batchCollected>=need(queue[i]))) challenge(Boolean(restore?.fallQuestion));
     else loop.start();
@@ -410,7 +413,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden) loop.star
 $('pauseDive').onclick=()=>{
   if(!active) return;
   paused=!paused;keys.clear();
-  $('pauseDive').textContent=paused?'استئناف':'إيقاف مؤقت';
+  renderDivePause();
   if(paused){loop.stop();persistRun();}else loop.start();
 };
 
