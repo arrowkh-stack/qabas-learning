@@ -1,4 +1,4 @@
-const version='2026-12-09-qabas-direct-session-controls';
+const version='2026-12-09-qabas-shared-directory';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -115,6 +115,8 @@ paths.push('./qabas-icons.js?v=functional-actions','./qabas-action-dialog.js?v=f
   './qabas-action-dialog.css?v=functional-actions','./qabas-question-view.js?v=functional-actions','./qabas-document.js?v=functional-actions');
 paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=session-icons');
 paths.push('./qabas-action-dialog.js?v=direct-session-controls','./qabas-action-dialog.css?v=direct-session-controls');
+paths.push('./qabas-curriculum-directory.js','./qabas-curriculum-directory.css','./qabas-diagnostics.css?v=shared-directory',
+  './qabas-action-dialog.js?v=shared-directory','./labs/review.css?v=shared-directory','./labs/review.mjs?v=shared-directory');
 paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-lessons.js?v=lesson-library-batch-06','./qabas-learn-master.js?v=lesson-library-batch-06',
   './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards','./qabas-report-pdf.js?v=lesson-library-batch-04',
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');

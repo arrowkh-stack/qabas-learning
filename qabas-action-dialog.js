@@ -29,7 +29,7 @@
     [/^(?:نسخ|انسخ)/u,'copy'],[/^(?:تعديل|عدل)/u,'edit'],[/^(?:مشاركة|شارك)/u,'share'],
     [/^(?:إيقاف مؤقت|أوقف مؤقت)/u,'pause']
   ];
-  const excluded='.role-card,[data-device],.qb-choice-card,.qview-option,.quiz-option,.choice,.answer,.game-choice,.qabas-float-action,.qabas-theme-control *,[data-phase-target],[data-drawing-point],[data-lesson-picker-option],[data-qlm="phase"],[role="tab"],[role="option"],.controls *,[hidden]';
+  const excluded='.role-card,.q-lab-card,[data-device],.qb-choice-card,.qview-option,.quiz-option,.choice,.answer,.game-choice,.qabas-float-action,.qabas-theme-control *,[data-phase-target],[data-drawing-point],[data-lesson-picker-option],[data-qlm="phase"],[role="tab"],[role="option"],.controls *,[hidden]';
   const selector='button,a.btn,a[download],a[data-action-icon],a[data-action-kind],.qdoc-actions > a';
   function decorateControl(control) {
     if(control.matches(excluded)) return;

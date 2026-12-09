@@ -20,7 +20,6 @@ const deliberateReadings=new Set(['water','wave','probability-bag']);
 export const automaticObservations=new Set(catalog.filter(lab=>!deliberateReadings.has(lab.id)).map(lab=>lab.id));
 const base=path=>'#qb-labs-'+path+'~review';
 const route=(path,token)=>base(path)+(token?'='+token:'');
-const termLabel=term=>'الفصل الدراسي '+(term===1?'الأول':'الثاني');
 const searchText=value=>value.normalize('NFD').replace(/\p{Mark}|ـ/gu,'').replace(/[ىي]/g,'ي').trim();
 
 const equipmentPhotos={
@@ -48,13 +47,6 @@ const previousTitles={water:'تجربة تغيّر حالة الماء'};
 const unitRoute=lab=>route(lab.path,'s'+lab.term+'-c'+chapterNumber(lab));
 const safeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
-function labCard({title,icon,art,href,attributes='',done=false},adapter) {
-  const tag=href?'a':'button';
-  return `<${tag} class="q-lab-card" ${href?`href="${safeText(href)}"`:'type="button"'} ${attributes}>
-    ${art||adapter.icon(icon)}<strong>${safeText(title)}</strong>
-    ${done?'<span class="q-lab-completed">أُنجز</span>':''}</${tag}>`;
-}
-
 export function show(container,path,token,adapter) {
   const chapterInfo=new Map((adapter.chapters||[]).map(chapter=>[chapter.id,chapter]));
   const lessonInfo=new Map((adapter.lessons||[]).map((lesson,index)=>[lesson.id,{lesson,index}]));
@@ -78,29 +70,23 @@ export function show(container,path,token,adapter) {
     groups.get(number).labs.push(lab);
   }
   const completed=new Set(adapter.history().map(row=>row.lab));
-  const renderCards=labs=>`<div class="q-lab-cards qabas-balanced-cards">${labs.map(lab=>labCard({
+  const {card,terms,search:searchField}=QabasCurriculumDirectory;
+  const renderCards=labs=>`<div class="q-lab-cards qabas-balanced-cards">${labs.map(lab=>card({
     title:directoryTitles[lab.id]||lab.title,
     art:experimentArtwork(lab),
     href:route(path,lab.id),
     attributes:'data-lab-id="'+safeText(lab.id)+'"',
     done:completed.has(lab.id),
-  },adapter)).join('')}</div>`;
+  })).join('')}</div>`;
   container.innerHTML=`<div class="q-lab-directory">
-    <nav class="q-lab-terms" aria-label="الفصل الدراسي">
-      ${[1,2].filter(value=>entries.some(lab=>lab.term===value)).map(value=>labCard({
-        title:termLabel(value),icon:'library',href:route(path,'s'+value),attributes:value===term?'aria-current="page"':'',
-      },adapter)).join('')}
-    </nav>
-    <label class="q-lab-search">
-      ${adapter.icon('diagnostic')}<span class="q-lab-visually-hidden">ابحث في مختبرات هذا الفصل</span>
-      <input type="search" autocomplete="off" placeholder="ابحث عن تجربة أو درس">
-    </label>
+    ${terms([1,2].filter(value=>entries.some(lab=>lab.term===value)),term,{href:value=>route(path,'s'+value)})}
+    ${searchField({label:'ابحث في مختبرات هذا الفصل',placeholder:'ابحث عن تجربة أو درس'})}
     <p class="q-lab-visually-hidden" data-lab-search-note role="status"></p>
     <div class="q-lab-unit-grid qabas-ordered-cards" role="group" aria-label="الفصول في الكتاب">
-      ${[...groups.values()].map(group=>labCard({
+      ${[...groups.values()].map(group=>card({
         title:group.title,icon:globalThis.QabasCurriculumIcons.chapter(path,group.number),
         attributes:`data-lab-unit="${group.number}" aria-expanded="false" aria-controls="qLabExperiments"`,
-      },adapter)).join('')}
+      })).join('')}
     </div>
     <section id="qLabExperiments" class="q-lab-experiments" aria-labelledby="qLabExperimentsTitle" hidden>
       <h3 id="qLabExperimentsTitle" tabindex="-1"></h3><div data-lab-experiments></div>

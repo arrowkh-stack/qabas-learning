@@ -43,8 +43,7 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
           if(row)row.push(rect);else rows.push([rect]);
         }
         return {columns:Math.max(...rows.map(row=>row.length)),
-          centered:rows.every(row=>Math.abs(Math.min(...row.map(rect=>rect.left))+
-            Math.max(...row.map(rect=>rect.right))-group.left-group.right)<2),
+          rightAligned:rows.every(row=>Math.abs(Math.max(...row.map(rect=>rect.right))-group.right)<2),
           equal:rows.every(row=>row.every(rect=>Math.abs(rect.height-row[0].height)<1&&Math.abs(rect.width-row[0].width)<1)),
           width:button.closest('.q-lab-directory').clientWidth,
           textDecoration:getComputedStyle(button).textDecorationLine,
@@ -52,7 +51,7 @@ async function checkDirectory(page,content,go,catalog,width,touch,appearance) {
           tile:button.querySelector('.qabas-icon-tile').getBoundingClientRect().width};
       });
       assert.equal(layout.columns,Math.min(await units.count(),layout.width>=864?3:layout.width>=336?2:1));
-      assert.ok(layout.centered&&layout.equal);
+      assert.ok(layout.rightAligned&&layout.equal);
       assert.equal(layout.textDecoration,'none');
       assert.equal(layout.selection,'none');
       assert.ok(layout.tile>=45);

@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=session-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css?v=direct-session-controls"><script src="./qabas-action-dialog.js?v=direct-session-controls"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=session-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css?v=direct-session-controls"><script src="./qabas-action-dialog.js?v=shared-directory"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -998,7 +998,7 @@ body:not(.entry-mode) .interior-brand {
     display:grid; grid-template-rows:1fr auto; align-self:stretch;
     gap:.16rem; line-height:1.5; min-inline-size:0; overflow-wrap:anywhere;
   }
-  :is([data-bank-chapter],[data-companion-chapter]) > .assessment-curriculum-label { grid-template-rows:auto 1fr auto; }
+  [data-bank-chapter] > .assessment-curriculum-label { grid-template-rows:auto 1fr auto; }
   .assessment-curriculum-label small { color:var(--q-ui-muted); }
   .assessment-curriculum-card > .assessment-curriculum-icon {
     --q-icon-size:2.55rem; font-size:1.15rem; color:var(--q-card-navy);
@@ -1374,7 +1374,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=companion-directory">
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=shared-directory">
+<script src="./qabas-curriculum-directory.js"></script>
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=learn-master"></script>
 <link rel="stylesheet" href="./qabas-learn-master.css?v=learning-journey">
 <script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=arabic-labels"></script>
@@ -1397,7 +1398,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=ordered-card-grid"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=ordered-card-grid"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -11249,11 +11250,11 @@ function renderQbLabReview(path,token) {
     const style=document.createElement('link');
     style.id='qabasLabReviewStyle';
     style.rel='stylesheet';
-    style.href='./labs/review.css?v=ordered-card-grid';
+    style.href='./labs/review.css?v=shared-directory';
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=companion-directory'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=shared-directory'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const {chapters,lessons}=qbCurriculum(path);
     const titles=new Map(lessons.map(lesson=>[lesson.id,lesson.title]));
@@ -11623,7 +11624,7 @@ function renderQbLessons(path,query='') {
     '<details class="qb-companion-settings"><summary>'+QabasIcons.html('settings')+' إعدادات القراءة</summary>'+
     '<div class="qb-settings">'+qbReadingControls()+'</div></details>'+
     (plan?'<div class="qb-journey" id="qbJourney" data-skill="'+qbEscape(plan.key)+'"></div>':
-      '<section class="qb-companion-picker" aria-label="فهرس الدروس"></section>')+'</div>','companion');
+      '<section class="qb-companion-picker q-lab-directory" aria-label="فهرس الدروس"></section>')+'</div>','companion');
   if(!plan){
     qbRenderCompanionDirectory(path,curriculum,state,resume,skills);
     return;
@@ -11640,16 +11641,21 @@ function renderQbLessons(path,query='') {
 }
 function qbRenderCompanionDirectory(path,curriculum,state,resume,skills) {
   const directory=document.querySelector('.qb-companion-picker');
+  const {card,terms:termCards,search:searchField}=QabasCurriculumDirectory;
   const resumeKey=state?state.resume:resume?.path===path?resume.skill:'';
   const resumed=skills.find(s=>s.key===resumeKey);
-  let term=state?.term||resumed?.semester||1;
-  let chapter=state?.chapter??(resumed?.chapterId?String(resumed.chapterId):'');
+  const terms=[...new Set(curriculum.chapters.map(c=>c.semester))];
+  const savedTerm=Number(state?.term||resumed?.semester||1);
+  let term=terms.includes(savedTerm)?savedTerm:(terms[0]||1);
+  const savedChapter=String(state?.chapter??resumed?.chapterId??'');
+  let chapter=curriculum.chapters.some(c=>c.semester===term&&String(c.id)===savedChapter)?savedChapter:'';
   let search=state?.search||'';
   const known=new Set(curriculum.lessons.map(l=>l.id));
   const additional=skills.filter(s=>!known.has(s.key)&&s.items.length);
-  const terms=[...new Set(curriculum.chapters.map(c=>c.semester))];
-  const lessonCard=item=>qbCurriculumCard({kind:'lesson',item,path,meta:qbCurriculumLessonReference(item),
-    attributes:'data-companion-lesson="'+qbEscape(item.id)+'"'});
+  const renderLessons=lessons=>'<div class="q-lab-cards q-lab-unit-grid qabas-ordered-cards">'+lessons.map(item=>card({
+    title:item.title,icon:QabasCurriculumIcons.lesson(path,item.id),meta:qbCurriculumLessonReference(item),
+    attributes:'data-companion-lesson="'+qbEscape(item.id)+'"'
+  })).join('')+'</div>';
   function filterLessons(){
     directory.dataset.search=search;
     const query=math4SearchText(search);
@@ -11657,29 +11663,27 @@ function qbRenderCompanionDirectory(path,curriculum,state,resume,skills) {
     results.hidden=!query;
     directory.querySelector('[data-companion-chapters]').hidden=Boolean(query);
     const visible=curriculum.lessons.filter(l=>l.semester===term&&math4SearchText(l.title+' '+l.chapter).includes(query));
-    results.innerHTML=!query?'':visible.length?'<div class="assessment-curriculum-grid qabas-ordered-cards">'+
-      visible.map(lessonCard).join('')+'</div>':'<p role="status">لا توجد دروس تطابق البحث.</p>';
+    results.innerHTML=!query?'':visible.length?renderLessons(visible):'<p role="status">لا توجد دروس تطابق البحث.</p>';
   }
   function render(){
     directory.dataset.term=term;
     directory.dataset.chapter=chapter;
     directory.dataset.resume=resumed?.key||'';
     const chapters=curriculum.chapters.filter(c=>c.semester===term);
-    const lessons=curriculum.lessons.filter(l=>String(l.chapterId)===chapter);
+    const termLessons=curriculum.lessons.filter(l=>l.semester===term);
+    const lessons=termLessons.filter(l=>String(l.chapterId)===chapter);
     directory.innerHTML=
       (resumed?'<div class="q-workspace-actions">'+actionButton(qbCompanionRoute(path,resumed.key),'تابع درس '+qbEscape(resumed.label),'companion')+'</div>':'')+
-      '<div class="qb-companion-terms" aria-label="الفصل الدراسي">'+terms.map(value=>
-        '<button type="button" class="btn secondary" data-companion-term="'+value+'" aria-pressed="'+(term===value)+
-        '">الفصل الدراسي '+(value===1?'الأول':'الثاني')+'</button>').join('')+'</div>'+
-      '<label class="q-lesson-search qb-companion-search">البحث في الدروس<input type="search" maxlength="70" data-companion-search value="'+
-      qbEscape(search)+'"></label><div data-companion-results></div><div data-companion-chapters>'+
-      '<h3>فصول الكتاب</h3><div class="assessment-curriculum-grid qabas-ordered-cards">'+chapters.map(item=>
-        qbCurriculumCard({kind:'chapter',item,path,active:String(item.id)===chapter,controls:'qbCompanionLessons',
-          meta:arNum(curriculum.lessons.filter(l=>l.chapterId===item.id).length)+' من الدروس',
-          attributes:'data-companion-chapter="'+item.id+'"'})).join('')+'</div>'+
-      '<section id="qbCompanionLessons" aria-labelledby="qbCompanionLessonsTitle"'+(chapter?'':' hidden')+'>'+
-      '<h3 id="qbCompanionLessonsTitle" tabindex="-1">الدروس</h3><div class="assessment-curriculum-grid qabas-ordered-cards">'+
-        lessons.map(lessonCard).join('')+'</div></section></div>'+
+      termCards(terms,term,{control:'data-companion-term'})+
+      searchField({label:'ابحث عن درس',attribute:'data-companion-search',value:search,maxlength:70})+
+      '<div data-companion-results></div><div data-companion-chapters>'+
+      '<h3>فصول الكتاب</h3><div class="q-lab-unit-grid qabas-ordered-cards">'+chapters.map(item=>card({
+        title:item.title,icon:QabasCurriculumIcons.chapter(path,item.id),
+        meta:'الفصل '+arNum(item.printed??item.id)+' · '+arNum(termLessons.filter(l=>l.chapterId===item.id).length)+' من الدروس',
+        attributes:'data-companion-chapter="'+item.id+'" aria-expanded="'+(String(item.id)===chapter)+'" aria-controls="qbCompanionLessons"'
+      })).join('')+'</div>'+
+      '<section id="qbCompanionLessons" class="q-lab-experiments" aria-labelledby="qbCompanionLessonsTitle"'+(chapter?'':' hidden')+'>'+
+      '<h3 id="qbCompanionLessonsTitle" tabindex="-1">الدروس</h3>'+renderLessons(lessons)+'</section></div>'+
       (additional.length?'<details class="qb-companion-extra"><summary>مهارات إضافية</summary><div class="q-workspace-actions">'+
         additional.map(s=>actionButton(qbCompanionRoute(path,s.key),qbEscape(s.label))).join('')+'</div></details>':'');
     filterLessons();

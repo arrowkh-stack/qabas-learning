@@ -61,15 +61,11 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 }
 
 .qb-companion { container:companion / inline-size; }
-.qb-companion-picker,.qb-journey { display:grid; gap:.8rem; min-inline-size:0; }
+.qb-journey { display:grid; gap:.8rem; min-inline-size:0; }
 .qb-companion :is(h3,h4) { margin-block:0 .3rem; }
 .qb-companion-picker :is(h3,button),.qb-companion-panel h3 { scroll-margin-block:1rem 5rem; }
-.qb-companion-picker > h3 { margin-block-end:0; }
-.qb-companion-search { max-inline-size:30rem; padding:0; }
 [data-companion-chapters] { display:grid; gap:.65rem; }
-.qb-companion-terms { display:flex; gap:.45rem; flex-wrap:wrap; }
-.qb-companion-terms .btn { margin:0; }
-.qb-companion-terms [aria-pressed=true],.qb-companion-tools [aria-expanded=true] {
+.qb-companion-tools [aria-expanded=true] {
   background:var(--q-ui-hover); border-color:var(--q-ui-accent);
   box-shadow:inset 0 -2px var(--q-ui-accent);
 }

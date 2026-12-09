@@ -42,6 +42,8 @@ async function companion(page,base,path){
   assert(await page.evaluate(()=>document.documentElement.classList.contains('qb-motion')));
   await settings.locator('summary').click();
   const search=picker.locator('[data-companion-search]');
+  assert.equal(await search.getAttribute('placeholder'),'ابحث عن درس');
+  assert.equal(await picker.locator('.q-lab-terms .q-lab-card').count(),2);
   const takeScreenshot=async(name,area)=>{
     if(process.env.QABAS_COMPANION_OUT)await area.screenshot({
       path:require('node:path').join(process.env.QABAS_COMPANION_OUT,path+'-'+page.viewportSize().width+'-'+name+'.png'),animations:'disabled'
@@ -71,6 +73,19 @@ async function companion(page,base,path){
   },path);
   assert.deepEqual(await lessons.evaluateAll(cards=>cards.map(card=>card.dataset.companionLesson)),expected);
   assert(await lessons.first().locator('small bdi').count());
+  const cards=await picker.locator('.q-lab-unit-grid').evaluateAll(grids=>grids.map(grid=>[...grid.children].map(card=>{
+    const box=card.getBoundingClientRect();
+    const icon=card.firstElementChild.getBoundingClientRect();
+    const title=card.querySelector('strong').getBoundingClientRect();
+    return {height:box.height,width:box.width,centered:Math.abs(icon.x+icon.width/2-box.x-box.width/2)<2,
+      stacked:icon.bottom<=title.top&&title.bottom<=box.bottom,overflow:card.scrollWidth>card.clientWidth+1};
+  })));
+  for(const group of cards){
+    for(const card of group) {
+      assert(card.stacked&&card.centered&&!card.overflow,JSON.stringify(card));
+      assert(Math.abs(card.height-group[0].height)<1&&Math.abs(card.width-group[0].width)<1,JSON.stringify(group));
+    }
+  }
   await takeScreenshot('directory',picker);
   await lessons.nth(1).scrollIntoViewIfNeeded();
   const fromList=await page.evaluate(()=>scrollY);
