@@ -96,7 +96,7 @@ dialog.qabas-modal-surface {
 [data-qabas-action="danger"] { --qa-solid:var(--qa-red); --qa-soft:var(--qa-red-soft); --qa-text:var(--qa-red-text); --qa-line:var(--qa-red-line); }
 @media screen {
   /* Action palette overrides legacy component and theme colors at the boundary. */
-  :is(button,a,summary)[data-qabas-action] {
+  :is(button,a)[data-qabas-action] {
     --qa-base: var(--qa-soft);
     --qa-background: var(--qa-base);
     --qa-foreground: var(--qa-text);
@@ -109,7 +109,7 @@ dialog.qabas-modal-surface {
     color: var(--qa-foreground) !important;
     border-color: var(--qa-line) !important;
   }
-  :is(button,a,summary)[data-qabas-action]:not(.qdoc-card) {
+  :is(button,a)[data-qabas-action]:not(.qdoc-card) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -119,8 +119,7 @@ dialog.qabas-modal-surface {
     --qa-base: var(--qa-solid);
     --qa-foreground: #fff;
   }
-  [data-qabas-action]:not(:disabled,[aria-disabled="true"]):is(:hover,[aria-pressed="true"],[aria-expanded="true"]),
-  details[open] > summary[data-qabas-action] {
+  [data-qabas-action]:not(:disabled,[aria-disabled="true"]):is(:hover,[aria-pressed="true"],[aria-expanded="true"]) {
     --qa-background: color-mix(in srgb,var(--qa-base) 91%,var(--qa-interaction));
   }
   [data-qabas-action]:not(:disabled,[aria-disabled="true"]):active {
@@ -137,14 +136,6 @@ dialog.qabas-modal-surface {
   [data-qabas-action]:dir(ltr) > :is([data-icon-action="next"],[data-icon-action="back"],[data-icon-action="skip"]) {
     transform: scaleX(-1);
   }
-  summary[data-qabas-action="neutral"] {
-    cursor: pointer;
-    list-style: none;
-    border: 1px solid var(--qa-line);
-    border-radius: .8rem;
-    padding-inline: .7rem;
-  }
-  summary[data-qabas-action="neutral"]::-webkit-details-marker { display:none; }
   .challenge-footer, .qdoc-actions { gap: .55rem; }
   .exam-cancel-row { margin-block-start: .85rem; }
   .qabas-action-dialog .qdoc-actions > [data-qabas-action="danger"] { margin-inline-start:auto; }

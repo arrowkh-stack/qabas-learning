@@ -14,6 +14,28 @@ const server=http.createServer((req,res)=>{
   fs.createReadStream(file).pipe(res);
 });
 const capture=process.env.QABAS_ACTION_OUT;
+async function checkExamRow(body){
+  assert.equal(await body.getByText('إجراءات الجلسة',{exact:true}).count(),0);
+  const layout=await body.locator('.challenge-footer').evaluate(row=>{
+    const buttons=Array.from(row.children,button=>{
+      const {x,y,width,height}=button.getBoundingClientRect();
+      return {label:button.textContent.trim(),x,y,width,height};
+    });
+    const cancel=row.parentElement.querySelector('.exam-cancel-row');
+    return {buttons,cancelBelow:cancel.getBoundingClientRect().top>=row.getBoundingClientRect().bottom,
+      divider:parseFloat(getComputedStyle(cancel).borderBlockStartWidth)};
+  });
+  assert.deepEqual(layout.buttons.map(button=>button.label),['تأكيد الإجابة','تخطَّ السؤال','تسليم الاختبار','ابدأ من جديد']);
+  assert(layout.cancelBelow&&layout.divider>0);
+  for(const [index,button] of layout.buttons.entries()){
+    assert(button.height>=44&&button.width>=44);
+    assert(Math.abs(button.height-layout.buttons[0].height)<1);
+    if(index){
+      const previous=layout.buttons[index-1];
+      assert(button.y>previous.y||button.x<previous.x);
+    }
+  }
+}
 async function appearance(control,kind,icon){
   await control.locator('svg[data-icon-action="'+icon+'"]').waitFor();
   const actual=await control.evaluate(button=>{
@@ -34,26 +56,33 @@ async function run(){
    try{
       browser=await chromium.launch({executablePath:process.env.QABAS_CHROME});
       if(capture)fs.mkdirSync(capture,{recursive:true});
-      for(const [width,height,theme] of [[390,844],[820,1024],[1366,900]].flatMap(([w,h])=>['light','dark'].map(t=>[w,h,t]))){
+      for(const [width,height,theme] of [[320,700],[390,844],[820,1024],[1366,900]].flatMap(([w,h])=>['light','dark'].map(t=>[w,h,t]))){
         const context=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block',reducedMotion:'reduce'});
         await context.addInitScript(theme=>{
           localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'}));
           localStorage.setItem('qabas-appearance',theme);
         },theme);
         const page=await context.newPage();
-        await page.goto(base+'#grade4-math-bank');
+        const subject=theme==='dark'?'timss8math':'timss4math';
+        await page.goto(base+(subject==='timss8math'?'#grade8-math-bank':'#grade4-math-bank'));
         const timed=width!==820;
-        await page.evaluate(timed=>{
-          const scope=assessmentReadScope(1,'','timss4math'),kind=timed?'full':'filtered';
-          renderActivity('simulation','timss4math',1,kind,false,scope);
-          startChallenge('timss4math','simulation',1,kind,scope);
-          const q=assessmentScopedPool(scope,'simulation').find(item=>item.id==='school-1');
+        await page.evaluate(({timed,subject})=>{
+          const scope=assessmentReadScope(1,'',subject),kind=timed?'full':'filtered';
+          renderActivity('simulation',subject,1,kind,false,scope);
+          startChallenge(subject,'simulation',1,kind,scope);
+          const pool=assessmentScopedPool(scope,'simulation');
+          const q=pool.find(item=>item.id==='school-1')||pool.find(item=>item.options?.length&&!item.parts&&!item.selection);
           if(q){
             Object.assign(challengeState,{questions:[q, ...challengeState.questions.filter(item=>item.id!==q.id)],i:0,answers:[]});
             drawChallenge();
           }
-        },timed);
+        },{timed,subject});
         const body=page.locator('#challengeBody');
+        await checkExamRow(body);
+        await page.evaluate(()=>{challengeState.i=1;drawChallenge();});
+        await checkExamRow(body);
+        await body.getByRole('button',{name:'السؤال السابق',exact:true}).click();
+        assert.equal(await page.evaluate(()=>challengeState.i),0);
         const confirm=body.getByRole('button',{name:'تأكيد الإجابة',exact:true});
         const disabled=await appearance(confirm,'positive','check');
         assert(await confirm.isDisabled());
@@ -66,21 +95,17 @@ async function run(){
         const gold=await appearance(body.getByRole('button',{name:'تخطَّ السؤال',exact:true}),'guidance','skip');
         const submit=body.getByRole('button',{name:'تسليم الاختبار',exact:true});
         const blue=await appearance(submit,'document','submit');
-        const gray=await appearance(body.locator('.challenge-session-options summary'),'neutral','more');
         const cancel=body.getByRole('button',{name:'إلغاء الاختبار',exact:true});
         const red=await appearance(cancel,'danger','cancel');
-        assert.equal(new Set([green,gold,blue,gray,red]).size,5);
+        assert.equal(new Set([green,gold,blue,red]).size,4);
         assert.equal(await page.evaluate(()=>challengeState.limit>0),timed);
         if(capture)await body.locator('.challenge-footer').screenshot({path:path.join(capture,'exam-'+width+'-'+theme+'.png')});
-        const menu=body.locator('.challenge-session-options summary');
-        await menu.click();
-        const restart=body.getByRole('button',{name:'ابدأ من جديد',exact:true});
+        const restart=body.locator('.challenge-footer').getByRole('button',{name:'ابدأ من جديد',exact:true});
         await appearance(restart,'danger','restart');
         await restart.click();
         const restartDialog=page.locator('dialog.exam-cancel-dialog[open]');
         await appearance(restartDialog.getByRole('button',{name:'نعم، ابدأ من جديد'}),'danger','restart');
         await restartDialog.getByRole('button',{name:'متابعة الاختبار'}).click();
-        await menu.click();
         await body.getByRole('button',{name:'تخطَّ السؤال',exact:true}).click();
         const skipDialog=page.locator('dialog.qabas-action-dialog[open]');
         await appearance(skipDialog.getByRole('button',{name:'تخطّي السؤال',exact:true}),'danger','skip');
@@ -95,8 +120,15 @@ async function run(){
         if(capture)await discard.screenshot({path:path.join(capture,'cancel-'+width+'-'+theme+'.png')});
         await discard.getByRole('button',{name:'متابعة الاختبار'}).click();
         assert.equal(await page.evaluate(()=>challengeState.answers.filter(value=>value!==undefined).length),1);
+        await page.evaluate(subject=>{
+          startChallenge(subject,'simulation',1,'diagnostic');
+        },subject);
+        await checkExamRow(body);
+        await page.evaluate(subject=>startChallenge(subject,'practice',1,'short'),subject);
+        assert.equal(await body.getByText('إجراءات الجلسة',{exact:true}).count(),0);
+        await appearance(body.locator('.challenge-footer').getByRole('button',{name:'ابدأ من جديد',exact:true}),'danger','restart');
         await context.close();
-        console.log(width+' '+theme+': timed='+timed+', icons, palette, cross-device targets and safe dismissal');
+        console.log(width+' '+theme+' '+subject+': timed='+timed+', RTL order, diagnostic and practice restart, and safe dismissal');
       }
    }finally{await browser?.close();server.close();}
 }

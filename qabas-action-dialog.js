@@ -21,7 +21,7 @@
     [/^(?:السؤال التالي|المرحلة التالية|الخطوة التالية|التالي|استنتج|أظهر الخطوة)/u,'next'],
     [/^(?:السؤال السابق|المرحلة السابقة|الخطوة السابقة|السابق|رجوع|عودة|العودة|عد إلى)/u,'back'],
     [/^(?:إغلاق|أغلق|تم$)/u,'close'],[/^(?:إعادة|أعد|جرب مرة أخرى)/u,'restart'],
-    [/^(?:إجراءات الجلسة|المزيد من الإجراءات)/u,'more'],
+    [/^المزيد من الإجراءات/u,'more'],
     [/^(?:الصوت|صوت اللعبة|كتم الصوت|شغل الصوت|فعل صوت)/u,'sound'],
     [/^(?:الخريطة|مسار |اختيار مسار)/u,'map'],[/^(?:واجهت مشكلة|أبلغ عن)/u,'report'],
     [/^(?:إعدادات|الضبط|تخصيص|خيارات|ملء الشاشة)/u,'settings'],
@@ -30,7 +30,7 @@
     [/^(?:إيقاف مؤقت|أوقف مؤقت)/u,'pause']
   ];
   const excluded='.role-card,[data-device],.qb-choice-card,.qview-option,.quiz-option,.choice,.answer,.game-choice,.qabas-float-action,.qabas-theme-control *,[data-phase-target],[data-drawing-point],[data-lesson-picker-option],[data-qlm="phase"],[role="tab"],[role="option"],.controls *,[hidden]';
-  const selector='button,a.btn,a[download],a[data-action-icon],a[data-action-kind],summary[data-action-icon],.qdoc-actions > a';
+  const selector='button,a.btn,a[download],a[data-action-icon],a[data-action-kind],.qdoc-actions > a';
   function decorateControl(control) {
     if(control.matches(excluded)) return;
     const label=(control.getAttribute('aria-label')||control.textContent).trim().replace(/^[^\p{L}\p{N}]+/u,'').replace(/[\u064b-\u065f\u0670ـ]/gu,'');

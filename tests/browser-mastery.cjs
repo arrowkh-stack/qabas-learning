@@ -199,9 +199,7 @@ async function verifyExamCancellation(open,go) {
       await dialog.waitFor({state:'detached'});
       assert.deepEqual(await page.evaluate(()=>({i:challengeState.i,answers:challengeState.answers.slice(),id:challengeState.attemptId})),snapshot);
       if(index===1){
-        const actions=page.locator('.challenge-session-options');
-        await actions.locator('summary').click();
-        await actions.getByRole('button',{name:'ابدأ من جديد'}).click();
+        await page.locator('.challenge-footer').getByRole('button',{name:'ابدأ من جديد',exact:true}).click();
         await dialog.getByRole('button',{name:'نعم، ابدأ من جديد'}).click();
         assert(await page.evaluate(id=>challengeState.attemptId!==id&&challengeState.i===0&&challengeState.answers.length===0,retained.attemptId));
       }
