@@ -246,7 +246,7 @@
   function confirmAnswerButton({id='',onClick='',disabled=false,submit=false}={}) {
     return '<button class="qabas-confirm-answer" type="'+(submit?'submit':'button')+'"'+
       (id?' id="'+escape(id)+'"':'')+(onClick?' onclick="'+escape(onClick)+'"':'')+
-      (disabled?' disabled':'')+'>'+confirmAnswerLabel+'</button>';
+      (disabled?' disabled':'')+'>'+(globalThis.QabasIcons?.action('check')||'')+confirmAnswerLabel+'</button>';
   }
 
   globalThis.QabasQuestionView=Object.freeze({label,number,prompt,rawSource,embeddedMarkup,embeddedText,

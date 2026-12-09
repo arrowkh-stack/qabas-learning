@@ -11,10 +11,11 @@
   };
   const icon=key=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+symbols[key]+'</svg>';
   const cardIcons={print:'print',download:'download',edit:'settings',renew:'paper',transfer:'transfer'};
+  const cardActions={print:'print',download:'download',edit:'settings',renew:'restart',transfer:'share'};
   function card(key,label,attrs) {
     const anchor=attrs.startsWith('href=');
     const tag=anchor?'a':'button';
-    return '<'+tag+(anchor?'':' type="button"')+' class="qdoc-card" '+attrs+'>'+(QabasIcons.tile(cardIcons[key])||icon(key))+'<span>'+label+'</span></'+tag+'>';
+    return '<'+tag+(anchor?'':' type="button"')+' class="qdoc-card" data-action-kind="'+cardActions[key]+'" '+attrs+'>'+(QabasIcons.tile(cardIcons[key])||icon(key))+'<span>'+label+'</span></'+tag+'>';
   }
   function pair(printLabel,downloadLabel,action) {
     return card('print',printLabel,'onclick="'+action.replace('MODE','print')+'"')+

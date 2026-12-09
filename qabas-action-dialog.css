@@ -9,7 +9,7 @@ dialog.qabas-modal-surface {
   border-radius: var(--q-ui-panel-radius,1.35rem);
   box-shadow: var(--q-card-shadow,0 16px 40px #153d5028);
 }
-dialog button[data-action-ready]:not([hidden]), dialog a[data-action-ready]:not([hidden]), .qabas-action-dialog h2 {
+.qabas-action-dialog h2 {
   display: inline-flex;
   align-items: center;
   gap: .45em;
@@ -70,4 +70,82 @@ dialog button[data-action-ready]:not([hidden]), dialog a[data-action-ready]:not(
 .qabas-exam-counts strong { grid-column: 2; font-size: 1.25em; line-height: 1.35; }
 @media (max-width: 430px) {
   .qabas-action-dialog .qdoc-actions > button { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Action colors describe what the control does. Answer feedback has its own palette. */
+:root {
+  --qa-green: #17665d; --qa-green-soft: #eaf5ef; --qa-green-text: #14594f; --qa-green-line: #6f9f91;
+  --qa-gold: #7a550b; --qa-gold-soft: #fff4d8; --qa-gold-text: #6a4b0e; --qa-gold-line: #ad8b44;
+  --qa-blue: #245d81; --qa-blue-soft: #eaf3fa; --qa-blue-text: #1f5578; --qa-blue-line: #759bb8;
+  --qa-gray: #414f56; --qa-gray-soft: #f2f4f4; --qa-gray-text: #3a4a50; --qa-gray-line: #8b9a9d;
+  --qa-red: #a0313c; --qa-red-soft: #fbecec; --qa-red-text: #852d38; --qa-red-line: #ba7c82;
+  --qa-focus: #235f88; --qa-interaction: #131f26;
+}
+:root[data-theme="dark"] {
+  --qa-green: #246c60; --qa-green-soft: #203f3b; --qa-green-text: #bcebe0; --qa-green-line: #6aa99b;
+  --qa-gold: #775613; --qa-gold-soft: #433820; --qa-gold-text: #ffe0a1; --qa-gold-line: #b99652;
+  --qa-blue: #316486; --qa-blue-soft: #243c52; --qa-blue-text: #d2ebff; --qa-blue-line: #78a6cb;
+  --qa-gray: #4d5c65; --qa-gray-soft: #2d363d; --qa-gray-text: #e2ebef; --qa-gray-line: #819199;
+  --qa-red: #9d3640; --qa-red-soft: #462b34; --qa-red-text: #ffd3d6; --qa-red-line: #c4878e;
+  --qa-focus: #ffda92; --qa-interaction: #fff;
+}
+[data-qabas-action="positive"] { --qa-solid:var(--qa-green); --qa-soft:var(--qa-green-soft); --qa-text:var(--qa-green-text); --qa-line:var(--qa-green-line); }
+[data-qabas-action="guidance"] { --qa-solid:var(--qa-gold); --qa-soft:var(--qa-gold-soft); --qa-text:var(--qa-gold-text); --qa-line:var(--qa-gold-line); }
+[data-qabas-action="document"] { --qa-solid:var(--qa-blue); --qa-soft:var(--qa-blue-soft); --qa-text:var(--qa-blue-text); --qa-line:var(--qa-blue-line); }
+[data-qabas-action="neutral"] { --qa-solid:var(--qa-gray); --qa-soft:var(--qa-gray-soft); --qa-text:var(--qa-gray-text); --qa-line:var(--qa-gray-line); }
+[data-qabas-action="danger"] { --qa-solid:var(--qa-red); --qa-soft:var(--qa-red-soft); --qa-text:var(--qa-red-text); --qa-line:var(--qa-red-line); }
+@media screen {
+  /* Action palette overrides legacy component and theme colors at the boundary. */
+  :is(button,a,summary)[data-qabas-action] {
+    --qa-base: var(--qa-soft);
+    --qa-background: var(--qa-base);
+    --qa-foreground: var(--qa-text);
+    min-block-size: 44px;
+    min-inline-size: min(44px,100%);
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    background: var(--qa-background) !important;
+    color: var(--qa-foreground) !important;
+    border-color: var(--qa-line) !important;
+  }
+  :is(button,a,summary)[data-qabas-action]:not(.qdoc-card) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+  }
+  [data-qabas-action][data-qabas-prominence="primary"]:not([data-qabas-action="danger"]) {
+    --qa-base: var(--qa-solid);
+    --qa-foreground: #fff;
+  }
+  [data-qabas-action]:not(:disabled,[aria-disabled="true"]):is(:hover,[aria-pressed="true"],[aria-expanded="true"]),
+  details[open] > summary[data-qabas-action] {
+    --qa-background: color-mix(in srgb,var(--qa-base) 91%,var(--qa-interaction));
+  }
+  [data-qabas-action]:not(:disabled,[aria-disabled="true"]):active {
+    --qa-background: color-mix(in srgb,var(--qa-base) 88%,var(--qa-interaction));
+  }
+  [data-qabas-action]:focus-visible { outline: 2px solid var(--qa-focus) !important; outline-offset: 3px; }
+  :is(button,a)[data-qabas-action][data-qabas-prominence]:is(:disabled,[aria-disabled="true"]) {
+    --qa-base: var(--qa-gray-soft);
+    --qa-foreground: var(--qa-gray-text);
+    opacity: .78;
+    cursor: not-allowed;
+  }
+  [data-qabas-action] > .qabas-action-icon { inline-size: 1.125rem; block-size: 1.125rem; pointer-events:none; }
+  [data-qabas-action]:dir(ltr) > :is([data-icon-action="next"],[data-icon-action="back"],[data-icon-action="skip"]) {
+    transform: scaleX(-1);
+  }
+  summary[data-qabas-action="neutral"] {
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--qa-line);
+    border-radius: .8rem;
+    padding-inline: .7rem;
+  }
+  summary[data-qabas-action="neutral"]::-webkit-details-marker { display:none; }
+  .challenge-footer, .qdoc-actions { gap: .55rem; }
+  .exam-cancel-row { margin-block-start: .85rem; }
+  .qabas-action-dialog .qdoc-actions > [data-qabas-action="danger"] { margin-inline-start:auto; }
 }

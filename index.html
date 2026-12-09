@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="QABAS LEARNING">
 <meta property="og:title" content="قَبَس للتعلّم">
 <meta name="theme-color" content="#17665d">
-<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=semantic-icons"></script><link rel="stylesheet" href="./qabas-action-dialog.css"><script src="./qabas-action-dialog.js"></script><script src="./qabas-theme.js?v=role-home"></script>
+<script src="./qabas-curriculum-art.js?v=semantic-icons"></script><script src="./qabas-curriculum-icons.js?v=semantic-icons"></script><script src="./qabas-icons.js?v=functional-actions"></script><link rel="stylesheet" href="./qabas-action-dialog.css?v=functional-actions"><script src="./qabas-action-dialog.js?v=functional-actions"></script><script src="./qabas-theme.js?v=role-home"></script>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قَبَس">
@@ -1377,7 +1377,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=teacher-navigation">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
-<link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=journey-report"></script>
+<link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=functional-actions"></script>
 <script src="./qabas-practice-cycle.js"></script>
 <script src="./qabas-print.js?v=summary-cards"></script>
 <link rel="stylesheet" href="./labs/report.css?v=live-labs">
@@ -1386,7 +1386,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-media-layout.js"></script>
 <script src="./qabas-question-visuals.js?v=arabic-labels"></script>
 <script src="./qabas-question-display-marks.js"></script>
-<script src="./qabas-question-view.js?v=place-value"></script>
+<script src="./qabas-question-view.js?v=functional-actions"></script>
 <script src="./qabas-question-instructions.js"></script>
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
@@ -17237,10 +17237,10 @@ function drawChallenge(moveFocus = false) {
         ${submit && st.i>0 ? '<button type="button" onclick="previousChallengeQuestion()">السؤال السابق</button>' : ''}
         ${confirmsAnswer
           ? QabasQuestionView.confirmAnswerButton({id:'nextChallenge',onClick:'advanceChallenge()',disabled:true})
-          : `<button type="button" id="nextChallenge" disabled onclick="advanceChallenge()">${st.i + 1 === st.questions.length ? 'عرض النتيجة' : 'السؤال التالي ←'}</button>`}
+          : `<button type="button" id="nextChallenge" disabled onclick="advanceChallenge()">${st.i + 1 === st.questions.length ? 'عرض النتيجة' : 'السؤال التالي'}</button>`}
         ${submit ? `<button type="button" onclick="requestSkipQuestion(this)">${QabasIcons.action('skip')}تخطَّ السؤال</button>
-          <button type="button" class="exam-finish-trigger" onclick="requestFinishExam(this)">${QabasIcons.action('check')}تسليم الاختبار</button>` : ''}
-        <details class="challenge-session-options"><summary>إجراءات الجلسة</summary><button class="btn secondary" type="button" onclick="${submit?'requestExamDiscard(this,true)':'requestActivityRestart(this)'}">${QabasIcons.action('restart')}ابدأ من جديد</button></details>
+          <button type="button" class="exam-finish-trigger" data-action-kind="submit" data-action-priority="secondary" onclick="requestFinishExam(this)">تسليم الاختبار</button>` : ''}
+        <details class="challenge-session-options"><summary data-action-icon="more">إجراءات الجلسة</summary><button class="btn secondary" type="button" data-action-kind="restart" data-action-intent="danger" onclick="${submit?'requestExamDiscard(this,true)':'requestActivityRestart(this)'}">ابدأ من جديد</button></details>
       </div>${submit?`<div class="exam-cancel-row"><button type="button" class="exam-cancel-trigger" onclick="requestExamDiscard(this)">${QabasIcons.action('stop')}إلغاء الاختبار</button></div>`:''}`;
     if (submit) qbFillInput(el,q,st.answers[st.i], 'nextChallenge');
   }

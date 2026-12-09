@@ -1,26 +1,98 @@
 (() => {
-  const labels=[
-    [/^(?:إغلاق|إلغاء|تم)$|^أغلق/u,'close'],[/حذف|مسح/u,'delete'],
-    [/أعد|جديد|إعادة|استبدال/u,'restart'],[/تخط/u,'skip'],
-    [/حفظ PDF|تنزيل/u,'download'],[/احفظ|حفظ|استعادة|تثبيت/u,'save'],
-    [/طباعة/u,'print'],[/نسخ/u,'copy'],[/معاينة|عرض|استعرض/u,'view'],
-    [/عودة|العودة|السابق|رجوع/u,'back'],[/استئناف|متابعة|ابدأ|واصل/u,'resume'],
-    [/تسليم|تأكيد|اختيار|إنهاء/u,'check'],[/التالي/u,'next'],[/تعديل/u,'edit'],[/مشاركة|إرسال/u,'next']
+  const meanings={
+    check:'positive', resume:'positive', next:'positive',
+    skip:'guidance', hint:'guidance',
+    submit:'document', save:'document', print:'document', download:'document', upload:'document', share:'document',
+    close:'neutral', back:'neutral', view:'neutral', edit:'neutral', copy:'neutral',
+    settings:'neutral', search:'neutral', more:'neutral', pause:'neutral', sound:'neutral', map:'neutral', report:'neutral',
+    delete:'danger', stop:'danger', restart:'neutral',
+  };
+  const names=[
+    [/^(?:نعم،\s*)?(?:إلغاء|ألغ|إتلاف|تجاهل)/u,'stop'],
+    [/^(?:نعم،\s*)?(?:حذف|احذف|مسح|امسح)/u,'delete'],
+    [/^(?:تسليم|سلم|أرسل الإجابة|إرسال الإجابة)/u,'submit'],
+    [/^(?:تنزيل|نزل|تحميل|صدر|تصدير)/u,'download'],
+    [/^(?:طباعة|اطبع)/u,'print'],[/^(?:استيراد|استورد|استعادة|رفع ملف)/u,'upload'],
+    [/^(?:حفظ|احفظ|سجل الملاحظة)/u,'save'],
+    [/^(?:تخط|تجاوز)/u,'skip'],[/تلميح|مساعدة على الحل/u,'hint'],
+    [/^(?:تأكيد|أكد|تحقق من الإجابة|إضافة إلى|فهمت طريقة اللعب)/u,'check'],
+    [/^(?:حل تمرين|ابدأ|أبدأ|بدء|استئناف|استأنف|تابع|أكمل|متابعة|واصل|شغل)/u,'resume'],
+    [/^(?:السؤال التالي|المرحلة التالية|الخطوة التالية|التالي|استنتج|أظهر الخطوة)/u,'next'],
+    [/^(?:السؤال السابق|المرحلة السابقة|الخطوة السابقة|السابق|رجوع|عودة|العودة|عد إلى)/u,'back'],
+    [/^(?:إغلاق|أغلق|تم$)/u,'close'],[/^(?:إعادة|أعد|جرب مرة أخرى)/u,'restart'],
+    [/^(?:إجراءات الجلسة|المزيد من الإجراءات)/u,'more'],
+    [/^(?:الصوت|صوت اللعبة|كتم الصوت|شغل الصوت|فعل صوت)/u,'sound'],
+    [/^(?:الخريطة|مسار |اختيار مسار)/u,'map'],[/^(?:واجهت مشكلة|أبلغ عن)/u,'report'],
+    [/^(?:إعدادات|الضبط|تخصيص|خيارات|ملء الشاشة)/u,'settings'],
+    [/^(?:بحث|البحث|ابحث)/u,'search'],[/^(?:معاينة|عرض|استعرض|افتح التقرير)/u,'view'],
+    [/^(?:نسخ|انسخ)/u,'copy'],[/^(?:تعديل|عدل)/u,'edit'],[/^(?:مشاركة|شارك)/u,'share'],
+    [/^(?:إيقاف مؤقت|أوقف مؤقت)/u,'pause']
   ];
-  function decorate(dialog) {
-    dialog.querySelectorAll('button:not([data-action-ready]), a.btn:not([data-action-ready])').forEach(control=>{
-      const text=control.getAttribute('aria-label')||control.textContent.trim();
-      const kind=control.dataset.actionIcon||labels.find(([pattern])=>pattern.test(text))?.[1];
-      if(!kind) return;
-      if(control.matches('.role-card,.qdoc-card,[data-device]')) return;
-      const graphic=control.querySelector(':scope > svg');
-      if(graphic&&!graphic.classList.contains('qabas-action-icon')) graphic.remove();
-      if(control.querySelector('.qabas-art,.qabas-action-icon,img')) return;
-      if(/^\s*[×✕✖☓]?\s*$/u.test(control.textContent)&&text) control.textContent=text;
-      control.insertAdjacentHTML('afterbegin',QabasIcons.action(kind));
-      control.dataset.actionReady='';
-    });
+  const excluded='.role-card,[data-device],.qb-choice-card,.qview-option,.quiz-option,.choice,.answer,.game-choice,.qabas-float-action,.qabas-theme-control *,[data-phase-target],[data-drawing-point],[data-lesson-picker-option],[data-qlm="phase"],[role="tab"],[role="option"],.controls *,[hidden]';
+  const selector='button,a.btn,a[download],a[data-action-icon],a[data-action-kind],summary[data-action-icon],.qdoc-actions > a';
+  function decorateControl(control) {
+    if(control.matches(excluded)) return;
+    const label=(control.getAttribute('aria-label')||control.textContent).trim().replace(/^[^\p{L}\p{N}]+/u,'').replace(/[\u064b-\u065f\u0670ـ]/gu,'');
+    const explicit=control.dataset.actionKind;
+    const existing=control.querySelector(':scope > svg.qabas-action-icon');
+    const inferred=names.find(([rule])=>rule.test(label))?.[1];
+    const icon=explicit||inferred||control.dataset.actionIcon||
+      (!existing?.hasAttribute('data-managed-action')?existing?.dataset.iconAction:undefined);
+    if((!Object.hasOwn(meanings,icon)&&!control.classList.contains('btn')) || !label) {
+      if(control.hasAttribute('data-qabas-action')) {
+        delete control.dataset.qabasAction;
+        delete control.dataset.qabasProminence;
+        if(existing?.hasAttribute('data-managed-action'))existing.remove();
+      }
+      return;
+    }
+    const intent=control.dataset.actionIntent||
+      (control.dataset.actionTone==='danger'?'danger':meanings[icon]||'neutral');
+    const prominent=control.dataset.actionPriority==='primary'||(!control.dataset.actionPriority&&
+      (control.matches('.primary,.qabas-confirm-answer,#nextChallenge')||['check','resume'].includes(icon)||control.type==='submit')&&
+      intent!=='danger');
+    if(control.dataset.qabasAction!==intent)control.dataset.qabasAction=intent;
+    const priority=prominent?'primary':'secondary';
+    if(control.dataset.qabasProminence!==priority)control.dataset.qabasProminence=priority;
+    if(!control.textContent.trim() && control.getAttribute('aria-label'))return;
+    if(!icon) {
+      if(existing?.hasAttribute('data-managed-action'))existing.remove();
+      return;
+    }
+    if(existing?.dataset.iconAction===icon ||
+      control.querySelector(':scope > :is(svg:not(.qabas-action-icon),.qabas-art,.qabas-icon-tile,[data-qabas-icon],img)'))return;
+    existing?.remove();
+    const markup=QabasIcons.action(icon);
+    if(markup) {
+      control.insertAdjacentHTML('afterbegin',markup);
+      control.firstElementChild.setAttribute('data-managed-action','');
+    }
   }
+  function decorate(root) {
+    if(root.matches?.(selector))decorateControl(root);
+    root.querySelectorAll?.(selector).forEach(decorateControl);
+  }
+  function observe() {
+    decorate(document);
+    new MutationObserver(records=>{
+      const controls=new Set();
+      for (const record of records) {
+        const host=(record.target.nodeType===1?record.target:record.target.parentElement)?.closest(selector);
+        if(host)controls.add(host);
+        for(const node of record.addedNodes) {
+          if(node.nodeType!==1)continue;
+          if(node.matches(selector))controls.add(node);
+          node.querySelectorAll(selector).forEach(control=>controls.add(control));
+        }
+      }
+      for(const control of controls)if(control.isConnected)decorateControl(control);
+    }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,
+      attributeFilter:['aria-label','data-action-kind','data-action-intent','data-action-priority','data-action-tone','hidden']});
+  }
+  globalThis.QabasActions=Object.freeze({decorate});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe,{once:true});
+  else observe();
+
   function present(dialog) {
     dialog.classList.add('qabas-modal-surface');
     decorate(dialog);
@@ -63,9 +135,11 @@
     const cancel=dialog.querySelector('[data-cancel]'), confirm=dialog.querySelector('[data-accept]');
     cancel.textContent=safe;
     cancel.dataset.actionIcon=safeIcon;
+    cancel.dataset.actionPriority=primary==='safe'?'primary':'secondary';
     confirm.textContent=accept;
     confirm.dataset.actionIcon=icon;
     confirm.dataset.actionTone=tone;
+    confirm.dataset.actionPriority=primary==='accept'?'primary':'secondary';
     (primary==='accept'?confirm:cancel).autofocus=true;
     dialog.addEventListener('cancel',event=>{if(confirm.disabled) event.preventDefault();});
     dialog.addEventListener('close',()=>{

@@ -86,11 +86,21 @@
     view:'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
     next:'M20 12H4m7-7-7 7 7 7', download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
     info:'M12 11v6m0-10h.01m9 5a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
-    copy:'M8 8h12v12H8zM16 8V4H4v12h4', print:'M6 9V4h12v5M6 16H3V9h18v7h-3M6 14h12v6H6z'
+    copy:'M8 8h12v12H8zM16 8V4H4v12h4', print:'M6 9V4h12v5M6 16H3V9h18v7h-3M6 14h12v6H6z',
+    hint:'M9 18h6m-5 3h4m-6-6c0-1-3-3-3-7a7 7 0 0 1 14 0c0 4-3 6-3 7',
+    settings:'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4',
+    submit:'M4 10v10h16V10m-4 2-4 4-4-4m4 4V3',
+    more:'M5 12h.01m6.99 0h.01m6.99 0h.01',
+    search:'M16 16l4 4M18 11A7 7 0 1 1 4 11a7 7 0 0 1 14 0',
+    upload:'M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4',
+    share:'M12 16V4m-4 4 4-4 4 4M7 11H4v9h16v-9h-3',
+    sound:'M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
+    map:'m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
+    report:'M4 4h16v12h-8l-5 4v-4H4V4Zm4 5h8m-8 3h6'
   };
   function action(name) {
     if(!Object.hasOwn(actionPaths,name)) return '';
-    return '<svg class="qabas-action-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
+    return '<svg class="qabas-action-icon" data-icon-action="'+name+'" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+actionPaths[name]+'"/></svg>';
   }
   globalThis.QabasIcons=Object.freeze({html,tile,subject,forRoute,lesson,mount,action});
   document.addEventListener('DOMContentLoaded',()=>mount(document),{once:true});
