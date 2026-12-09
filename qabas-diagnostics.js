@@ -106,7 +106,7 @@
       <section class="qmd-box"><h3>اختيار المهارات</h3><div class="q-workspace-fields qmd-controls">
         <label>الفصل الدراسي<select data-field="term"><option value="">الفصلان</option><option value="1">الأول</option><option value="2">الثاني</option></select></label>
         <label>الفصل في الكتاب<select data-field="chapter"></select></label><label>الدرس<select data-field="lesson"></select></label>
-        <label>ابحث عن مهارة<input data-field="search" type="search" maxlength="65"></label></div>
+        ${QabasCurriculumDirectory.search({label:'ابحث عن مهارة',visibleLabel:true,maxlength:65,attribute:'data-field="search"'})}</div>
         <div class="qmd-actions qmd-minor">
           <button type="button" class="btn secondary" data-qmd="reset">إعادة ضبط البحث</button>
           <details><summary>خيارات التحديد</summary><div class="qmd-actions">

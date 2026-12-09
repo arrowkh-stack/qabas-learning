@@ -573,8 +573,8 @@
     const label=qbEscape(course.chapter)+' · '+(data.term===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني');
     root.innerHTML='<header><h3>'+qbEscape(course.title)+'</h3><p>'+label+'</p></header>'+
       (QabasRoles.role==='parent'&&data.family?'<p>'+qbEscape(data.family)+'</p>':'')+
-      '<ol class="qabas-ordered-cards qlm-phases" data-qlm-phases aria-label="مراحل الدرس">'+phases.map((name,i)=>
-        '<li><button type="button" class="q-workspace-tile qlm-phase-card" data-qlm="phase" data-index="'+i+
+      '<ol class="qabas-ordered-cards qlm-phases q-lab-directory" data-qlm-phases aria-label="مراحل الدرس">'+phases.map((name,i)=>
+        '<li><button type="button" class="q-lab-card qlm-phase-card" data-qlm="phase" data-index="'+i+
         '" aria-controls="qlm-stage">'+phaseIcon(phaseIcons[i])+'<strong>'+name+'</strong></button></li>').join('')+'</ol>'+
       '<section class="learning-box qlm-stage" id="qlm-stage" aria-labelledby="qlm-title">'+
       '<div data-qlm-stage></div><nav class="qlm-stage-nav" aria-label="التنقل بين المراحل">'+

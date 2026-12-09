@@ -46,7 +46,7 @@ async function auditCurriculum(page,id,semester){
       const expectedLessons=curr.lessons.filter(item=>String(item.chapterId)===key);
       const chapterCard=card('chapter',key);
       check(chapterCard.querySelector('strong').textContent===chapter.title,key+' chapter title');
-      check(chapterCard.querySelector('.assessment-curriculum-icon').innerHTML&&!chapterCard.querySelector('[data-qabas-art=math]'),key+' chapter icon');
+      check(chapterCard.querySelector('.qabas-icon-tile').innerHTML&&!chapterCard.querySelector('[data-qabas-art=math]'),key+' chapter icon');
       check(correctCount(chapterCard,expected(key,'')),key+' chapter count');
       chapterCard.click();
       check(field('Chapter').value===key&&!list().hidden&&panel().hidden,key+' chapter selection');
@@ -56,7 +56,7 @@ async function auditCurriculum(page,id,semester){
         const lessonCard=card('lesson',lesson.id);
         const items=expected(key,lesson.id);
         check(lessonCard.querySelector('strong').textContent===lesson.title,lesson.id+' title');
-        check(lessonCard.querySelector('.assessment-curriculum-icon').innerHTML&&!lessonCard.querySelector('[data-qabas-art=math]'),lesson.id+' icon');
+        check(lessonCard.querySelector('.qabas-icon-tile').innerHTML&&!lessonCard.querySelector('[data-qabas-art=math]'),lesson.id+' icon');
         check(correctCount(lessonCard,items),lesson.id+' count');
         lessonCard.click();
         check(field('Lesson').value===lesson.id&&!panel().hidden,lesson.id+' selected with card');
@@ -81,12 +81,12 @@ async function geometry(page){
     const failures=[];
     const size=element=>element.getBoundingClientRect();
     if(document.scrollingElement.scrollWidth>width+2)failures.push('viewport overflow');
-    const fields=[...document.querySelectorAll('.assessment-bank-primary :is(input,select)')].map(size);
+    const fields=[...document.querySelectorAll('.assessment-bank-primary :is(input,select)')].map(field=>size(field.closest('.q-lab-search')||field));
     if(fields.some(field=>Math.abs(field.height-fields[0].height)>1))failures.push('primary field heights');
     for(const list of document.querySelectorAll('.assessment-curriculum-grid')){
       const cards=[...list.children].filter(card=>card.getClientRects().length);
       for(const card of cards){
-        const bounds=size(card), label=card.querySelector('.assessment-curriculum-label');
+        const bounds=size(card), label=card.querySelector('.q-lab-card-meta');
         if(bounds.width<44||bounds.height<44||bounds.left<-1||bounds.right>width+1||
           label.scrollWidth>label.clientWidth+1||size(label).bottom>bounds.bottom+1) failures.push(card.textContent.trim());
         if(cards.some(other=>other!==card&&Math.abs(size(other).top-bounds.top)<1&&Math.abs(size(other).height-bounds.height)>1)) failures.push('row card heights');
@@ -108,12 +108,12 @@ async function orderedGrid(grid,columns) {
         const box=bounds(node);
         const offset=selector=>{
           const part=bounds(node.querySelector(selector));
-          return [box.right-part.right,part.top-box.top,box.bottom-part.bottom];
+          return [box.right-part.right,part.top-box.top,box.bottom-part.bottom,part.left-box.left];
         };
         return {left:box.left,right:box.right,top:box.top-frame.top,width:box.width,height:box.height,
-          icon:offset('.assessment-curriculum-icon'),title:offset('strong'),
-          count:offset('.assessment-curriculum-label small:last-child'),
-          arrow:offset('.assessment-curriculum-chevron')};
+          icon:offset('.qabas-icon-tile'),title:offset('strong'),
+          count:offset('.q-lab-card-meta'),
+          arrow:offset('.qabas-card-chevron')};
       })
     };
   });
@@ -131,7 +131,8 @@ async function orderedGrid(grid,columns) {
     else if(index)assert.ok(card.top>sizes.cards[index-1].top+first.height,'column gap between rows');
     assert.ok(near(card.title[1],first.title[1])&&near(card.count[2],first.count[2]),'title and count alignment');
     assert.ok(card.icon.every((value,i)=>near(value,first.icon[i])),'icon alignment');
-    assert.ok(card.arrow.every((value,i)=>near(value,first.arrow[i])),'arrow alignment');
+    assert.ok(near(card.arrow[0],first.arrow[0]),'arrow placement');
+    assert.ok(Math.abs(card.icon[0]-card.icon[3])<2,'icon is horizontally centered');
   }
   return sizes.cards.map(({left,right,top,width,height})=>({left,right,top,width,height}));
 }

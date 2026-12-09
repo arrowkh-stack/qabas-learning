@@ -980,41 +980,7 @@ body:not(.entry-mode) .interior-brand {
     .assessment-curriculum-grid { --q-ordered-cols:3; }
   }
   #science4LessonCards > .assessment-curriculum-grid { margin-block-start:.55rem; }
-  .assessment-curriculum-card {
-    display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
-    gap:.65rem; padding:.75rem; margin:0; min-inline-size:0; min-block-size:3.5rem; text-align:start;
-    border:1px solid var(--q-ui-line); border-radius:var(--q-ui-control-radius);
-    background:var(--q-ui-paper); color:var(--q-ui-ink); font:inherit; cursor:pointer;
-  }
-  .assessment-curriculum-card[aria-expanded="true"] {
-    background:var(--q-ui-ivory); border-color:var(--q-ui-accent);
-  }
-  :root[data-theme="dark"] .assessment-curriculum-card[aria-expanded="true"] {
-    background:var(--q-night-raised); border-color:var(--q-night-green);
-  }
   :root[data-theme="dark"] #science4Questions .qview-bank-number { color:inherit; }
-  .assessment-curriculum-card:focus-visible { outline:2px solid var(--q-ui-accent); outline-offset:2px; }
-  .assessment-curriculum-label {
-    display:grid; grid-template-rows:1fr auto; align-self:stretch;
-    gap:.16rem; line-height:1.5; min-inline-size:0; overflow-wrap:anywhere;
-  }
-  [data-bank-chapter] > .assessment-curriculum-label { grid-template-rows:auto 1fr auto; }
-  .assessment-curriculum-label small { color:var(--q-ui-muted); }
-  .assessment-curriculum-card > .assessment-curriculum-icon {
-    --q-icon-size:2.55rem; font-size:1.15rem; color:var(--q-card-navy);
-  }
-  .assessment-curriculum-chevron {
-    inline-size:.45rem; block-size:.45rem; border-right:2px solid currentColor;
-    border-bottom:2px solid currentColor; transform:rotate(45deg); margin-inline-end:.15rem;
-  }
-  .assessment-curriculum-card[aria-expanded="true"] .assessment-curriculum-chevron { transform:rotate(225deg); }
-  @media (prefers-reduced-motion:no-preference) {
-    .assessment-curriculum-card { transition:background-color .18s,border-color .18s,box-shadow .18s; }
-  }
-  @media (hover:hover) {
-    .assessment-curriculum-card:hover { border-color:var(--q-ui-accent); box-shadow:var(--q-ui-shadow); }
-  }
-  .assessment-curriculum-card:active { box-shadow:inset 0 0 0 1px var(--q-ui-accent); }
   .assessment-bank-extra > summary { min-block-size:2.75rem; align-content:center; }
   .assessment-bank .assessment-bank-tools {
     display:flex; gap:.5rem; flex-wrap:wrap; margin-block:.55rem 0; padding:0; background:none; border:0;
@@ -1374,11 +1340,11 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=shared-directory">
-<script src="./qabas-curriculum-directory.js"></script>
-<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=learn-master"></script>
-<link rel="stylesheet" href="./qabas-learn-master.css?v=learning-journey">
-<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=arabic-labels"></script>
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=visual-system">
+<script src="./qabas-curriculum-directory.js?v=visual-system"></script>
+<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=visual-system"></script>
+<link rel="stylesheet" href="./qabas-learn-master.css?v=visual-system">
+<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=visual-system"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=teacher-navigation"></script>
@@ -1398,7 +1364,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=ordered-card-grid"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css">
+<link rel="stylesheet" href="./qabas-theme.css?v=bank-hierarchy"><link rel="stylesheet" href="./qabas-cards.css?v=visual-system"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -11369,13 +11335,11 @@ function renderScienceGames(path,term) {
   const back=actionButton('qb-games-'+path,'العودة إلى الألعاب التعليمية');
   if (QabasRoles.role==='parent') return showLearningPage('games',
     `<div class="qb-toolbar">${actionButton('progress~family-'+path,'رحلة تقدّم ابني')}${back}</div>`,title);
-  const terms=[1,2].map(value=>
-    `<a class="btn secondary" href="#${QabasScienceGames.route(path,value)}"${value===term?' aria-current="page"':''}>
-      ${value===1?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'}</a>`).join('');
+  const terms=QabasCurriculumDirectory.terms([1,2],term,{href:value=>'#'+QabasScienceGames.route(path,value)});
   const cards=Object.entries(QabasScienceGames.flavors).map(([kind,game])=>
     gameCard(QabasScienceGames.url(kind,path,term),game.icon,game.name,game.description)).join('');
-  showLearningPage('games',`<nav class="qb-toolbar game-terms" aria-label="الفصل الدراسي">${terms}</nav>
-    <div class="learning-grid game-card-grid">${cards}</div>
+  showLearningPage('games',`<div class="q-lab-directory game-terms">${terms}</div>
+    <div class="learning-grid game-card-grid q-lab-directory">${cards}</div>
     ${back}`,title);
 }
 function renderQbGames(path) {
@@ -11590,16 +11554,6 @@ const qbCompanionTools=[
   ['challenge','تحدّي الفهم','training'],
   ['resources','بنك الأسئلة ومصادر المدرسة','bank'],
 ];
-function qbCurriculumCard({kind,item,path,meta,controls,active=false,attributes=''}) {
-  const chapter=kind==='chapter', icon=(chapter?QabasCurriculumIcons.chapter:QabasCurriculumIcons.lesson)(path,item.id);
-  return '<button type="button" class="assessment-curriculum-card" '+attributes+
-    (controls?' aria-expanded="'+active+'" aria-controls="'+controls+'"':'')+'>'+
-    assessmentBankIcon(icon)+'<span class="assessment-curriculum-label">'+
-    (chapter?'<small>الفصل '+arNum(item.printed??item.id)+'</small>':'')+
-    '<strong>'+qbEscape(item.title)+'</strong>'+(meta?'<small>'+meta+'</small>':'')+'</span>'+
-    '<span '+(controls?'class="assessment-curriculum-chevron"':'class="qb-companion-arrow"')+' aria-hidden="true">'+
-    (controls?'':'←')+'</span></button>';
-}
 function qbCurriculumLessonReference(lesson) {
   const {number,page}=lessonRowMetadata(lesson);
   return [number?'<bdi dir="ltr">'+number+'</bdi>':'',page?'<span>ص <bdi dir="ltr">'+arNum(page)+'</bdi></span>':'']
@@ -11748,12 +11702,10 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
   const tools=qbCompanionTools.map(([key,title,art])=>{
     const target=key==='diagnostic'?QabasDiagnostics.route(path,[skill],'setup'):
       key==='learn'&&learn?QabasLearnMaster.route(path,skill):'';
-    const contents=QabasIcons.tile(art)+'<strong>'+title+'</strong>'+
-      (target?'<span aria-hidden="true">←</span>':'<span class="assessment-curriculum-chevron" aria-hidden="true"></span>');
-    const style='class="q-workspace-tile q-workspace-tile-head"';
-    if(target)return '<a '+style+' href="#'+qbEscape(target)+'" data-companion-tool="'+key+'">'+contents+'</a>';
-    return '<button type="button" '+style+' data-companion-tool="'+key+'" aria-controls="qbCompanion-'+key+
-      '" aria-expanded="false">'+contents+'</button>';
+    const attributes='data-companion-tool="'+key+'"'+(target?'':' aria-controls="qbCompanion-'+key+'" aria-expanded="false"');
+    return QabasCurriculumDirectory.card({
+      title,icon:art,attributes,href:target?'#'+target:'',indicator:target?'':'expand'
+    });
   }).join('');
   const panel=(key,title,content)=>'<section class="learning-box qb-companion-panel" id="qbCompanion-'+key+
     '" data-companion-panel="'+key+'" aria-labelledby="qbCompanion-title-'+key+'" hidden><h3 tabindex="-1" id="qbCompanion-title-'+key+
@@ -11761,7 +11713,7 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
   journey.innerHTML='<div class="qb-companion-heading"><div><h3>'+qbEscape(plan.label)+'</h3>'+
     (lesson?'<p>'+[qbEscape(lesson.chapter||''),qbCurriculumLessonReference(lesson)].filter(Boolean).join(' · ')+'</p>':'')+
     '</div><button type="button" class="btn secondary" data-companion-back>فصول الكتاب</button></div>'+
-    '<nav class="qabas-ordered-cards qb-companion-tools" aria-label="أدوات الدرس">'+tools+'</nav>'+
+    '<nav class="qabas-ordered-cards qb-companion-tools q-lab-directory" aria-label="أدوات الدرس">'+tools+'</nav>'+
     panel('concept','اكتشف المفهوم','<div id="qbConcept"><p data-companion-idea>'+qbEscape(example?.[0]||plan.objective||plan.label)+'</p>'+
       (plan.prerequisite?'<p>أراجع أولًا | '+qbEscape(plan.prerequisite)+'</p>':'')+
       (prerequisites?'<details><summary>تدرّب على المتطلبات السابقة</summary><div class="q-workspace-actions">'+prerequisites+'</div></details>':'')+
@@ -12724,7 +12676,7 @@ const fourthMathGames = [
   {file:'number-treasures.html', title:'مغامرة كنوز الأعداد', icon:'treasure', description:'اجمع الجواهر وحلّ مسائل الرياضيات.'},
   {file:'bahrain-knowledge-drive.html', title:'سباق المعرفة – طرق البحرين', icon:'race', description:'تدرّب على الرياضيات خلال مراحل السباق.'},
 ];
-const gameCard = (href, icon, title, description) => `<a class="qabas-game-card" href="${href}">
+const gameCard = (href, icon, title, description) => `<a class="qabas-game-card q-lab-card" href="${href}">
   <span class="qabas-game-card-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
   <span class="qabas-game-card-text"><strong class="qabas-game-card-title">${title}</strong><small class="qabas-game-card-copy">${description}</small></span>
   <span class="qabas-game-card-arrow" aria-hidden="true">←</span></a>`;
@@ -13038,10 +12990,10 @@ function renderMasteryJourney(id,subject='') {
     <ol class="q-mastery-phases" role="list" aria-labelledby="qMasteryJourneyTitle">
       ${masteryJourney.map((phase,phaseIndex)=>`<li><section aria-labelledby="masteryPhase${phaseIndex}">
         <h3 id="masteryPhase${phaseIndex}">${byRole(phase.title)}</h3>
-        <ol class="q-mastery-steps" start="${phaseIndex*3+1}" role="list">
+        <ol class="q-mastery-steps q-lab-directory" start="${phaseIndex*3+1}" role="list">
           ${phase.steps.map(([name,icon,destinationLabel],index)=>{
             const number=phaseIndex*3+index;
-            return `<li><a class="q-workspace-tile q-workspace-tile-head${[0,4,role==='teacher'?7:6].includes(number)?' q-mastery-priority':''}" data-mastery-step="${number}" href="#${destination(number,selected)||'training'}">
+            return `<li><a class="q-lab-card${[0,4,role==='teacher'?7:6].includes(number)?' q-mastery-priority':''}" data-mastery-step="${number}" href="#${destination(number,selected)||'training'}">
               ${QabasIcons.tile(icon)}<span class="q-mastery-label"><strong>${name}</strong><small>${byRole(destinationLabel)}</small></span>
               <span class="q-mastery-number">${arNum(number+1)}</span></a></li>`;
           }).join('')}
@@ -13537,7 +13489,7 @@ function assessmentBankHeader(scope,pool) {
       </select></label>
       <label>الفصل في الكتاب<select id="${prefix}Chapter" onchange="${change('chapter')}">${chapters}</select></label>
       <label>الدرس<select id="${prefix}Lesson" onchange="${change('lesson')}">${assessmentBankLessonOptions(scope)}</select></label>
-      <label>البحث في الأسئلة<input id="${prefix}Search" type="search" maxlength="70" value="${math4Safe(scope.search)}" oninput="${update}"></label>
+      ${QabasCurriculumDirectory.search({label:'البحث في الأسئلة',placeholder:'ابحث في الأسئلة',visibleLabel:true,maxlength:70,value:scope.search,attribute:'id="'+prefix+'Search" oninput="'+update+'"'})}
     </div>
     <details class="assessment-customization"><summary>تخصيص الأسئلة</summary>
       <div class="science4-filter-controls assessment-question-fields">
@@ -13564,7 +13516,7 @@ function showAssessmentBank(id,scope) {
   const {subject,grade}=routesData[scope.path];
   const pool=assessmentScopedPool(scope);
   showLearningPage(id,`${assessmentBankHeader(scope,pool)}
-    <section id="science4Questions" aria-label="فصول الكتاب والدروس"></section>
+    <section id="science4Questions" class="q-lab-directory" aria-label="فصول الكتاب والدروس"></section>
     ${actionButton(scope.path,'العودة إلى مسار المادة')}`,`بنك أسئلة ${subject} الصف ${grade}`);
   syncLessonPicker(document.getElementById(assessmentBankFields[scope.path][0]+'Lesson'),scope.path);
   renderAssessmentBankHierarchy(scope,pool);
@@ -13601,16 +13553,15 @@ function assessmentBankTopics(path,pool) {
   const records=path==='timss4math'?grade4MathLessons:path==='timss4science'?grade4ScienceLessons:[...groups.keys()].map(key=>({id:key,title:key}));
   return records.filter(lesson=>groups.has(lesson.id)).map(lesson=>({...lesson,items:groups.get(lesson.id)}));
 }
-function assessmentBankIcon(icon) {
-  return `<span class="qabas-icon-tile qabas-icon-small assessment-curriculum-icon" dir="ltr" aria-hidden="true">${QabasIcons.html(icon||'bank')}</span>`;
-}
 function assessmentBankCurriculumCard(path,kind,item,count,active) {
-  const isChapter=kind==='chapter';
-  const attributes=isChapter?'data-bank-chapter':'data-bank-lesson';
-  const target=isChapter?'science4LessonCards':'science4LessonPanel';
-  const meta=(isChapter?'الدروس '+arNum(item.lessonCount)+' · ':'')+arNum(count)+' من الأسئلة';
-  return qbCurriculumCard({kind,item,path,meta,controls:target,active,
-    attributes:attributes+'="'+math4Safe(item.id)+'"'});
+  const chapter=kind==='chapter';
+  const icon=(chapter?QabasCurriculumIcons.chapter:QabasCurriculumIcons.lesson)(path,item.id);
+  const reference=chapter?'الفصل '+arNum(item.printed??item.id):qbCurriculumLessonReference(item);
+  const meta=[reference,chapter?'الدروس '+arNum(item.lessonCount):'',arNum(count)+' من الأسئلة'].filter(Boolean).join(' · ');
+  const key=chapter?'data-bank-chapter':'data-bank-lesson';
+  const target=chapter?'science4LessonCards':'science4LessonPanel';
+  const attributes=key+'="'+math4Safe(item.id)+'" aria-expanded="'+active+'" aria-controls="'+target+'"';
+  return QabasCurriculumDirectory.card({title:item.title,icon,meta,attributes,indicator:'expand',className:'assessment-curriculum-card'});
 }
 function assessmentBankQuestionPanel(scope,lesson,items) {
   const page=lesson?.start?arNum(lesson.start)+'–'+arNum(lesson.end):lesson?.page?arNum(lesson.page):'';
@@ -13835,7 +13786,7 @@ function renderActivityMenu(mode) {
 }
 
 function renderFourthMathGames() {
-  showLearningPage('fourth-math-games', `<div class="learning-grid game-card-grid">
+  showLearningPage('fourth-math-games', `<div class="learning-grid game-card-grid q-lab-directory">
     ${fourthMathGames.map(game => gameCard('./games/'+game.file,game.icon,game.title,game.description)).join('')}
     </div>${actionButton('qb-games-timss4math','العودة إلى الألعاب التعليمية')}`, 'مغامرات قَبَس – رياضيات الصف الرابع');
 }

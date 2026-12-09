@@ -21,37 +21,16 @@
   padding:0;
   grid-auto-rows:1fr;
 }
-.qlm-phase-card {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:.55rem;
-  inline-size:100%;
-  min-inline-size:0;
-  block-size:100%;
-  min-block-size:54px;
-  margin:0;
-  padding:.45rem;
-  color:var(--q-ui-ink);
-  font:inherit;
-  cursor:pointer;
+.qlm-phases .qlm-phase-card {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 5.15rem;
 }
-.qlm-phase-card .qabas-icon-tile { --q-icon-size:1.9rem; }
+.qlm-phases .qlm-phase-card .qabas-icon-tile { --q-icon-size: var(--q-directory-tile-term); }
 .qlm-warning-icon { color:var(--q-ui-gold-ink); }
 .qlm-warning-icon svg { inline-size:1.15rem; block-size:1.15rem; }
-.qlm-phase-card[aria-current="step"] {
-  background:var(--q-ui-hover);
-  border-color:var(--q-ui-accent);
-  box-shadow:inset 0 -3px var(--q-ui-accent);
-}
 .qlm .btn[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:-3px; }
 @container qlm (min-width:33rem) { .qlm-phases { --q-ordered-cols:4; } }
-@media (hover:hover) {
-  .qlm-phase-card:hover { border-color:var(--q-ui-accent); }
-}
-@media (prefers-reduced-motion:no-preference) {
-  html:not(.qb-motion) .qlm-phase-card { transition:background-color .18s,border-color .18s; }
-}
 .qlm-stage,.qlm-summary-panel {
   margin:0;
   min-inline-size:0;
