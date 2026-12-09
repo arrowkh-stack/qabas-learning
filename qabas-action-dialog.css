@@ -136,6 +136,14 @@ dialog.qabas-modal-surface {
   [data-qabas-action]:dir(ltr) > :is([data-icon-action="next"],[data-icon-action="back"],[data-icon-action="skip"]) {
     transform: scaleX(-1);
   }
+  button.qabas-icon-action[data-qabas-action] {
+    box-sizing: border-box;
+    flex: 0 0 44px;
+    inline-size: 44px;
+    block-size: 44px;
+    margin: 0;
+    padding: 0;
+  }
   .challenge-footer, .qdoc-actions { gap: .55rem; }
   .exam-cancel-row { margin-block-start: .85rem; }
   .qabas-action-dialog .qdoc-actions > [data-qabas-action="danger"] { margin-inline-start:auto; }

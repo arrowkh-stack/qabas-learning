@@ -18,7 +18,8 @@
     element.className='role-dialog qb-no-print';element.dir='rtl';
     element.setAttribute('aria-labelledby','role-dialog-title');
     element.innerHTML='<div class="role-dialog-header"><h2 id="role-dialog-title" tabindex="-1">'+title+'</h2>'+
-      (closable?'<button type="button" class="btn secondary" data-role-close aria-label="إغلاق">×</button>':'')+'</div>'+body;
+      (closable?'<button type="button" class="btn secondary qabas-icon-action" data-role-close data-action-kind="close" aria-label="إغلاق">'+
+        QabasIcons.action('close')+'</button>':'')+'</div>'+body;
     element.addEventListener('close',()=>{
       element.remove();
       if(dialog===element){dialog=null;opener?.focus?.({preventScroll:true});}

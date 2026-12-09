@@ -1,4 +1,4 @@
-const version='2026-12-09-qabas-visual-system';
+const version='2026-12-09-qabas-single-action-icon';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -115,6 +115,8 @@ paths.push('./qabas-icons.js?v=functional-actions','./qabas-action-dialog.js?v=f
   './qabas-action-dialog.css?v=functional-actions','./qabas-question-view.js?v=functional-actions','./qabas-document.js?v=functional-actions');
 paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=session-icons');
 paths.push('./qabas-action-dialog.js?v=direct-session-controls','./qabas-action-dialog.css?v=direct-session-controls');
+paths.push('./qabas-action-dialog.js?v=single-action-icon','./qabas-action-dialog.css?v=single-action-icon',
+  './qabas-role-ui.js?v=single-action-icon','./qabas-roles.css?v=single-action-icon');
 paths.push('./qabas-curriculum-directory.js?v=visual-system','./qabas-curriculum-directory.css?v=visual-system',
   './qabas-cards.css?v=visual-system','./qabas-diagnostics.css?v=visual-system',
   './qabas-diagnostics.js?v=visual-system','./qabas-learn-master.js?v=visual-system','./qabas-learn-master.css?v=visual-system');

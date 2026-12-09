@@ -49,6 +49,65 @@ async function appearance(control,kind,icon){
   return actual.bg;
 }
 
+async function roleClose(page,width,theme){
+  const trigger=page.locator('.role-switch [data-role-choose]:visible');
+  const dialog=page.locator('dialog.role-dialog[open]');
+  for(let i=0;i<2;i++){
+    await trigger.click();
+    await dialog.getByRole('heading',{name:'ما دورك في تحقيق طموح البحرين؟'}).waitFor();
+    const button=dialog.getByRole('button',{name:'إغلاق',exact:true});
+    await appearance(button,'neutral','close');
+    assert.equal(await button.getAttribute('aria-label'),'إغلاق');
+    assert.equal(await button.textContent(),'');
+    assert.equal(await button.locator('svg').count(),1);
+    const geometry=await button.evaluate(node=>{
+      const rect=node.getBoundingClientRect(), header=node.parentElement.getBoundingClientRect();
+      return {width:rect.width,height:rect.height,left:rect.left-header.left,top:rect.top-header.top};
+    });
+    assert.deepEqual(geometry,{width:44,height:44,left:0,top:0});
+    if(capture&&i===0)await dialog.screenshot({path:path.join(capture,'role-close-'+width+'-'+theme+'.png')});
+    if(i===0)await button.click();
+    else await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'detached'});
+    assert(await trigger.evaluate(node=>node===document.activeElement));
+  }
+}
+
+async function duplicateIcons(page){
+  await page.evaluate(()=>{
+    const fixture=document.createElement('div');
+    fixture.id='qa-reused-actions';
+    fixture.innerHTML=[
+      '<button class="btn" aria-label="إغلاق">×</button>',
+      '<button class="btn"><span aria-hidden="true">←</span>رجوع</button>',
+      '<button class="btn">✓ تأكيد الإجابة</button>',
+      '<button class="btn" data-action-kind="cancel"><span>'+QabasIcons.action('cancel')+'</span>إلغاء</button>',
+      '<button class="btn">تنزيل ↓</button>',
+      '<button class="btn" data-action-kind="check" data-wording>هل ٣ × ٢ = ٦؟</button>',
+    ].join('');
+    document.body.append(fixture);
+    QabasActions.decorate(fixture);
+    QabasActions.decorate(fixture);
+    const download=fixture.children[4];
+    download.insertAdjacentHTML('beforeend','<span>'+QabasIcons.action('download')+'</span>');
+  });
+  const fixture=page.locator('#qa-reused-actions');
+  await page.waitForFunction(()=>document.querySelectorAll('#qa-reused-actions button:nth-child(5) svg').length===1);
+  const states=await fixture.locator('button').evaluateAll(buttons=>buttons.map(button=>({
+    label:button.textContent.trim(),icons:[...button.querySelectorAll('svg')].map(icon=>icon.dataset.iconAction),
+    managed:button.querySelectorAll('svg[data-managed-action]').length
+  })));
+  assert.deepEqual(states,[
+    {label:'',icons:['close'],managed:1},
+    {label:'رجوع',icons:['back'],managed:1},
+    {label:'تأكيد الإجابة',icons:['check'],managed:1},
+    {label:'إلغاء',icons:['cancel'],managed:0},
+    {label:'تنزيل',icons:['download'],managed:0},
+    {label:'هل ٣ × ٢ = ٦؟',icons:['check'],managed:1}
+  ]);
+  await fixture.evaluate(node=>node.remove());
+}
+
 async function run(){
    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
    let browser;
@@ -65,6 +124,10 @@ async function run(){
         const page=await context.newPage();
         const subject=theme==='dark'?'timss8math':'timss4math';
         await page.goto(base+(subject==='timss8math'?'#grade8-math-bank':'#grade4-math-bank'));
+        await roleClose(page,width,theme);
+        if(width===390)await duplicateIcons(page);
+        await page.reload();
+        await roleClose(page,width,theme);
         const timed=width!==820;
         await page.evaluate(({timed,subject})=>{
           const scope=assessmentReadScope(1,'',subject),kind=timed?'full':'filtered';

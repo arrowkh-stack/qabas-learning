@@ -10,6 +10,8 @@ body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { 
 }
 .role-dialog::backdrop { background: #14343bb5; }
 .role-dialog-header,.role-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.role-dialog-header { flex-wrap: nowrap; align-items: flex-start; }
+.role-dialog-header h2 { min-inline-size: 0; overflow-wrap: anywhere; }
 .role-dialog-header h2,.role-dialog h3 { margin: .3rem 0; font-family: "Noto Kufi Arabic",Tahoma,sans-serif; }
 .role-dialog-header h2 { font-size: clamp(1.05rem,3.6vw,1.5rem); flex: 1; }
 .role-grid {

@@ -31,20 +31,52 @@
   ];
   const excluded='.role-card,.q-lab-card,[data-device],.qb-choice-card,.qview-option,.quiz-option,.choice,.answer,.game-choice,.qabas-float-action,.qabas-theme-control *,[data-phase-target],[data-drawing-point],[data-lesson-picker-option],[data-qlm="phase"],[role="tab"],[role="option"],.controls *,[hidden]';
   const selector='button,a.btn,a[download],a[data-action-icon],a[data-action-kind],.qdoc-actions > a';
+  const managedIcon='svg.qabas-action-icon[data-managed-action]';
+  const authoredIcon='svg:not([data-managed-action]),.qabas-art,.qabas-icon-tile,[data-qabas-icon],img';
+  const glyphs={
+    close:'×✕✖✗❌',cancel:'×✕✖✗❌',check:'✓✔☑✅',
+    back:'←→↩↪',next:'←→➜➔',skip:'⏭⏩',restart:'↻↺⟳⟲',
+    download:'↓⇩⬇⤓',upload:'↑⇧⬆⤒'
+  };
+
+  function removeLegacyGlyph(control,kind) {
+    if(!Object.hasOwn(glyphs,kind)) return false;
+    const edge='['+glyphs[kind]+']\uFE0F?';
+    const prefix=new RegExp('^\\s*'+edge+'(?:\\s+|$)','u');
+    const suffix=new RegExp('(?:\\s+|^)'+edge+'\\s*$','u');
+    const standalone=new RegExp('^\\s*'+edge+'\\s*$','u');
+    let removed=false;
+    for(const node of [...control.childNodes]) {
+      if(node.nodeType===Node.TEXT_NODE) {
+        const text=node.textContent.replace(prefix,'').replace(suffix,'');
+        if(text!==node.textContent) {
+          node.textContent=text.trim()?text:'';
+          removed=true;
+        }
+      } else if(node.matches?.('span[aria-hidden="true"]') && !node.childElementCount &&
+        standalone.test(node.textContent)) {
+        node.remove();
+        removed=true;
+      }
+    }
+    return removed;
+  }
+
   function decorateControl(control) {
     if(control.matches(excluded)) return;
     const label=(control.getAttribute('aria-label')||control.textContent).trim().replace(/^[^\p{L}\p{N}]+/u,'').replace(/[\u064b-\u065f\u0670ـ]/gu,'');
     const explicit=control.dataset.actionKind;
-    const existing=control.querySelector(':scope > svg.qabas-action-icon');
+    const managed=[...control.querySelectorAll(managedIcon)];
+    const authored=control.querySelector(authoredIcon);
     const inferred=names.find(([rule])=>rule.test(label))?.[1];
     const icon=explicit||inferred||control.dataset.actionIcon||
-      (!existing?.hasAttribute('data-managed-action')?existing?.dataset.iconAction:undefined);
+      authored?.dataset.iconAction;
     if((!Object.hasOwn(meanings,icon)&&!control.classList.contains('btn')) || !label) {
       if(control.hasAttribute('data-qabas-action')) {
         delete control.dataset.qabasAction;
         delete control.dataset.qabasProminence;
-        if(existing?.hasAttribute('data-managed-action'))existing.remove();
       }
+      managed.forEach(node=>node.remove());
       return;
     }
     const intent=control.dataset.actionIntent||
@@ -55,14 +87,10 @@
     if(control.dataset.qabasAction!==intent)control.dataset.qabasAction=intent;
     const priority=prominent?'primary':'secondary';
     if(control.dataset.qabasProminence!==priority)control.dataset.qabasProminence=priority;
-    if(!control.textContent.trim() && control.getAttribute('aria-label'))return;
-    if(!icon) {
-      if(existing?.hasAttribute('data-managed-action'))existing.remove();
-      return;
-    }
-    if(existing?.dataset.iconAction===icon ||
-      control.querySelector(':scope > :is(svg:not(.qabas-action-icon),.qabas-art,.qabas-icon-tile,[data-qabas-icon],img)'))return;
-    existing?.remove();
+    const removed=removeLegacyGlyph(control,icon);
+    const retained=authored?null:managed.find(node=>node.dataset.iconAction===icon);
+    managed.filter(node=>node!==retained).forEach(node=>node.remove());
+    if(authored||retained||!icon||(!removed&&!explicit&&!managed.length&&!control.textContent.trim()))return;
     const markup=QabasIcons.action(icon);
     if(markup) {
       control.insertAdjacentHTML('afterbegin',markup);
@@ -88,7 +116,7 @@
       }
       for(const control of controls)if(control.isConnected)decorateControl(control);
     }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,
-      attributeFilter:['aria-label','data-action-kind','data-action-intent','data-action-priority','data-action-tone','hidden']});
+      attributeFilter:['aria-label','data-action-icon','data-action-kind','data-action-intent','data-action-priority','data-action-tone','hidden']});
   }
   globalThis.QabasActions=Object.freeze({decorate});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe,{once:true});
