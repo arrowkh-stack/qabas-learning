@@ -10,6 +10,14 @@
     title,subject:report.game+' | '+(report.subjectContext||'الرياضيات – الصف الرابع')+' | '+QabasStudyName.name,
     reportData:report.reportData&&{...report.reportData,student:{name:report.name,section:report.section}}
   });
+  function offerReview(host,path,wrong) {
+    if(!wrong)return;
+    const link=document.createElement('a');
+    link.className='secondary qabas-back';
+    link.href='../index.html#qb-mistakes-'+path;
+    link.textContent='افتح أخطائي في قَبَس';
+    host.append(link);
+  }
   function gamePrintContent(report) {
     const section=document.createElement('section');
     section.className='qprint-game-content';
@@ -23,6 +31,8 @@
       ${QabasPrint.ring(report.accuracy,undefined,'دقة الإجابات')}
       ${QabasPrint.metrics(report.metrics.map(([value,label])=>({label,value:digits(value),tone:metricTones[label]})))}
       <p>${escape(report.coverage)}</p>
+      ${report.playMetrics?.length?`<h2 class="qprint-section">إنجاز اللعب</h2>
+      ${QabasPrint.metrics(report.playMetrics.map(([value,label])=>({label,value:digits(value),tone:'info'})))}`:''}
       ${QabasPrint.table('الأداء في المجالات المعرفية · الجولة الأولى',['المجال','الأداء','الإجابات الصحيحة'],
         report.cognition.map(row=>[row.label,row.rate===null?{html:'لم أتدرّب بعد',appearance:'empty'}:QabasPrint.percent(row.rate),
           row.rate===null?'—':digits(row.correct)+' من '+digits(row.count)]),'',[null,'info','correct'])}
@@ -45,4 +55,5 @@
   }
   globalThis.qabasGamePrintContent=gamePrintContent;
   globalThis.qabasGamePdf=gamePdf;
+  globalThis.qabasGameOfferReview=offerReview;
 })();

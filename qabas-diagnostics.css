@@ -276,6 +276,28 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 .q-mastery-phases h3 { margin-block:0 .4rem; font-size:var(--q-ui-section-title,1.12rem); }
 .q-mastery-steps { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr; gap:.45rem .65rem; }
 .q-mastery-steps > li { min-inline-size:0; }
+.q-mastery-layout { justify-self:start; }
+.q-mastery-map:not(.q-mastery-as-list) .q-mastery-steps {
+  position:relative;
+  background:linear-gradient(var(--interior-line),var(--interior-line)) center / 2px 100% no-repeat;
+}
+.q-mastery-map:not(.q-mastery-as-list) .q-mastery-steps > li { position:relative; }
+.q-mastery-map.q-mastery-as-list .q-mastery-steps { grid-template-columns:minmax(0,1fr); grid-auto-rows:auto; }
+.q-mastery-map.q-mastery-as-list .q-lab-card { grid-template-columns:auto minmax(0,1fr) auto; display:grid; text-align:start; justify-items:start; }
+.q-mastery-map.q-mastery-as-list .q-mastery-number { position:static; }
+.q-mastery-label [data-mastery-status] { color:var(--q-ui-accent); font-weight:700; }
+.q-learning-awards ul { display:grid; gap:.5rem; list-style:none; padding:0; margin-block:.75rem 0; }
+.q-learning-awards li { display:flex; gap:.7rem; align-items:center; }
+.q-learning-awards small { display:block; }
+@media screen {
+  body[data-activity-focused]:has([data-activity-focus]:not([hidden])) :is(header.official,qabas-floating-navigation,.qb-page > .subject-heading,.qb-page > .qpath-heading) { display:none; }
+  body[data-activity-focused] #science4Questions:has(#science4LessonPanel:not([hidden])) > :not(#science4LessonPanel) { display:none; }
+}
+@media (min-width: 760px) {
+  .q-mastery-map:not(.q-mastery-as-list) .q-mastery-steps {
+    background-size:100% 2px;
+  }
+}
 .q-mastery-steps .q-lab-card { block-size:100%; position:relative; }
 .q-mastery-steps .q-mastery-number { position:absolute; inset-block-start:.55rem; inset-inline-end:.55rem; }
 .q-mastery-steps a.q-mastery-priority { border-inline-start:.2rem solid var(--q-ui-accent); }
@@ -327,3 +349,16 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 @media (max-width: 38rem) {
   .qb-concept-review .qlm-terms { grid-template-columns: minmax(0,1fr); }
 }
+
+.qperf-next { border-color: var(--q-ui-accent); }
+.qperf-next h3 { display:flex; align-items:center; gap:.5rem; }
+.qperf-next details { margin-block-start:.5rem; }
+.qperf-next summary,.qb-review-states summary { cursor:pointer; min-block-size:44px; align-content:center; }
+.qb-review-states { display:grid; gap:var(--q-ui-gap); }
+.qb-review-states .learning-box > details { border-block-start:1px solid var(--q-ui-line); }
+
+.q-study-plan { display:grid; gap:.55rem; margin-block:.65rem; }
+.q-study-plan h3,.q-study-plan p { margin-block:.25rem; }
+.q-study-plan summary { cursor:pointer; min-block-size:44px; align-content:center; }
+.q-study-plan form { align-items:end; }
+.q-study-plan [role="status"]:empty { display:none; }

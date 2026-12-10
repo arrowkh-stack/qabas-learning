@@ -183,6 +183,7 @@ function showExperiment(container,lab,adapter) {
       <div class="q-lab-header">
         <a class="q-lab-back" href="${unitRoute(lab)}">العودة إلى ${safeText(lab.chapter)}</a>
         <h3 id="lab-review-title" tabindex="-1">${lab.title}</h3>
+        ${adapter.focusControl?.()||''}
         <p class="q-lab-question">${labGlyph('question')}<span>${lab.question}</span></p>
         <p class="q-lab-task">${labGlyph('hand')}<span>${lab.instructions}</span></p>
       </div>

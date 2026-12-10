@@ -611,6 +611,51 @@
           '<div class="q-workspace-actions">'+button('pair','قابِل قطعةً من كل طرف',state.paired===model.known?'disabled':'')+
           button('unpair','أعِد النموذج',state.paired?'':'disabled')+'</div>':'')+'</div>';
     };
+    const estimatePilot=path==='timss4math'&&skill==='2-2';
+    const prismPilot=path==='timss8math'&&skill==='7-5';
+    let playback=null;
+    const roundingExamples=[
+      {numbers:[1842,2377],bounds:[[1800,1900],[2300,2400]],rounded:[1800,2400],operation:'+'},
+      {numbers:[8210,3740],bounds:[[8000,9000],[3000,4000]],rounded:[8000,4000],operation:'−'}
+    ];
+    function roundingVisual() {
+      if(!estimatePilot||!state.step)return '';
+      const {numbers,bounds,rounded,operation}=roundingExamples[state.example];
+      const lines=bounds.map(([low,high],i)=>{
+        const mid=(low+high)/2,x=16+288*(numbers[i]-low)/(high-low);
+        const selected=rounded[i]===low?16:304;
+        const label='العدد '+arNum(numbers[i])+' أقرب إلى '+arNum(rounded[i]);
+        return '<div><p>'+label+'</p><svg viewBox="0 0 320 42" role="img" aria-label="'+label+'">'+
+          '<path d="M16 22H304 M16 17V27 M160 17V27 M304 17V27" fill="none" stroke="currentColor" stroke-width="2"/>'+
+          '<circle cx="'+x+'" cy="22" r="4" fill="currentColor"/><circle cx="'+selected+'" cy="22" r="7" fill="none" stroke="currentColor" stroke-width="2"/>'+
+          '</svg><div class="qlm-round-ticks" dir="ltr"><bdi>'+arNum(low)+'</bdi><bdi>'+arNum(mid)+'</bdi><bdi>'+arNum(high)+'</bdi></div></div>';
+      }).join('');
+      const result=operation==='+'?rounded[0]+rounded[1]:rounded[0]-rounded[1];
+      return '<div class="qlm-rounding">'+lines+(state.step>=2?'<p dir="ltr" class="qlm-round-result">'+
+        [arNum(rounded[0]),operation,arNum(rounded[1]),'=',arNum(result)].join(' ')+'</p>':'')+'</div>';
+    }
+    function prismVisual() {
+      return '<details class="qlm-prism"><summary>استكشف المنشور المستطيل</summary>'+
+        '<div class="qlm-prism-scene" role="img" aria-label="منشور مستطيل، ستة أوجه وثمانية رؤوس واثنا عشر حرفًا">'+
+        '<div class="qlm-prism-solid">'+Array.from({length:6},()=>'<span></span>').join('')+'</div></div>'+
+        '<label>زاوية الدوران <input type="range" min="0" max="360" step="5" value="25" data-prism-angle></label>'+
+        '<output data-prism-output>٢٥°</output><p>أدر المنشور ولاحظ الأوجه المستطيلة المتقابلة.</p></details>';
+    }
+    function pausePlayback() { clearTimeout(playback); playback=null; }
+    function playSteps() {
+      const length=data.examples[state.example].methods[state.method].steps.length;
+      if(state.step>=length)state.step=0;
+      const advance=()=>{
+        if(!root.isConnected||state.phase!==1||document.hidden){pausePlayback();return;}
+        state.step++;
+        if(state.step<length)playback=setTimeout(advance,2400);
+        else pausePlayback();
+        save();
+        updateStage();
+      };
+      playback=setTimeout(advance,2400);
+      updateStage('[data-qlm="pause-steps"]');
+    }
     function learn() {
       const example=data.examples[state.example],method=example.methods[state.method];
       const matching=Boolean(method.model)&&state.step>=2;
@@ -620,11 +665,13 @@
       const examplePicker=data.examples.length>1?'<div class="q-workspace-actions">'+data.examples.map((e,i)=>
         button('example',qbEscape(e.title),'data-index="'+i+'" aria-pressed="'+(i===state.example)+'"')).join('')+'</div>':'';
       return examplePicker+tone('example','<h4>'+qbEscape(example.title)+'</h4>'+
-        exampleMath(example,method)+
+        (estimatePilot?'':exampleMath(example,method))+
         (example.methods.length>1?'<div class="q-workspace-actions">'+example.methods.map((m,i)=>button('method',qbEscape(m.title),'data-index="'+i+'" aria-pressed="'+(i===state.method)+'"')).join('')+'</div>':'')+
         '<p class="qlm-method-title">'+qbEscape(method.title)+'</p>'+
         stepsMarkup(visible,method)+(method.model&&state.step?modelMarkup(method.model,matching):state.step?methodVisual(method):'')+
-        (method.labRoute?actionButton(method.labRoute,'افتح التجربة المرتبطة'):'')+
+        (method.labRoute?actionButton(method.labRoute,'افتح التجربة المرتبطة'):'')+roundingVisual()+(prismPilot?prismVisual():'')+
+        (estimatePilot?'<div class="q-workspace-actions">'+(playback?button('pause-steps','إيقاف العرض'):button('play-steps','تشغيل الشرح'))+
+          button('reset-steps','إعادة الشرح')+'</div>':'')+
         (state.step<method.steps.length?'<div class="q-workspace-actions">'+button('step',state.step?'أظهر الخطوة التالية':'أظهر الخطوة الأولى',blocked?'disabled':'',true)+'</div>':''));
     }
     function practice() {
@@ -659,6 +706,12 @@
     }
     root.addEventListener('input',event=>{
       if(event.target.name==='qlm-answer') attempt.value=event.target.value;
+      if(event.target.matches('[data-prism-angle]')){
+        const angle=Number(event.target.value);
+        const model=event.target.closest('.qlm-prism');
+        model.querySelector('.qlm-prism-solid').style.setProperty('--prism-angle',angle+'deg');
+        model.querySelector('[data-prism-output]').value=arNum(angle)+'°';
+      }
     });
     root.addEventListener('submit',event=>{
       if(!event.target.matches('[data-qlm-form]')) return;
@@ -675,6 +728,10 @@
       const target=event.target.closest('[data-qlm]');
       if(!target||target.disabled) return;
       const {qlm:action,index}=target.dataset, i=Number(index);
+      if(action==='play-steps')return playSteps();
+      if(action==='pause-steps'){pausePlayback();return updateStage('[data-qlm="play-steps"]');}
+      if(action==='reset-steps'){pausePlayback();state.step=0;save();return updateStage('[data-qlm="play-steps"]');}
+      if(['phase','previous-phase','next-phase','example','method','step'].includes(action))pausePlayback();
       if (action==='print'||action==='download') return documentFor(action,data,path);
       if (action==='phase'||action==='previous-phase'||action==='next-phase') {
         const next=action==='phase'?i:state.phase+(action==='next-phase'?1:-1);

@@ -173,16 +173,11 @@
       .sort((a,b)=>a.priority-b.priority);
     const strength=skills.find(row=>row.kind==='extend');
     const priority=skills.find(row=>row.kind==='examples'||row.kind==='review');
-    const next=skills[0];
     return '<section class="learning-box" data-family-section="priorities"><h3>أولويات التحسين</h3>'+
-      (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>'+
-        QabasLearnMaster.link(path,priority.key,'ساعد ابنك على التعلّم'):'')+
-      (strength?'<p><strong>نقطة قوة</strong> '+content(strength.label)+'</p>':'')+
+      (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>':'')+
+      (strength?'<p><strong>أدلة مستقلة داعمة</strong> '+content(strength.label)+'</p>':'')+
       (!strength&&!priority?'<p>تتضح الأولويات بعد مزيد من الإجابات المستقلة.</p>':'')+
-      '</section><section class="learning-box" data-family-section="support"><h3>كيف أساعد ابني؟</h3>'+
-      '<p>'+QabasDiagnostics.trainingInstruction(next?.kind||'explore',!!next,true)+
-      (next&&!priority?' <strong>'+content(next.label)+'</strong>':'')+'</p>'+
-      QabasDiagnostics.nextStep(path,next?.key,next?.kind,'تدرّب مع ابنك')+'</section>';
+      '</section><div data-family-section="support">'+QabasDiagnostics.nextActivity(path,model.all,true)+'</div>';
   }
   function matchRows(model,filters) {
     return model.activities.filter(row=>(!filters.type||row.type===filters.type)&&

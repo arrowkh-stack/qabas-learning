@@ -221,3 +221,24 @@
 @container qlm (max-width: 27rem) {
   .qlm-terms { grid-template-columns: minmax(0,1fr); }
 }
+
+.qlm-rounding { display:grid; gap:.45rem; margin-block:.65rem; }
+.qlm-rounding p { margin:.2rem 0; }
+.qlm-rounding svg { display:block; inline-size:min(100%,26rem); color:var(--q-ui-ink); }
+.qlm-round-ticks { inline-size:min(100%,26rem); display:flex; justify-content:space-between; padding-inline:5%; }
+.qlm-round-result { text-align:center; font-weight:700; color:var(--q-ui-accent); }
+.qlm-prism { margin-block:.65rem; }
+.qlm-prism summary { cursor:pointer; min-block-size:44px; align-content:center; }
+.qlm-prism-scene { display:grid; place-items:center; min-block-size:13rem; perspective:650px; }
+.qlm-prism-solid { position:relative; inline-size:8rem; block-size:5rem; transform-style:preserve-3d;
+  transform:rotateX(-22deg) rotateY(var(--prism-angle,25deg)); }
+.qlm-prism-solid span { position:absolute; inset:0; background:#9ac6b9; border:2px solid #154e48; }
+.qlm-prism-solid span:nth-child(1) { transform:translateZ(2.5rem); }
+.qlm-prism-solid span:nth-child(2) { transform:rotateY(180deg) translateZ(2.5rem); }
+.qlm-prism-solid span:nth-child(3),.qlm-prism-solid span:nth-child(4) { inset-inline:1.5rem; background:#eed59a; }
+.qlm-prism-solid span:nth-child(3) { transform:rotateY(90deg) translateZ(4rem); }
+.qlm-prism-solid span:nth-child(4) { transform:rotateY(-90deg) translateZ(4rem); }
+.qlm-prism-solid span:nth-child(5),.qlm-prism-solid span:nth-child(6) { background:#adcfe2; }
+.qlm-prism-solid span:nth-child(5) { transform:rotateX(90deg) translateZ(2.5rem); }
+.qlm-prism-solid span:nth-child(6) { transform:rotateX(-90deg) translateZ(2.5rem); }
+.qlm-prism input { max-inline-size:100%; }

@@ -1340,11 +1340,11 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=lesson-concepts">
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=learning-evidence">
 <script src="./qabas-curriculum-directory.js?v=visual-system"></script>
-<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=visual-system"></script>
-<link rel="stylesheet" href="./qabas-learn-master.css?v=concept-contrast">
-<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=lesson-concepts"></script>
+<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=learning-evidence"></script>
+<link rel="stylesheet" href="./qabas-learn-master.css?v=learning-evidence">
+<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=learning-evidence"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=single-action-icon"></script>
@@ -1372,7 +1372,9 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=learn-master"></script>
+<script src="./qabas-family.js?v=learning-evidence"></script>
+<script src="./qabas-study-plan.js"></script>
+<script src="./qabas-activity-focus.js"></script>
 <script src="./qabas-progress-report.js?v=semantic-icons"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
 <script src="./qabas-privacy.js?v=actions"></script>
@@ -1608,6 +1610,12 @@ function renderDetail(section) {
     <div class="grid" id="detailGrid"></div>`;
   const grid = detail.querySelector('#detailGrid');
   grid.classList.add('timss-landing-grid');
+  if(section.id==='timss'&&QabasRoles.role==='student'){
+    const plan=document.createElement('section');
+    plan.className='learning-box q-study-plan';
+    grid.before(plan);
+    QabasStudyPlan.mount(plan);
+  }
   for (const {id} of section.items) {
     const card = createCard(sections.find(item => item.id === id));
     card.querySelector('.arrow').setAttribute('aria-hidden', 'true');
@@ -10634,8 +10642,24 @@ function qbSchoolDays(date,count=5) {
   }
   return days;
 }
+const qbEstimatePractice = [
+  [264,147,100,false,[400,411,300,500]],
+  [762,348,100,true,[500,414,300,400]],
+  [1845,2732,1000,false,[5000,4577,4000,6000]],
+  [6879,2455,1000,true,[5000,4424,4000,6000]]
+].map(([a,b,unit,difference,options],index)=>{
+  const round=n=>Math.round(n/unit)*unit;
+  const correct=difference?round(a)-round(b):round(a)+round(b);
+  return {id:'m4-2-2-estimate-review-'+(index+1),lessonId:'2-2',skill:'تقدير المجموع والفرق',lesson:'تقدير المجموع والفرق',
+    chapterId:2,chapter:'جمع الأعداد الكلية وطرحها',semester:1,level:'متوسط',domain:'الأعداد',cognitive:'التطبيق',
+    questionOrigin:'قَبَس، تدريب مؤلّف',type:'multiple-choice',
+    prompt:'قدّر '+(difference?'الفرق بين ':'مجموع ')+arNum(a)+' و'+arNum(b)+' لأقرب '+(unit===100?'مئة.':'ألف.'),
+    options:options.map(arNum),answer:options.indexOf(correct),
+    explanation:'نقرّب '+arNum(a)+' إلى '+arNum(round(a))+'، و'+arNum(b)+' إلى '+arNum(round(b))+
+      '، ثم '+(difference?'نطرح':'نجمع')+' فنحصل على تقدير يساوي '+arNum(correct)+'.'};
+});
 function qbCatalog(id) {
-  const existing=id==='timss4math'?math4Core:id==='timss4science'?[...grade4ScienceCore,...grade4ScienceSecondCore]:(formBank[id] || []);
+  const existing=id==='timss4math'?[...math4Core,...qbEstimatePractice]:id==='timss4science'?[...grade4ScienceCore,...grade4ScienceSecondCore]:(formBank[id] || []);
   const source={
     timss4math:math4OfficialActivities,timss4science:science4SourceActivities,
     timss8math:math8OfficialActivityById,timss8science:science8SourceActivities,
@@ -10645,7 +10669,7 @@ function qbCatalog(id) {
   return [...existing,...eligible].filter(assessmentCanGrade);
 }
 function qbQuestion(id,key) {
-  if (id==='timss4math') return math4ById.get(key) || math4OfficialActivities.get(key);
+  if (id==='timss4math') return math4ById.get(key) || math4OfficialActivities.get(key) || qbEstimatePractice.find(item=>item.id===key);
   if (id==='timss4science') return grade4ScienceById.get(key) || science4SourceActivities.get(key);
   if (id==='timss8science') return science8ById.get(key) || science8SourceActivities.get(key);
   if (id==='timss8math') return math8ById.get(key) || math8OfficialActivityById.get(key);
@@ -10744,10 +10768,35 @@ function qbEvidence(path) {
 function qbAssessmentQuestion(path,id) {
   const item=qbQuestion(path,id);
   if(item) return item;
+  const live=qbLabAssessmentItems.get(id);
+  if(live?.path===path)return live;
   const lab=qbLabs[path];
   return lab&&id==='lab-conclusion-'+path?{id,lessonId:lab.lesson,skill:lab.title,
     prompt:lab.question,options:lab.options,answer:lab.correct,cognitive:'الاستدلال',level:'متوسط',
     domain:path==='timss4math'?'الهندسة والقياس':'العلوم الفيزيائية'}:null;
+}
+const qbLabAssessmentItems=new Map();
+let qbLabAssessmentLoad;
+function qbLoadLabAssessments() {
+  return qbLabAssessmentLoad??=import('./labs/catalog.mjs').then(({catalog})=>{
+    for(const lab of catalog){
+      if(QabasLabIdentity[lab.id]?.lesson!==lab.lesson||!Array.isArray(lab.answers)||
+         typeof lab.answers[lab.correct]!=='string'||!QabasMastery.levels.includes(lab.domain))continue;
+      const id='live-lab-check-'+lab.id;
+      qbLabAssessmentItems.set(id,{id,path:lab.path,lessonId:lab.lesson,semester:lab.term,
+        prompt:lab.check,options:lab.answers,answer:lab.correct,cognitive:lab.domain,explanation:lab.feedback,skill:lab.title});
+    }
+  }).catch(()=>{qbLabAssessmentLoad=null;});
+}
+function qbLabAssessmentRows(path,history) {
+  return history.flatMap(row=>{
+    if(!row?.lab)return [];
+    const item='live-lab-check-'+row.lab,question=qbLabAssessmentItems.get(item),answer=row.report?.responses?.[0];
+    if(question?.path!==path||row.path!==path||question.lessonId!==row.lesson||!Number.isFinite(row.date)||
+      !(row.comparisons>=2)||!Number.isInteger(answer)||typeof question.options[answer]!=='string'||
+      row.firstCorrect!==(answer===question.answer))return [];
+    return [{path,date:row.date,item,origin:'lab',correct:row.firstCorrect,response:question.options[answer]}];
+  });
 }
 function qbGameEvidenceIdentity(id) {
   if(id==='drive'||id==='treasures') return {path:'timss4math',math:true};
@@ -10757,9 +10806,10 @@ function qbMasteryBook(path,data) {
   if(!data) {
     let games={};
     try {({games}=QabasProgress.collect().data);} catch { /* Local answer records remain available. */ }
-    data={evidence:qbStoredEvidence(path),games};
+    data={evidence:qbStoredEvidence(path),games,labHistory:qbLabReviewHistory(path)};
   }
-  return QabasMastery.collect({path,evidence:data.evidence,games:data.games,
+  const evidence=[...(data.evidence||[]),...qbLabAssessmentRows(path,data.labHistory||[])];
+  return QabasMastery.collect({path,evidence,games:data.games,
     question:qbAssessmentQuestion,gameIdentity:qbGameEvidenceIdentity});
 }
 function qbMasteryRows(path) {return [...qbMasteryBook(path).values()].flat();}
@@ -10774,38 +10824,43 @@ function qbRecord(path,q,value,origin,date=Date.now(),hint=false,evaluation=null
   const row={path,item:base.id,skill:QabasMastery.skill(base),date,origin,hint:Boolean(hint),hints:Number(hint)||0,correct:grade?grade.status==='correct':math4Correct(q,value),
     response:text.slice(0,120),...(grade?{points:grade.points,max:grade.max}:{})};
   const prior=qbStoredEvidence();
-  if (prior[0]?.path===path && prior[0]?.item===row.item && prior[0]?.date===date) return;
-  qbWrite('evidence',[row,...prior]);
-  if (origin!=='games' && (path!=='timss4math' || base.lessonId)) qbSchedule(row);
+  if (prior.some(entry=>entry.path===path && entry.item===row.item && entry.date===date && entry.origin===origin)) return;
+  if (qbWrite('evidence',[row,...prior]) && (row.correct||!grade||grade.status==='wrong')) qbSchedule(row);
 }
-function qbReviewRows(path) {
-  const state=qbRead('reviews',{});
-  const rows=Object.entries(state && typeof state==='object' ? state : {}).filter(([key,r])=>r && r.path===path &&
-    typeof r.skill==='string' && key===path+'|'+r.skill && typeof r.source==='string' &&
-    Number.isFinite(r.due) && Array.isArray(r.correctIds)).map(pair=>pair[1]);
-  if (path!=='timss4math') return rows;
+function qbReviewEntry(row,previous) {
+  return {path:row.path,skill:row.skill,source:row.item,wrongDate:row.date,
+    due:row.date+qbDay,correctIds:[],missedItems:[...new Set([row.item,...(previous?.missedItems||[])])].slice(0,12),
+    resolved:false};
+}
+function qbReviewRows(path,includeHistory=true) {
+  const stored=qbRead('reviews',{});
   const mapped=new Map();
-  for (const row of rows) {
-    const skill=math4ById.get(row.source)?.lessonId;
-    if (!skill || (mapped.get(skill)?.wrongDate ?? -Infinity)>row.wrongDate) continue;
-    const sameLesson=id=>math4ById.get(id)?.lessonId===skill;
+  for(const row of Object.values(stored||{})) {
+    if(row?.path!==path || !Number.isFinite(row.due) || !Array.isArray(row.correctIds)) continue;
+    const skill=qbSkill(qbAssessmentQuestion(path,row.source));
+    if(!skill || (mapped.get(skill)?.wrongDate??-Infinity)>row.wrongDate) continue;
+    const sameLesson=id=>qbSkill(qbAssessmentQuestion(path,id))===skill;
     const correctIds=row.correctIds.filter(sameLesson);
-    mapped.set(skill,{...row,skill,correctIds,missedItems:(row.missedItems || []).filter(sameLesson),
-      resolved:Boolean(row.resolved && correctIds.length>=3)});
+    mapped.set(skill,{...row,skill,correctIds,missedItems:(row.missedItems||[]).filter(sameLesson),
+      resolved:Boolean(row.resolved&&correctIds.length>=3)});
+  }
+  if(includeHistory) for(const [skill,evidence] of qbMasteryBook(path)) {
+    const wrong=evidence.filter(row=>!row.correct&&!row.empty&&!row.invalid&&!(row.points>0))
+      .sort((a,b)=>b.date-a.date)[0];
+    const previous=mapped.get(skill);
+    if(wrong && (!previous || wrong.date>previous.wrongDate))
+      mapped.set(skill,qbReviewEntry({...wrong,skill},previous));
   }
   return [...mapped.values()];
 }
 function qbSchedule(row) {
   const rows=qbRead('reviews',{});
-  if (!rows || typeof rows!=='object' || Array.isArray(rows)) return;
+  if(!rows || typeof rows!=='object' || Array.isArray(rows)) return;
   const key=row.path+'|'+row.skill;
-  const previous=row.path==='timss4math'?qbReviewRows(row.path).find(r=>r.skill===row.skill):rows[key];
-  if (!row.correct) {
-    rows[key]={path:row.path,skill:row.skill,source:row.item,wrongDate:row.date,
-      due:row.date+qbDay,correctIds:[],missedItems:[...new Set([row.item,...(previous?.missedItems||[])])].slice(0,12),
-      resolved:false};
-  } else if (previous && !previous.resolved && !row.hint && row.item!==previous.source &&
-      row.date>=previous.due && !previous.correctIds.includes(row.item)) {
+  const previous=qbReviewRows(row.path,row.correct).find(entry=>entry.skill===row.skill);
+  if(!row.correct) rows[key]=qbReviewEntry(row,previous);
+  else if(previous && !previous.resolved && !row.hint && row.date>=previous.due &&
+    qbReviewItems(row.path,previous).some(item=>item.id===row.item)) {
     const correctIds=[...previous.correctIds,row.item];
     rows[key]={...previous,correctIds,resolved:correctIds.length>=3,
       due:row.date+(correctIds.length===1?3:7)*qbDay};
@@ -11142,11 +11197,15 @@ function renderQbRoute(route,path,query='') {
     else renderQbLabReview(path,/^review=[a-z0-9-]+$/.test(query)?query.slice(7):'s1');
   }
   else if(route==='qb-lessons') renderQbLessons(path,query);
-  else renderers[route](path);
+  else if(route==='qb-mistakes'){
+    const params=new URLSearchParams(query);
+    renderQbMistakes(path,params.get('skill')||'');
+    if(params.get('start')==='1')document.querySelector('[data-review-skill][open] button[data-source]')?.click();
+  }else renderers[route](path);
 }
 function qbLabReviewHistory(path) {
   const history=qbRead('lab-history',[]);
-  return Array.isArray(history)?history.filter(row=>row.path===path && QabasLabIdentity[row.lab]?.path===path):[];
+  return Array.isArray(history)?history.filter(row=>row?.path===path && QabasLabIdentity[row.lab]?.path===path):[];
 }
 function labReportUrl(path,row) {
   return '#qb-labs-'+path+'~report='+row.lab+'.'+row.date+'.'+row.sessionOrdinal;
@@ -11220,7 +11279,7 @@ function renderQbLabReview(path,token) {
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=shared-directory'),import('./labs/report.mjs?v=class-reports')]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=learning-integration'),import('./labs/report.mjs?v=class-reports'),qbLoadLabAssessments()]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const {chapters,lessons}=qbCurriculum(path);
     const titles=new Map(lessons.map(lesson=>[lesson.id,lesson.title]));
@@ -11230,6 +11289,7 @@ function renderQbLabReview(path,token) {
       lessons,
       lessonTitle:id=>titles.get(id),
       teacher:QabasRoles.advanced,
+      focusControl:QabasActivityFocus.markup,
       icon:QabasIcons.tile,
       reportPanel:labReportPanel,
       preview:(target,id,data,format)=>mountLabReport(target,createLabReport(id,data,format)),
@@ -11255,13 +11315,7 @@ function qbPage(path,title,body,icon=QabasIcons.forRoute(location.hash.slice(1),
   showLearningPage('qb',`<div class="qb-page ${path.includes('8')?'qb-older':''}" data-path="${path}">${body}
     ${printable?documentReportCards():''}</div>`,title,{icon,parent:[path,'مسار المادة'],description:subjectTitle(path)});
 }
-function qbJourneyCard(description,actions) {
-  return `<section class="qb-intro qb-journey-card">
-    <div class="qb-journey-summary"><span class="qb-journey-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html('vision')}</span>
-      <div><h3>أكمل رحلتك</h3>${description?`<p>${description}</p>`:''}</div>
-    </div><div class="qb-toolbar qb-journey-actions">${actions}</div></section>`;
-}
-function qbResumeActivity(path) {
+function qbResumeActivity(path,asRoute=false) {
   const filtered=[0,1,2].map(term=>{
     const saved=qbRead(qbDraftName(path,'simulation',term,'filtered'),null);
     return {term,saved,scope:saved?assessmentReadScope(term,saved.scopeKey,path):null};
@@ -11271,8 +11325,11 @@ function qbResumeActivity(path) {
     .find(([kind,term])=>qbRestoreDraft(path,'simulation',term,kind));
   const skillsResume=qbRead(qbDraftName(path,'simulation',0,'skills'),null)?.skillsRoute;
   const skills=skillsResume?.startsWith('qb-skills-run-'+path+'~') && QabasDiagnostics.read(path,skillsResume.split('~')[1]);
-  const resumeLink=(kind,term,query='')=>actionButton('simulation-'+path+'~resume='+kind+'&term='+term+
-    (query?'&'+query:''),kind==='skills'?'استأنف تشخيص المهارات':kind==='diagnostic'?'استأنف المحاولة المحفوظة':'استأنف الاختبار الإلكتروني');
+  const resumeLink=(kind,term,query='')=>{
+    const route='simulation-'+path+'~resume='+kind+'&term='+term+(query?'&'+query:'');
+    const button=kind==='skills'?'استأنف تشخيص المهارات':kind==='diagnostic'?'استأنف المحاولة المحفوظة':'استأنف الاختبار الإلكتروني';
+    return asRoute?{route,button}:actionButton(route,button);
+  };
   return skills&&qbRestoreDraft(path,'simulation',0,'skills',skills)?resumeLink('skills',0,skillsResume.split('~')[1]):
     filtered?resumeLink('filtered',filtered.term,filtered.saved.scopeKey):draft?resumeLink(...draft):'';
 }
@@ -11280,12 +11337,6 @@ function qbResumeLesson(path){
   const lesson=qbRead('lesson-resume',null);
   return lesson&&(!path||lesson.path===path)&&qbLearningPath(lesson.path,lesson.skill)?.items.length?
     actionButton('qb-lessons-'+lesson.path+'~'+encodeURIComponent(lesson.skill),'تابع درسَك'):'';
-}
-function qbPendingJourney(path) {
-  const due=qbReviewRows(path).filter(row=>!row.resolved && row.due<=Date.now()).length;
-  const resume=qbResumeActivity(path)||qbResumeLesson(path);
-  return due||resume?qbJourneyCard(due?'مراجعات مستحقة: '+arNum(due):'',resume+
-    (due?qbRouteLink('mistakes',path,'مراجعات اليوم'):'')):'';
 }
 function qbDashboardContent(path,showHeading=false) {
   const role=QabasRoles.role;
@@ -11306,7 +11357,7 @@ function qbDashboardContent(path,showHeading=false) {
   const secondary=role==='parent'?[card('map'),online,diagnostic,card('sim'),card('mistakes'),card('labs'),card('games'),card('daily')]:
     role==='teacher'?[card('lessons'),card('labs'),card('games'),card('mistakes'),card('sim')]:
     [card('mistakes'),diagnostic,card('sim')];
-  return `${role==='student'?qbPendingJourney(path):''}<section class="qpath-board" aria-label="${heading}">
+  return `${role==='student'?QabasDiagnostics.nextActivity(path,qbMapData(path)):''}<section class="qpath-board" aria-label="${heading}">
     ${showHeading?`<h3>${heading}</h3>`:''}
     ${routeCards(primary,heading)}
     ${role==='student'?'<div class="qpath-progress">'+actionButton('progress~subject-'+path,'رحلة تقدّمي')+qbRouteLink('map',path,'خريطة أدائي')+'</div>':''}
@@ -11365,7 +11416,7 @@ function qbCurrentPath() { return document.querySelector('.qb-page').dataset.pat
 function qbRefreshMap() {
   const path=qbCurrentPath(),term=document.getElementById('qbMapTerm').value;
   const rows=qbMapData(path).filter(row=>!term||(term==='unmapped'?!row.semester:String(row.semester)===term));
-  document.getElementById('qbMapRows').innerHTML=QabasDiagnostics.cards(rows.map(row=>({...row,id:row.key})),path,{history:true});
+  document.getElementById('qbMapRows').innerHTML=QabasDiagnostics.cards(rows.map(row=>({...row,id:row.key})),path,{history:true})+QabasDiagnostics.nextActivity(path,rows);
 }
 function qbOpenLesson(skill) {
   const path=qbCurrentPath();
@@ -11374,37 +11425,59 @@ function qbOpenLesson(skill) {
   goPage('qb-lessons-'+path);
 }
 function qbReviewItems(path,row) {
-  const base=qbQuestion(path,row.source);
+  const base=qbAssessmentQuestion(path,row.source);
   if (!base) return [];
   const baseKey=practiceQuestionKey(base);
   return qbEquivalentPool(path,base).filter(q=>!row.correctIds.includes(q.id) &&
     !(row.missedItems || []).includes(q.id) && practiceQuestionKey(q)!==baseKey);
 }
-function renderQbMistakes(path) {
+function renderQbMistakes(path,focusSkill='') {
   const rows=qbReviewRows(path).sort((a,b)=>a.due-b.due);
-  const now=Date.now(), today=qbDayNumber(new Date(now));
-  const sets=[
-    ['مراجعات اليوم',rows.filter(r=>!r.resolved && r.due<=now)],
-    ['أخطاء اليوم',rows.filter(r=>!r.resolved && qbDayNumber(new Date(r.wrongDate))===today)],
-    ['أخطاء تحتاج إلى مراجعة',rows.filter(r=>!r.resolved && r.due>now && qbDayNumber(new Date(r.wrongDate))!==today)],
-    ['أخطاء تم تجاوزها',rows.filter(r=>r.resolved)],
+  const now=Date.now();
+  const states=[
+    ['حان موعدها','daily',rows.filter(r=>!r.resolved&&r.due<=now)],
+    ['قيد المراجعة','review',rows.filter(r=>!r.resolved&&r.due>now)],
+    ['أُغلقت','check',rows.filter(r=>r.resolved)]
   ];
-  qbPage(path,'أخطائي',`<div class="q-learning-workspace">
-    <div id="qbStudy"></div>${!rows.length?'<p class="learning-box">لا توجد أخطاء محفوظة للمراجعة.</p>':''}<div class="qb-cards">${sets.filter(([,list])=>list.length).map(([title,list])=>learningBox(title,list.map(row=>{
-      const q=qbQuestion(path,row.source); if (!q) return '';
-      const due=!row.resolved && row.due<=now;
-      const items=due && qbReviewItems(path,row);
-      const miss=qbEvidence(path).find(e=>e.item===row.source && !e.correct);
-      return `<details><summary>${qbEscape(q.lesson || q.skill)} | ${arNum(row.correctIds.length)} من ٣</summary>
-        <p>${q.prompt}</p><p>إجابتك السابقة | ${qbEscape(math4ResponseText(q,miss?.response || '—'))}</p>
-        <p>${QabasLearningFeedback.explanation(q,miss?.response,'wrong')}</p>
-        ${items?.length?`<button class="btn primary" type="button" data-source="${qbEscape(row.source)}" onclick="qbStartReview(this)">حلّ سؤالًا مكافئًا</button>
-          <p class="qb-practice-status" role="status"></p>`
-         : due?'<p>تحتاج هذه المهارة إلى أسئلة مكافئة إضافية.</p>':row.resolved?'':'<p>الموعد '+qbDate.format(row.due)+'</p>'}
-        <button class="btn secondary" type="button" data-skill="${qbEscape(row.skill)}" onclick="qbOpenLesson(this.dataset.skill)">شرح المهارة</button></details>`;
-    }).join('') || '<p>لا توجد أسئلة متاحة للمراجعة.</p>')).join('')}</div>
-    <div class="q-workspace-actions">${qbRouteLink('map',path,'عرض خريطة أدائي')}${actionButton('progress','عرض المحاولات')}</div>
-    <details class="subject-extra"><summary>مواعيد المراجعة</summary><p>تبدأ المراجعة بعد يوم، ثم ثلاثة أيام، ثم سبعة أيام. يلزم حل أسئلة مختلفة دون تلميحات لتجاوز الخطأ.</p></details></div>`,'review');
+  const evidence=qbMasteryBook(path);
+  const responseText=miss=>miss?.response||'لم تُحفظ الإجابة التفصيلية';
+  const sources={simulation:'اختبار إلكتروني',filtered:'اختبار إلكتروني',full:'اختبار شامل',short:'اختبار قصير',
+    skills:'تشخيص المهارات',diagnostic:'التشخيص التعليمي',daily:'تحدّي اليوم',games:'الألعاب التعليمية',
+    lab:'مختبرات قَبَس',bank:'بنك الأسئلة',review:'مراجعة مؤجلة'};
+  const card=row=>{
+    const q=qbAssessmentQuestion(path,row.source),attempts=evidence.get(row.skill)||[];
+    if(!q)return '';
+    const miss=attempts.find(e=>e.item===row.source&&e.date===row.wrongDate&&!e.correct);
+    const details=diagItem(q,undefined,0);
+    const due=!row.resolved&&row.due<=now, items=due?qbReviewItems(path,row):[];
+    const support=QabasLearnMaster.link(path,row.skill,'راجع شرح المهارة','learn');
+    return '<details data-review-skill="'+qbEscape(row.skill)+'"'+(row.skill===focusSkill?' open':'')+'><summary>'+
+      qbEscape(q.lesson||q.skill)+' · '+arNum(row.correctIds.length)+' من ٣</summary>'+
+      '<p>'+qbEscape(subjectTitle(path))+' · '+qbEscape(QabasMastery.cognitive(q)||'مجال غير مصنّف')+'</p>'+
+      '<p>النشاط: '+(sources[miss?.origin]||'تدريب تعليمي')+' '+assessmentOriginBadge(q)+'</p>'+
+      '<p>'+assessmentInteractivePrompt(q)+'</p>'+questionDataTable(q,true)+
+      '<p>إجابتك السابقة: '+qbEscape(responseText(miss))+'</p>'+
+      (details?.correctAnswer?'<p>الإجابة الصحيحة: '+qbEscape(details.correctAnswer)+'</p>':'')+
+      '<p>'+QabasLearningFeedback.explanation(q,miss?.response,'wrong')+'</p>'+
+      (miss?.error?'<p>تفسير محتمل: '+qbEscape(miss.error)+'</p>':'')+
+      (row.resolved?'':'<p>موعد المراجعة: '+qbDate.format(row.due)+'</p>')+
+      (attempts.length?'<details><summary>المحاولات المرتبطة · '+arNum(attempts.length)+'</summary><ul>'+
+        attempts.slice().sort((a,b)=>b.date-a.date).slice(0,8).map(entry=>'<li>'+qbDate.format(entry.date)+' · '+
+        (sources[entry.origin]||'تدريب تعليمي')+' · '+(entry.correct?'صحيحة':entry.points>0?'جزئية':'خاطئة')+'</li>').join('')+'</ul></details>':'')+
+      (items.length?'<button class="btn primary" type="button" data-source="'+qbEscape(row.source)+
+        '" onclick="qbStartReview(this)">ابدأ المراجعة</button><p class="qb-practice-status" role="status"></p>':
+        due?'<p>تحتاج هذه المهارة إلى أسئلة مكافئة إضافية.</p>':'')+support+'</details>';
+  };
+  qbPage(path,'أخطائي','<div class="q-learning-workspace"><div id="qbStudy"></div>'+
+    (!rows.length?'<p class="learning-box">لا توجد أخطاء محفوظة للمراجعة.</p>':'')+
+    '<div class="qb-review-states">'+states.map(([title,icon,list])=>learningBox(
+      QabasIcons.html(icon)+' '+title+' · '+arNum(list.length),list.map(card).join(''))).join('')+'</div>'+
+    '<div class="q-workspace-actions">'+qbRouteLink('map',path,'عرض خريطة أدائي')+actionButton('progress','عرض المحاولات')+'</div>'+
+    '<details class="subject-extra"><summary>مواعيد المراجعة</summary><p>تبدأ المراجعة بعد يوم، ثم بعد ثلاثة أيام، ثم بعد سبعة أيام. تُغلق المراجعة بعد ثلاث إجابات صحيحة في أسئلة مختلفة دون تلميحات.</p></details></div>','review');
+  if(focusSkill) {
+    const selected=[...document.querySelectorAll('[data-review-skill]')].find(node=>node.dataset.reviewSkill===focusSkill);
+    selected?.querySelector('summary')?.focus();
+  }
 }
 function qbStartReview(button) {
   const path=qbCurrentPath(), source=button.dataset.source;
@@ -11713,6 +11786,7 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
   journey.innerHTML='<div class="qb-companion-heading"><div><h3>'+qbEscape(plan.label)+'</h3>'+
     (lesson?'<p>'+[qbEscape(lesson.chapter||''),qbCurriculumLessonReference(lesson)].filter(Boolean).join(' · ')+'</p>':'')+
     '</div><button type="button" class="btn secondary" data-companion-back>فصول الكتاب</button></div>'+
+    (QabasRoles.role==='student'?QabasDiagnostics.nextActivity(path,[{key:skill,label:plan.label,evidence:qbMasteryBook(path).get(skill)||[]}],false,false,skill):'')+
     '<nav class="qabas-ordered-cards qb-companion-tools q-lab-directory" aria-label="أدوات الدرس">'+tools+'</nav>'+
     panel('concept','اكتشف المفهوم','<div id="qbConcept"><p data-companion-idea>'+qbEscape(example?.[0]||plan.objective||plan.label)+'</p>'+
       (plan.prerequisite?'<p>أراجع أولًا | '+qbEscape(plan.prerequisite)+'</p>':'')+
@@ -13001,6 +13075,7 @@ function renderMasteryJourney(id,subject='') {
     <div class="q-mastery-scope"><div><h3 id="qMasteryJourneyTitle">${['رحلتي في التعلّم','رحلة ابني في التعلّم','رحلة الطلبة في التعلّم'][roleIndex]}</h3><p>${note}</p></div>
       <label class="family-field">الصف والمادة <select id="masterySubject"><option value="">اختر المسار</option>${options}</select></label>
     </div>
+    <button type="button" class="btn secondary q-mastery-layout" data-mastery-layout aria-pressed="false">عرض القائمة</button>
     <ol class="q-mastery-phases" role="list" aria-labelledby="qMasteryJourneyTitle">
       ${masteryJourney.map((phase,phaseIndex)=>`<li><section aria-labelledby="masteryPhase${phaseIndex}">
         <h3 id="masteryPhase${phaseIndex}">${byRole(phase.title)}</h3>
@@ -13008,7 +13083,7 @@ function renderMasteryJourney(id,subject='') {
           ${phase.steps.map(([name,icon,destinationLabel],index)=>{
             const number=phaseIndex*3+index;
             return `<li><a class="q-lab-card${[0,4,role==='teacher'?7:6].includes(number)?' q-mastery-priority':''}" data-mastery-step="${number}" href="#${destination(number,selected)||'training'}">
-              ${QabasIcons.tile(icon)}<span class="q-mastery-label"><strong>${name}</strong><small>${byRole(destinationLabel)}</small></span>
+              ${QabasIcons.tile(icon)}<span class="q-mastery-label"><strong>${name}</strong><small>${byRole(destinationLabel)}</small><small data-mastery-status hidden></small></span>
               <span class="q-mastery-number">${arNum(number+1)}</span></a></li>`;
           }).join('')}
         </ol>
@@ -13023,7 +13098,40 @@ function renderMasteryJourney(id,subject='') {
   scope.value=selected;
   const updateLinks=()=>{
     for(const card of map.querySelectorAll('[data-mastery-step]'))card.setAttribute('href','#'+(destination(Number(card.dataset.masteryStep),scope.value)||'training'));
+    if(role!=='student')return;
+    const path=scope.value;
+    const events=path?(readAttempts()||[]).filter(row=>row.id===path):[];
+    const rows=path?qbMasteryRows(path).filter(row=>!row.empty&&!row.invalid):[];
+    const reviews=path?qbReviewRows(path):[];
+    const completion=[
+      events.some(row=>['skills','diagnostic'].includes(row.kind)),
+      false,
+      rows.some(row=>['practice','guided','independent','reasoning'].includes(row.origin)),
+      reviews.some(row=>row.resolved),
+      path&&qbLabReviewHistory(path).some(row=>row.checks>0),
+      rows.some(row=>['daily','game','games'].includes(row.origin)),
+      events.some(row=>row.mode==='simulation'&&!['skills','diagnostic'].includes(row.kind)&&row.assessed?.length),
+      false,false
+    ];
+    const kind=path?QabasDiagnostics.nextActivities(path,qbMapData(path))[0]?.kind:null;
+    const recommended={due:3,review:3,examples:1,explore:0,extend:8,resume:6}[kind];
+    for(const card of map.querySelectorAll('[data-mastery-step]')){
+      const index=Number(card.dataset.masteryStep),status=card.querySelector('[data-mastery-status]');
+      const label=index===recommended?'المحطة المقترحة التالية':
+        index===3&&reviews.some(row=>!row.resolved&&row.due<=Date.now())?'تحتاج إلى مراجعة':
+        index===3&&reviews.some(row=>!row.resolved)?'قيد التعلّم':
+        completion[index]?'نشاط مكتمل':path&&![1,7,8].includes(index)?'لم تبدأ بعد':'';
+      status.hidden=!label;
+      status.textContent=label;
+    }
   };
+  updateLinks();
+  const layout=map.querySelector('[data-mastery-layout]');
+  layout.addEventListener('click',()=>{
+    const list=map.classList.toggle('q-mastery-as-list');
+    layout.setAttribute('aria-pressed',String(list));
+    layout.textContent=list?'عرض الخريطة':'عرض القائمة';
+  });
   scope.addEventListener('change',updateLinks);
   map.addEventListener('click',event=>{
     const card=event.target.closest('[data-mastery-step]');
@@ -13582,7 +13690,7 @@ function assessmentBankQuestionPanel(scope,lesson,items) {
   const playable=scope.path==='timss4math'&&items.some(q=>!assessmentRequiresReview(q));
   return `<section id="science4LessonPanel" class="learning-box assessment-topic-panel" aria-labelledby="science4LessonHeading"${lesson?'':' hidden'}>
     <div class="assessment-topic-heading"><h3 id="science4LessonHeading" tabindex="-1">${math4Safe(lesson?.title||'أسئلة الدرس')}</h3>
-      <button type="button" class="btn secondary" data-close-topic>إغلاق الدرس</button></div>
+      <div class="q-workspace-actions">${lesson?QabasActivityFocus.markup():''}<button type="button" class="btn secondary" data-close-topic>إغلاق الدرس</button></div></div>
     ${page?`<p><small>${math4Safe(lesson.chapter)} | كتاب الطالب، ص <bdi dir="ltr">${page}</bdi></small></p>`:''}
     <div class="assessment-topic-items">${items.length?items.map((q,i)=>assessmentQuestionDetails(q,'',i)).join(''):'<p>لا توجد أسئلة تطابق الاختيار في هذا الدرس.</p>'}</div>
     ${playable?'<div id="math4PlayableBrowse"><div id="math4Question"></div><button type="button" class="btn secondary" onclick="showAnotherMath4Question()">سؤال آخر</button><p id="math4BrowseStatus" class="qb-practice-status" role="status"></p></div>':''}
@@ -17192,7 +17300,7 @@ function drawChallenge(moveFocus = false) {
     const q = st.recovering ? primary.equivalent : primary;
     const submit = st.mode === 'simulation';
     const confirmsAnswer=submit || st.mode==='games' || Boolean(assessmentCompound(q) || q.answerRule || !q.options);
-    el.innerHTML = `<div class="challenge-top"><h3 tabindex="-1">${activityTitle(st.mode,st.kind)}</h3>
+    el.innerHTML = `<div class="challenge-top"><h3 tabindex="-1">${activityTitle(st.mode,st.kind)}</h3>${QabasActivityFocus.markup()}
       ${submit ? '' : `<button type="button" class="btn secondary" aria-pressed="${soundOn}"
         onclick="soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent=soundOn?'الصوت: تشغيل':'الصوت: إيقاف'">${soundOn?'الصوت: تشغيل':'الصوت: إيقاف'}</button>`}</div>
       <p class="challenge-counter">${QabasQuestionView.number(st.i+1,st.questions.length)}${st.recovering ? ' | سؤال مكافئ' : ''}
@@ -17531,9 +17639,18 @@ function studentProgressPlan(path) {
         <div class="qb-toolbar">${actionButton('training','اختر مسارك')}${actionButton('daily','تحدي اليوم')}</div></section>`;
   }
   const rows=qbMapData(path).map(row=>({...row,id:row.key}));
-  const trend=QabasMastery.trend((readAttempts()||[]).filter(row=>row.id===path).map(row=>row.comparisonSession));
+  const attempts=(readAttempts()||[]).filter(row=>row.id===path);
+  const trend=QabasMastery.trend(attempts.map(row=>row.comparisonSession));
+  const reviews=qbReviewRows(path);
+  const badges=[
+    [attempts.some(row=>row.mode==='practice'&&row.total>0),'training','أكملت تدريبًا','مشاركة'],
+    [reviews.some(row=>row.correctIds.length),'review','صححت خطأً سابقًا في المراجعة','تحسّن تعليمي'],
+    [reviews.some(row=>row.resolved),'check','أكملت مراجعة مؤجلة','تحسّن تعليمي'],
+    [trend?.change>0,'progress','تحسّن أداؤك في محاولتين قابلتين للمقارنة','تحسّن تعليمي']
+  ].filter(([earned])=>earned);
   return QabasDiagnostics.cards(rows,path,{trend,scopeLabel:subjectTitle(path)+' · أحدث إجابة لكل سؤال أو مجموعة متكافئة.'})+
-    QabasDiagnostics.nextActivity(path,rows);
+    QabasDiagnostics.nextActivity(path,rows)+(badges.length?'<details class="learning-box q-learning-awards"><summary>إنجازاتي التعليمية</summary><ul>'+
+      badges.map(([,icon,label,type])=>'<li>'+QabasIcons.tile(icon)+'<span><b>'+label+'</b><small>'+type+'</small></span></li>').join('')+'</ul></details>':'');
 }
 function renderProgress(diagnosticPath='',subjectPath='') {
   if(QabasRoles.role==='parent') return renderFamilyProgress(diagnosticPath);
@@ -18169,7 +18286,9 @@ QabasProgress.configure({
 });
 if(existingRoleRoute && existingRoleRoute.role!==QabasRoles.initial) markRoleRoute(location.pathname+location.search);
 else markRoleRoute();
-route();
+const labHistoryAtStartup=qbRead('lab-history',[]);
+if(Array.isArray(labHistoryAtStartup)&&labHistoryAtStartup.some(row=>row?.report?.responses?.length))qbLoadLabAssessments().then(route);
+else route();
 document.addEventListener('DOMContentLoaded',()=>{
   QabasRoleUI.home(document.getElementById('qabasGuideCards'));
   QabasRoleUI.adapt();
