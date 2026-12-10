@@ -1340,11 +1340,11 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-approved-extra-math-items.js"></script>
 <script src="./qabas-approved-textbook-science-items.js"></script>
 <script src="./qabas-question-source.js?v=unified-sources"></script>
-<link rel="stylesheet" href="./qabas-diagnostics.css?v=visual-system">
+<link rel="stylesheet" href="./qabas-diagnostics.css?v=lesson-concepts">
 <script src="./qabas-curriculum-directory.js?v=visual-system"></script>
 <script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=visual-system"></script>
 <link rel="stylesheet" href="./qabas-learn-master.css?v=visual-system">
-<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=visual-system"></script>
+<script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=lesson-concepts"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=single-action-icon"></script>
@@ -11717,7 +11717,8 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
     panel('concept','اكتشف المفهوم','<div id="qbConcept"><p data-companion-idea>'+qbEscape(example?.[0]||plan.objective||plan.label)+'</p>'+
       (plan.prerequisite?'<p>أراجع أولًا | '+qbEscape(plan.prerequisite)+'</p>':'')+
       (prerequisites?'<details><summary>تدرّب على المتطلبات السابقة</summary><div class="q-workspace-actions">'+prerequisites+'</div></details>':'')+
-      (path==='timss4science'?'<details><summary>مراجعة المفاهيم</summary>'+subjectScienceConcepts()+'</details>':'')+
+      (learn?'<details class="qb-concept-review" data-companion-review><summary>'+QabasIcons.tile('review')+
+        '<span>مراجعة المفاهيم</span></summary><div data-companion-glossary></div></details>':'')+
       '<div data-companion-study-slot="concept"></div></div>')+
     (learn?'':panel('learn','تعلّم وأتقن','<p>ملخص هذا الدرس غير متاح حاليًا.</p>'))+
     panel('solve','الحل خطوة بخطوة','<ol class="qb-step-progress" aria-label="خطوات حلّ المسألة" role="list" data-lesson-guide>'+
@@ -11740,6 +11741,28 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
   const status=journey.querySelector('[data-lesson-step-status]');
   const study=journey.querySelector('#qbStudy');
   const finished=new Set(completed||[]);
+  const review=journey.querySelector('[data-companion-review]');
+  let reviewReady=false, reviewPending=false;
+  async function loadConceptReview() {
+    if(!review||reviewReady||reviewPending) return;
+    const glossary=review.querySelector('[data-companion-glossary]');
+    reviewPending=true;
+    glossary.setAttribute('aria-busy','true');
+    try {
+      const content=await QabasLearnMaster.conceptReview(path,skill);
+      if(!review.isConnected) return;
+      if(!content){review.hidden=true;return;}
+      glossary.innerHTML=content.html;
+      reviewReady=true;
+      if(!example&&content.idea)journey.querySelector('[data-companion-idea]').textContent=content.idea;
+    }catch{
+      if(review.isConnected)glossary.textContent='تعذّر تحميل مفاهيم هذا الدرس. أعد فتح المراجعة للمحاولة مرة أخرى.';
+    }finally{
+      reviewPending=false;
+      glossary.removeAttribute('aria-busy');
+    }
+  }
+  review?.addEventListener('toggle',()=>{if(review.open)loadConceptReview();});
   function showStep(index,focus=false){
     const active=Math.max(0,Math.min(Number(index)||0,panels.length-1));
     journey.dataset.activeStep=active;
@@ -11763,10 +11786,7 @@ function qbShowLesson(path,plan,initialTool,initialStep=0,completed=[]) {
     for(const node of journey.querySelectorAll('[data-companion-panel]'))node.hidden=node!==panel;
     for(const node of journey.querySelectorAll('button[data-companion-tool]'))
       node.setAttribute('aria-expanded',String(node.dataset.companionTool===journey.dataset.tool));
-    if(panel&&key==='concept'&&!example&&learn)
-      QabasLearnMaster.lessonIdea(path,skill).then(idea=>{
-        if(idea&&panel.isConnected)panel.querySelector('[data-companion-idea]').textContent=idea;
-      }).catch(()=>{ /* The existing lesson objective remains available offline. */ });
+    if(key==='concept'&&panel) loadConceptReview();
     if(focus&&panel)panel.querySelector('h3').focus();
   }
   journey.onclick=event=>{
@@ -12810,12 +12830,6 @@ function renderConcepts(id) {
     `<details><summary class="lesson-row">${lessonRowContent(q.skill,{},'⌄')}</summary>
       <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`;
 }
-function subjectScienceConcepts() {
-  return `<div class="lesson-catalog">${banks.timss4science.map(q=>
-    `<details><summary class="lesson-row">${lessonRowContent(q.skill,{},'⌄')}</summary>
-      <p class="lesson-catalog-source">${q.explanation}</p></details>`).join('')}</div>`;
-}
-
 function subjectSchoolResources(path,scope={path}) {
   const {subject,portal,page}=routesData[path], grade=path[5];
   return `<div class="subject-links">${subjectLinks([[assessmentScopeBankRoute(scope),'بنك الأسئلة','bank']])}

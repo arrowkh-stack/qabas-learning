@@ -296,3 +296,34 @@ summary.q-workspace-tile-head::-webkit-details-marker { display:none; }
 @media (min-width:44rem) {
   .q-mastery-steps { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+.qb-concept-review {
+  margin-block: .65rem;
+  border: 1px solid var(--q-ui-line);
+  border-radius: var(--q-ui-control-radius);
+  background: var(--q-ui-paper);
+}
+.qb-concept-review > summary {
+  cursor: pointer;
+  padding: .45rem .7rem;
+  min-block-size: 44px;
+  align-content: center;
+  font-weight: 700;
+}
+.qb-concept-review > summary > .qabas-icon-tile {
+  margin-inline: .4rem .5rem;
+  vertical-align: middle;
+}
+[data-companion-glossary] {
+  padding: .35rem .7rem .65rem;
+  overflow-wrap: anywhere;
+}
+.qb-concept-review .qlm-terms { margin-block: .35rem; }
+.qb-concept-example { margin-block: .7rem; }
+.qb-concept-example summary { min-block-size: 44px; align-content: center; cursor: pointer; }
+.qb-concept-example svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.qb-concept-source { color: var(--q-ui-muted); font-size: .9em; margin-block: .5rem 0; }
+
+@media (max-width: 38rem) {
+  .qb-concept-review .qlm-terms { grid-template-columns: minmax(0,1fr); }
+}

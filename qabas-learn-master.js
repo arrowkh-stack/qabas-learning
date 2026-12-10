@@ -5,7 +5,8 @@
   const contentCache = new Map();
   const views = new WeakMap();
   const revision = '2026-12-08-arabic-labels';
-  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+revision;
+  const contentRevision = '2026-12-10-lesson-concepts';
+  const file = (path,skill,extension) => './lesson-summaries/'+path+'/'+encodeURIComponent(skill)+'.'+extension+'?v='+(extension==='json'?contentRevision:revision);
   function lesson(path, skill) {
     return Object.hasOwn(QabasLearnMasterLessons,path+'|'+skill)?QabasLearnMasterLessons[path+'|'+skill]:undefined;
   }
@@ -708,7 +709,24 @@
     updateStage();
     return true;
   }
-  const lessonIdea=(path,skill)=>load(path,skill).then(data=>data.idea);
+  async function conceptReview(path,skill) {
+    const indexed=lesson(path,skill);
+    if(!indexed) return null;
+    const data=await load(path,skill);
+    if(data.term!==indexed.term || data.chapter!==indexed.chapter || data.title!==indexed.title) return null;
+    const terms=(data.reviewTerms??data.terms)?.filter(term=>Array.isArray(term)&&term.length===2&&
+      term.every(value=>typeof value==='string'&&value.trim()));
+    if(!terms?.length) return null;
+    const example=data.examples?.[0];
+    const method=example?.methods?.[0];
+    const illustration=method?methodVisual(method):'';
+    const application=method?.steps?.length?
+      '<details class="qb-concept-example"><summary>مثال من الدرس</summary><h4>'+qbEscape(example.title)+'</h4>'+
+      exampleMath(example,method)+illustration+stepsMarkup(method.steps,method)+'</details>':'';
+    const html=glossary({terms})+application+'<p class="qb-concept-source">'+cited(data)+'</p>';
+    return {idea:data.idea,html};
+  }
+
   const snapshot=container=>views.get(container.querySelector('.qlm'))?.();
-  globalThis.QabasLearnMaster=Object.freeze({lesson,verified,route,link,open,lessonIdea,snapshot,summary:printable});
+  globalThis.QabasLearnMaster=Object.freeze({lesson,verified,route,link,open,conceptReview,snapshot,summary:printable});
 })();

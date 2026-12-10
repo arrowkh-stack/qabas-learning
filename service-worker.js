@@ -1,4 +1,4 @@
-const version='2026-12-09-qabas-single-action-icon';
+const version='2026-12-10-qabas-lesson-concepts';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -115,6 +115,7 @@ paths.push('./qabas-icons.js?v=functional-actions','./qabas-action-dialog.js?v=f
   './qabas-action-dialog.css?v=functional-actions','./qabas-question-view.js?v=functional-actions','./qabas-document.js?v=functional-actions');
 paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=session-icons');
 paths.push('./qabas-action-dialog.js?v=direct-session-controls','./qabas-action-dialog.css?v=direct-session-controls');
+paths.push('./qabas-learn-master.js?v=lesson-concepts','./qabas-diagnostics.css?v=lesson-concepts');
 paths.push('./qabas-action-dialog.js?v=single-action-icon','./qabas-action-dialog.css?v=single-action-icon',
   './qabas-role-ui.js?v=single-action-icon','./qabas-roles.css?v=single-action-icon');
 paths.push('./qabas-curriculum-directory.js?v=visual-system','./qabas-curriculum-directory.css?v=visual-system',
@@ -150,7 +151,7 @@ self.addEventListener('fetch',event=>{
   url.hash='';
   const known=assets.has(url.href);
   const lessonAsset=url.href.startsWith(self.registration.scope)&&
-    /^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+\.(?:json|pdf)\?v=2026-12-08-arabic-labels$/.test(url.href.slice(self.registration.scope.length));
+    /^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+(?:\.json\?v=2026-12-10-lesson-concepts|\.(?:json|pdf)\?v=2026-12-08-arabic-labels)$/.test(url.href.slice(self.registration.scope.length));
   if (request.method!=='GET' || (!known && !lessonAsset && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
   event.respondWith((async()=>{
     const stored = entry => caches.match(entry,{cacheName});
