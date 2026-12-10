@@ -186,7 +186,7 @@
 .qlm-summary-actions { margin-block-start:.25rem; }
 .qlm-summary-actions .qlm-action { color:var(--q-ui-ink); }
 @media screen {
-  :root[data-theme="dark"] .qlm :is([data-qlm-tone],[data-lesson-card]) {
+  :root[data-theme="dark"] :is(.qlm,.qb-concept-review) :is([data-qlm-tone],[data-lesson-card]) {
     --qls-paper:var(--q-ui-paper)!important;
     --qls-ink:var(--q-ui-ink)!important;
     --qls-line:var(--q-ui-line)!important;
@@ -209,7 +209,7 @@
   :root[data-theme="dark"] .qlm .qlm-summary { color:var(--q-ui-ink); }
   :root[data-theme="dark"] .qlm-summary [data-lesson-verify] { background:var(--q-ui-hover); }
   :root[data-theme="dark"] .qlm-summary .qview-response-lines > span { border-color:var(--q-ui-muted); }
-  :root[data-theme="dark"] .qlm svg[role="img"] { background:#f4f8fa; border-radius:.4rem; }
+  :root[data-theme="dark"] :is(.qlm,.qb-concept-example) svg[role="img"] { background:#f4f8fa; border-radius:.4rem; }
 }
 @media screen and (max-width: 550px) {
   .qlm-summary-row, .qlm-compare { display:grid; grid-template-columns:minmax(0,1fr); }

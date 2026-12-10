@@ -1,4 +1,4 @@
-const version='2026-12-10-qabas-lesson-concepts';
+const version='2026-12-10-qabas-lesson-concepts-contrast';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -115,7 +115,7 @@ paths.push('./qabas-icons.js?v=functional-actions','./qabas-action-dialog.js?v=f
   './qabas-action-dialog.css?v=functional-actions','./qabas-question-view.js?v=functional-actions','./qabas-document.js?v=functional-actions');
 paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=session-icons');
 paths.push('./qabas-action-dialog.js?v=direct-session-controls','./qabas-action-dialog.css?v=direct-session-controls');
-paths.push('./qabas-learn-master.js?v=lesson-concepts','./qabas-diagnostics.css?v=lesson-concepts');
+paths.push('./qabas-learn-master.js?v=lesson-concepts','./qabas-diagnostics.css?v=lesson-concepts','./qabas-learn-master.css?v=concept-contrast');
 paths.push('./qabas-action-dialog.js?v=single-action-icon','./qabas-action-dialog.css?v=single-action-icon',
   './qabas-role-ui.js?v=single-action-icon','./qabas-roles.css?v=single-action-icon');
 paths.push('./qabas-curriculum-directory.js?v=visual-system','./qabas-curriculum-directory.css?v=visual-system',

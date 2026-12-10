@@ -45,6 +45,15 @@ async function checkGroup(browser,base,group,index) {
       assert.deepEqual(await page.locator(review+' dd').allTextContents(),(data.reviewTerms??data.terms).map(([,definition])=>definition));
       assert((await page.locator('.qb-concept-source').textContent()).includes(data.references.student.pages));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+      const contrast=await page.locator(review+' dd').first().evaluate(node=>{
+        const luminance=color=>color.match(/[\d.]+/g).slice(0,3).map(value=>Number(value)/255)
+          .map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4)
+          .reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+        const ink=luminance(getComputedStyle(node).color);
+        const paper=luminance(getComputedStyle(node.parentElement).backgroundColor);
+        return (Math.max(ink,paper)+.05)/(Math.min(ink,paper)+.05);
+      });
+      assert(contrast>=4.5,course+'/'+id+' concept definition contrast '+contrast);
       if(process.env.QABAS_CONCEPT_OUT&&id==='1-1') {
         await page.locator(review).screenshot({path:path.join(process.env.QABAS_CONCEPT_OUT,course+'-'+viewport.width+'.png')});
       }
