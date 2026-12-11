@@ -245,7 +245,7 @@ function showExperiment(container,lab,adapter) {
       </section>
       <section data-panel="4" class="q-lab-learn" hidden>
         <h4 class="q-lab-section-title">${labGlyph('light')} ماذا تعلّمت؟</h4>
-        <p data-learning-result role="status"></p>
+        <div class="qv3-feedback"><span data-lab-result-art></span><p data-learning-result role="status"></p></div>
         <div class="q-lab-explanation">
           <p><strong>ماذا لاحظنا؟</strong> ${observed}</p>
           <p><strong>لماذا؟</strong> ${reason}</p>
@@ -690,6 +690,7 @@ function showExperiment(container,lab,adapter) {
     find('[data-learning-result]').textContent=QabasLearningFeedback.result(lab,{
       status:firstCorrect?'correct':'wrong',retry:!firstCorrect,lab:true
     });
+    find('[data-lab-result-art]').innerHTML=globalThis.QabasVisualV2?.pose(firstCorrect?'experiment':'retry')||'';
     find('.q-lab-explanation').hidden=!firstCorrect;
     retryStart.hidden=firstCorrect;
     for(const control of form.querySelectorAll('input,button')) control.disabled=true;
@@ -717,6 +718,7 @@ function showExperiment(container,lab,adapter) {
     find('[data-learning-result]').textContent=QabasLearningFeedback.result({...lab,feedback:retryFeedback},{
       status:correct?'correct':'wrong'
     });
+    find('[data-lab-result-art]').innerHTML=globalThis.QabasVisualV2?.pose(correct?'achievement':'retry')||'';
     for(const control of retryForm.querySelectorAll('button,input')) control.disabled=true;
     showStage(4);
     saveResult(correct);

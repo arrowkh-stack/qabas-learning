@@ -122,3 +122,42 @@
   }
 }
 @media print { .qv2-heritage,.qv2-game-art { display:none; } }
+
+@media screen {
+  .qv3-evidence-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-block:.65rem; }
+  .qv3-evidence-filter button[aria-pressed="true"] { border-color:var(--qv2-green); box-shadow:inset 0 -2px 0 var(--qv2-green); }
+  .qv3-evidence-count { flex-basis:100%; margin:0; color:var(--q-ui-muted); }
+  .qv3-evidence-count:empty,[data-mastery-recommendation]:empty { display:none; }
+  .q-mastery-steps .q-lab-card[data-mastery-recommended] {
+    border-color:var(--qv2-green);
+    box-shadow:inset 0 -3px 0 var(--qv2-green);
+  }
+  #qabasMasteryMap [data-mastery-recommendation] { margin-block:.55rem; }
+  .qv3-pose {
+    inline-size:clamp(3rem,8vw,5rem);
+    block-size:auto;
+    aspect-ratio:1;
+    object-fit:contain;
+    vertical-align:middle;
+  }
+  :is(.qperf-next,.q-learning-awards) > .qv3-pose { float:inline-end; margin-inline-start:.65rem; }
+  :is(.qperf-next,.q-learning-awards):has(> .qv3-pose)::after { content:""; display:block; clear:both; }
+  .qv3-feedback { display:flex; align-items:center; gap:.55rem; }
+  .qv3-feedback > :is(img,span) { flex:none; }
+  .qv3-feedback > p { flex:1; min-inline-size:0; }
+  .qv3-lesson-diagram {
+    display:grid;
+    justify-items:center;
+    margin-block:.65rem;
+    padding:clamp(.35rem,1.6vw,.8rem);
+    border:1px solid var(--q-ui-line);
+    border-radius:var(--q-ui-control-radius);
+    background:#f8fcfb;
+  }
+  .qv3-lesson-diagram svg { display:block; max-inline-size:100%; block-size:auto; }
+  #detailView :is(.family-progress,.qb-teacher) :is(.family-metrics,.qperf-content) {
+    align-items:stretch;
+    gap:var(--q-ui-gap);
+  }
+  #detailView :is(.family-progress,.qb-teacher) :is(.family-report-format, .family-filters) :is(select,input) { min-block-size:44px; }
+}

@@ -169,6 +169,18 @@ async function run(){
   assert.equal(labAnswer.origin,'lab');
   assert.equal(labAnswer.correct,false);
   assert.equal(labAnswer.response,'٧٠');
+  await page.goto(base+'#qb-map-'+course);
+  const scores=page.locator('#qbMapRows .qperf-domain bdi');
+  const before=await scores.allTextContents();
+  await page.locator('[data-evidence-filter="review"]').click();
+  assert.deepEqual(await scores.allTextContents(),before);
+  assert.equal(await page.locator('#qbMapRows .qperf-unit article').count(),1);
+  assert.match(await page.locator('[data-evidence-count]').innerText(),/١ من/);
+  await page.locator('[data-evidence-filter="recorded"]').click();
+  assert(await page.locator('#qbMapRows .qperf-unit article').count()>=1);
+  await page.locator('[data-evidence-filter=""]').click();
+  assert.equal(await page.locator('[data-evidence-count]').textContent(),'');
+  if(shots)await page.locator('#qbMapRows').screenshot({path:path.join(shots,'evidence-map-'+width+'.png')});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await context.close();
   console.log(width+' '+theme+' · plan, map, estimation, prism, focus, exam and lab errors, skips and 3-step review passed');

@@ -55,7 +55,7 @@ test('every decorative asset is WebP and precached',()=>{
  const css=read('qabas-visual-v2.css');
  const js=read('qabas-visual-v2.js');
  const names=['icons','mascot'].flatMap(dir=>fs.readdirSync(path.join(root,'assets/visual-v2',dir)).filter(x=>x.endsWith('.webp')).map(x=>dir+'/'+x));
- assert.equal(names.length,28);
+ assert.equal(names.length,29);
  for(const name of names){
   const p='assets/visual-v2/'+name;
   const b=fs.readFileSync(path.join(root,p));
@@ -64,4 +64,11 @@ test('every decorative asset is WebP and precached',()=>{
  }
  assert(css.includes('@media print'));assert(!/localStorage|sessionStorage|fetch\(|XMLHttpRequest/.test(js));
  const index=read('index.html');assert(index.includes('QabasVisualV2?.heading'));assert(read('qabas-role-ui.js').includes('QabasVisualV2?.home'));
+});
+test('mascot art is assigned to the outcome and fails closed for unknown purposes',()=>{
+ const {V}=createDOM();
+ assert.match(V.pose('review'),/mascot\/reviewing\.webp/);
+ assert.match(V.pose('retry'),/mascot\/encourage\.webp/);
+ assert.match(V.pose('achievement'),/mascot\/celebrate\.webp/);
+ assert.equal(V.pose('unknown'),'');
 });

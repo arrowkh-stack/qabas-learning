@@ -668,7 +668,8 @@
         (estimatePilot?'':exampleMath(example,method))+
         (example.methods.length>1?'<div class="q-workspace-actions">'+example.methods.map((m,i)=>button('method',qbEscape(m.title),'data-index="'+i+'" aria-pressed="'+(i===state.method)+'"')).join('')+'</div>':'')+
         '<p class="qlm-method-title">'+qbEscape(method.title)+'</p>'+
-        stepsMarkup(visible,method)+(method.model&&state.step?modelMarkup(method.model,matching):state.step?methodVisual(method):'')+
+        stepsMarkup(visible,method)+(method.model&&state.step?modelMarkup(method.model,matching):
+          state.step&&method.diagram?'<div class="qv3-lesson-diagram">'+methodVisual(method)+'</div>':'')+
         (method.labRoute?actionButton(method.labRoute,'افتح التجربة المرتبطة'):'')+roundingVisual()+(prismPilot?prismVisual():'')+
         (estimatePilot?'<div class="q-workspace-actions">'+(playback?button('pause-steps','إيقاف العرض'):button('play-steps','تشغيل الشرح'))+
           button('reset-steps','إعادة الشرح')+'</div>':'')+
@@ -683,8 +684,9 @@
         (q.equation?math(q.equation):'')+'<form data-qlm-form>'+options+
         '<div class="q-workspace-actions"><button class="btn primary" type="submit" '+(attempt.submitted||(q.type==='choice'&&attempt.choice===null)?'disabled':'')+'>تأكيد الإجابة</button>'+
         (attempt.submitted&&!attempt.correct?button('retry','أعد المحاولة'):'')+'</div></form>'+
-        (attempt.feedback?tone(attempt.correct?'correct':'wrong','<p role="status">'+
-          (attempt.correct?'✓ ':'✕ ')+qbEscape(attempt.feedback)+(attempt.correct&&q.verification?' '+math(q.verification):'')+'</p>'):'')+
+        (attempt.feedback?tone(attempt.correct?'correct':'wrong','<div class="qv3-feedback">'+
+          (globalThis.QabasVisualV2?.pose(attempt.correct?'achievement':'retry')||'')+'<p role="status">'+
+          (attempt.correct?'✓ ':'✕ ')+qbEscape(attempt.feedback)+(attempt.correct&&q.verification?' '+math(q.verification):'')+'</p></div>'):'')+
         (attempt.submitted&&!attempt.correct?'<details><summary>الإجابة والتفسير</summary>'+para(solution(q))+'</details>':'')+
         '<div class="q-workspace-actions">'+(state.question>0?button('previous-question','السؤال السابق'):'')+
         (state.question<data.practice.length-1?button('next-question','السؤال التالي'):'')+

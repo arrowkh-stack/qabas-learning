@@ -26,10 +26,10 @@ function gameState(page,engine) {
     records:log.length, up:keys.has('up'), left:keys.has('left'), right:keys.has('right'), down:keys.has('down')
   }),engine);
 }
-async function startGame(page,url) {
+async function startGame(page,url,stage=0) {
   await page.goto(url);
   await page.locator('.game-help[open]').getByRole('button',{name:'فهمت طريقة اللعب'}).click();
-  await page.locator('#map button').first().click();
+  await page.locator('#map button').nth(stage).click();
   await page.waitForFunction(()=>active);
 }
 async function heldPoint(page,direction,id) {
@@ -132,6 +132,20 @@ async function main(){
       const page=await context.newPage();
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
+      const sceneryContext=await browser.newContext({viewport:size});
+      try {
+        const coast=await sceneryContext.newPage();
+        await coast.addInitScript(()=>localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'})));
+        await startGame(coast,base+'games/'+file,2);
+        await coast.waitForFunction(()=>{
+          const buffer=document.createElement('canvas');
+          buffer.width=96;
+          buffer.height=64;
+          return QabasGameScenery.paint(buffer.getContext('2d'),2,96,64);
+        });
+        if(process.env.QABAS_GAME_SCREEN_DIR)
+          await coast.locator('#seaCanvas').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-coast.png')});
+      } finally {await sceneryContext.close();}
       await startGame(page,base+'games/'+file);
       assert.deepEqual(await page.evaluate(()=>[document.documentElement.dataset.themeMode,document.documentElement.dataset.theme]),[mode,'dark']);
       assert.equal(await page.locator('#dive .divehud > span').count(),6);

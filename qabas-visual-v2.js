@@ -43,5 +43,12 @@
      '<span class="qabas-game-card-icon qabas-icon-tile">'+QabasIcons.html(icon)+'</span>'+
      '<img class="qv2-game-art" src="'+path+(race?'game':'explore')+'.webp" width="384" height="384" alt="" loading="lazy" decoding="async"></span>';
  }
- globalThis.QabasVisualV2=Object.freeze({home,heading,gameCover});
+ const poses=Object.freeze({explain:'explain',think:'think',experiment:'experiment',
+   retry:'encourage',achievement:'celebrate',review:'reviewing',diagnostic:'think',extend:'explore'});
+ function pose(purpose){
+   const name=Object.hasOwn(poses,purpose)?poses[purpose]:null;
+   return name?'<img class="qv3-pose qb-no-print" src="'+path+name+
+     '.webp" width="384" height="384" alt="" loading="lazy" decoding="async">':'';
+ }
+ globalThis.QabasVisualV2=Object.freeze({home,heading,gameCover,pose});
 })();

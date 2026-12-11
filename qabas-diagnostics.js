@@ -359,7 +359,10 @@
   }
   function nextActivity(path,rows,parent=false,forReport=false,skill='') {
     const [task,alternative]=nextActivities(path,rows,{parent,forReport,skill});
+    const purpose={due:'review',review:'review',examples:'explain',explore:'diagnostic',extend:'extend'}[task?.kind];
+    const art=forReport||parent?'':globalThis.QabasVisualV2?.pose(purpose)||'';
     return '<section class="'+(forReport?'qreport-keep':'learning-box')+' qperf-next" data-next-activity="'+(task?.kind||'none')+'">'+
+      art+
       '<h3'+(forReport?' class="qprint-section"':'')+'>'+(!forReport&&task?QabasIcons.tile(task.icon)+' ':'')+
       (parent?'خطوة مقترحة لابني':'خطوتي القادمة')+'</h3>'+
       (task?'<p>'+(forReport?'<strong>المهارة</strong> ':'')+'<strong>'+esc(task.label)+'</strong></p><p>'+
@@ -406,6 +409,7 @@
   }
   function performance(path,rows,skills,settings={}) {
     const data=QabasMastery.performance(rows,path,settings);
+    const shown=settings.skillKeys?skills.filter(row=>settings.skillKeys.has(row.key)):skills;
     const term=settings.history?'أحدث إجابة مسجّلة لكل سؤال أو مجموعة متكافئة':'هذه المحاولة';
     const heading=settings.parent?'أداء ابني في المجالات المعرفية':'أدائي في المجالات المعرفية';
     return `<section class="learning-box qperf" data-performance><h3>${heading}</h3><p class="qperf-scope">${esc(settings.scopeLabel||term)}</p>
@@ -418,7 +422,8 @@
       ${path?`<details class="qperf-details"><summary>${QabasIcons.tile('report')} <strong>${settings.parent?'تفاصيل أداء ابني':'تفاصيل أدائي'}</strong> <span aria-hidden="true">⌄</span></summary>
         <div><h4>مجالات المحتوى</h4><dl class="qperf-content">${data.content.map(row=>
           `<div><dt>${row.label}</dt><dd class="qreport-data" data-report-tone="${QabasPrint.performance(row.rate)}">${row.rate===null?'لا توجد إجابات مقوّمة مسجّلة':diagPercent(row.rate)+' · '+scoreText(row)}</dd></div>`).join('')}</dl>
-        ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+detailSkills(skills,path,settings):''}
+        ${skills.length?'<h4>الوحدات والمهارات</h4>'+ (settings.history&&!settings.skillKeys?'<label>الفصل الدراسي <select data-qperf-term><option value="">جميع الفصول</option><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="0">بلا فصل موثّق</option></select></label>':'')+
+          (shown.length?detailSkills(shown,path,settings):'<p>لا توجد مهارات تطابق هذا العرض.</p>'):''}
         ${link(path,[],'setup','اختر مهارات لتقييمها',{per:minimum})}</div></details>`:''}
     </section>`;
   }
