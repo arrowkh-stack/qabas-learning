@@ -28,7 +28,7 @@
   const btn=(action,label,extra='',style='secondary')=>`<button type="button" class="btn ${style}" data-cr="${action}" ${extra}>${label}</button>`;
   const dataId=id=>'data-entry="'+esc(id)+'"';
   const details=(title,body,open=false)=>`<details class="learning-box"${open?' open':''}><summary><strong>${title}</strong></summary><div class="qcr-detail">${body}</div></details>`;
-  const table=(headers,rows)=>rows.length?QabasPrint.table('',headers,rows):'<p>أدلة غير كافية.</p>';
+  const table=(headers,rows,title='')=>rows.length?QabasPrint.table(title,headers,rows):'<p>أدلة غير كافية.</p>';
   const pct=value=>value===null||value===undefined?'أدلة غير كافية':n(value)+'٪';
   const panelButton=(id,icon,title)=>btn('panel',QabasIcons.html(icon)+' <span>'+title+'</span>',
     `data-panel="${id}" aria-pressed="false" aria-controls="qcr-panel"`);
@@ -226,7 +226,7 @@
           'بانتظار المتابعة المؤجّلة'
       ]);
       const tableMarkup='<div class="qcp-table">'+table(['الطالب','القياس القبلي','القياس البعدي','التغيّر المرصود',
-        'المتابعة المؤجّلة','التغيّر منذ القياس البعدي'],stats)+'</div>';
+        'المتابعة المؤجّلة','التغيّر منذ القياس البعدي'],stats,print?'تفاصيل القياسات ونتائج المتابعة':'')+'</div>';
       const links=print?'':names.map((name,index)=>{
         const route=adapter.practice(plan.path,plan.skills[index]);
         return route?'<a class="btn secondary" href="'+esc(route)+'">'+esc(name)+'</a>':'';

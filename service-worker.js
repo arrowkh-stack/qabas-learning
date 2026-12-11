@@ -1,4 +1,4 @@
-const version='2026-12-12-qabas-impact-v7';
+const version='2026-12-12-report-qabas-impact-v7';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -138,7 +138,7 @@ paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-les
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
 for(const file of ['qabas-class-progress.js','qabas-class-progress-view.js','qabas-class-report-ui.js','qabas-class-reports.js','qabas-class-reports.css','qabas-family.js']){
-  assets.add(new URL(file+'?v=impact-v7',self.registration.scope).href);
+  assets.add(new URL(file+'?v=impact-v7-report',self.registration.scope).href);
 }
 assets.add(new URL('docs/qabas-v7-field-kit.html',self.registration.scope).href);
 for(const file of ['qabas-roles.js','qabas-role-ui.js','qabas-school-guide.js','qabas-privacy.js','qabas-cards.css','qabas-report-transfer.js']){
