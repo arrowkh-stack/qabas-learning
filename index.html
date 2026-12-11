@@ -13905,7 +13905,7 @@ function grade8ScopedPool(scope) {
 function renderGrade8Assessment(id,query='') {
   const path=id==='grade8-science-bank'?'timss8science':'timss8math';
   const scope=assessmentReadScope(0,query,path);
-  scope.domain=scope.skill=scope.scope='';
+  scope.skill=scope.scope='';
   showAssessmentBank(id,scope);
 }
 

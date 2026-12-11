@@ -214,6 +214,19 @@ async function run(){
   assert.equal(await page.locator('[data-review-session-done]').textContent(),'أتممت جلسة المراجعة.');
   const completed=await page.evaluate(course=>qbReviewRows(course).flatMap(row=>row.correctIds),course);
   assert(planned.every(id=>completed.includes(id)));
+  if(width===390){
+    for(const course of ['timss4math','timss4science','timss8math','timss8science']){
+      const {domain,route}=await page.evaluate(path=>{
+        const [q]=assessmentScopedPool({path,semester:0},'simulation').filter(q=>q.contentDomain||q.domain);
+        const domain=q.contentDomain||q.domain;
+        return {domain,route:assessmentBankEntry(assessmentScopeBankRoute({path,semester:0,domain}),'simulation')};
+      },course);
+      await page.goto(base+'#'+route);
+      const field=page.locator('.assessment-bank [data-assessment-filter=domain]');
+      await field.waitFor();
+      assert.equal(await field.inputValue(),domain);
+    }
+  }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await context.close();
   console.log(width+' '+theme+' · plan, map, estimation, prism, focus, exam and lab errors, skips and 3-step review passed');
