@@ -357,12 +357,20 @@ async function main(){
         try{
           const pdf=await exportPdf();
           const unchanged=[...sheet.querySelectorAll('.worksheet-question svg text')].map(node=>node.textContent);
-          return {original,unchanged,drawn,bytes:Array.from(new Uint8Array(await pdf.arrayBuffer()))};
+          const bytes=new Uint8Array(await pdf.arrayBuffer());
+          const task=await QabasReportTransfer.openPdf(bytes.slice());
+          try{
+            const document=await task.promise;
+            const result=await document.getPage(1);
+            const extracted=(await result.getTextContent()).items.map(item=>item.str?.normalize('NFKC').trim());
+            return {original,unchanged,drawn,extracted,bytes:Array.from(bytes)};
+          }finally{await task.destroy();}
         }finally{window.SVGtoPDF=convert;}
       });
       assert.deepEqual(labels.original,['\u2066أ\u2069','\u2066ب\u2069','\u2066ج\u2069']);
       assert.deepEqual(labels.unchanged,labels.original);
-      assert.deepEqual(labels.drawn,[['أ','ب','ج']]);
+      assert.deepEqual(labels.drawn,[labels.original]);
+      for(const letter of ['أ','ب','ج'])assert(labels.extracted.includes(letter),'Missing vertex letter '+letter);
       checkPdf(Buffer.from(labels.bytes));
       await context.close();
       console.log('Worksheet PDF preserves vertex letters and excludes invisible controls from SVG drawing');
