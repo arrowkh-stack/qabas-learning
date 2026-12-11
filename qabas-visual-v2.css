@@ -1,0 +1,30 @@
+/* Visual v2: decorative assets only. */
+@media screen {
+.qabas-raster[data-qabas-art="companion"]{background-image:url('./assets/visual-v2/icons/lessons.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="math"]{background-image:url('./assets/visual-v2/icons/math.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="science"]{background-image:url('./assets/visual-v2/icons/science.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="lab"]{background-image:url('./assets/visual-v2/icons/labs.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="games"]{background-image:url('./assets/visual-v2/icons/games.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="diagnostic"]{background-image:url('./assets/visual-v2/icons/diagnostic.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="simulation"]{background-image:url('./assets/visual-v2/icons/assessment.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="progress"]{background-image:url('./assets/visual-v2/icons/progress.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="achievement"]{background-image:url('./assets/visual-v2/icons/awards.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="daily"]{background-image:url('./assets/visual-v2/icons/daily.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="bank"]{background-image:url('./assets/visual-v2/icons/question-bank.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="teacher-tools"]{background-image:url('./assets/visual-v2/icons/classes.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="family"]{background-image:url('./assets/visual-v2/icons/family.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="report"]{background-image:url('./assets/visual-v2/icons/reports.webp');background-size:contain;background-position:center}
+.qabas-raster[data-qabas-art="privacy"]{background-image:url('./assets/visual-v2/icons/privacy.webp');background-size:contain;background-position:center}
+.qv2-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,29%);align-items:center;text-align:start;gap:clamp(.6rem,2vw,1.5rem);padding:clamp(1rem,3vw,2rem);margin:0 0 1rem;background:radial-gradient(ellipse at 16% 72%,#419cb477,transparent 57%),linear-gradient(130deg,#153f45,#23776e);color:#fff;border-radius:22px;overflow:hidden;isolation:isolate}
+.qv2-hero h3{font-family:var(--q-ui-heading,"Noto Kufi Arabic",Tahoma,sans-serif);font-size:clamp(1.18rem,3.1vw,2rem);color:#fff!important;margin:.4rem 0;line-height:1.6}
+.qv2-hero p{font-size:clamp(.85rem,1.6vw,1.05rem);color:#e9f5ef!important;margin:0;line-height:1.7}
+.qv2-hero strong{color:#ffdd93;font-size:.86rem}
+.qv2-hero img{width:100%;max-width:220px;height:auto;aspect-ratio:1;object-fit:contain;justify-self:center}
+.qv2-context-art{inline-size:clamp(64px,12vw,122px);block-size:clamp(64px,12vw,122px);object-fit:contain;flex:none;align-self:center;margin-inline-start:auto}
+.detail-head.qv2-context{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.detail-head.qv2-context>div:first-child{min-width:0;flex:1 1 100%}
+.detail-head.qv2-context .subject-heading-content{flex:1 1 55%;min-width:0}
+.qb-older .qabas-icon-tile{--q-icon-tilt:0deg}
+@media(max-width:520px){.qv2-hero{grid-template-columns:minmax(0,1fr) 100px;padding:1rem;gap:.35rem}.qv2-hero h3{font-size:1.1rem}.qv2-context-art{inline-size:64px;block-size:64px}}
+}
+@media print{.qv2-hero,.qv2-context-art{display:none!important}}

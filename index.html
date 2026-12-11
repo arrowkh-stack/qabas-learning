@@ -1347,7 +1347,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=learning-evidence"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=single-action-icon"></script>
+<link rel="stylesheet" href="./qabas-visual-v2.css?v=1"><script src="./qabas-visual-v2.js?v=1"></script>
+<script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=visual-v2"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=single-action-icon">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=functional-actions"></script>
@@ -12882,6 +12883,7 @@ function showLearningPage(id, body, title = sections.find(item => item.id === id
   </div>${body}`:`<div class="detail-head">
     <div><div class="crumbs"><button type="button" onclick="goHome()">الصفحة الرئيسية</button> / ${title}</div><h2>${['progress','progress-transfer'].includes(id)?QabasIcons.html(QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${title}</h2>${subtitle?'<p>'+subtitle+'</p>':''}</div>
   </div>${body}`;
+  globalThis.QabasVisualV2?.heading(detail,title,id,QabasRoles.role);
   QabasPdfName.initFields(detail);
   QabasNavigation.pageTop();
 }

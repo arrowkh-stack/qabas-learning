@@ -128,6 +128,7 @@
     nav.innerHTML=R.destinations().map((tier,index)=>'<div class="home-card-grid" data-home-tier="'+
       ['primary','learning','services'][index]+'">'+tier.map(entry=>cardLink(entry)).join('')+'</div>').join('');
     document.getElementById('qabasGuideMotto').textContent=R.roles[R.role].motto;
+    globalThis.QabasVisualV2?.home(nav,R.role);
   }
   globalThis.QabasRoleUI=Object.freeze({init,switchTo,adapt,cardLink,home,choose});
 })();
