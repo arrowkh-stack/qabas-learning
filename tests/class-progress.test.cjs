@@ -46,6 +46,21 @@ test('local intervention plans compare only in-scope dates, skills and disjoint 
   assert.deepEqual(engine.planList([plan,plan]),[plan]);
 });
 
+test('a later overlapping intervention prevents reuse of the pupil’s new measures',()=>{
+  const plan=engine.plan({id:'earlier',path,skills:['skill-0','skill-1','skill-2'],students:['a','b'],
+    baseline:'2026-09-15',completion:'2026-09-22',follow:'2026-09-29',activity:'تدريب موجّه'});
+  const next=engine.plan({...plan,id:'later',students:['a'],baseline:'2026-09-29',completion:'2026-10-06',follow:'2026-10-13'});
+  const items=['a','b'].flatMap(id=>[
+    make(id,0,'A',zeros,{phase:'خط أساس'}),make(id,1,'B',mix,{phase:'بعد التدخل'}),
+    make(id,4,'C',ones,{phase:'متابعة'})
+  ]);
+  const {profiles}=engine.interventionPlan(plan,items,get,mastery,[plan,next]);
+  assert(profiles[0].immediate);
+  assert.equal(profiles[0].delayedState,'pending');
+  assert(profiles[1].maintained);
+  assert.equal(engine.plan({...plan,follow:'2199-01-01'}).follow,'2199-01-01');
+});
+
 test('reconstructs authentic profiles and a disjoint time series without a diagnostic',()=>{
   const s=view([make('a',0,'A',zeros),make('a',1,'B',mix),make('a',2,'C',ones)]);
   assert.equal(s.direction,'up');

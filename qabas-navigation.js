@@ -91,6 +91,7 @@
   }
 
   async function restore(record,ticket,resources) {
+    const focusAtStart=document.activeElement;
     try {
       if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
       if(resources.length)await Promise.allSettled(resources);
@@ -120,7 +121,7 @@
       }
       if(ticket===generation){
         const focus=record.focus&&container.querySelector(record.focus);
-        if(focus?.getClientRects().length&&!document.querySelector('dialog[open]')){
+        if(focus?.getClientRects().length&&document.activeElement===focusAtStart&&!document.querySelector('dialog[open]')){
           document.documentElement.removeAttribute('data-qabas-restoring');
           focus.focus({preventScroll:true});
         }

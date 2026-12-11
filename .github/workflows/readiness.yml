@@ -1,6 +1,8 @@
 name: Qabas readiness
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -34,6 +36,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -42,3 +46,5 @@ jobs:
       - run: node tests/browser-school-readiness.cjs
       - run: node tests/browser-navigation-restoration.cjs
       - run: node tests/browser-intervention-v7.cjs
+      - run: node tests/browser-pwa-upgrade-v8.cjs
+      - run: node tests/browser-family-units.cjs

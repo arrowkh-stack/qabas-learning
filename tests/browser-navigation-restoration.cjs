@@ -147,6 +147,22 @@ async function routeCards(page,base,role){
   await expectScroll(page,y);
 }
 
+async function keepNewFocus(page,base){
+  await page.goto(base+'#learning-hub');
+  const routes=page.locator('#detailView .qabas-route-cards');
+  await routes.locator('a[href="#training"]').press('Enter');
+  await page.waitForURL('**/#training');
+  await page.evaluate(()=>Object.defineProperty(document.fonts,'ready',{configurable:true,value:new Promise(()=>{})}));
+  await page.goBack();
+  await page.waitForFunction(()=>QabasNavigation.restoring);
+  const next=routes.locator('a[href="#simulation"]');
+  await next.focus();
+  await page.waitForFunction(()=>!QabasNavigation.restoring);
+  assert(await next.evaluate(node=>node===document.activeElement));
+  await page.evaluate(()=>{delete document.fonts.ready;});
+  console.log('a newly focused control keeps focus while a history entry restores');
+}
+
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -164,6 +180,7 @@ async function main(){
       assert.equal(page.url(),url);
       assert(await page.evaluate(()=>document.activeElement.matches('#qabasMain,#detailView h2,#homeView h1')));
       if(role==='teacher'){
+        await keepNewFocus(page,base);
         for(const grade of [4,8]) for(const subject of ['math','science']) await bank(page,base,grade,subject);
         await assessments(page,base);
       }

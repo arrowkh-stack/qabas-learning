@@ -41,7 +41,10 @@ async function main(){
           const pick=page.locator('.subject-picker .home-card');
           await pick.first().waitFor();
           assert.deepEqual(await pick.evaluateAll(cards=>cards.map(card=>card.hash)),['#timss'+grade+'math','#timss'+grade+'science']);
-          assert.equal(await page.locator('#detailView img').count(),0);
+          const headerArt=page.locator('#detailView .qv2-context-art');
+          assert.equal(await headerArt.count(),1);
+          assert.equal(await headerArt.getAttribute('aria-hidden'),'true');
+          assert.equal(await pick.locator('img').count(),0);
           grades++;
           for(const subject of ['math','science']){
             const id='timss'+grade+subject;
@@ -52,8 +55,8 @@ async function main(){
             await landing.waitFor();
             assert.equal(await page.evaluate(()=>location.hash),'#'+id);
             assert.match(await page.locator('.qpath-heading h2').textContent(),subject==='math'?/^الرياضيات/:/^العلوم/);
-            assert.equal(await landing.locator('.qb-journey-card').count(),0);
-            assert.equal(await landing.locator('img').count(),0);
+            assert.equal(await landing.locator('[data-subject-resume]').count(),0);
+            assert.equal(await landing.locator('.qabas-route-cards img').count(),0);
             assert.equal(await landing.locator('[href*="qb-daily"]').count(),role==='student'?1:0);
             const cards=landing.locator('.qabas-route-cards > a');
             const cardCount=role==='teacher'?5:role==='parent'?3:6;
@@ -111,7 +114,7 @@ async function main(){
           await menu.locator('[data-companion-lesson]:visible').nth(1).click();
           const selected=await page.locator('#qbJourney').getAttribute('data-skill');
           await go('timss4math');
-          await page.locator('.qb-journey-card').getByRole('button',{name:'تابع درسَك'}).click();
+          await page.locator('[data-subject-resume]').getByText('تابع درسَك',{exact:true}).click();
           assert.equal(await page.locator('#qbJourney').getAttribute('data-skill'),selected);
           await page.locator('.qb-companion-settings summary').click();
           await page.locator('.qb-settings').waitFor();
@@ -126,9 +129,9 @@ async function main(){
           await go('timss8science');
           await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
           await page.locator('.qpath').waitFor();
-          assert.equal(await page.locator('.qb-journey-card').count(),0);
+          assert.equal(await page.locator('[data-subject-resume]').count(),0);
           await go('timss4science');
-          await page.locator('.qb-journey-card').getByRole('button',{name:'استأنف الاختبار الإلكتروني'}).click();
+          await page.locator('[data-subject-resume]').getByText('استأنف الاختبار الإلكتروني',{exact:true}).click();
           await page.locator('#challengeBody .challenge-counter').waitFor();
           assert.equal(await page.locator('#challengeBody .challenge-counter').textContent(),saved);
           await go('timss-about');

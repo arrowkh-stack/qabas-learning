@@ -92,6 +92,15 @@ test('keeps institutional records teacher-only and outside navigation',()=>{
   }
 });
 
+test('resolves semester-specific games before falling back to a shared bank route',()=>{
+  const roles=load(new Map());
+  for(const path of ['timss4science','timss8science'])for(const term of [1,2]){
+    const route='science-games-'+path+'-s'+term;
+    assert.equal(roles.entry('#'+route)?.route,route);
+  }
+  assert.equal(roles.entry('#grade4-science-bank-s2~example')?.route,'grade4-science-bank');
+});
+
 test('activates a new role in the same document and retains each data namespace',()=>{
   const profile='qabas-pdf-student-v1';
   const data=new Map([[profile,'learner'],[preference,JSON.stringify({role:'student'})]]);

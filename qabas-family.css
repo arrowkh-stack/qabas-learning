@@ -209,6 +209,7 @@
 .family-overview .family-trend { margin-block:.6rem .3rem; }
 .family-panels { align-items:stretch; }
 .family-panels > section { margin-block:0; }
+.family-panels > [data-family-section="support"] { grid-column:1/-1; }
 .family-panels > section .btn { margin-block-start:.25rem; }
 .family-progress .qperf-scope { margin-block:.35rem; }
 .family-progress .family-log > summary { align-content:center; }

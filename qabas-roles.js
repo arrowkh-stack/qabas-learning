@@ -154,10 +154,11 @@
   }
   const catalog=rows.map(item);
   const byRoute=new Map(catalog.map(item=>[item.route,item]));
-  const idFor=route=>route.replace(/^#/,'').split('~')[0].replace(/-s[12]$/,'');
+  const idFor=route=>route.replace(/^#/,'').split('~')[0];
   function entry(route) {
     const id=idFor(route);
-    return byRoute.get(id) || (id.startsWith('qb-parent-')?byRoute.get('progress'):undefined);
+    return byRoute.get(id)||byRoute.get(id.replace(/-s[12]$/,''))||
+      (id.startsWith('qb-parent-')?byRoute.get('progress'):undefined);
   }
   const level=(tool,as=role)=>!tool?.enabled||!tool.visible.includes(as[0])?'hidden':as==='teacher'?'full':tool.level;
   const title=(tool,as=role)=>typeof tool.title==='string'?tool.title:tool.title[as];

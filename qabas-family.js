@@ -241,7 +241,7 @@
         (profile?.name?'<p>'+content(profile.name)+'</p>':'')+'</div></div>':'')+
       '<details class="family-path-picker"><summary>'+(currentPath?'تغيير الصف أو المادة':'اختر الصف والمادة')+'</summary>'+
         '<div class="family-path-options">'+cards(currentPath,data,adapter)+'</div></details></div>'+
-      (hasResults?'<div class="family-panels">'+familyAdvice(currentPath,model)+'</div>'+trends(model)+timeline(model,true)+
+      (hasResults?'<div class="family-panels">'+trends(model)+familyAdvice(currentPath,model)+'</div>'+timeline(model,true)+
         QabasDiagnostics.performance(currentPath,model.all.flatMap(row=>row.evidence),model.all,
           {history:true,parent:true,scopeLabel:'أحدث إجابة لكل سؤال أو مجموعة متكافئة.'}):empty(path))+
       (models.length?reports:'')+

@@ -1,5 +1,6 @@
 (() => {
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const termLabel=value=>'الفصل الدراسي '+(value===1?'الأول':'الثاني');
 
   function card({title,icon,art,href,attributes='',className='',meta='',indicator='',done=false}) {
     const tag=href?'a':'button';
@@ -14,7 +15,7 @@
     const tag=href?'nav':'div';
     return '<'+tag+' class="q-lab-terms" '+(href?'':'role="group" ')+'aria-label="الفصل الدراسي">'+
       values.map(value=>card({
-        title:'الفصل الدراسي '+(value===1?'الأول':'الثاني'),
+        title:termLabel(value),
         icon:'library',href:href?.(value),
         attributes:href?(value===selected?'aria-current="page"':''):
           control+'="'+value+'" aria-pressed="'+(value===selected)+'"'
@@ -30,5 +31,5 @@
     return '<label class="q-lab-search">'+icon+'<span class="q-lab-visually-hidden">'+escape(label)+'</span>'+input+'</label>';
   }
 
-  globalThis.QabasCurriculumDirectory=Object.freeze({card,terms,search});
+  globalThis.QabasCurriculumDirectory=Object.freeze({card,terms,search,termLabel});
 })();

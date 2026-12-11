@@ -1,4 +1,4 @@
-const version='2026-12-12-report-qabas-impact-v7';
+const version='2026-12-12-qabas-quality-v8';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -141,6 +141,10 @@ for(const file of ['qabas-class-progress.js','qabas-class-progress-view.js','qab
   assets.add(new URL(file+'?v=impact-v7-report',self.registration.scope).href);
 }
 assets.add(new URL('docs/qabas-v7-field-kit.html',self.registration.scope).href);
+for(const file of ['qabas-navigation.js','qabas-roles.js','qabas-family.js','qabas-family.css','qabas-class-progress.js',
+  'qabas-class-report-ui.js','qabas-school-guide.js','qabas-curriculum-directory.js','labs/review.mjs']){
+  assets.add(new URL(file+'?v=quality-v8',self.registration.scope).href);
+}
 for(const file of ['qabas-roles.js','qabas-role-ui.js','qabas-school-guide.js','qabas-privacy.js','qabas-cards.css','qabas-report-transfer.js']){
   assets.add(new URL(file+'?v=readiness-v6',self.registration.scope).href);
 }
@@ -158,6 +162,8 @@ for(const file of ['qabas-navigation.js','qabas-cards.css','qabas-family.js','qa
 }
 const staticFiles=new Map();
 const indexPage=new URL('index.html',self.registration.scope).href;
+const lessonVersion=/^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+(?:\.json\?v=2026-12-10-lesson-concepts|\.(?:json|pdf)\?v=2026-12-08-arabic-labels)$/;
+const isLessonAsset=href=>href.startsWith(self.registration.scope)&&lessonVersion.test(href.slice(self.registration.scope.length));
 for(const href of assets){
   const url=new URL(href);
   // The static host serves the same file for these release markers.
@@ -181,8 +187,20 @@ self.addEventListener('install',event=>{
   })());
 });
 self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(prefix) && key!==cacheName)
-    .map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+  event.waitUntil((async()=>{
+    const previous=(await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==cacheName);
+    const current=await caches.open(cacheName);
+    for(const key of previous.reverse()){
+      const cache=await caches.open(key);
+      for(const request of await cache.keys()){
+        if(!isLessonAsset(request.url)||await current.match(request))continue;
+        const response=await cache.match(request);
+        if(response?.ok)await current.put(request,response).catch(()=>{});
+      }
+      await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
 });
 self.addEventListener('message',event=>{
   if (event.data==='QB_ACTIVATE') event.waitUntil(self.skipWaiting());
@@ -191,8 +209,7 @@ self.addEventListener('fetch',event=>{
   const request=event.request, url=new URL(request.url);
   url.hash='';
   const known=assets.has(url.href);
-  const lessonAsset=url.href.startsWith(self.registration.scope)&&
-    /^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+(?:\.json\?v=2026-12-10-lesson-concepts|\.(?:json|pdf)\?v=2026-12-08-arabic-labels)$/.test(url.href.slice(self.registration.scope.length));
+  const lessonAsset=isLessonAsset(url.href);
   if (request.method!=='GET' || (!known && !lessonAsset && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
   event.respondWith((async()=>{
     const stored = entry => caches.match(entry,{cacheName});
@@ -206,13 +223,15 @@ self.addEventListener('fetch',event=>{
       return response;
     }
     if (request.mode!=='navigate') return (await stored(url.href)) || fetch(request);
-    const localGame=url.searchParams.has('science')&&/(?:^|\/)games\/(?:number-treasures|bahrain-knowledge-drive)\.html$/.test(url.pathname)
-      ?new URL(url.pathname,url):null;
     const plain=new URL(url.pathname,url);
-    const appShell=[self.registration.scope,indexPage].includes(plain.href)
-      ?plain:null;
-    const alternative=localGame||appShell;
-    const localPage=async()=>await stored(request)||(alternative?await stored(alternative):null);
+    // The active worker serves its own documents with their matching scripts.
+    // A game can still read its grade and semester from the original URL.
+    const bundledDocument=assets.has(plain.href)&&(plain.href===self.registration.scope||plain.pathname.endsWith('.html'));
+    const localPage=async()=>await stored(request)||(bundledDocument?await stored(plain):null);
+    if(bundledDocument){
+      const cached=await localPage();
+      if(cached)return cached;
+    }
     try {
       const response=await fetch(request);
       if (!response.ok) return (await localPage()) || response;

@@ -181,7 +181,8 @@ async function main(){
         await dialog.getByRole('button',{name:'تسليم الاختبار',exact:true}).click();
         if(settings.answers===3) await page.locator('#resultReportFormat').selectOption('full');
         const next=page.locator('.qperf-next');
-        assert.match(await next.textContent(),/المهارة[\s\S]+النشاط التدريبي/u);
+        if(settings.answers===1)assert.match(await next.textContent(),/أدلة غير كافية[\s\S]+ابدأ التشخيص/u);
+        else assert.match(await next.textContent(),/تكرر الخطأ[\s\S]+ابدأ الشرح/u);
       }
       if(settings.game) {
         const gameFields=page.locator('[data-game-student-fields] input');

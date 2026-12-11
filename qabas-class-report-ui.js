@@ -208,7 +208,7 @@
         (plan?btn('plan-cancel','راجع الخطط'):'')+'</form>',Boolean(plan));
     }
     function planContent(plan,rows,print=false){
-      const analysis=model.interventionPlan(plan,rows,lookup,mastery);
+      const analysis=model.interventionPlan(plan,rows,lookup,mastery,getPlans());
       const results=analysis.profiles;
       const labels=new Map(adapter.skills(plan.path));
       const names=plan.skills.map(key=>labels.get(key)||key);

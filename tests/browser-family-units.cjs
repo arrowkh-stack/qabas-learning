@@ -93,7 +93,12 @@ async function main(){
         await board.waitFor();
         const dashboard=page.locator('.family-progress');
         assert.deepEqual(await dashboard.locator('[data-family-section],[data-performance]').evaluateAll(nodes=>
-          nodes.map(node=>node.dataset.familySection||'cognition')),['scope','summary','priorities','support','cognition','reports','log','certificate']);
+          nodes.map(node=>node.dataset.familySection||'cognition')),['scope','summary','priorities','cognition','reports','log','certificate']);
+        const summary=dashboard.locator('[data-family-section=summary]');
+        const priorities=dashboard.locator('[data-family-section=priorities]');
+        assert.equal(await summary.evaluate(node=>node.nextElementSibling?.dataset.familySection),'priorities');
+        assert.equal(await dashboard.locator('[data-family-section=support]').count(),0);
+        if(width>=768)assert(Math.abs((await summary.boundingBox()).width-(await priorities.boundingBox()).width)<2);
         assert.equal(await board.locator('.qperf-domain').count(),3);
         assert.ok(await board.getByText('لا توجد أدلة كافية',{exact:true}).count()>=2);
         assert.equal(await board.locator('.qperf-details[open]').count(),0);

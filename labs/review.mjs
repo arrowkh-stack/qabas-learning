@@ -294,16 +294,17 @@ function showExperiment(container,lab,adapter) {
       const [lesson,bookLesson,goal,vocabulary,key,bookPages,guidePages]=alignment[lab.id];
       const [bookEdition,guideEdition]=editions[key];
       const doc=note.ownerDocument;
-      const add=text=>{const p=doc.createElement('p');p.textContent=text;note.append(p);return p;};
+      const digits=text=>text.replace(/\d/g,digit=>num(Number(digit)));
+      const add=text=>{const p=doc.createElement('p');p.textContent=digits(text);note.append(p);return p;};
       const refs=(label,edition,pages)=>{
         const paragraph=add(label+' · '+edition);
         if(!pages.length){paragraph.append(' · لم تثبت مطابقة صفحة الدليل لهذا النشاط.');return;}
         for(const [page,url] of pages){
-          const a=doc.createElement('a');a.href=url;a.textContent=page;
+          const a=doc.createElement('a');a.href=url;a.textContent=digits(page);
           a.target='_blank';a.rel='noopener noreferrer';paragraph.append(' · ',a);
         }
       };
-      add(lab.chapter+' · '+lesson+' · '+termLabel(lab.term));
+      add(lab.chapter+' · '+lesson+' · '+QabasCurriculumDirectory.termLabel(lab.term));
       if(bookLesson!==lesson)add('في مرجع المواءمة · '+bookLesson);
       add('الهدف · '+goal);
       add('مفردات النشاط · '+vocabulary.join('، '));

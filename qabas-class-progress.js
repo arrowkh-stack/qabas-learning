@@ -54,8 +54,12 @@
     const parsed=Date.parse(value+'T12:00:00Z');
     return Number.isFinite(parsed)&&new Date(parsed).toISOString().startsWith(value)?value:'';
   };
-  const localDate=value=>Number.isFinite(value)&&value>=Date.UTC(2000,0,1)&&value<=Date.UTC(2100,0,1)
-    ?new Date(value+10800000).toISOString().slice(0,10):'';
+  function localDate(value){
+    if(!Number.isFinite(value))return '';
+    const date=new Date(value+10800000);
+    return Number.isFinite(date.getTime())&&date.getUTCFullYear()>=0&&date.getUTCFullYear()<=9999
+      ?date.toISOString().slice(0,10):'';
+  }
   function plan(value){
     if(!value||!planId(value.id)||!planPaths.has(value.path))return null;
     const planned={id:value.id,path:value.path,kind:value.kind==='enrichment'?'enrichment':'support',skills:[],students:[],baseline:planDate(value.baseline),
@@ -78,10 +82,18 @@
     }
     return [...found.values()];
   }
-  function interventionPlan(plan,entries,lookup,mastery){
+  function interventionPlan(plan,entries,lookup,mastery,plans=[]){
     const students=new Map(plan.students.map(id=>[id,[]]));
     const skills=new Set(plan.skills);
     const phases=['خط أساس','بعد التدخل','متابعة'];
+    // The next intervention for the same pupil and skill closes this measurement window.
+    const ends=new Map();
+    for(const next of plans){
+      if(next.path!==plan.path||next.baseline<=plan.baseline||!next.skills.some(key=>skills.has(key)))continue;
+      for(const id of next.students){
+        if(students.has(id)&&(!ends.has(id)||next.baseline<ends.get(id)))ends.set(id,next.baseline);
+      }
+    }
     const windows=[
       date=>date===plan.baseline,
       date=>date>=plan.completion,
@@ -90,7 +102,9 @@
     for(const entry of entries){
       const row=entry.attempt;
       const phase=phases.indexOf(row.phase);
-      if(!students.has(entry.student)||row.path!==plan.path||phase<0||!windows[phase](localDate(row.date)))continue;
+      if(!students.has(entry.student)||row.path!==plan.path||phase<0)continue;
+      const date=localDate(row.date),end=ends.get(entry.student);
+      if(!windows[phase](date)||(end&&date>=end))continue;
       const items=row.items||[];
       const questions=items.map(item=>item.id&&lookup(row.path,item.id,row.activity,item.promptKey));
       const measuredSkills=new Set(questions.filter(Boolean).map(q=>q.skillKey||q.skill));
