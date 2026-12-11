@@ -118,12 +118,12 @@ async function main(){
     await page.locator('.exam-finish-trigger').waitFor();
     await page.goto(local+'#timss4math');
     await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
-    await page.locator('.qb-journey-card').getByRole('button',{name:'استأنف الاختبار الإلكتروني'}).click();
+    await page.locator('[data-next-activity="resume"]').getByRole('button',{name:'استأنف الاختبار الإلكتروني'}).click();
     await page.locator('.exam-finish-trigger').waitFor();
     await page.goto(local+'#timss8science');
     await page.getByRole('button',{name:'مغادرة الاختبار',exact:true}).click();
     await page.locator('.qpath-board').waitFor();
-    assert.equal(await page.locator('.qb-journey-card').count(),0);
+    assert.equal(await page.locator('[data-next-activity="resume"]').count(),0);
     console.log(results.length+' subject, role, viewport and theme combinations passed');
   } finally {
     await browser.close();

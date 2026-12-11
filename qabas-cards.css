@@ -408,6 +408,18 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
     outline: 2px solid var(--q-ui-accent);
     outline-offset: 3px;
   }
+  .qabas-skip-content {
+    position: fixed;
+    z-index: 40;
+    inset-block-start: max(1rem,env(safe-area-inset-top));
+    inset-inline-start: 1rem;
+    padding: .65rem 1rem;
+    border-radius: var(--q-ui-control-radius);
+    background: var(--q-ui-paper);
+    color: var(--q-ui-ink);
+  }
+  .qabas-skip-content:not(:focus) { clip-path: inset(50%); }
+  [data-cr-backup-save][hidden] { display: none; }
   :is(.qdoc-dialog,.role-dialog,.qprivacy-dialog,.qr-dialog,.qabas-install-guide,.qabas-science-guide) {
     border-radius: var(--q-ui-panel-radius);
     border-color: var(--q-ui-line);

@@ -42,7 +42,7 @@
     const timss=header?.querySelector('.global-timss');
     const english=header?.querySelector('.official-block[lang=en]');
     const headerCard=Boolean(timss && english);
-    if (headerCard) {
+    if (headerCard && !control.closest('.qabas-header-actions')) {
       const left=document.createElement('div');
       left.className='qabas-header-left';
       const group=document.createElement('div');

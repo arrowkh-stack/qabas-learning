@@ -54,11 +54,13 @@ async function bank(page,base,grade,subject){
   const question=page.locator('[data-bank-question] > details').first();
   if(await question.count()) await question.evaluate(el=>el.open=true);
   const y=await setScroll(page,500);
+  await controls.getByRole('searchbox').evaluate(input=>input.focus({preventScroll:true}));
   await page.evaluate(()=>goPage('privacy'));
   await page.waitForURL('**/#privacy');
   await expectScroll(page,0);
   await page.goBack();
   await expectScroll(page,y);
+  assert.equal(await controls.getByRole('searchbox').evaluate(input=>document.activeElement===input),true);
   assert.deepEqual(await page.evaluate(course=>assessmentScopeFromFields(course),course),state);
   assert.equal(await options.evaluate(el=>el.open),true);
   if(await question.count()) assert.equal(await question.evaluate(el=>el.open),true);
@@ -156,6 +158,11 @@ async function main(){
       const page=await context.newPage();
       const errors=[];page.on('pageerror',error=>errors.push(error.message));
       await routeCards(page,base,role);
+      await page.locator('.qabas-skip-content').focus();
+      const url=page.url();
+      await page.keyboard.press('Enter');
+      assert.equal(page.url(),url);
+      assert(await page.evaluate(()=>document.activeElement.matches('#qabasMain,#detailView h2,#homeView h1')));
       if(role==='teacher'){
         for(const grade of [4,8]) for(const subject of ['math','science']) await bank(page,base,grade,subject);
         await assessments(page,base);
@@ -175,7 +182,7 @@ async function main(){
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
     await context.setOffline(true);
     // Fetch the current shell through the service worker so this test cannot pass on a retained DOM alone.
-    await page.reload();
+    await page.goto(base+'?source=app#timss4math');
     await expectScroll(page,0);
     assert.ok(await page.evaluate(()=>('QabasNavigation' in window)&&!navigator.onLine));
     await routeCards(page,base,'student');

@@ -52,10 +52,20 @@
         <p>تُحفظ التقارير على هذا الجهاز وفي هذا المتصفح. قد يؤدي حذف بيانات المتصفح إلى فقدانها.</p>
         <form data-cr-section class="qb-toolbar">${QabasPdfName.studentField('section',{grade:group.name})}<button class="btn secondary">حفظ</button></form>
         <div class="qb-toolbar">${btn('backup','تنزيل نسخة احتياطية كاملة')}${btn('choose-restore','استعادة نسخة احتياطية')}
+        <a class="btn secondary" data-cr-backup-save hidden download="Qabas-Class-Reports-Backup.json">تنزيل النسخة الاحتياطية</a>
         <input type="file" accept=".json,application/json" data-cr-restore hidden></div>
       </details>`;
     const target=shell.querySelector('[data-cr-content]');
     const message=shell.querySelector('[data-cr-message]');
+    const backupLink=shell.querySelector('[data-cr-backup-save]');
+    let backupUrl,backupTimer;
+    function releaseBackup(){
+      if(backupUrl)URL.revokeObjectURL(backupUrl);
+      clearTimeout(backupTimer);
+      backupUrl=null;
+      backupLink.hidden=true;
+      backupLink.removeAttribute('href');
+    }
     const available=()=>shell.isConnected&&QabasRoles.role==='teacher';
     const notice=value=>{if(available())message.textContent=value;};
     const select=(items,value='')=>items.map(([key,label])=>`<option value="${esc(key)}"${key===value?' selected':''}>${esc(label)}</option>`).join('');
@@ -505,7 +515,10 @@
           const settings=shell.querySelector('[data-cr-settings]');
           settings.open=true;settings.querySelector('[name=section]').focus();return;
         }
-        if(busy)return;
+        if(busy){
+          if(action==='backup')notice('انتظر اكتمال الإجراء الجاري، ثم أعد طلب النسخة الاحتياطية.');
+          return;
+        }
         if(action==='rematch'){
           busy=true;
           try{await rematch(true);notice('اكتملت إعادة المطابقة.');}finally{busy=false;}
@@ -513,10 +526,25 @@
         }
         if(action==='backup'){
           busy=true;
+          button.disabled=true;
+          releaseBackup();
           try{
+            notice('جارٍ تجهيز النسخة الاحتياطية.');
             const backup=await store.exportBackup(adapter.groups());
-            if(available())download(backup,'Qabas-Class-Reports-Backup.json');
-          }finally{busy=false;}
+            if(available()){
+              backupUrl=URL.createObjectURL(backup);
+              backupLink.href=backupUrl;
+              backupLink.hidden=false;
+              backupTimer=setTimeout(releaseBackup,120000);
+              notice('النسخة الاحتياطية جاهزة للتنزيل.');
+              if(navigator.userActivation?.isActive===false)backupLink.focus();
+              else backupLink.click();
+            }
+          }catch(error){
+            const reasons={'backup-file':'تعذّر العثور على أحد ملفات التقارير اللازمة للنسخة الاحتياطية.',
+              'backup-size':'حجم التقارير يتجاوز الحد المتاح للنسخة الاحتياطية.'};
+            notice(reasons[error.message]||'تعذّر تجهيز النسخة الاحتياطية. حاول مرة أخرى.');
+          }finally{busy=false;button.disabled=false;}
           return;
         }
         if(action==='undo'&&activeImports.has(group.id)){notice('انتظر اكتمال الدفعة قبل التراجع عنها.');return;}

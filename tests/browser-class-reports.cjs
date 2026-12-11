@@ -590,8 +590,14 @@ async function main(){
     assert.deepEqual(reexported.report.attempts.map(row=>row.id),['pdf']);
     if(process.env.QABAS_REPORT_ARTIFACTS)
       await reportDownload.saveAs(path.join(process.env.QABAS_REPORT_ARTIFACTS,'qabas-report-selected.pdf'));
-    await page.getByText('النسخ الاحتياطي وإعدادات التقارير',{exact:true}).click();
-    const [backup]=await Promise.all([page.waitForEvent('download'),page.locator('[data-cr="backup"]').click()]);
+    const backupSettings=page.locator('[data-cr-settings]');
+    if(!await backupSettings.evaluate(details=>details.open))await backupSettings.locator('summary').click();
+    const waitingForBackup=page.waitForEvent('download');
+    await backupSettings.locator('[data-cr="backup"]').click();
+    const backupLink=backupSettings.getByRole('link',{name:'تنزيل النسخة الاحتياطية',exact:true});
+    await backupLink.waitFor();
+    if(await backupLink.evaluate(link=>document.activeElement===link))await backupLink.press('Enter');
+    const backup=await waitingForBackup;
     const backupPath=await backup.path();
     const restored=await open('teacher',768,'dark',{...roster,id:'empty',name:'صف جديد',students:[]});
     await restored.page.getByText('النسخ الاحتياطي وإعدادات التقارير',{exact:true}).click();

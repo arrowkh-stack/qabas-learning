@@ -50,6 +50,8 @@
       y:scopedActivity?0:sameEntry?scrollY:lastY,details:scopedActivity?[]:[...container.querySelectorAll('details[open]')].slice(0,180)
         .map(node=>nodeKey(node,container)),
       fields:[...container.querySelectorAll(filterFields)].slice(0,50).map(node=>[nodeKey(node,container),node.value.slice(0,160)]),
+      focus:container.contains(document.activeElement)&&document.activeElement!==container
+        ?nodeKey(document.activeElement,container):null,
       context:options.capture?.(container),
     };
     const retained=options.captureLive?.(container);
@@ -116,7 +118,14 @@
         stable=height===next?stable+1:0;
         height=next;
       }
-      if(ticket===generation)window.scrollTo({top:record.y,left:0,behavior:'instant'});
+      if(ticket===generation){
+        const focus=record.focus&&container.querySelector(record.focus);
+        if(focus?.getClientRects().length&&!document.querySelector('dialog[open]')){
+          document.documentElement.removeAttribute('data-qabas-restoring');
+          focus.focus({preventScroll:true});
+        }
+        window.scrollTo({top:record.y,left:0,behavior:'instant'});
+      }
     }finally{finish(ticket);}
   }
 

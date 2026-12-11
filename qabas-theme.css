@@ -92,6 +92,7 @@
     position:relative; z-index:3;
     display:flex; flex:none; align-items:center; gap:8px;
   }
+  .qabas-header-left > .qabas-header-actions { order:-1 }
   .qabas-header-actions .global-timss { flex:0 1 auto; min-width:0 }
   .qabas-theme-control.qabas-theme-card {
     position:static; flex:none;
@@ -153,6 +154,32 @@
     .official .official-inner .qabas-header-actions .global-timss {
       width:clamp(44px,10vw,68px);
       margin-block-start:0;
+    }
+  }
+  @media (max-width:420px) {
+    .official .official-inner:has(> .qabas-header-left) {
+      grid-template-columns:minmax(0,1fr) var(--qabas-crest-width) auto !important;
+      grid-template-areas:"arabic crest controls" "english english english";
+      --qabas-header-title-size:.7rem;
+      --qabas-header-text-size:.6rem;
+    }
+    .qabas-header-left { display:contents }
+    .qabas-header-actions { grid-area:controls; direction:ltr }
+    .official .official-inner .qabas-header-left .official-block[lang=en] {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:.2rem .6rem;
+    }
+    .official .official-inner .qabas-header-left .official-block[lang=en] > :is(small,strong,span) {
+      font-size:.58rem;
+      margin:0;
+    }
+    body:has(> qabas-floating-navigation) :is(input:not([type=button],[type=checkbox],[type=radio]),textarea,select):focus {
+      scroll-margin-block-end:4.5rem;
+    }
+    body:has(main :is(input:not([type=button],[type=checkbox],[type=radio]),textarea,select):focus) > qabas-floating-navigation {
+      visibility:hidden;
     }
   }
   body:not(:has(#challengeBody[data-floating-activity], #dive:not(.hidden,.overlayBG), #play:not(.hidden)))

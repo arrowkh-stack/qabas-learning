@@ -61,7 +61,7 @@ async function run(){
       assert.match(await reading.innerText(),/ثلج وماء/);
       await root.getByRole('button',{name:'أعد التجربة',exact:true}).click();
       await page.locator('.qabas-action-dialog[open]').getByRole('button',{name:'إعادة التجربة',exact:true}).click();
-      await root.locator('.q-lab-workspace').waitFor();
+      await root.locator('[data-temperature="20"]').waitFor();
       assert.equal(await lab.getAttribute('data-temperature'),'20');
 
       await open('timss4science','kingdom-evidence');

@@ -1,4 +1,4 @@
-const version='2026-12-11-qabas-learning-v4-domain';
+const version='2026-12-11-qabas-quality-v5';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -137,16 +137,33 @@ paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-les
   './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards','./qabas-report-pdf.js?v=lesson-library-batch-04',
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
+assets.add(new URL('icons/bahrain-official-crest.webp',self.registration.scope).href);
+for(const file of ['qabas-navigation.js','qabas-cards.css','qabas-family.js','qabas-class-report-ui.js','qabas-role-ui.js',
+  'qabas-theme.js','qabas-theme.css']){
+  assets.add(new URL(file+'?v=quality-v5',self.registration.scope).href);
+}
+const staticFiles=new Map();
+const indexPage=new URL('index.html',self.registration.scope).href;
+for(const href of assets){
+  const url=new URL(href);
+  // The static host serves the same file for these release markers.
+  const name=href===indexPage?self.registration.scope:
+    url.searchParams.size===1&&url.searchParams.has('v')?url.origin+url.pathname:href;
+  if(!staticFiles.has(name))staticFiles.set(name,[]);
+  staticFiles.get(name).push(href);
+}
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(cacheName);
-    // Chromium may reject a whole addAll batch when equivalent responses share a cache key.
-    await Promise.all([...assets].map(async url=>{
-      const request=new Request(url,{cache:'reload'});
-      const response=await fetch(request);
-      if (!response.ok) throw new Error('Cannot precache '+url+': '+response.status);
-      await cache.put(request,response);
-    }));
+    const bundles=[...staticFiles.values()];
+    for(let index=0;index<bundles.length;index+=16){
+      await Promise.all(bundles.slice(index,index+16).map(async keys=>{
+        const request=new Request(keys.at(-1),{cache:'reload'});
+        const response=await fetch(request);
+        if(!response.ok)throw new Error('Cannot precache '+request.url+': '+response.status);
+        for(const href of keys)await cache.put(new Request(href),response.clone());
+      }));
+    }
   })());
 });
 self.addEventListener('activate',event=>{
@@ -177,10 +194,10 @@ self.addEventListener('fetch',event=>{
     if (request.mode!=='navigate') return (await stored(url.href)) || fetch(request);
     const localGame=url.searchParams.has('science')&&/(?:^|\/)games\/(?:number-treasures|bahrain-knowledge-drive)\.html$/.test(url.pathname)
       ?new URL(url.pathname,url):null;
-    const localReview=['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&url.search==='?review=learn-master'
-      && [self.registration.scope,new URL('./index.html',self.registration.scope).href].includes(new URL(url.pathname,url).href)
-      ?new URL(url.pathname,url):null;
-    const alternative=localGame||localReview;
+    const plain=new URL(url.pathname,url);
+    const appShell=[self.registration.scope,indexPage].includes(plain.href)
+      ?plain:null;
+    const alternative=localGame||appShell;
     const localPage=async()=>await stored(request)||(alternative?await stored(alternative):null);
     try {
       const response=await fetch(request);

@@ -88,11 +88,13 @@
   }
   function init(options={}) {
     ({activity=()=>null,showHome}=options);
-    control=document.createElement('div');control.className='role-switch qb-no-print';
+    control=document.querySelector('[data-qabas-role-switch]')||document.createElement('div');
+    control.className='role-switch qb-no-print';
     control.innerHTML='<button class="btn secondary" data-role-choose type="button" aria-haspopup="dialog">مسار '+R.roles[R.role].label+'</button>'+
       '<button class="btn secondary" data-role-map type="button">'+QabasIcons.html('map')+' دليلك في قَبَس</button>';
     const main=document.querySelector('body > .container, body > main');
-    main?.prepend(control);
+    if(!control.isConnected)main?.prepend(control);
+    control.removeAttribute('aria-hidden');
     document.addEventListener('click',event=>{
       if(event.target.closest('[data-role-close]')) close();
       if(event.target.closest('[data-role-choose]')) choose();
@@ -105,12 +107,15 @@
     window.addEventListener('pageshow',event=>{if(event.persisted&&R.sync()) returnToRoleHome();});
   }
   function adapt(root=document) {
-    root.querySelectorAll('a[href^="#"], [data-role-route]').forEach(node=>{
+    const selector='a[href^="#"]:not(.qabas-skip-content), [data-role-route]';
+    const nodes=[...root.querySelectorAll(selector)];
+    if(root.matches?.(selector))nodes.unshift(root);
+    for(const node of nodes){
       const href=node.getAttribute('href')?.slice(1) ?? node.dataset.roleRoute;
-      if(href===undefined) return;
+      if(href===undefined) continue;
       node.toggleAttribute('data-role-hidden',!R.allowed(href));
       if(href==='progress' && R.role==='parent' && node.textContent.trim()!=='رحلة تقدّم ابني' && !node.querySelector('h2,svg,span')) node.textContent='رحلة تقدّم ابني';
-    });
+    }
   }
   function cardLink([route,title,description,icon]){
     const plain=value=>QabasPrint.escape(value.replace(/<[^>]*>/g,''));
