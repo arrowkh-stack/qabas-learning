@@ -35,9 +35,14 @@ async function checkCards(cards,key,expected){
   for(const card of actual) {
     assert.equal(card.art,expected(card.key),card.key);
     const sprite=registry.art(card.art);
-    assert(card.drawable&&(card.vector||card.background?.includes(sprite
+    const independent={companion:'lessons',math:'math',science:'science',lab:'labs',games:'games',
+      diagnostic:'diagnostic',simulation:'assessment',progress:'progress',achievement:'awards',
+      daily:'daily',bank:'question-bank','teacher-tools':'classes',family:'family',report:'reports',privacy:'privacy'};
+    const expectedImage=Object.hasOwn(independent,card.art)?'assets/visual-v2/icons/'+independent[card.art]+'.webp':'';
+    const correctBackground=card.background?.includes(sprite
       ? (sprite.sheet==='details'?'qabas-topic-icons.webp':'qabas-curriculum-units.webp')
-      : 'qabas-icon-family.webp')),card.art);
+      : 'qabas-icon-family.webp')||(!sprite&&expectedImage&&card.background?.includes(expectedImage));
+    assert(card.drawable&&(card.vector||correctBackground),card.art);
     if(sprite) assert.equal(card.sheet,sprite.sheet);
   }
   return actual.length;

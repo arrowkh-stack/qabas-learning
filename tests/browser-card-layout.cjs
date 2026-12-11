@@ -314,7 +314,7 @@ async function inspectRole(browser,base,role,theme){
             const icons=await destinations.locator('.icon [data-qabas-art]').evaluateAll(nodes=>nodes.map(node=>{
               const tile=node.parentElement,style=getComputedStyle(tile),artStyle=getComputedStyle(node);
               return {art:node.dataset.qabasArt,width:tile.offsetWidth,height:tile.offsetHeight,
-                frame:style.borderRadius,shadow:style.boxShadow,tilt:style.transform,sprite:artStyle.backgroundPosition};
+                frame:style.borderRadius,shadow:style.boxShadow,tilt:style.transform,sprite:artStyle.backgroundImage+'|'+artStyle.backgroundPosition};
             }));
             assert.deepEqual(icons.map(icon=>icon.art),subjectArt);
             assert.equal(new Set(icons.map(icon=>icon.sprite)).size,4);
