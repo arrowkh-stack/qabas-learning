@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 function createDOM(){
  const nodes=new Map();
- const make=tag=>({tag,children:[],classList:{add(){}},setAttribute(){},addEventListener(){},
+ const make=tag=>({tag,children:[],attributes:{},classList:{add(){}},setAttribute(key,value){this.attributes[key]=value},addEventListener(){},
  append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},before(el){nodes.set(el.id,el)},remove(){}});
  const document={createElement:make,getElementById:id=>nodes.get(id)||null};
  const context=vm.createContext({document});
@@ -20,6 +20,21 @@ test('role heroes use correct mascot and never duplicate',()=>{
    V.home(nav,role);assert.equal(nodes.size,1);
    const hero=nodes.get('qv2-role-hero');assert(hero.children[1].src.endsWith('/'+art+'.webp'));
    assert.equal(hero.children[1].alt,'');assert.equal(hero.children[0].children.length,3);
+ }
+});
+test('section headings distinguish course grade and leave active exams free of decoration',()=>{
+ const {V,make}=createDOM();
+ for(const [route,tone,grade] of [
+   ['qb-lessons-timss4math~learn=2-2','learning','4'],
+   ['qb-labs-timss8science~review=wave','labs','8'],
+   ['grade4-math-bank','assessment','4'],
+   ['qb-map-timss8math','progress','8'],
+   ['simulation-timss8math',undefined,undefined]
+ ]){
+   const head=make('header');
+   V.heading({querySelector:()=>head},'','qb','student',route);
+   assert.equal(head.attributes['data-qv2-tone'],tone,route);
+   assert.equal(head.attributes['data-qv2-grade'],grade,route);
  }
 });
 test('context art matches its purpose and avoids active tests',()=>{

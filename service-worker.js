@@ -1,4 +1,4 @@
-const version='2026-12-11-qabas-visual-v2';
+const version='2026-12-11-qabas-visual-v2-coverage';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -117,6 +117,8 @@ paths.push('./qabas-icons.js?v=session-icons','./qabas-action-dialog.js?v=sessio
 paths.push('./qabas-action-dialog.js?v=direct-session-controls','./qabas-action-dialog.css?v=direct-session-controls');
 paths.push('./qabas-learn-master.js?v=learning-evidence','./qabas-learn-master.css?v=learning-evidence');
 paths.push('./qabas-study-plan.js','./qabas-family.js?v=learning-evidence','./qabas-diagnostics.js?v=learning-evidence','./qabas-diagnostics.css?v=learning-evidence');
+paths.push('./qabas-visual-v2.css?v=coverage','./qabas-visual-v2.js?v=coverage');
+paths.push('./assets/visual-v2/places/bahrain-fort.webp','./labs/review.mjs?v=visual-v2');
 paths.push('./qabas-activity-focus.js','./labs/review.mjs?v=learning-integration','./qabas-print-game.js?v=learning-integration');
 paths.push('./qabas-learn-master.js?v=lesson-concepts','./qabas-diagnostics.css?v=lesson-concepts','./qabas-learn-master.css?v=concept-contrast');
 paths.push('./qabas-action-dialog.js?v=single-action-icon','./qabas-action-dialog.css?v=single-action-icon',

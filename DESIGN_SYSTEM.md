@@ -10,11 +10,14 @@
 | خلفيات الليل والتباين | `qabas-theme.css` وتعيينات المتغيرات في `qabas-cards.css` |
 | البطاقات الرأسية والبحث واختيار الفصل الدراسي | `QabasCurriculumDirectory` في `qabas-curriculum-directory.js` وملف CSS المناظر |
 | رسوم المحتوى وإطار الأيقونة | `QabasCurriculumIcons` و`QabasIcons` و`qabas-icons.css` |
+| شخصية قَبَس والأيقونات المجسمة ورؤوس الأقسام | `assets/visual-v2` و`qabas-visual-v2.js` و`qabas-visual-v2.css` |
 | الإجراءات والتنبيهات | `QabasActions` في `qabas-action-dialog.js` و`qabas-action-dialog.css` |
 | الأسئلة والاختيارات | `qabas-question-view.js` و`qabas-question-view.css` |
 | المستندات والتذييل | `qabas-print.css` و`qabas-report-pdf.js` و`qabas-footer.js` |
 
 اعتمد IBM Plex Sans Arabic للنص وNoto Kufi Arabic للعناوين. يستخدم الوضع النهاري حبرًا بتروليًا داكنًا وأسطحًا فاتحة وحدودًا ذهبية هادئة. يبدّل الوضع الليلي المتغيرات الدلالية نفسها. استعمل `--q-ui-ink` للنص و`--q-ui-muted` للبيانات الثانوية و`--q-ui-paper` للأسطح و`--q-ui-accent` للتحديد والتركيز.
+
+استخدم شخصية قَبَس من الأصول المعتمدة بحسب غرض الشاشة. تعرض أغلفة السباق والكنوز صورة مختلفة للشخصية وإشارة إلى نوع اللعبة. تحتفظ التجربة بأيقونة مفهومها من فهرس المختبر، ويظل السؤال والمخطط وأدوات التحكّم العناصر الرئيسة أثناء النشاط. يُخفى الرسم الزخرفي في الطباعة. راجع [مراجعة الأصول البحرينية](docs/visual-v2-bahrain-review-ar.md) قبل إضافة معلم جديد.
 
 ## بطاقات التنقّل والفهارس
 

@@ -1347,7 +1347,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=learning-evidence"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<link rel="stylesheet" href="./qabas-visual-v2.css?v=1"><script src="./qabas-visual-v2.js?v=1"></script>
+<link rel="stylesheet" href="./qabas-visual-v2.css?v=coverage"><script src="./qabas-visual-v2.js?v=coverage"></script>
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=visual-v2"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=single-action-icon">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
@@ -1584,6 +1584,11 @@ function renderVision() {
         ${routeCards(grades,'مسارات الصفوف')}
       </section>
       <p class="vision-introduction">مبادرة تعليمية انطلقت من المعهد الديني الجعفري، ومتاحة لطلبة الصفّين الرابع والثامن وأسرهم ومعلميهم في مملكة البحرين.</p>
+      <figure class="qv2-heritage">
+        <img src="./assets/visual-v2/places/bahrain-fort.webp" width="840" height="560" loading="lazy" decoding="async" alt="البرج الحجري والأسوار في قلعة البحرين">
+        <figcaption>قلعة البحرين · <a href="https://commons.wikimedia.org/wiki/File:Fort_Bahrain.jpg">تصوير <bdi lang="en">Shmyg</bdi></a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/"><code lang="en" dir="ltr">CC BY-SA 3.0</code></a></figcaption>
+      </figure>
     </div>`, 'رؤيتنا ورسالتنا', 'نبني المعرفة، وننمّي القدرات، ونرتقي بطموح الوطن');
 }
 
@@ -11280,7 +11285,7 @@ function renderQbLabReview(path,token) {
     document.head.append(style);
   }
   const restoredUnit=QabasNavigation.state?.labUnit;
-  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=learning-integration'),import('./labs/report.mjs?v=class-reports'),qbLoadLabAssessments()]).then(([{show},{createLabReport}])=>{
+  QabasNavigation.waitFor(Promise.all([import('./labs/review.mjs?v=visual-v2'),import('./labs/report.mjs?v=class-reports'),qbLoadLabAssessments()]).then(([{show},{createLabReport}])=>{
     if (!container.isConnected || QabasRoles.role!==role) return;
     const {chapters,lessons}=qbCurriculum(path);
     const titles=new Map(lessons.map(lesson=>[lesson.id,lesson.title]));
@@ -12772,7 +12777,7 @@ const fourthMathGames = [
   {file:'bahrain-knowledge-drive.html', title:'سباق المعرفة – طرق البحرين', icon:'race', description:'تدرّب على الرياضيات خلال مراحل السباق.'},
 ];
 const gameCard = (href, icon, title, description) => `<a class="qabas-game-card q-lab-card" href="${href}">
-  <span class="qabas-game-card-icon qabas-icon-tile" aria-hidden="true">${QabasIcons.html(icon)}</span>
+  ${QabasVisualV2.gameCover(icon==='race'?'drive':'treasures',icon)}
   <span class="qabas-game-card-text"><strong class="qabas-game-card-title">${title}</strong><small class="qabas-game-card-copy">${description}</small></span>
   <span class="qabas-game-card-arrow" aria-hidden="true">←</span></a>`;
 const resource = (url, label) => `<a class="resource-link secondary" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
@@ -12883,7 +12888,7 @@ function showLearningPage(id, body, title = sections.find(item => item.id === id
   </div>${body}`:`<div class="detail-head">
     <div><div class="crumbs"><button type="button" onclick="goHome()">الصفحة الرئيسية</button> / ${title}</div><h2>${['progress','progress-transfer'].includes(id)?QabasIcons.html(QabasIcons.forRoute(id,QabasRoles.role))+' ':''}${title}</h2>${subtitle?'<p>'+subtitle+'</p>':''}</div>
   </div>${body}`;
-  globalThis.QabasVisualV2?.heading(detail,title,id,QabasRoles.role);
+  globalThis.QabasVisualV2?.heading(detail,title,id,QabasRoles.role,location.hash.slice(1));
   QabasPdfName.initFields(detail);
   QabasNavigation.pageTop();
 }

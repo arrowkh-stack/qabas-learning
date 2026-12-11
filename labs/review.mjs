@@ -182,7 +182,7 @@ function showExperiment(container,lab,adapter) {
     <article class="learning-box q-lab-experiment" data-experiment="${lab.id}" aria-labelledby="lab-review-title">
       <div class="q-lab-header">
         <a class="q-lab-back" href="${unitRoute(lab)}">العودة إلى ${safeText(lab.chapter)}</a>
-        <h3 id="lab-review-title" tabindex="-1">${lab.title}</h3>
+        <h3 id="lab-review-title" class="qv2-lab-title" tabindex="-1">${experimentArtwork(lab)}<span>${lab.title}</span></h3>
         ${adapter.focusControl?.()||''}
         <p class="q-lab-question">${labGlyph('question')}<span>${lab.question}</span></p>
         <p class="q-lab-task">${labGlyph('hand')}<span>${lab.instructions}</span></p>

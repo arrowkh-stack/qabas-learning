@@ -28,3 +28,97 @@
 @media(max-width:520px){.qv2-hero{grid-template-columns:minmax(0,1fr) 100px;padding:1rem;gap:.35rem}.qv2-hero h3{font-size:1.1rem}.qv2-context-art{inline-size:64px;block-size:64px}}
 }
 @media print{.qv2-hero,.qv2-context-art{display:none!important}}
+
+@media screen {
+  :root {
+    --qv2-green:#23776e;
+    --qv2-blue:#366786;
+    --qv2-gold:#966b27;
+    --qv2-ink:#153f45;
+    --qv2-cover:#e7f5f0;
+    --qv2-cover-warm:#fff0cb;
+  }
+  :root[data-theme="dark"] {
+    --qv2-green:#81c7b3;
+    --qv2-blue:#9ec7ec;
+    --qv2-gold:#edc47d;
+    --qv2-ink:#b9dce2;
+    --qv2-cover:#173c43;
+    --qv2-cover-warm:#453725;
+  }
+  #detailView .detail-head.qv2-context {
+    --section-accent:var(--qv2-green);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:clamp(.5rem,1.7vw,1.35rem);
+    align-items:center;
+    padding:clamp(.65rem, 1.6vw, 1.3rem);
+    border:1px solid var(--q-ui-line);
+    border-inline-start:3px solid var(--section-accent);
+    border-radius:var(--q-ui-panel-radius);
+    background:var(--q-ui-paper);
+  }
+  #detailView .qv2-context[data-qv2-tone="assessment"] { --section-accent:var(--qv2-blue); }
+  #detailView .qv2-context[data-qv2-tone="games"] { --section-accent:var(--qv2-gold); }
+  #detailView .qv2-context:is([data-qv2-tone="progress"],[data-qv2-tone="teacher"],[data-qv2-grade="8"]) { --section-accent:var(--qv2-ink); }
+  #detailView .qv2-context > .crumbs { grid-column:1/-1; }
+  #detailView .qv2-context > .qv2-context-art {
+    grid-column:2; inline-size:clamp(3.25rem,8vw,6.25rem);
+    block-size:auto; aspect-ratio:1; margin:0;
+  }
+  #detailView .qv2-context .subject-heading-content { min-inline-size:0; }
+  #detailView:has(.qlm) > .qv2-context.subject-heading {
+    --mascot-width:clamp(2.8rem,8vw,6.25rem);
+    grid-template-columns:var(--mascot-width) minmax(0,1fr) var(--mascot-width);
+  }
+  #detailView:has(.qlm) > .qv2-context .subject-heading-content { grid-column:2; }
+  #detailView:has(.qlm) > .qv2-context .qv2-context-art { grid-column:3; inline-size:var(--mascot-width); }
+  #detailView .qv2-context h2 { overflow-wrap:break-word; }
+  #detailView :is(.qperf-next,.family-summary) {
+    border-inline-start:3px solid var(--qv2-green);
+  }
+  #detailView .qb-teacher .learning-box { border-inline-start:2px solid var(--q-ui-line); }
+  #detailView .qv2-game-cover {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    justify-items:center;
+    gap:.45rem;
+    inline-size:100%;
+    min-block-size:clamp(5rem,12vw,8rem);
+    padding:.4rem clamp(.45rem,2vw,1rem);
+    border-radius:var(--q-ui-control-radius);
+    background:var(--qv2-cover);
+  }
+  #detailView .qv2-game-cover[data-qv2-game="treasures"] { background:var(--qv2-cover-warm); }
+  .qv2-game-cover .qabas-game-card-icon {
+    inline-size:clamp(3rem,6vw,4.6rem);
+    block-size:clamp(3rem,6vw,4.6rem);
+  }
+  .qv2-game-art {
+    inline-size:clamp(4.75rem,10vw,7.5rem);
+    max-inline-size:100%;
+    block-size:auto;
+    aspect-ratio:1;
+    object-fit:contain;
+  }
+  .qv2-lab-title { display:flex; align-items:center; gap:.6rem; }
+  .qv2-lab-title > .q-lab-tile { flex:none; inline-size:3rem; block-size:3rem; }
+  .qv2-heritage {
+    inline-size:min(100%,30rem);
+    margin:.75rem auto;
+    padding:.65rem;
+    background:var(--q-ui-paper);
+    border:1px solid var(--q-ui-line);
+    border-radius:var(--q-ui-control-radius);
+  }
+  .qv2-heritage img { display:block; inline-size:100%; block-size:auto; border-radius:.6rem; }
+  .qv2-heritage figcaption { padding-block-start:.45rem; color:var(--q-ui-muted); font-size:.86rem; text-align:center; }
+  .qv2-heritage code { font:inherit; }
+  html[data-qabas-standalone="game"] #menu .hero > .qv2-game-art {
+    inline-size:clamp(4rem,15vw,10rem);
+    block-size:auto;
+    justify-self:center;
+  }
+}
+@media print { .qv2-heritage,.qv2-game-art { display:none; } }
