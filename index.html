@@ -1376,7 +1376,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=quality-v5"></script>
+<script src="./qabas-family.js?v=impact-v7"></script>
 <script src="./qabas-study-plan.js?v=learning-v4"></script>
 <script src="./qabas-activity-focus.js"></script>
 <script src="./qabas-progress-report.js?v=semantic-icons"></script>
@@ -1386,11 +1386,11 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-report.js?v=choice-circles"></script>
 <script src="./qabas-report-transfer.js?v=readiness-v6"></script>
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
-<script src="./qabas-class-reports.js?v=pending-match"></script>
-<script src="./qabas-class-progress.js?v=intervention-followup"></script>
-<script src="./qabas-class-progress-view.js?v=learning-v4"></script>
-<script src="./qabas-class-report-ui.js?v=quality-v5"></script>
-<link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
+<script src="./qabas-class-reports.js?v=impact-v7"></script>
+<script src="./qabas-class-progress.js?v=impact-v7"></script>
+<script src="./qabas-class-progress-view.js?v=impact-v7"></script>
+<script src="./qabas-class-report-ui.js?v=impact-v7"></script>
+<link rel="stylesheet" href="./qabas-class-reports.css?v=impact-v7">
 <script src="./qabas-report-pdf.js?v=arabic-labels"></script>
 <style>
 .grade-select {
@@ -12238,6 +12238,16 @@ function qbTeacherDraw() {
     QabasClassReportUI.mount(reportDashboard,{
     group,startPanel,groups:qbTeacherData,subject:subjectTitle,exportDocument:qbExport,
     currentGroup:()=>QabasRoles.role==='teacher'?qbTeacherData().find(row=>row.id===group.id):null,
+    skills:path=>qbPathSkills(path).filter(row=>row.items.length).map(row=>[row.key,row.label]),
+    interventionAssessment:(path,skills)=>'#'+QabasDiagnostics.route(path,skills,'setup',{purpose:'reevaluate'}),
+    savePlan(plan){
+      if(QabasRoles.role!=='teacher'||qbClassId!==group.id)return false;
+      const plans=QabasClassProgress.planList(qbClass()?.interventions);
+      const index=plans.findIndex(row=>row.id===plan.id);
+      if(index<0&&plans.length>=30)return false;
+      if(index<0)plans.push(plan);else plans[index]=plan;
+      return qbMutateClass(row=>{row.interventions=plans;},false);
+    },
     openRoster(){
       const management=document.getElementById('qbClassManagement'), input=document.getElementById('qbRosterFile');
       if(management&&input){management.open=true;input.focus();input.scrollIntoView({block:'center'});}
@@ -12355,7 +12365,12 @@ function qbRemoveStudent(i) {
   QabasActionDialog.open({title:'حذف اسم الطالب',message:'سيُحذف الاسم وتقاريره المستوردة من قائمة الصف الحالية.',safe:'الاحتفاظ بالاسم',accept:'حذف الاسم',tone:'danger',icon:'delete',
     async onAccept(){
       if(qbClass()?.id!==group.id) return;
-      if(!qbMutateClass(c=>{c.students=c.students.filter(row=>row.id!==student.id);if(c.current) delete c.current.marks[student.id];}))return false;
+      if(!qbMutateClass(c=>{
+        c.students=c.students.filter(row=>row.id!==student.id);
+        if(c.current)delete c.current.marks[student.id];
+        if(c.interventions)c.interventions=QabasClassProgress.planList(c.interventions).map(plan=>({...plan,
+          students:plan.students.filter(id=>id!==student.id)})).filter(plan=>plan.students.length);
+      }))return false;
       await QabasClassReports.removeStudent(group.id,student.id);
     }});
 
@@ -17831,6 +17846,7 @@ function renderProgress(diagnosticPath='',subjectPath='') {
   const due=subjectPath?qbReviewRows(subjectPath).filter(row=>!row.resolved && row.due<=Date.now()).length:0;
   const hasActivity=Boolean(attempts?.length||labs.length||gameStats.length||
     data.evidence.some(row=>relevantPaths.includes(row.path)));
+  const events=hasActivity&&Object.hasOwn(routesData,planPath)?QabasFamily.build(data,planPath,progressViewAdapter):null;
   const diagnostics=diagnosticPath?
     `<section id="progress-diagnostic" tabindex="-1"><h3>نتائج التشخيص | ${subjectTitle(diagnosticPath)}</h3>
       ${QabasDiagnostics.progress(diagnosticPath)||'<p>لا توجد نتائج تشخيص محفوظة لهذه المادة.</p>'}</section>`:
@@ -17858,6 +17874,7 @@ function renderProgress(diagnosticPath='',subjectPath='') {
       ${summaries}${QabasProgressReport.labSection(labs)}${gameStats.join('')}${scienceProgressMarkup(games)}${diagnostics}
     </section>
     ${masteryCard()}
+    ${events?QabasFamily.timeline(events):''}
     <details class="learning-box"><summary>عن السجل المحلي</summary>
       <p>تُحفظ محاولاتك في هذا المتصفح. انقل تقدّمك بنسخة احتياطية، أو شارك تقريرك عبر القناة المعتمدة في مدرستك.</p>
       <div class="qb-toolbar qb-no-print"><a class="btn secondary" href="#privacy~data">إدارة البيانات ومسح السجل</a>

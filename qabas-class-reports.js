@@ -284,6 +284,12 @@
           typeof student.name!=='string'||!student.name.trim()||student.name.length>80)throw Error('backup-student');
         roster.add(student.id);
       }
+      if(group.interventions!==undefined){
+        const plans=root.QabasClassProgress.planList(group.interventions);
+        if(!Array.isArray(group.interventions)||plans.length!==group.interventions.length||
+          plans.some(plan=>plan.students.some(id=>!roster.has(id))))throw Error('backup-validation');
+        group.interventions=plans;
+      }
       function validSession(session){
         return session&&typeof session.phase==='string'&&Array.isArray(session.skills)&&session.skills.length<=20&&
           session.skills.every(skill=>typeof skill==='string'&&skill.length<=500)&&

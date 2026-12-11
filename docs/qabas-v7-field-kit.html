@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نماذج التطبيق الميداني في قَبَس</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  body{margin:0;background:#f5f2e9;color:#183c40;font:1rem/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+  main{max-width:52rem;margin:auto;padding:1rem}
+  h1,h2{font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:1.3em}
+  nav,section{margin-block:1rem;border:1px solid #b89a64;border-radius:1rem;background:#fffdf7;padding:1rem}
+  nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.35rem 1rem}
+  a{color:#17665d}
+  section:target{outline:3px solid #17665d}
+  dt{font-weight:700}
+  dd{margin:0 0 1.2rem;min-block-size:2.1rem;border-bottom:1px solid #809591}
+  dd.notes{min-block-size:5rem}
+  footer{text-align:center;padding:1rem;font-size:.85rem}
+  @page{size:A4;margin:17mm}
+  @media print{
+    body{background:#fff;color:#153c42}
+    h1,nav,.intro{display:none}
+    main{max-width:none;padding:0}
+    section{margin:0;padding:0;background:none;border:0;border-radius:0;break-after:page}
+    section:last-child{break-after:auto}
+    main:has(section:target) section:not(:target){display:none}
+    section:target{outline:0;break-after:auto}
+    footer{position:fixed;inset-inline:0;bottom:-10mm;padding:0}
+  }
+</style>
+<main>
+  <h1>نماذج التطبيق الميداني في قَبَس</h1>
+  <p class="intro">اطبع الصفحة لطباعة جميع النماذج، أو اختر اسم نموذج ثم اطبع النموذج المحدد. استخدم في الملف المؤسسي بيانات مجمّعة أو منزوعة الهوية.</p>
+  <nav aria-label="اختيار نموذج"><ul>
+    <li><a href="#school">خطة المدرسة</a></li><li><a href="#intervention">متابعة التدخّل</a></li>
+    <li><a href="#observation">الملاحظات الصفية</a></li><li><a href="#teacher">تغذية المعلم الراجعة</a></li>
+    <li><a href="#learner">تغذية الطالب الراجعة</a></li><li><a href="#parent">تغذية ولي الأمر الراجعة</a></li>
+    <li><a href="#measurement">توثيق القياس</a></li><li><a href="#final">التقرير الختامي</a></li>
+  </ul></nav>
+  <section id="school"><h2>خطة التطبيق المدرسي</h2><dl>
+    <dt>الهدف والسياق والفئة المستهدفة</dt><dd></dd><dt>الإصدار والأجهزة وتواريخ التطبيق</dt><dd></dd>
+    <dt>الأدوار المتفق عليها وأدوات التعلّم</dt><dd></dd><dt>الموافقات وحماية البيانات</dt><dd></dd>
+    <dt>مؤشر النجاح وشروط الإيقاف أو التوسّع</dt><dd class="notes"></dd>
+  </dl></section>
+  <section id="intervention"><h2>متابعة تنفيذ التدخّل</h2><dl>
+    <dt>رمز المجموعة أو المتعلّم والمهارة</dt><dd></dd><dt>أدلة الحاجة أو فرصة الإثراء</dt><dd></dd>
+    <dt>النشاط ومدته وتاريخ التنفيذ</dt><dd></dd><dt>تاريخ القياس القبلي والبعدي والموعد المؤجل</dt><dd></dd>
+    <dt>نتيجة المتابعة والخطوة التالية</dt><dd class="notes"></dd>
+  </dl></section>
+  <section id="observation"><h2>الملاحظات الصفية</h2><dl>
+    <dt>التاريخ والأداة والهدف</dt><dd></dd><dt>ما قاله الطالب أو فعله في المهمة</dt><dd class="notes"></dd>
+    <dt>المساعدة المقدمة والظروف المؤثرة</dt><dd></dd><dt>ما يحتاج إلى تحقق في الحصة التالية</dt><dd class="notes"></dd>
+  </dl></section>
+  <section id="teacher"><h2>تغذية المعلم الراجعة</h2><dl>
+    <dt>المهمة التي نفّذتها</dt><dd></dd><dt>ما الذي سهّل العمل؟</dt><dd class="notes"></dd>
+    <dt>أين تعثرت؟ اذكر خطوات قابلة للتكرار دون أسماء أو نتائج فردية.</dt><dd class="notes"></dd>
+    <dt>تغيير واحد له أولوية</dt><dd></dd>
+  </dl></section>
+  <section id="learner"><h2>تغذية الطالب الراجعة</h2><dl>
+    <dt>النشاط الذي جرّبته</dt><dd></dd><dt>ما الخطوة التي فهمتها؟</dt><dd class="notes"></dd>
+    <dt>أين احتجت إلى مساعدة؟</dt><dd class="notes"></dd><dt>ما النشاط الذي ترغب في تجربته بعد ذلك؟</dt><dd></dd>
+  </dl></section>
+  <section id="parent"><h2>تغذية ولي الأمر الراجعة</h2><dl>
+    <dt>الجزء الذي فتحته</dt><dd></dd><dt>هل عرفت ما يحتاج إليه ابنك؟ كيف؟</dt><dd class="notes"></dd>
+    <dt>هل استطعت فتح النشاط المقترح أو نقل السجل؟</dt><dd></dd><dt>اقتراح يسهّل المتابعة</dt><dd class="notes"></dd>
+  </dl></section>
+  <section id="measurement"><h2>توثيق القياس القبلي والبعدي</h2><dl>
+    <dt>المهارة والمسار ورمز المجموعة</dt><dd></dd><dt>تاريخ كل قياس ونوعه وعدد الأسئلة وشروط التكافؤ</dt><dd class="notes"></dd>
+    <dt>عدد الأزواج المؤهلة وأسباب استبعاد القياسات الأخرى</dt><dd></dd>
+    <dt>التغيّر بالنقاط المئوية لدى الأزواج المؤهلة</dt><dd></dd><dt>الفاصل الزمني ونتيجة المتابعة المؤجلة</dt><dd></dd>
+  </dl></section>
+  <section id="final"><h2>التقرير الختامي للتجربة</h2><dl>
+    <dt>الهدف والسياق والمؤشرات المحددة قبل التجربة</dt><dd></dd><dt>المشاركون على مستوى مجمّع ومدة التنفيذ</dt><dd></dd>
+    <dt>نتائج الاستخدام والتعلّم واستدامته وسهولة الوصول</dt><dd class="notes"></dd>
+    <dt>نقص الأدلة وحدود المقارنة والخصوصية</dt><dd class="notes"></dd><dt>القرار والمسؤول وموعد المراجعة</dt><dd></dd>
+  </dl></section>
+</main>
+<footer>المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل</footer>
+</html>

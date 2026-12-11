@@ -20,6 +20,32 @@ const get=(path,id)=>{
 const view=rows=>engine.learner(rows,get,mastery);
 const zeros=Array(9).fill(0),ones=Array(9).fill(1),mix=[1,1,0,1,1,0,1,1,0],near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
 
+test('local intervention plans compare only in-scope dates, skills and disjoint assessments',()=>{
+  const plan=engine.plan({id:'plan-1',path,skills:['skill-0','skill-1','skill-2'],students:['a','b','c','d'],
+    baseline:'2026-09-15',completion:'2026-09-22',follow:'2026-09-29',activity:'تدريب موجّه'});
+  const phase=['خط أساس','بعد التدخل','متابعة'];
+  const entry=(id,step,form,points,extra={})=>make(id,step,form,points,{phase:phase[step],...extra});
+  const records=[
+    entry('a',0,'A',zeros),entry('a',1,'B',mix),entry('a',2,'C',ones),
+    entry('b',0,'A',zeros),entry('b',1,'A',ones),entry('b',2,'C',ones),
+    entry('c',0,'A',zeros),entry('c',1,'B',ones,{total:10}),
+    entry('d',0,'A',zeros,{date:first+week}),entry('d',1,'B',ones),
+    entry('outsider',0,'A',zeros),entry('outsider',1,'B',ones)
+  ];
+  const result=engine.interventionPlan(plan,records,get,mastery);
+  assert.deepEqual(result.profiles.map(p=>[p.immediateState,p.delayedState]),[
+    ['comparable','comparable'],['different','insufficient'],['insufficient','pending'],['pending','pending']
+  ]);
+  near(result.immediate.change,100*6/9);
+  near(result.delayed.change,100-100*6/9);
+  assert.deepEqual(result.immediate.participants.map(p=>p.id),['a']);
+  const repeat=engine.interventionPlan(plan,[...records.slice(0,2),entry('a',2,'A',ones)],get,mastery);
+  assert.equal(repeat.profiles[0].delayedState,'different');
+  assert.equal(engine.plan({...plan,follow:'2026-02-31'}),null);
+  assert.equal(engine.plan({...plan,follow:plan.completion}),null);
+  assert.deepEqual(engine.planList([plan,plan]),[plan]);
+});
+
 test('reconstructs authentic profiles and a disjoint time series without a diagnostic',()=>{
   const s=view([make('a',0,'A',zeros),make('a',1,'B',mix),make('a',2,'C',ones)]);
   assert.equal(s.direction,'up');

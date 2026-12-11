@@ -43,6 +43,7 @@
     let state={entries:[],latest:'',section:''},panel=['import','students','class','interventions'].includes(adapter.startPanel)?adapter.startPanel:'class',
       studentId='',busy=false,summary=null,matchSummary=null;
     let filters={},selected=new Set(),currentRows=[],listQuery='',listSort='name',classAnalysis;
+    let editingPlan='';
     shell.innerHTML=`<div class="qb-toolbar qcr-home" role="group" aria-label="أدوات الصف">
       ${panelButton('class','map','نظرة عامة')}${panelButton('students','family-progress','الطلبة')}
       ${panelButton('interventions','review','التدخلات التعليمية')}${panelButton('import','transfer','استيراد التقارير')}
@@ -80,9 +81,13 @@
     };
     const analyze=(rows,aggregate)=>aggregate?model.classView(rows,[...students.keys()],lookup,mastery):model.learner(rows,lookup,mastery);
     const questionUnit=(attempt,item)=>item.unit||lookup(attempt.path,item.id,attempt.activity,item.promptKey)?.unit;
+    const questionOf=(attempt,item)=>lookup(attempt.path,item.id,attempt.activity,item.promptKey);
     function filtered(rows){
       return rows.filter(({attempt:a})=>(!filters.path||a.path===filters.path)&&(!filters.kind||a.kind===filters.kind)&&
         (!filters.unit||a.unit===filters.unit||a.items.some(q=>questionUnit(a,q)===filters.unit))&&
+        (!filters.term||String(a.term)===filters.term||!a.term&&a.items.some(q=>String(questionOf(a,q)?.term)===filters.term))&&
+        (!filters.lesson||a.items.some(q=>questionOf(a,q)?.lessonKey===filters.lesson))&&
+        (!filters.skill||a.items.some(q=>(questionOf(a,q)?.skillKey||questionOf(a,q)?.skill)===filters.skill))&&
         (!filters.from||(a.date&&a.date>=Date.parse(filters.from+'T00:00:00+03:00')))&&
         (!filters.to||(a.date&&a.date<Date.parse(filters.to+'T00:00:00+03:00')+86400000)));
     }
@@ -147,11 +152,17 @@
     function controls(rows){
       const paths=[...new Set(rows.map(row=>row.attempt.path).filter(Boolean))];
       const units=[...new Set(rows.flatMap(({attempt:a})=>[a.unit,...a.items.map(q=>questionUnit(a,q))]).filter(Boolean))].sort();
+      const catalog=rows.filter(row=>!filters.path||row.attempt.path===filters.path)
+        .flatMap(({attempt:a})=>a.items.map(q=>questionOf(a,q))).filter(Boolean);
+      const options=(key,label)=>[...new Map(catalog.filter(q=>key(q)&&label(q)).map(q=>[key(q),label(q)]))];
       return `<form data-cr-filters class="qb-toolbar qcr-filters">
         <label>من تاريخ <input type="date" name="from" value="${esc(filters.from)}"></label>
         <label>إلى تاريخ <input type="date" name="to" value="${esc(filters.to)}"></label>
         <label>المادة <select name="path">${select([['','جميع المسارات'],...paths.map(path=>[path,subject(path)])],filters.path)}</select></label>
+        <label>الفصل الدراسي <select name="term">${select([['','جميع الفصول'],['1','الأول'],['2','الثاني']],filters.term)}</select></label>
         <label>الوحدة <select name="unit">${select([['','جميع الوحدات'],...units.map(x=>[x,x])],filters.unit)}</select></label>
+        <label>الدرس <select name="lesson">${select([['','جميع الدروس'],...options(q=>q.lessonKey,q=>q.lesson)],filters.lesson)}</select></label>
+        <label>المهارة <select name="skill">${select([['','جميع المهارات'],...options(q=>q.skillKey||q.skill,q=>q.skill)],filters.skill)}</select></label>
         <label>نوع النشاط <select name="kind">${select([['','جميع الأنشطة'],...Object.entries(types)],filters.kind)}</select></label>
         <button class="btn secondary">تطبيق التصفية</button>${btn('reset','إعادة ضبط التصفية')}</form>`;
     }
@@ -173,15 +184,86 @@
       const content=charts.intervention(view,subject,detail);
       return content?'<section class="learning-box qcp-intervention"><h3>'+interventionTitle+'</h3>'+content+'</section>':'';
     }
+    const getPlans=()=>model.planList(adapter.currentGroup()?.interventions);
+    const selectedOptions=(pairs,keys)=>pairs.map(([id,label])=>'<option value="'+esc(id)+'"'+
+      (keys.includes(id)?' selected':'')+'>'+esc(label)+'</option>').join('');
+    const choicesFor=(path,keys=[])=>selectedOptions(adapter.skills(path),keys);
+    function planForm(plan){
+      const path=plan?.path||filters.path||'timss4math';
+      const roles=[...students].map(([id,row])=>[id,row.name]);
+      return details(plan?'تعديل خطة التدخّل':'خطّط لتدخّل تعليمي',
+        '<form data-cr-plan class="q-workspace-fields"><label>الصف والمادة<select name="path">'+
+        select(Object.keys(mastery.framework).map(id=>[id,subject(id)]),path)+'</select></label>'+
+        '<label>نوع التدخّل<select name="kind">'+select([['support','معالجة ومراجعة'],['enrichment','إثراء']],plan?.kind||'support')+'</select></label>'+
+        '<label>المهارات المستهدفة<select name="skills" multiple required size="5">'+choicesFor(path,plan?.skills)+'</select></label>'+
+        '<label>الطلبة المشاركون<select name="students" multiple required size="4">'+selectedOptions(roles,plan?.students||[])+'</select></label>'+
+        '<label>تاريخ القياس القبلي<input type="date" name="baseline" required value="'+esc(plan?.baseline)+'"></label>'+
+        '<label>تاريخ اكتمال التدخّل<input type="date" name="completion" required value="'+esc(plan?.completion)+'"></label>'+
+        '<label>موعد المتابعة المؤجّلة<input type="date" name="follow" required value="'+esc(plan?.follow)+'"></label>'+
+        '<label>دليل الحاجة أو الإثراء<textarea name="evidence" maxlength="240">'+esc(plan?.evidence)+'</textarea></label>'+
+        '<label>النشاط المخطّط<input name="activity" maxlength="200" required value="'+esc(plan?.activity)+'"></label>'+
+        '<label>الخطوة التالية<input name="next" maxlength="200" value="'+esc(plan?.next)+'"></label>'+
+        '<p>في التقويم الصفي، احفظ القياسات تحت «خط أساس» و«بعد التدخّل» و«متابعة» بحسب وقت تنفيذها.</p>'+
+        '<button type="submit" class="btn primary">حفظ خطة التدخّل</button>'+
+        (plan?btn('plan-cancel','راجع الخطط'):'')+'</form>',Boolean(plan));
+    }
+    function planContent(plan,rows,print=false){
+      const analysis=model.interventionPlan(plan,rows,lookup,mastery);
+      const results=analysis.profiles;
+      const labels=new Map(adapter.skills(plan.path));
+      const names=plan.skills.map(key=>labels.get(key)||key);
+      const status={insufficient:'الأدلة المستقلة غير كافية',different:'القياسات غير متكافئة',
+        scope:'نطاق القياس مختلف أو غير موثّق'};
+      const measure=(row,rate)=>row?charts.fmt(rate??model.score(row))+' · '+date(row.date)+' · '+esc(types[row.kind]||row.kind)+' · '+n(row.total??0)+' سؤالًا':'—';
+      const comparable=results.filter(row=>row.immediate);
+      const later=results.filter(row=>row.maintained);
+      const stats=results.map(row=>[
+        esc(students.get(row.id)?.name||'سجل سابق'),measure(row.before,row.immediate?.initial),measure(row.after,row.immediate?.current),
+        row.immediate?charts.change(row.immediate.change):status[row.immediateState]||
+          (row.before?'بانتظار القياس بعد التدخل':'بانتظار القياس القبلي'),
+        measure(row.delayed,row.maintained?.current),
+        row.maintained?charts.change(row.maintained.change):status[row.delayedState]||
+          'بانتظار المتابعة المؤجّلة'
+      ]);
+      const tableMarkup='<div class="qcp-table">'+table(['الطالب','القياس القبلي','القياس البعدي','التغيّر المرصود',
+        'المتابعة المؤجّلة','التغيّر منذ القياس البعدي'],stats)+'</div>';
+      const links=print?'':names.map((name,index)=>{
+        const route=adapter.practice(plan.path,plan.skills[index]);
+        return route?'<a class="btn secondary" href="'+esc(route)+'">'+esc(name)+'</a>':'';
+      }).join('');
+      const groupChange=(title,pair)=>pair?'<p><strong>'+title+'</strong> '+charts.change(pair.change)+
+        ' · '+n(pair.participants.length)+' من الطلبة بأداة متكافئة · '+n(pair.questions)+' من الأدلة في القياسين.</p>':'';
+      return '<p>'+esc(subject(plan.path))+' · '+esc(names.join('، '))+' · '+(plan.kind==='enrichment'?'إثراء':'معالجة ومراجعة')+'</p>'+
+        (print?'<p>'+esc(plan.activity)+'</p>':'')+
+        (plan.evidence?'<p><strong>الأدلة التي سجلها المعلم</strong> '+esc(plan.evidence)+'</p>':'')+
+        '<p>القياس القبلي '+date(Date.parse(plan.baseline+'T12:00:00+03:00'))+
+        ' · اكتمال التدخّل '+date(Date.parse(plan.completion+'T12:00:00+03:00'))+
+        ' · موعد المتابعة '+date(Date.parse(plan.follow+'T12:00:00+03:00'))+'</p>'+
+        '<p>قياسان متكافئان لدى '+n(comparable.length)+' من '+n(results.length)+' من الطلبة المشاركين.'+
+        (later.length?' متابعة مؤجّلة قابلة للمقارنة لدى '+n(later.length)+' منهم.':'')+'</p>'+
+        groupChange('التغيّر المرصود بعد التدخّل',analysis.immediate)+groupChange('التغيّر في المتابعة المؤجّلة',analysis.delayed)+
+        (plan.next?'<p><strong>الخطوة التالية</strong> '+esc(plan.next)+'</p>':'')+
+        '<p>التغيّر المرصود يصف الأداء على أدوات متكافئة. يحتاج تفسير الأثر السببي إلى تصميم تقويمي مناسب.</p>'+
+        (print?tableMarkup:'<div class="qb-toolbar">'+links+
+          '<a class="btn secondary" href="'+esc(adapter.interventionAssessment(plan.path,plan.skills))+'">إعداد قياس للمهارات المحددة</a></div>'+
+          details('تفاصيل القياسات ونتائج المتابعة',tableMarkup)+
+          '<div class="qb-toolbar">'+btn('plan-edit','تعديل الخطة',dataId(plan.id))+
+          btn('plan-pdf','تنزيل تقرير التدخّل PDF',dataId(plan.id))+btn('plan-print','طباعة تقرير التدخّل',dataId(plan.id))+'</div>');
+    }
     function interventions(rows,view){
       const scope=view.intervention?.path||filters.path||view.primary?.path||rows.findLast(({attempt})=>attempt.path)?.attempt.path;
       const measures=rows.filter(({attempt})=>['خط أساس','بعد التدخل','متابعة'].includes(attempt.phase));
       const records=measures.slice().sort((a,b)=>(b.attempt.date||0)-(a.attempt.date||0)).map(({attempt,student})=>[
         esc(students.get(student)?.name),esc(attempt.title||types[attempt.kind]),esc(attempt.phase),date(attempt.date),charts.fmt(model.score(attempt))]);
+      const plans=getPlans();
+      const chosen=plans.find(plan=>plan.id===editingPlan);
       return '<h3>التدخلات التعليمية</h3>'+btn('session','افتح التقويم الصفي')+
+        (students.size?planForm(chosen):'<p>أضف قائمة الطلبة لتخطيط تدخل ومتابعته.</p>')+
+        plans.map(plan=>details(esc(plan.activity),planContent(plan,rowsFor('')),plan.id===editingPlan)).join('')+
         (followUp(view,true)||'<p>تظهر متابعة الأداء بعد حفظ قياس قبلي وقياس لاحق يمكن مقارنتهما.</p>')+
         (scope&&view.scored?details('أولويات التدخل والأدلة',charts.support(view,scope,adapter.practice,{roster:students})): '')+
-        (records.length?details('سجل المتابعة وإعادة التقويم',table(['الطالب','النشاط','نوع القياس','التاريخ','الأداء'],records)):'');
+        (records.length?details('سجل المتابعة وإعادة التقويم',table(['الطالب','النشاط','نوع القياس','التاريخ','الأداء'],records)):'')+
+        '<p><a href="./docs/qabas-v7-field-kit.html">نماذج التطبيق الميداني للطباعة</a></p>';
     }
     function dashboard(rows,view,aggregate,print=false,detailed=false){
       const path=filters.path||view.primary?.path||rows.findLast(entry=>entry.attempt.path)?.attempt.path;
@@ -511,6 +593,19 @@
         if(action==='choose-restore'){shell.querySelector('[data-cr-restore]').click();return;}
         if(action==='roster'){adapter.openRoster();return;}
         if(action==='session'){adapter.openSession();return;}
+        if(action==='plan-cancel'||action==='plan-edit'){
+          editingPlan=action==='plan-edit'?button.dataset.entry:'';
+          show();target.querySelector('[data-cr-plan] select')?.focus();return;
+        }
+        if(action==='plan-pdf'||action==='plan-print'){
+          const plan=getPlans().find(row=>row.id===button.dataset.entry);
+          if(plan){
+            const title='تقرير متابعة التدخّل التعليمي';
+            exportDocument(action==='plan-pdf'?'download':'print',htmlNode(planContent(plan,rowsFor(''),true)),
+              {title,filename:{type:title,scope:group.name},identity:false,remember:false,timss:false});
+          }
+          return;
+        }
         if(action==='settings'){
           const settings=shell.querySelector('[data-cr-settings]');
           settings.open=true;settings.querySelector('[name=section]').focus();return;
@@ -588,6 +683,18 @@
     shell.addEventListener('submit',async event=>{
       event.preventDefault();
       if(!available())return;
+      if(event.target.matches('[data-cr-plan]')){
+        const data=new FormData(event.target);
+        const plan=model.plan({...Object.fromEntries(data),id:editingPlan||store.unique(),
+          students:data.getAll('students'),skills:data.getAll('skills')});
+        if(!plan||!plan.students.every(id=>students.has(id))||
+          !plan.skills.every(key=>adapter.skills(plan.path).some(([id])=>id===key))){
+          notice('اختر الطلبة والمهارات، وتحقّق من ترتيب تواريخ القياس والتدخّل والمتابعة.');return;
+        }
+        if(!adapter.savePlan(plan)){notice('تعذّر حفظ خطة التدخّل.');return;}
+        editingPlan='';show();notice('حُفظت خطة التدخّل.');
+        return;
+      }
       if(event.target.matches('[data-cr-filters]')){
         filters=Object.fromEntries(new FormData(event.target));
         selected.clear();show();return;
@@ -605,6 +712,9 @@
     });
     shell.addEventListener('change',event=>{
       const field=event.target;
+      if(field.matches('[data-cr-plan] [name=path]')){
+        field.form.elements.skills.innerHTML=choicesFor(field.value);
+      }
       if(field.matches('[data-qcp-sort]')){
         listSort=field.value;
         target.querySelector('[data-qcp-students]').innerHTML=studentList();

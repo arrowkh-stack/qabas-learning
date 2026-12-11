@@ -149,20 +149,26 @@
         return [{id,kind:mastery.suggest(rows).kind}];
       });
       return {...skill,repeated:items.filter(item=>item.kind==='examples'||item.kind==='review').map(item=>item.id),
-        enrichment:items.filter(item=>item.kind==='extend').map(item=>item.id)};
+        enrichment:items.filter(item=>item.kind==='extend').map(item=>item.id),
+        qualified:items.filter(item=>item.kind!=='explore').length};
     });
     const review=results.filter(row=>row.repeated.length).sort((a,b)=>b.repeated.length-a.repeated.length).slice(0,4);
     const enrich=results.filter(row=>row.enrichment.length).sort((a,b)=>b.enrichment.length-a.enrichment.length).slice(0,3);
-    const make=(row,ids)=>{
+    const make=(row,ids,review=false)=>{
       const link=!print&&practice?.(path,row.lesson||row.key);
       const names=!print&&roster?ids.map(id=>roster.get(id)?.name).filter(Boolean):[];
-      const group=view.students?' · عدد الطلبة: '+n(ids.length):'';
+      const scope=!review?'فرصة إثراء':ids.length===1?'متابعة فردية':ids.length===students.length?'متابعة جماعية':'متابعة مجموعة';
+      const group=view.students?' · '+scope+' · '+n(ids.length)+' من '+n(students.length)+' من الطلبة':'';
       return '<li>'+escape(row.label)+group+(link?' · <a href="'+escape(link)+'">افتح التدريب المرتبط</a>':'')+
+        ' · '+n(row.questions)+' من الأدلة المستقلة'+
+        (row.date?' · آخر قياس '+date(row.date):'')+
         (names.length?'<details><summary>أسماء الطلبة</summary><ul>'+names.map(name=>'<li>'+escape(name)+'</li>').join('')+'</ul></details>':'')+'</li>';
     };
     const missing=model.summaries(view,'cognition',path,mastery).filter(row=>row.current===null).map(row=>row.label);
-    return (review.length?'<h4>مجموعات المراجعة حسب المهارة</h4><ul>'+review.map(row=>make(row,row.repeated)).join('')+'</ul>':'')+
+    const insufficient=results.filter(row=>!row.qualified).slice(0,6).map(row=>escape(row.label));
+    return (review.length?'<h4>مجموعات المراجعة حسب المهارة</h4><ul>'+review.map(row=>make(row,row.repeated,true)).join('')+'</ul>':'')+
       (enrich.length?'<h4>جوانب قوة وفرص إثراء</h4><ul>'+enrich.map(row=>make(row,row.enrichment)).join('')+'</ul>':'')+
+      (insufficient.length?'<p><strong>مهارات تحتاج إلى أدلة إضافية</strong> '+insufficient.join('، ')+'.</p>':'')+
       (missing.length?'<p>اجمع أدلة إضافية في '+escape(missing.join('، '))+'.</p>':'')+
       (!review.length&&!enrich.length?'<p>تتضح أولويات الدعم مع ورود إجابات مستقلة إضافية.</p>':'');
   }

@@ -29,6 +29,9 @@
 .qcp-chart [data-qcp-point]:is(:focus-visible,[aria-pressed="true"]) { stroke:#153d50; stroke-width:3; outline:none; }
 .qcp-point-info { padding:.55rem .75rem; border-inline-start:3px solid var(--q-ui-gold,#c99c48); }
 .qcp-table { overflow-x:auto; }
+.qcp-table .qprint-section:empty { display:none; }
+[data-cr-plan] :is(label,select,textarea,input) { min-inline-size:0; max-inline-size:100%; }
+[data-cr-plan] select[multiple] { block-size:auto; }
 .qcp-student { display:grid; gap:.3rem; text-align:start; inline-size:100%; min-block-size:44px;
   color:inherit; font:inherit; background:transparent; border:0; cursor:pointer; }
 .qcp-student:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
@@ -39,6 +42,14 @@
   align-items:center; gap:.45rem; cursor:pointer; min-block-size:44px; }
 .qcp-directions summary meter { width:100%; }
 @media screen {
+  :root[data-theme="dark"] .qcp-table .qprint-table tbody tr {
+    background:var(--q-ui-paper);
+    color:var(--q-ui-ink);
+  }
+  :root[data-theme="dark"] .qcp-table .qprint-table tbody tr:nth-child(even) {
+    background:color-mix(in srgb,var(--q-ui-paper),var(--q-ui-ink) 7%);
+  }
+  :root[data-theme="dark"] .qcp-table .qprint-table :is(td,th) { border-color:var(--q-ui-line); }
   :root[data-theme="dark"] .qcp-chart text { fill:var(--q-night-ink,#edf5fa); }
   :root[data-theme="dark"] .qcp-gridline { stroke:#50646b; }
   :root[data-theme="dark"] .qcp-chart [data-qcp-point]:is(:focus-visible,[aria-pressed="true"]) { stroke:#fff; }

@@ -42,9 +42,77 @@
       cohort:JSON.stringify([year(row.date),session.blueprint])};
   }
   function pair(first,last,mastery){
-    if(!first||first.cohort!==last.cohort)return null;
+    if(!first||!last||first.cohort!==last.cohort)return null;
     const comparison=mastery.comparison(first,last);
     return comparison&&{...comparison,first,last,cohort:first.cohort,path:first.path};
+  }
+  const planPaths=new Set(['timss4math','timss4science','timss8math','timss8science']);
+  const planId=value=>typeof value==='string'&&/^[\w-]{1,80}$/u.test(value);
+  const planText=(value,max)=>typeof value==='string'?value.replace(/[\p{Cf}\u0000-\u001f\u007f]/gu,' ').trim().slice(0,max):'';
+  const planDate=value=>{
+    if(typeof value!=='string'||!/^\d{4}-\d\d-\d\d$/.test(value))return '';
+    const parsed=Date.parse(value+'T12:00:00Z');
+    return Number.isFinite(parsed)&&new Date(parsed).toISOString().startsWith(value)?value:'';
+  };
+  const localDate=value=>Number.isFinite(value)&&value>=Date.UTC(2000,0,1)&&value<=Date.UTC(2100,0,1)
+    ?new Date(value+10800000).toISOString().slice(0,10):'';
+  function plan(value){
+    if(!value||!planId(value.id)||!planPaths.has(value.path))return null;
+    const planned={id:value.id,path:value.path,kind:value.kind==='enrichment'?'enrichment':'support',skills:[],students:[],baseline:planDate(value.baseline),
+      completion:planDate(value.completion),follow:planDate(value.follow),activity:planText(value.activity,200),
+      evidence:planText(value.evidence,240),next:planText(value.next,200)};
+    if(!Array.isArray(value.skills)||!value.skills.length||value.skills.length>8||
+      !Array.isArray(value.students)||!value.students.length||value.students.length>100||
+      !value.students.every(planId)||!value.skills.every(key=>typeof key==='string'&&key.length>0&&planText(key,140)===key)||
+      !planned.activity||!planned.baseline||!planned.completion||!planned.follow||
+      planned.completion<planned.baseline||planned.follow<=planned.completion)return null;
+    planned.skills=[...new Set(value.skills)];
+    planned.students=[...new Set(value.students)];
+    return planned;
+  }
+  function planList(value){
+    const found=new Map();
+    if(Array.isArray(value))for(const row of value.slice(0,30)){
+      const clean=plan(row);
+      if(clean&&!found.has(clean.id))found.set(clean.id,clean);
+    }
+    return [...found.values()];
+  }
+  function interventionPlan(plan,entries,lookup,mastery){
+    const students=new Map(plan.students.map(id=>[id,[]]));
+    const skills=new Set(plan.skills);
+    const phases=['خط أساس','بعد التدخل','متابعة'];
+    const windows=[
+      date=>date===plan.baseline,
+      date=>date>=plan.completion,
+      date=>date>=plan.follow
+    ];
+    for(const entry of entries){
+      const row=entry.attempt;
+      const phase=phases.indexOf(row.phase);
+      if(!students.has(entry.student)||row.path!==plan.path||phase<0||!windows[phase](localDate(row.date)))continue;
+      const items=row.items||[];
+      const questions=items.map(item=>item.id&&lookup(row.path,item.id,row.activity,item.promptKey));
+      const measuredSkills=new Set(questions.filter(Boolean).map(q=>q.skillKey||q.skill));
+      const inScope=measuredSkills.size===skills.size&&[...measuredSkills].every(key=>skills.has(key));
+      students.get(entry.student).push({entry,phase,inScope,
+        session:inScope?measurement(entry,evidence(row,questions),mastery):null});
+    }
+    const profiles=[...students].map(([id,records])=>{
+      records.sort((a,b)=>a.entry.attempt.date-b.entry.attempt.date);
+      const [before,after,delayed]=phases.map((_,phase)=>records.find(record=>record.phase===phase&&record.inScope)||
+        records.find(record=>record.phase===phase)||null);
+      const s=[before,after,delayed].map(record=>record?.session);
+      const immediate=pair(s[0],s[1],mastery);
+      const maintained=immediate&&pair(s[0],s[2],mastery)&&pair(s[1],s[2],mastery);
+      const compare=(a,b)=>!a||!b?'pending':!a.inScope||!b.inScope?'scope':
+        !a.session||!b.session?'insufficient':'different';
+      return {id,before:before?.entry.attempt,after:after?.entry.attempt,delayed:delayed?.entry.attempt,
+        immediate,maintained,immediateState:immediate?'comparable':compare(before,after),
+        delayedState:maintained?'comparable':!delayed?'pending':!immediate?'insufficient':compare(after,delayed)};
+    });
+    const summary=key=>cohort(profiles.flatMap(row=>row[key]?[{id:row.id,pair:row[key]}]:[]));
+    return {profiles,immediate:summary('immediate'),delayed:summary('maintained')};
   }
   function timeline(p,group,mastery){
     const points=[p.first];
@@ -191,7 +259,7 @@
         date:samples.reduce((last,row)=>row.items.reduce((when,item)=>Math.max(when,item.date||0),last),0)};
     });
   }
-  const api=Object.freeze({learner,classView,summaries,score,day,direction});
+  const api=Object.freeze({learner,classView,summaries,score,day,direction,plan,planList,interventionPlan});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.QabasClassProgress=api;
 })(globalThis);

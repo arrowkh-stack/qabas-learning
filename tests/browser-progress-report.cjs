@@ -57,6 +57,9 @@ async function main(){
         renderProgress();
       },{labs,date});
 
+      const timeline=journey.locator('[data-evidence-timeline]');
+      assert.equal(await timeline.isVisible(),labs>0);
+      if(labs)assert.ok(await timeline.locator('time[datetime]').count()>0);
       const ordered=await journey.evaluate(node=>[...node.children].slice(0,4).map(section=>{
         const box=section.getBoundingClientRect();
         return {title:section.querySelector('h3,.qabas-mastery-title').textContent.trim(),top:box.top,bottom:box.bottom,width:box.width};

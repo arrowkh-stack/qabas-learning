@@ -1,7 +1,7 @@
 (() => {
   const title='رحلة تقدّم ابني';
   const types={exam:'الاختبارات الإلكترونية',diagnostic:'التشخيص التعليمي',practice:'التدريبات التفاعلية',
-    daily:'تحديات TIMSS 2027',game:'الألعاب التعليمية',lab:'مختبرات قَبَس'};
+    daily:'تحديات TIMSS 2027',game:'الألعاب التعليمية',lab:'مختبرات قَبَس',review:'مراجعة الأخطاء'};
   const paths=['timss4math','timss4science','timss8math','timss8science'];
   const games={treasures:'مغامرة كنوز الأعداد',drive:'سباق المعرفة – طرق البحرين'};
   const gameTopics={
@@ -90,8 +90,9 @@
       if (consumed.has(row)||!independent.has(row.origin)) continue;
       const skill=fromEvidence(row);
       if (!skill.label) continue;
-      activities.push({id:'exercise:'+row.date+':'+row.item,type:'practice',date:row.date,
-        kind:'exercise',title:'تدريب تفاعلي · '+skill.label,skills:[skill],...evidenceScore(row)});
+      const review=row.origin==='review';
+      activities.push({id:'exercise:'+row.date+':'+row.item,type:review?'review':'practice',date:row.date,
+        kind:'exercise',title:(review?'مراجعة أخطائي':'تدريب تفاعلي')+' · '+skill.label,skills:[skill],...evidenceScore(row)});
     }
     activities.push(...labRows(data,path,adapter));
     const gameSummary=[];
@@ -168,6 +169,17 @@
     return '<section class="learning-box family-overview" data-family-section="summary"><h3>ملخص المتابعة الأسرية</h3>'+
       (latest?'<p><strong>أحدث نشاط</strong> '+content(latest.title)+' · '+dateText(latest.date)+' · '+scoreText(latest)+'</p>':'')+chart+'</section>';
   }
+  function timeline(model,parent=false){
+    const events=dedup(model.activities.filter(row=>row.type&&Number.isFinite(row.date)),row=>row.id).slice(0,8);
+    if(!events.length)return '';
+    const progress=model.trend;
+    const improved=progress?.change>0;
+    return '<details class="learning-box" data-evidence-timeline><summary>محطات التقدّم الأخيرة</summary>'+
+      (improved?'<div class="qv3-feedback">'+(!parent?globalThis.QabasVisualV2?.pose('achievement')||'':'')+
+        '<p>ظهر تحسّن بين قياسين متكافئين · '+dateText(progress.currentDate)+'</p></div>':'')+
+      '<ol class="guide-list">'+events.map(row=>'<li><time datetime="'+day(row.date)+'">'+dateText(row.date)+
+        '</time> · <strong>'+content(types[row.type]||row.title)+'</strong><br>'+content(row.title)+'</li>').join('')+'</ol></details>';
+  }
   function familyAdvice(path,model){
     const skills=model.all.filter(row=>row.evidence.length).map(row=>({...row,...QabasMastery.suggest(row.evidence)}))
       .sort((a,b)=>a.priority-b.priority);
@@ -229,7 +241,7 @@
         (profile?.name?'<p>'+content(profile.name)+'</p>':'')+'</div></div>':'')+
       '<details class="family-path-picker"><summary>'+(currentPath?'تغيير الصف أو المادة':'اختر الصف والمادة')+'</summary>'+
         '<div class="family-path-options">'+cards(currentPath,data,adapter)+'</div></details></div>'+
-      (hasResults?'<div class="family-panels">'+familyAdvice(currentPath,model)+'</div>'+trends(model)+
+      (hasResults?'<div class="family-panels">'+familyAdvice(currentPath,model)+'</div>'+trends(model)+timeline(model,true)+
         QabasDiagnostics.performance(currentPath,model.all.flatMap(row=>row.evidence),model.all,
           {history:true,parent:true,scopeLabel:'أحدث إجابة لكل سؤال أو مجموعة متكافئة.'}):empty(path))+
       (models.length?reports:'')+
@@ -324,5 +336,5 @@
     adapter.export(mode,source,reportTitle,path,single?'تقرير نشاط':'تقرير رحلة تقدّم ابني',single?'':scope,rows);
   }
 
-  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,disclosure,export:exportReport});
+  globalThis.QabasFamily=Object.freeze({title,build,labRows,matchRows,show,disclosure,timeline,export:exportReport});
 })();
