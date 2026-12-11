@@ -1,4 +1,4 @@
-const version='2026-12-11-qabas-quality-v5';
+const version='2026-12-12-qabas-readiness-v6';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -137,6 +137,16 @@ paths.push('./qabas-learn-master.css?v=lesson-library','./qabas-learn-master-les
   './qabas-print.js?v=summary-cards','./qabas-report-pdf.js?v=summary-cards','./qabas-report-pdf.js?v=lesson-library-batch-04',
   './qabas-diagnostics.js?v=learn-master','./qabas-privacy-data.js?v=learn-master','./qabas-family.js?v=learn-master');
 const assets=new Set(paths.map(path=>new URL(path,self.registration.scope).href));
+for(const file of ['qabas-roles.js','qabas-role-ui.js','qabas-school-guide.js','qabas-privacy.js','qabas-cards.css','qabas-report-transfer.js']){
+  assets.add(new URL(file+'?v=readiness-v6',self.registration.scope).href);
+}
+for(const path of ['student.jpg','teacher.jpg','parent.jpg']){
+  assets.add(new URL('assets/school-guides/'+path,self.registration.scope).href);
+}
+assets.add(new URL('docs/QABAS-SCHOOL-PLAYBOOK-AR.md',self.registration.scope).href);
+for(const file of ['pdf.min.mjs','pdf.worker.min.mjs']){
+  assets.add(new URL('vendor/pdf-reader/'+file+'?v=6.2.108',self.registration.scope).href);
+}
 assets.add(new URL('icons/bahrain-official-crest.webp',self.registration.scope).href);
 for(const file of ['qabas-navigation.js','qabas-cards.css','qabas-family.js','qabas-class-report-ui.js','qabas-role-ui.js',
   'qabas-theme.js','qabas-theme.css']){

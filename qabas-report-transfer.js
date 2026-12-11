@@ -4,7 +4,7 @@
   const kinds=['diagnostic','exam','paper','game','lab','practice','classroom'];
   const phases=['خط أساس','تقويم تكويني','بعد التدخل','متابعة'];
   const paths=['timss4math','timss4science','timss8math','timss8science'];
-  const maxFile=25*1024*1024,maxAttempts=5000,maxQuestions=500;
+  const maxFile=25*1024*1024,maxAttempts=5000,maxQuestions=500,maxLegacyText=1000000;
   const marker='QABAS_REPORT_V1:';
   const scriptUrl=root.document?.currentScript?.src;
   const clean=(s,max=200)=>typeof s==='string'?s.replace(/\p{Cf}/gu,'').replace(/[\u0000-\u001f\u007f]/gu,' ').trim().slice(0,max):'';
@@ -55,7 +55,9 @@
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',input)),n=>n.toString(16).padStart(2,'0')).join('');
   }
   function answer(value){
-    if(Array.isArray(value))return value.slice(0,40).map(item=>Array.isArray(item)?item.slice(0,40).map(v=>clean(String(v??''),240)):clean(String(item??''),240));
+    const scalar=value=>typeof value==='string'?clean(value,240):
+      typeof value==='number'&&Number.isFinite(value)?String(value):'';
+    if(Array.isArray(value))return value.slice(0,40).map(item=>Array.isArray(item)?item.slice(0,40).map(scalar):scalar(item));
     return typeof value==='string'?clean(value,1800):typeof value==='number'&&Number.isFinite(value)?value:null;
   }
   function item(row){
@@ -111,12 +113,12 @@
   }
   let pdfModule;
   async function openPdf(data){
-    pdfModule??=import('./vendor/pdf-reader/pdf.min.mjs').then(api=>{
-      api.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf-reader/pdf.worker.min.mjs',scriptUrl||document.baseURI).href;
+    pdfModule??=import('./vendor/pdf-reader/pdf.min.mjs?v=6.2.108').then(api=>{
+      api.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf-reader/pdf.worker.min.mjs?v=6.2.108',scriptUrl||document.baseURI).href;
       return api;
     }).catch(error=>{pdfModule=null;throw error;});
     const api=await pdfModule;
-    return api.getDocument({data,stopAtErrors:true,disableFontFace:true,isEvalSupported:false,
+    return api.getDocument({data,stopAtErrors:true,disableFontFace:true,isEvalSupported:false,enableScripting:false,
       useWorkerFetch:false,useWasm:false,enableXfa:false,disableAutoFetch:true,maxImageSize:8000000});
   }
   async function readPdf(data){
@@ -125,9 +127,10 @@
       const doc=await task.promise;
       const {info}=await doc.getMetadata();
       const attachments=await doc.getAttachments();
-      const attachment=attachments?.['qabas-report-v1.txt'];
-      if(attachment?.content?.byteLength>maxFile)throw Error('size');
-      const encoded=attachment?new TextDecoder('utf-8',{fatal:true}).decode(attachment.content):
+      const attachmentName='qabas-report-v1.txt';
+      const attachment=attachments?.has(attachmentName)?await doc.getAttachmentContent(attachmentName):null;
+      if(attachment?.byteLength>maxFile)throw Error('size');
+      const encoded=attachment?new TextDecoder('utf-8',{fatal:true}).decode(attachment):
         info?.Custom?.QabasReport??info?.QabasReport;
       if(encoded!==undefined){
         const result=decode(encoded);
@@ -136,11 +139,14 @@
       }
       if(doc.numPages>100)throw Error('pages');
       const lines=[];
+      let textLength=0;
       for(let i=1;i<=doc.numPages;i++){
         const page=await doc.getPage(i),content=await page.getTextContent();
         let line='',previous;
         for(const token of content.items){
           if(typeof token.str!=='string')continue;
+          textLength+=token.str.length;
+          if(textLength>maxLegacyText)throw Error('text-limit');
           const [, , , , x,y]=token.transform;
           if(line&&previous&&Math.abs(previous.y-y)>3){
             lines.push(line.trim());line='';previous=null;
@@ -194,7 +200,7 @@
       result.mime='application/pdf';
     }else{
       const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
-      if(raw.format!==format||raw.schema!==schema)throw Error('unsupported');
+      if(raw?.format!==format||raw.schema!==schema)throw Error('unsupported');
       result={report:packet(raw),provenance:'confirmed',mime:'application/json'};
     }
     if(!result.report)throw Error('unsupported');

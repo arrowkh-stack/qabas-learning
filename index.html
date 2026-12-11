@@ -1350,7 +1350,8 @@ body:not(.entry-mode) .interior-brand {
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <link rel="stylesheet" href="./qabas-visual-v2.css?v=learning-v4"><script src="./qabas-visual-v2.js?v=visual-v3"></script>
-<script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=quality-v5"></script>
+<script src="./qabas-roles.js?v=readiness-v6"></script><script src="./qabas-role-ui.js?v=readiness-v6"></script>
+<script src="./qabas-school-guide.js?v=readiness-v6"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=single-action-icon">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=functional-actions"></script>
@@ -1367,7 +1368,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=quality-v5"><link rel="stylesheet" href="./qabas-cards.css?v=quality-v5"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
+<link rel="stylesheet" href="./qabas-theme.css?v=quality-v5"><link rel="stylesheet" href="./qabas-cards.css?v=readiness-v6"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -1380,10 +1381,10 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-activity-focus.js"></script>
 <script src="./qabas-progress-report.js?v=semantic-icons"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
-<script src="./qabas-privacy.js?v=actions"></script>
+<script src="./qabas-privacy.js?v=readiness-v6"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=choice-circles">
 <script src="./qabas-report.js?v=choice-circles"></script>
-<script src="./qabas-report-transfer.js?v=pending-match"></script>
+<script src="./qabas-report-transfer.js?v=readiness-v6"></script>
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
 <script src="./qabas-class-reports.js?v=pending-match"></script>
 <script src="./qabas-class-progress.js?v=intervention-followup"></script>
@@ -13140,7 +13141,8 @@ function renderParents() {
       <li>اطلب من ابنك شرح فكرته، وأعطه وقتًا للمحاولة والمراجعة.</li>
       <li>شجّع مثابرته، وراجعا مهارة واحدة في كل مرة. تواصل مع المعلم إذا تكرّرت الصعوبة.</li>
     </ul>`)}
-    <div class="family-actions"><a class="btn secondary" href="#mastery">${QabasIcons.html('mastery')} خطوات حلّ المسألة</a>
+    <div class="family-actions"><a class="btn secondary" href="#school-help">دليل ولي الأمر</a>
+      <a class="btn secondary" href="#mastery">${QabasIcons.html('mastery')} خطوات حلّ المسألة</a>
       <a class="btn secondary" href="#timss-about">${QabasIcons.html('timss')} دليل الاستعداد للدراسة</a></div>
   </section>`,'مساندة التعلّم في المنزل');
 }
@@ -13355,6 +13357,7 @@ function renderTeachers() {
     ],'أدوات المعلم','qabas-route-pairs')}
     <section class="learning-box"><h3>اختر اختبارًا إلكترونيًا لطلبتك</h3>${subjectChoices('simulation',true)}</section>
     <div class="family-disclosure-grid teacher-guide-grid">
+      ${disclosure('توظيف قَبَس في المدرسة','teacher-guide','<p>راجع خطوات البدء، وعرض دليل الاستخدام وطباعته.</p>'+actionButton('school-help','افتح دليل الاستخدام','teacher-guide'))}
       ${disclosure('استخدم التدريب في الحصة','companion',`<ol class="guide-list">
         <li>اختر المسار وشارك رابط النشاط مع الصف.</li>
         <li>وجّه الطلبة إلى رفيق التعلّم للحل الفردي، ثم ناقش معهم طرائق الحل.</li>
@@ -13383,6 +13386,15 @@ function resetLearnerViews(scope) {
 function renderPrivacy(role=QabasRoles.role,manage=false) {
   showLearningPage('privacy',QabasPrivacy.markup(role,manage),'خصوصيتك أولويتنا');
   QabasPrivacy.connect(resetLearnerViews,path=>'#progress~diagnostic-'+path);
+}
+function renderSchoolHelp() {
+  const role=QabasRoles.role;
+  showLearningPage('school-help',QabasSchoolGuide.markup(role)+
+    documentReportCards("exportSchoolGuide('MODE')",'طباعة الدليل','تنزيل الدليل PDF'),QabasSchoolGuide.title(role));
+}
+function exportSchoolGuide(mode) {
+  const title=QabasSchoolGuide.title(QabasRoles.role);
+  qbExport(mode,document.getElementById('qabasSchoolGuide'),{title,filename:{type:title},identity:false,remember:false,timss:false});
 }
 
 function openWorksheetDocument(mode,key=false) {
@@ -17864,7 +17876,8 @@ const learningPages = {
   'paper-assessment':renderPaperAssessmentMenu, progress:() => renderProgress(),
   'progress-transfer':renderProgressTransfer,
   simulation:renderActivityMenu, daily:renderActivityMenu, games:renderActivityMenu,
-  teachers:renderTeachers, privacy:()=>renderPrivacy(), 'fourth-math-games':renderFourthMathGames, 'grade4-science-bank':renderGrade4ScienceBank,
+  teachers:renderTeachers, privacy:()=>renderPrivacy(), 'school-help':renderSchoolHelp,
+  'fourth-math-games':renderFourthMathGames, 'grade4-science-bank':renderGrade4ScienceBank,
   'grade4-science-bank-s1':renderGrade4ScienceBank, 'grade4-science-bank-s2':renderGrade4ScienceBank,
   'grade8-math-bank':renderGrade8Assessment, 'grade8-science-bank':renderGrade8Assessment,
   'grade4-math-bank':renderMath4Bank, 'grade4-math-bank-s1':renderMath4Bank, 'grade4-math-bank-s2':renderMath4Bank,

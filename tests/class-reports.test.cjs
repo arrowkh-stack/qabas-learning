@@ -10,6 +10,16 @@ const base={id:'exam-1',kind:'exam',activity:'exam',path:'timss4math',term:1,dat
 const question=(id,points,hints=0)=>({id,points,possible:1,status:points?'correct':'wrong',hints});
 const report=(attempts,profile)=>transfer.packet({attempts,student:profile});
 
+test('reports keep supported response values and handle malformed JSON documents',async()=>{
+  const malformed=new File(['    null    '],'report.json',{type:'application/json'});
+  await assert.rejects(transfer.read(malformed),{message:'unsupported'});
+  const file=new File([JSON.stringify({format:transfer.format,schema:transfer.schema,attempts:[{
+    ...base,items:[{...question('a',1),answer:['اختيار',14,{label:'وصف'},[['قيمة إضافية'],true,7]]}]
+  }]})],'report.json',{type:'application/json'});
+  const parsed=await transfer.read(file);
+  assert.deepEqual(parsed.report.attempts[0].items[0].answer,['اختيار','14','',['','','7']]);
+});
+
 test('round-trips report instances without fabricating scores or invalid curriculum fields',async()=>{
   const encoded=await transfer.encode({attempts:transfer.kinds.map((kind,i)=>({...base,kind,id:'try-'+i,
     points:12,possible:10,term:3,items:[question('a',1)]}))},student);

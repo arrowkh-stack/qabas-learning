@@ -75,7 +75,7 @@
   }
   function welcome() {
     show(QabasIcons.html(R.role)+' '+R.roles[R.role].welcome,
-      '<p>اختر وجهتك من «دليلك في قَبَس».</p><div class="role-actions">'+
+      '<p>اختر وجهتك من «دليلك في قَبَس».</p>'+(globalThis.QabasSchoolGuide?.onboarding(R.role)||'')+'<div class="role-actions">'+
       '<button class="btn primary" type="button" data-role-start>'+QabasIcons.action('resume')+' ابدأ رحلتك في قَبَس</button>'+
       '</div>',false);
   }

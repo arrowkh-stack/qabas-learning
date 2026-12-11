@@ -420,6 +420,11 @@ body:not(.entry-mode) .interior-compact-nav > button:active:not([aria-current]) 
   }
   .qabas-skip-content:not(:focus) { clip-path: inset(50%); }
   [data-cr-backup-save][hidden] { display: none; }
+  .qabas-guide-steps { display:grid; gap:var(--q-ui-gap); }
+  .qabas-guide-steps > li { min-inline-size:0; }
+  .qabas-guide-figure { inline-size:min(100%,45rem); margin:1rem auto; }
+  .qabas-guide-figure img { display:block; inline-size:100%; block-size:auto; border-radius:var(--q-ui-control-radius); }
+  .qabas-guide-figure figcaption { margin-block-start:.4rem; color:var(--q-ui-muted); }
   :is(.qdoc-dialog,.role-dialog,.qprivacy-dialog,.qr-dialog,.qabas-install-guide,.qabas-science-guide) {
     border-radius: var(--q-ui-panel-radius);
     border-color: var(--q-ui-line);
