@@ -117,6 +117,12 @@
       independent:unique.length,assisted:rows.filter(row=>row.hint||row.hints||row.solution).length,
       duplicates:eligible.length-unique.length};
   }
+  function mistakePattern(rows,error) {
+    if(!error)return '';
+    const matches=distinct(rows.filter(qualified))
+      .filter(row=>!row.correct&&!(row.points>0)&&row.error===error);
+    return matches.length>=2?error:'';
+  }
   function describe(rows,{history=false}={}) {
     const usable=rows.filter(row=>!row.invalid&&!row.unverified&&!row.cancelled&&
       (answered(row)||!history&&row.empty&&Number.isFinite(row.max)&&row.max>0));
@@ -211,5 +217,5 @@
     }
     return [...groups.values()].map(({name,rows})=>({name,...assessment(rows)}));
   }
-  globalThis.QabasMastery=Object.freeze({minimum,framework,canonicalDomain,weighted,describe,performance,suggest,trainingBaseline,session,comparison,trend,matrix,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary});
+  globalThis.QabasMastery=Object.freeze({minimum,framework,canonicalDomain,weighted,describe,performance,suggest,mistakePattern,trainingBaseline,session,comparison,trend,matrix,levels,cognitive,skill,semantic,promptKey,aliases,assessment,response,collect,gameSummary});
 })();

@@ -3,6 +3,16 @@ const assert=require('node:assert/strict');
 require('../qabas-mastery.js');
 const mastery=globalThis.QabasMastery;
 const responses=(...values)=>values.map((correct,i)=>({item:String(i+1),correct,date:i}));
+test('reports a possible misconception only across independent current evidence',()=>{
+  const error='الخلط بين القيمتين';
+  const [first,second]=responses(false,false).map(row=>({...row,error}));
+  assert.equal(mastery.mistakePattern([first],error),'');
+  assert.equal(mastery.mistakePattern([first,{...second,hint:true}],error),'');
+  assert.equal(mastery.mistakePattern([first,{...second,points:1}],error),'');
+  assert.equal(mastery.mistakePattern([{...first,aliases:['family:a']},{...second,aliases:['family:a']}],error),'');
+  assert.equal(mastery.mistakePattern([first,second],error),error);
+  assert.equal(mastery.mistakePattern([first,second,{...second,date:9,correct:true}],error),'');
+});
 test('uses distinct independent evidence for the training baseline and preserves a measured zero',()=>{
   const baseline=rows=>mastery.trainingBaseline(mastery.assessment(rows));
   const wrong=responses(false,false,false);

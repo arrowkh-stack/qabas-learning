@@ -170,7 +170,7 @@
         esc(students.get(student)?.name),esc(attempt.title||types[attempt.kind]),esc(attempt.phase),date(attempt.date),charts.fmt(model.score(attempt))]);
       return '<h3>التدخلات التعليمية</h3>'+btn('session','افتح التقويم الصفي')+
         (followUp(view,true)||'<p>تظهر متابعة الأداء بعد حفظ قياس قبلي وقياس لاحق يمكن مقارنتهما.</p>')+
-        (scope&&view.scored?details('أولويات التدخل والأدلة',charts.support(view,scope,adapter.practice)): '')+
+        (scope&&view.scored?details('أولويات التدخل والأدلة',charts.support(view,scope,adapter.practice,{roster:students})): '')+
         (records.length?details('سجل المتابعة وإعادة التقويم',table(['الطالب','النشاط','نوع القياس','التاريخ','الأداء'],records)):'');
     }
     function dashboard(rows,view,aggregate,print=false,detailed=false){

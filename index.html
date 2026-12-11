@@ -1342,12 +1342,12 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-question-source.js?v=unified-sources"></script>
 <link rel="stylesheet" href="./qabas-diagnostics.css?v=learning-evidence">
 <script src="./qabas-curriculum-directory.js?v=visual-system"></script>
-<script src="./qabas-mastery.js?v=qualified-progress"></script><script src="./qabas-diagnostics.js?v=visual-v3"></script>
+<script src="./qabas-mastery.js?v=learning-v4"></script><script src="./qabas-diagnostics.js?v=visual-v3"></script>
 <link rel="stylesheet" href="./qabas-learn-master.css?v=learning-evidence">
 <script src="./qabas-learn-master-lessons.js?v=lesson-library-batch-06"></script><script src="./qabas-learn-master.js?v=visual-v3"></script>
 <link rel="stylesheet" href="./qabas-print.css?v=journey-report"><link rel="stylesheet" href="./qabas-footer.css?v=footer-report"><script src="./qabas-footer.js?v=educational-output"></script>
 <script src="./qabas-text.js?v=numeric-grading"></script>
-<link rel="stylesheet" href="./qabas-visual-v2.css?v=visual-v3"><script src="./qabas-visual-v2.js?v=visual-v3"></script>
+<link rel="stylesheet" href="./qabas-visual-v2.css?v=learning-v4"><script src="./qabas-visual-v2.js?v=visual-v3"></script>
 <script src="./qabas-roles.js?v=curriculum-icons"></script><script src="./qabas-role-ui.js?v=visual-v2"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=single-action-icon">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
@@ -1373,8 +1373,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-science-games.js?v=actions"></script>
 <script src="./labs/identity.js"></script>
 <script src="./qabas-progress-data.js?v=drive-resume"></script>
-<script src="./qabas-family.js?v=learning-evidence"></script>
-<script src="./qabas-study-plan.js"></script>
+<script src="./qabas-family.js?v=learning-v4"></script>
+<script src="./qabas-study-plan.js?v=learning-v4"></script>
 <script src="./qabas-activity-focus.js"></script>
 <script src="./qabas-progress-report.js?v=semantic-icons"></script>
 <link rel="stylesheet" href="./qabas-family.css?v=family-dashboard">
@@ -1385,8 +1385,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
 <script src="./qabas-class-reports.js?v=pending-match"></script>
 <script src="./qabas-class-progress.js?v=intervention-followup"></script>
-<script src="./qabas-class-progress-view.js?v=intervention-followup"></script>
-<script src="./qabas-class-report-ui.js?v=student-identity"></script>
+<script src="./qabas-class-progress-view.js?v=learning-v4"></script>
+<script src="./qabas-class-report-ui.js?v=learning-v4"></script>
 <link rel="stylesheet" href="./qabas-class-reports.css?v=role-journeys">
 <script src="./qabas-report-pdf.js?v=arabic-labels"></script>
 <style>
@@ -11419,6 +11419,8 @@ function renderQbMap(path) {
       '<button type="button" class="btn secondary" data-evidence-filter="" aria-pressed="true">جميع المهارات</button>'+
       '<button type="button" class="btn secondary" data-evidence-filter="recorded" aria-pressed="false">لها أدلة</button>'+
       '<button type="button" class="btn secondary" data-evidence-filter="review" aria-pressed="false">تحتاج إلى مراجعة</button>'+
+      '<button type="button" class="btn secondary" data-evidence-filter="supported" aria-pressed="false">لها أدلة داعمة</button>'+
+      '<button type="button" class="btn secondary" data-evidence-filter="insufficient" aria-pressed="false">أدلتها غير كافية</button>'+
       '<p class="qv3-evidence-count" data-evidence-count role="status"></p></div>':''}
     <div id="qbMapRows"></div>`,'map');
   document.querySelector('.qv3-evidence-filter')?.addEventListener('click',event=>{
@@ -11436,7 +11438,13 @@ function qbRefreshMap() {
   const rows=qbMapData(path).filter(row=>!term||(term==='unmapped'?!row.semester:String(row.semester)===term));
   const filter=document.querySelector('[data-evidence-filter][aria-pressed="true"]')?.dataset.evidenceFilter;
   const reviewKeys=filter==='review'?new Set(qbReviewRows(path).filter(row=>!row.resolved).map(row=>row.skill)):null;
-  const skillKeys=filter?new Set(rows.filter(row=>filter==='recorded'?row.n>0:reviewKeys.has(row.key)).map(row=>row.key)):null;
+  const matches={
+    recorded:row=>row.n>0,
+    review:row=>reviewKeys.has(row.key),
+    supported:row=>QabasMastery.suggest(row.evidence).kind==='extend',
+    insufficient:row=>QabasMastery.suggest(row.evidence).kind==='explore'
+  };
+  const skillKeys=matches[filter]?new Set(rows.filter(matches[filter]).map(row=>row.key)):null;
   const count=document.querySelector('[data-evidence-count]');
   if(count)count.textContent=filter?'المهارات المعروضة: '+arNum(skillKeys.size)+' من '+arNum(rows.length):'';
   document.getElementById('qbMapRows').innerHTML=QabasDiagnostics.nextActivity(path,rows)+
@@ -11452,9 +11460,46 @@ function qbOpenLesson(skill) {
 function qbReviewItems(path,row) {
   const base=qbAssessmentQuestion(path,row.source);
   if (!base) return [];
-  const baseKey=practiceQuestionKey(base);
-  return qbEquivalentPool(path,base).filter(q=>!row.correctIds.includes(q.id) &&
-    !(row.missedItems || []).includes(q.id) && practiceQuestionKey(q)!==baseKey);
+  const excluded=new Set([row.source,...row.correctIds,...(row.missedItems||[])]);
+  const previous=new Set([...excluded].map(id=>qbAssessmentQuestion(path,id)).filter(Boolean).map(practiceQuestionKey));
+  return qbEquivalentPool(path,base).filter(q=>!excluded.has(q.id)&&!previous.has(practiceQuestionKey(q)));
+}
+function qbReviewSessionPlan(path,rows,book,now) {
+  const domains=new Set(),seen=new Set(),items=[];
+  const due=rows.filter(row=>!row.resolved&&row.due<=now).map(row=>{
+    const attempts=book.get(row.skill)||[];
+    return {row,repeated:QabasMastery.assessment(attempts).wrong,
+      last:attempts.reduce((date,e)=>Math.max(date,e.date),row.wrongDate)};
+  }).sort((a,b)=>b.repeated-a.repeated||a.row.due-b.row.due||a.last-b.last);
+  for(const {row} of due){
+    const pool=qbReviewItems(path,row).filter(q=>Number.isInteger(q.answer)&&q.answer>=0&&
+      q.answer<q.options?.length&&!q.answerRule&&!assessmentCompound(q)&&!seen.has(practiceQuestionKey(q)));
+    const q=pool.find(item=>QabasMastery.levels.includes(QabasMastery.cognitive(item))&&
+      !domains.has(QabasMastery.cognitive(item)))||pool[0];
+    if(!q)continue;
+    items.push(q);
+    domains.add(QabasMastery.cognitive(q));
+    seen.add(practiceQuestionKey(q));
+    if(items.length===3)break;
+  }
+  return items;
+}
+function qbStartReviewSession(button) {
+  const path=qbCurrentPath();
+  const rows=qbReviewRows(path);
+  const items=qbReviewSessionPlan(path,rows,qbMasteryBook(path),Date.now());
+  if(!items.length){renderQbMistakes(path);return;}
+  button.disabled=true;
+  const show=index=>qbRenderStudy(path,items[index],'review',{index,total:items.length,advance:()=>{
+    if(index+1<items.length)show(index+1);
+    else {
+      renderQbMistakes(path);
+      const status=document.querySelector('[data-review-session-done]');
+      status.textContent='أتممت جلسة المراجعة.';
+      status.focus();
+    }
+  }});
+  show(0);
 }
 function renderQbMistakes(path,focusSkill='') {
   const rows=qbReviewRows(path).sort((a,b)=>a.due-b.due);
@@ -11465,6 +11510,7 @@ function renderQbMistakes(path,focusSkill='') {
     ['أُغلقت','check',rows.filter(r=>r.resolved)]
   ];
   const evidence=qbMasteryBook(path);
+  const sessionItems=qbReviewSessionPlan(path,rows,evidence,now);
   const responseText=miss=>miss?.response||'لم تُحفظ الإجابة التفصيلية';
   const sources={simulation:'اختبار إلكتروني',filtered:'اختبار إلكتروني',full:'اختبار شامل',short:'اختبار قصير',
     skills:'تشخيص المهارات',diagnostic:'التشخيص التعليمي',daily:'تحدّي اليوم',games:'الألعاب التعليمية',
@@ -11476,6 +11522,11 @@ function renderQbMistakes(path,focusSkill='') {
     const details=diagItem(q,undefined,0);
     const due=!row.resolved&&row.due<=now, items=due?qbReviewItems(path,row):[];
     const support=QabasLearnMaster.link(path,row.skill,'راجع شرح المهارة','learn');
+    const pattern=QabasMastery.mistakePattern(attempts,miss?.error);
+    const worked=qbExamples[path+'|'+row.skill]?.[1];
+    const lesson=qbCurriculum(path).lessons.find(entry=>entry.id===row.skill);
+    const links=lesson?actionButton(qbCompanionRoute(path,lesson.id,'solve'),'الحل خطوة بخطوة','mastery')+
+      actionButton(assessmentScopeBankRoute({path,semester:lesson.semester,chapter:lesson.chapterId,lesson:lesson.id}),'أسئلة الدرس','bank'):'';
     return '<details data-review-skill="'+qbEscape(row.skill)+'"'+(row.skill===focusSkill?' open':'')+'><summary>'+
       qbEscape(q.lesson||q.skill)+' · '+arNum(row.correctIds.length)+' من ٣</summary>'+
       '<p>'+qbEscape(subjectTitle(path))+' · '+qbEscape(QabasMastery.cognitive(q)||'مجال غير مصنّف')+'</p>'+
@@ -11484,21 +11535,29 @@ function renderQbMistakes(path,focusSkill='') {
       '<p>إجابتك السابقة: '+qbEscape(responseText(miss))+'</p>'+
       (details?.correctAnswer?'<p>الإجابة الصحيحة: '+qbEscape(details.correctAnswer)+'</p>':'')+
       '<p>'+QabasLearningFeedback.explanation(q,miss?.response,'wrong')+'</p>'+
-      (miss?.error?'<p>تفسير محتمل: '+qbEscape(miss.error)+'</p>':'')+
+      (pattern?'<p>نمط محتمل تكرّر في إجابات مستقلة: '+qbEscape(pattern)+'</p>':'')+
+      (worked?'<details><summary>مثال محلول</summary><p>'+qbEscape(worked)+'</p></details>':'')+
       (row.resolved?'':'<p>موعد المراجعة: '+qbDate.format(row.due)+'</p>')+
       (attempts.length?'<details><summary>المحاولات المرتبطة · '+arNum(attempts.length)+'</summary><ul>'+
         attempts.slice().sort((a,b)=>b.date-a.date).slice(0,8).map(entry=>'<li>'+qbDate.format(entry.date)+' · '+
         (sources[entry.origin]||'تدريب تعليمي')+' · '+(entry.correct?'صحيحة':entry.points>0?'جزئية':'خاطئة')+'</li>').join('')+'</ul></details>':'')+
       (items.length?'<button class="btn primary" type="button" data-source="'+qbEscape(row.source)+
         '" onclick="qbStartReview(this)">ابدأ المراجعة</button><p class="qb-practice-status" role="status"></p>':
-        due?'<p>تحتاج هذه المهارة إلى أسئلة مكافئة إضافية.</p>':'')+support+'</details>';
+        due?'<p>تحتاج هذه المهارة إلى أسئلة مكافئة إضافية.</p>':'')+
+      '<div class="q-workspace-actions">'+support+links+'</div></details>';
   };
-  qbPage(path,'أخطائي','<div class="q-learning-workspace"><div id="qbStudy"></div>'+
+  qbPage(path,'أخطائي','<div class="q-learning-workspace">'+
+    (sessionItems.length?'<section class="learning-box qv4-review-session">'+QabasVisualV2.pose('review')+
+      '<div><h3>مراجعة قصيرة</h3><p>أسئلة من المهارات المستحقة للمراجعة: '+arNum(sessionItems.length)+'</p>'+
+      '<button class="btn primary" type="button" data-review-session-start>ابدأ المراجعة القصيرة</button></div></section>':'')+
+    '<p data-review-session-done tabindex="-1" role="status"></p><div id="qbStudy"></div>'+
     (!rows.length?'<p class="learning-box">لا توجد أخطاء محفوظة للمراجعة.</p>':'')+
     '<div class="qb-review-states">'+states.map(([title,icon,list])=>learningBox(
       QabasIcons.html(icon)+' '+title+' · '+arNum(list.length),list.map(card).join(''))).join('')+'</div>'+
     '<div class="q-workspace-actions">'+qbRouteLink('map',path,'عرض خريطة أدائي')+actionButton('progress','عرض المحاولات')+'</div>'+
     '<details class="subject-extra"><summary>مواعيد المراجعة</summary><p>تبدأ المراجعة بعد يوم، ثم بعد ثلاثة أيام، ثم بعد سبعة أيام. تُغلق المراجعة بعد ثلاث إجابات صحيحة في أسئلة مختلفة دون تلميحات.</p></details></div>','review');
+  const start=document.querySelector('[data-review-session-start]');
+  if(start)start.onclick=()=>qbStartReviewSession(start);
   if(focusSkill) {
     const selected=[...document.querySelectorAll('[data-review-skill]')].find(node=>node.dataset.reviewSkill===focusSkill);
     selected?.querySelector('summary')?.focus();
@@ -11509,7 +11568,11 @@ function qbStartReview(button) {
   const row=qbReviewRows(path).find(item=>item.source===source);
   const item=practiceCycleFor(button,source).next(row?qbReviewItems(path,row):[]);
   button.nextElementSibling.textContent=item?'':QabasPracticeCycle.exhausted;
-  if (item) qbRenderStudy(path,item,'review');
+  if (item) {
+    const start=document.querySelector('[data-review-session-start]');
+    if(start)start.disabled=false;
+    qbRenderStudy(path,item,'review');
+  }
 }
 let qbStudy=null;
 const practiceCycles=new WeakMap();
@@ -11556,10 +11619,10 @@ function practiceCycleFor(container,scope) {
   }
   return state.cycle;
 }
-function qbRenderStudy(path,item,origin) {
+function qbRenderStudy(path,item,origin,session=null) {
   if (!item) return;
   const q=math4ShuffleChoices(item);
-  qbStudy={path,q,origin,choice:null,hint:false,done:false};
+  qbStudy={path,q,origin,session,choice:null,hint:false,done:false};
   const el=document.getElementById('qbStudy');
   const lesson=el.dataset.practiceLesson;
   if(lesson){
@@ -11578,11 +11641,13 @@ function qbRenderStudy(path,item,origin) {
   const title=origin==='diagnostic'?'التشخيص القبلي | '+qbEscape(q.lesson || q.skill)
     : origin==='review'?'سؤال المراجعة':'جرّب بنفسك';
   el.innerHTML=`<article class="learning-box"><h3 tabindex="-1">${title}</h3>
+    ${session?'<p data-review-position>السؤال '+arNum(session.index+1)+' من '+arNum(session.total)+'</p>':''}
     <p>${assessmentInteractivePrompt(q)} ${assessmentOriginBadge(q)}</p>${assessmentInstructionMarkup(q)}${questionDataTable(q,true)}${math4Interaction(q,'qbChooseStudy','qbEnableStudy()')}
     ${QabasQuestionView.confirmAnswerButton({id:'qbSubmitStudy',onClick:'qbSubmitStudy()',disabled:true})}
     ${origin==='guided' && path!=='timss8math' && !assessmentCompound(q)?'<button type="button" class="btn secondary" onclick="qbHintStudy()">أحتاج تلميحًا</button>':''}
     <div id="qbStudyFeedback" role="status"></div></article>`;
   el.querySelector('h3').focus({preventScroll:true});
+  if(session)el.scrollIntoView({block:'nearest'});
 }
 function qbChooseStudy(button,choice) {
   if (qbStudy.done) return;
@@ -11619,6 +11684,12 @@ function qbSubmitStudy() {
     if (grade.parts) showAssessmentPartFeedback(feedback,grade);
     else feedback.textContent=`${openAnswerStates[grade.status]}. ${grade.feedback} ${grade.status==='correct'?'':grade.answer}`;
   } else feedback.textContent=QabasLearningFeedback.result(st.q,{selected:value,status:right?'correct':partial?'partial':'wrong'});
+  if(!written&&(st.origin==='review'||st.origin==='daily')){
+    const purpose=right?(st.origin==='daily'?'achievement':'extend'):'retry';
+    feedback.classList.add('qv4-study-feedback');
+    feedback.insertAdjacentHTML('afterbegin',QabasVisualV2.pose(purpose));
+    if(!right)feedback.insertAdjacentHTML('beforeend','<p>اقرأ التفسير، ثم جرّب تطبيق الفكرة في سؤال آخر.</p>');
+  }
   if (!right) {
     const support=QabasLearnMaster.link(st.path,qbSkill(st.q),'راجع شرح المهارة','error');
     if (support) feedback.insertAdjacentHTML('afterend',support);
@@ -11626,9 +11697,14 @@ function qbSubmitStudy() {
   if (st.origin==='review') {
     const button=document.createElement('button');
     button.className='btn secondary';
-    button.textContent='تحديث قائمة المراجعة';
-    button.onclick=()=>renderQbMistakes(st.path);
-    feedback.after(button);
+    button.textContent=st.session?(st.session.index+1<st.session.total?'السؤال التالي':'إنهاء المراجعة'):'تحديث قائمة المراجعة';
+    button.onclick=st.session?.advance||(()=>renderQbMistakes(st.path));
+    if(st.session){
+      const actions=document.createElement('div');
+      actions.className='qv4-review-next';
+      actions.append(button);
+      feedback.after(actions);
+    }else feedback.after(button);
   }
 }
 
@@ -11935,15 +12011,19 @@ function renderQbDaily(path) {
     <div class="qb-toolbar"><label>اختر يومًا<select id="qbDailySelect" onchange="qbOpenDaily()">
       ${days.map((day,i)=>`<option value="${day}">${i===0?'أحدث تحدٍ | ':''}${qbDate.format(day*qbDay)}</option>`).join('')}</select></label>
       <button class="btn secondary" type="button" onclick="qbOpenDaily(true)">تحدي الاستدلال الأسبوعي</button></div><div id="qbStudy"></div>`,'daily');
+  document.getElementById('qbStudy').insertAdjacentHTML('afterend','<div class="q-workspace-actions">'+
+    qbRouteLink('mistakes',path,'راجع أخطاءك')+qbRouteLink('labs',path,'تحديات المختبرات')+'</div>');
   qbOpenDaily();
 }
 function qbOpenDaily(weekly=false) {
   const path=qbCurrentPath(), day=Number(document.getElementById('qbDailySelect').value);
   if (!qbSchoolDays(new Date()).includes(day)) return;
   const catalog=qbCatalog(path);
-  const current=qbSchoolDays(new Date())[0]===day;
-  const needs=current && !weekly ? qbMapData(path).filter(s=>s.status==='support').flatMap(s=>s.items) : [];
-  const pool=weekly ? catalog.filter(q=>q.cognitive==='الاستدلال') : needs.length ? needs : catalog;
+  const pool=weekly ? catalog.filter(q=>QabasMastery.cognitive(q)==='الاستدلال') : catalog;
+  if(!pool.length){
+    document.getElementById('qbStudy').textContent='لا يتوفر تحدٍ لهذا الاختيار حاليًا.';
+    return;
+  }
   const index=(weekly ? Math.floor((day+4)/7) : day-Math.floor((day+4)/7)*2)%pool.length;
   qbRenderStudy(path,pool[index],'daily');
 }
@@ -13559,7 +13639,8 @@ function assessmentQuestionType(q) {
   return q.answerRule?'short-answer':'written';
 }
 function matchesAssessmentAdvanced(q,scope) {
-  return (!scope.level || q.level===scope.level) && (!scope.type || assessmentQuestionType(q)===scope.type
+  return (!scope.domain || (q.contentDomain||q.domain)===scope.domain) &&
+    (!scope.level || q.level===scope.level) && (!scope.type || assessmentQuestionType(q)===scope.type
     || scope.type==='written' && (assessmentCompound(q) || openRubrics[q.id]?.numeric))
     && QabasQuestionSources.matches(q,scope.origin);
 }
@@ -13643,8 +13724,10 @@ function assessmentBankHeader(scope,pool) {
       <label>الدرس<select id="${prefix}Lesson" onchange="${change('lesson')}">${assessmentBankLessonOptions(scope)}</select></label>
       ${QabasCurriculumDirectory.search({label:'البحث في الأسئلة',placeholder:'ابحث في الأسئلة',visibleLabel:true,maxlength:70,value:scope.search,attribute:'id="'+prefix+'Search" oninput="'+update+'"'})}
     </div>
-    <details class="assessment-customization"><summary>تخصيص الأسئلة</summary>
+    <details class="assessment-customization"${scope.domain||scope.cognitive?' open':''}><summary>تخصيص الأسئلة</summary>
       <div class="science4-filter-controls assessment-question-fields">
+        ${scope.domain?'<label>مجال المحتوى<select data-assessment-filter="domain" onchange="'+update+'">'+
+          assessmentBankOptions([{id:scope.domain,title:scope.domain}],scope.domain,'كل المجالات',item=>item.title)+'</select></label>':''}
         <label>المجال المعرفي<select id="${prefix}Cognitive" onchange="${update}">
           <option value="">الكل</option>${cognitiveOrder.map(title=>`<option${title===scope.cognitive?' selected':''}>${title}</option>`).join('')}
         </select></label>
@@ -13812,7 +13895,7 @@ function grade8ScopeFromFields(path) {
 function grade8ScopedPool(scope) {
   const search=math4SearchText(scope.search);
   const bank=scope.path==='timss8math'?math8AssessmentBank:[...formBank[scope.path],...science8SourceActivities.values()];
-  return bank.filter(q=>(!scope.semester || q.semester===scope.semester) && (!scope.domain || q.domain===scope.domain)
+  return bank.filter(q=>(!scope.semester || q.semester===scope.semester)
     && (!scope.chapter || String(q.chapterId)===scope.chapter)
     && (!scope.lesson || q.lessonId===scope.lesson || scope.path==='timss8math' && q.skill===scope.lesson)
     && (!scope.cognitive || q.cognitive===scope.cognitive) && (!scope.skill || q.skill===scope.skill)

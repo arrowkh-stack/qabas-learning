@@ -139,25 +139,30 @@
       '<details><summary>'+escape(unit)+'</summary><div class="qcp-table">'+table(columns,rows)+'</div></details>').join('')||
         '<p>لا تتوفر أسئلة موثّقة لهذا النطاق.</p>';
   }
-  function support(view,path,practice,{print=false}={}){
-    const students=view.students?[...view.students.values()]:[view];
+  function support(view,path,practice,{print=false,roster}={}){
+    const students=view.students?[...view.students]:[[null,view]];
     const results=model.summaries(view,'skill',path,mastery).map(skill=>{
-      const items=students.flatMap(student=>{
+      const items=students.flatMap(([id,student])=>{
         const rows=student.observed.filter(row=>row.path===path&&row.skill===skill.key);
         const evaluation=mastery.assessment(rows);
-        return evaluation.independent?[mastery.suggest(rows).kind]:[];
+        if(!evaluation.independent)return [];
+        return [{id,kind:mastery.suggest(rows).kind}];
       });
-      return {...skill,repeated:items.filter(item=>item==='examples').length,enrichment:items.filter(item=>item==='extend').length};
+      return {...skill,repeated:items.filter(item=>item.kind==='examples'||item.kind==='review').map(item=>item.id),
+        enrichment:items.filter(item=>item.kind==='extend').map(item=>item.id)};
     });
-    const review=results.filter(row=>row.repeated).sort((a,b)=>b.repeated-a.repeated).slice(0,4);
-    const enrich=results.filter(row=>row.enrichment).sort((a,b)=>b.enrichment-a.enrichment).slice(0,3);
-    const make=row=>{
+    const review=results.filter(row=>row.repeated.length).sort((a,b)=>b.repeated.length-a.repeated.length).slice(0,4);
+    const enrich=results.filter(row=>row.enrichment.length).sort((a,b)=>b.enrichment.length-a.enrichment.length).slice(0,3);
+    const make=(row,ids)=>{
       const link=!print&&practice?.(path,row.lesson||row.key);
-      return '<li>'+escape(row.label)+(link?' · <a href="'+escape(link)+'">افتح التدريب المرتبط</a>':'')+'</li>';
+      const names=!print&&roster?ids.map(id=>roster.get(id)?.name).filter(Boolean):[];
+      const group=view.students?' · عدد الطلبة: '+n(ids.length):'';
+      return '<li>'+escape(row.label)+group+(link?' · <a href="'+escape(link)+'">افتح التدريب المرتبط</a>':'')+
+        (names.length?'<details><summary>أسماء الطلبة</summary><ul>'+names.map(name=>'<li>'+escape(name)+'</li>').join('')+'</ul></details>':'')+'</li>';
     };
     const missing=model.summaries(view,'cognition',path,mastery).filter(row=>row.current===null).map(row=>row.label);
-    return (review.length?'<h4>مراجعة موجّهة حسب الأخطاء المتكررة</h4><ul>'+review.map(make).join('')+'</ul>':'')+
-      (enrich.length?'<h4>جوانب قوة وفرص إثراء</h4><ul>'+enrich.map(make).join('')+'</ul>':'')+
+    return (review.length?'<h4>مجموعات المراجعة حسب المهارة</h4><ul>'+review.map(row=>make(row,row.repeated)).join('')+'</ul>':'')+
+      (enrich.length?'<h4>جوانب قوة وفرص إثراء</h4><ul>'+enrich.map(row=>make(row,row.enrichment)).join('')+'</ul>':'')+
       (missing.length?'<p>اجمع أدلة إضافية في '+escape(missing.join('، '))+'.</p>':'')+
       (!review.length&&!enrich.length?'<p>تتضح أولويات الدعم مع ورود إجابات مستقلة إضافية.</p>':'');
   }

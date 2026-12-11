@@ -40,6 +40,11 @@ async function run(){
   await plan.locator('input[name="target"]').fill(target);
   await plan.getByRole('button',{name:'حفظ الخطة'}).click();
   assert.match(await plan.locator('[data-plan-today]').innerText(),/ابدأ التشخيص/);
+  const resources=plan.locator('[data-plan-resources]');
+  await resources.locator(':scope > summary').click();
+  assert.match(await resources.getByRole('button',{name:'إعداد اختبار موقّت'}).getAttribute('data-role-route'),/qb-full-timss4math/);
+  const knowledge=await resources.getByRole('button',{name:'المعرفة',exact:true}).getAttribute('data-role-route');
+  assert.match(decodeURIComponent(knowledge),/cognitive=المعرفة/);
   const planBefore=await page.evaluate(()=>qbRead('study-plans',{}));
   await page.evaluate(course=>{
     const plans=qbRead('study-plans',{});
@@ -47,6 +52,7 @@ async function run(){
     qbWrite('study-plans',plans);
   },course);
   await page.reload();
+  await plan.locator('[data-plan-today]').waitFor();
   assert.match(await plan.locator('[data-plan-today]').innerText(),/ابدأ التشخيص/);
   assert.equal(await page.evaluate(course=>qbRead('study-plans',{})[course].target,course),planBefore[course].target);
   if(shots)await plan.screenshot({path:path.join(shots,'plan-'+width+'.png')});
@@ -181,6 +187,33 @@ async function run(){
   await page.locator('[data-evidence-filter=""]').click();
   assert.equal(await page.locator('[data-evidence-count]').textContent(),'');
   if(shots)await page.locator('#qbMapRows').screenshot({path:path.join(shots,'evidence-map-'+width+'.png')});
+  const planned=await page.evaluate(course=>{
+    const past=Date.now()-2*qbDay;
+    const eligible=q=>q.options?.length>1&&Number.isInteger(q.answer)&&!q.answerRule&&!assessmentCompound(q);
+    for(const list of Map.groupBy(qbCatalog(course).filter(eligible),qbSkill).values()){
+      if(list.length<3)continue;
+      const source=list[0];
+      qbRecord(course,source,(source.answer+1)%source.options.length,'guided',past);
+      if(qbReviewRows(course).filter(row=>!row.resolved&&row.due<=Date.now()).length>=3)break;
+    }
+    return qbReviewSessionPlan(course,qbReviewRows(course),qbMasteryBook(course),Date.now()).map(q=>q.id);
+  },course);
+  assert(planned.length>=2&&planned.length<=3);
+  await page.goto(base+'#qb-mistakes-'+course);
+  await page.locator('[data-review-session-start]').click();
+  for(const [index,id] of planned.entries()){
+    assert.equal(await page.locator('#qbStudy').getAttribute('data-question'),id);
+    const answer=await page.evaluate(()=>qbStudy.q.answer);
+    await page.locator('#qbStudy button.qb-choice-card').nth(answer).click();
+    await page.locator('#qbSubmitStudy').click();
+    assert.match(await page.locator('#qbStudyFeedback').innerText(),/أحسنت/);
+    assert.match(await page.locator('#qbStudyFeedback img').getAttribute('src'),/explore\.webp$/);
+    if(index===0&&shots)await page.locator('#qbStudy').screenshot({path:path.join(shots,'short-review-'+width+'.png')});
+    await page.locator('#qbStudy').getByRole('button',{name:index===planned.length-1?'إنهاء المراجعة':'السؤال التالي'}).click();
+  }
+  assert.equal(await page.locator('[data-review-session-done]').textContent(),'أتممت جلسة المراجعة.');
+  const completed=await page.evaluate(course=>qbReviewRows(course).flatMap(row=>row.correctIds),course);
+  assert(planned.every(id=>completed.includes(id)));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await context.close();
   console.log(width+' '+theme+' · plan, map, estimation, prism, focus, exam and lab errors, skips and 3-step review passed');

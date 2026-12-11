@@ -160,4 +160,13 @@
     gap:var(--q-ui-gap);
   }
   #detailView :is(.family-progress,.qb-teacher) :is(.family-report-format, .family-filters) :is(select,input) { min-block-size:44px; }
+  .qv4-review-session { display:flex; align-items:center; gap:var(--q-ui-gap); }
+  .qv4-review-session > img { flex:none; }
+  .qv4-review-session > div { min-inline-size:0; }
+  .qv4-review-session h3 { margin-block-start:0; }
+  .qv4-study-feedback { display:flow-root; margin-block:.7rem; }
+  .qv4-study-feedback > img { float:inline-end; margin-inline-start:.75rem; }
+  .qv4-review-next { display:flex; justify-content:flex-end; }
+  [data-review-session-done]:empty { display:none; }
+  [data-review-position] { color:var(--q-ui-muted); }
 }

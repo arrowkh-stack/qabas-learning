@@ -173,11 +173,13 @@
       .sort((a,b)=>a.priority-b.priority);
     const strength=skills.find(row=>row.kind==='extend');
     const priority=skills.find(row=>row.kind==='examples'||row.kind==='review');
+    const supported=skills.filter(row=>['examples','review','extend'].includes(row.kind));
     return '<section class="learning-box" data-family-section="priorities"><h3>أولويات التحسين</h3>'+
       (priority?'<p><strong>مهارة للمراجعة</strong> '+content(priority.label)+'</p>':'')+
       (strength?'<p><strong>أدلة مستقلة داعمة</strong> '+content(strength.label)+'</p>':'')+
       (!strength&&!priority?'<p>تتضح الأولويات بعد مزيد من الإجابات المستقلة.</p>':'')+
-      '</section><div data-family-section="support">'+QabasDiagnostics.nextActivity(path,model.all,true)+'</div>';
+      '</section>'+(supported.length?'<div data-family-section="support">'+
+        QabasDiagnostics.nextActivity(path,supported,true)+'</div>':'');
   }
   function matchRows(model,filters) {
     return model.activities.filter(row=>(!filters.type||row.type===filters.type)&&

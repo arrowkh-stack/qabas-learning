@@ -52,6 +52,22 @@
       button:'افتح المراجعة',reason:'راجع الأسئلة المستحقة أو عد إلى شرح المهارات السابقة.',time:Math.min(minutes,7)};
     return {route:'qb-map-'+path,button:'عرض خريطة أدائي',reason:'تظهر هنا الشواهد المحفوظة من مراحل الخطة.',time:null};
   }
+  function resources(path) {
+    const questions=assessmentScopedPool({path,semester:0},'simulation');
+    const bank=scope=>assessmentBankEntry(assessmentScopeBankRoute({path,semester:0,...scope}),'simulation');
+    const domains=[...new Set(questions.map(q=>q.contentDomain||q.domain).filter(Boolean))];
+    const types=[...new Set(questions.map(assessmentQuestionType))];
+    const links=items=>'<div class="q-workspace-actions">'+items.join('')+'</div>';
+    return '<details class="learning-box" data-plan-resources><summary>أدوات الاستعداد</summary>'+
+      '<h4>مجالات التفكير</h4>'+links(QabasMastery.levels.filter(cognitive=>questions.some(q=>QabasMastery.cognitive(q)===cognitive))
+        .map(cognitive=>actionButton(bank({cognitive}),cognitive,'bank')))+
+      (domains.length?'<details><summary>مجالات المحتوى</summary>'+links(domains.map(domain=>actionButton(bank({domain}),domain,'bank')))+'</details>':'')+
+      '<details><summary>أنواع الأسئلة</summary>'+links(types.filter(type=>assessmentTypeLabels[type])
+        .map(type=>actionButton(bank({type}),assessmentTypeLabels[type],'bank')))+'</details>'+
+      '<h4>المحاكاة والمراجعة</h4><p>حدّد وقتًا للمحاكاة واترك دقائق لمراجعة إجاباتك قبل التسليم.</p>'+
+      links([qbRouteLink('full',path,'إعداد اختبار موقّت'),qbRouteLink('mistakes',path,'مراجعة أخطائي'),
+        qbRouteLink('map',path,'عرض خريطة أدائي')])+'</details>';
+  }
   function display(host,config){
     const today=calendar.format(new Date());
     const done=config?complete(config.path,config.started):[];
@@ -68,7 +84,7 @@
       '<p data-plan-completed>المراحل المكتملة: '+arNum(done.filter(Boolean).length)+' من '+arNum(stages.length)+'</p></section>'+
       '<details><summary>المراحل القادمة والسجل</summary><ol>'+stages.map(([label],i)=>
         '<li>'+label+' · '+(done[i]?'مكتملة':i===step?'اليوم':'قادمة')+'</li>').join('')+'</ol></details>':
-      '<p>اختر المادة والوقت المتاح لتظهر مهمتك الأولى هنا.</p>')+
+      '<p>اختر المادة والوقت المتاح لتظهر مهمتك الأولى هنا.</p>')+(config?resources(config.path):'')+
       '<details'+(config?'':' open')+'><summary>'+ (config?'تعديل الخطة':'إعداد خطة اختيارية')+'</summary>'+
       '<form class="q-workspace-fields"><label>الصف والمادة<select name="subject">'+options+'</select></label>'+
       '<label>الموعد المستهدف<input type="date" name="target" required min="'+today+'" value="'+(config&&validDate(config.target)?config.target:'')+'"></label>'+
