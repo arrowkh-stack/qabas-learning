@@ -1495,9 +1495,7 @@ body:not(.entry-mode) .interior-brand {
 
   <div class='container'>
     <div class="role-switch qb-no-print" data-qabas-role-switch aria-hidden="true">
-      <h1 id="qabasRoleHomeTitle" class="qabas-role-home-title" tabindex="-1"></h1>
-      <button type="button" class="btn secondary" data-role-choose disabled>مسار الطالب</button>
-      <button type="button" class="btn secondary" data-role-map disabled>دليلك في قَبَس</button>
+      <span id="qabasRoleHomeTitle" class="qabas-role-home-title" tabindex="-1"></span>
     </div>
     <div class="topnav interior-brand">
       <div class="interior-brand-mark">
@@ -18045,11 +18043,19 @@ function renderRoute() {
     teacherWorksheetPath || teacherPanel || familyPath || familyReports || journey || scienceScope || transferGuide || masteryScope || ['story','timss','timss4','timss8'].includes(id)
     || Object.hasOwn(banks,id) || Object.hasOwn(learningPages,id);
   document.body.classList.toggle('entry-mode', !hasRoute);
+  const roleTitle=document.getElementById('qabasRoleHomeTitle');
+  if (hasRoute) {
+    roleTitle.removeAttribute('role');
+    roleTitle.removeAttribute('aria-level');
+  } else {
+    roleTitle.setAttribute('role','heading');
+    roleTitle.setAttribute('aria-level','1');
+  }
   const scope=scopedActivity?assessmentScopeForRoute():null;
   const emptyScope=scope && !assessmentScopedPool(scope,activity[1]).length;
   document.body.classList.toggle('print-worksheet', activity?.[1] === 'worksheet' && !emptyScope);
   if(hasRoute && !QabasRoles.allowed(id)){
-    showLearningPage('privacy','<p>هذه الأداة مخصّصة لمسار آخر في قَبَس.</p><div class="qb-toolbar"><button type="button" class="btn primary" data-role-choose>تغيير الدور</button><button type="button" class="btn secondary" onclick="goHome()">الصفحة الرئيسية</button></div>','اختيار المسار المناسب');
+    showLearningPage('privacy','<p>هذه الأداة مخصّصة لمسار آخر في قَبَس.</p><div class="qb-toolbar"><button type="button" class="btn secondary" onclick="goHome()">الصفحة الرئيسية</button></div>','اختيار المسار المناسب');
     return;
   }
   if (!hasRoute) {

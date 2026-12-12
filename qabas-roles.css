@@ -1,6 +1,44 @@
 [data-role-hidden] { display: none !important; }
-.role-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .7rem 0; }
-.role-switch .btn { margin: 0; }
+.role-switch[data-qabas-role-switch] {
+  display:flex;
+  box-sizing:border-box;
+  inline-size:min(100%,980px);
+  margin:.3rem auto .1rem;
+  align-items:center;
+  gap:.35rem;
+}
+.role-switch .qabas-role-home-title {
+  display:inline-flex;
+  align-items:center;
+  gap:.3em;
+  min-inline-size:0;
+  margin-inline-end:auto;
+  color:var(--q-ui-ink,#153f45);
+  font:700 clamp(.85rem,2.7vw,1.18rem)/1.45 "Noto Kufi Arabic",Tahoma,sans-serif;
+}
+.qabas-role-inline-art {
+  inline-size:clamp(1.65rem,6.5vw,2.125rem);
+  block-size:clamp(1.65rem,6.5vw,2.125rem);
+  object-fit:contain;
+  flex:none;
+  vertical-align:middle;
+}
+.role-switch > .btn:is([data-role-choose],[data-role-map]) {
+  display:inline-flex;
+  align-items:center;
+  gap:.3em;
+  flex:none;
+  min-block-size:44px;
+  margin:0;
+  padding:.22rem .55rem;
+  border-radius:.6rem;
+  font-size:clamp(.75rem,2.45vw,.875rem);
+  line-height:1.3;
+  white-space:nowrap;
+}
+@media screen and (max-width:520px) {
+  [data-qabas-standalone] .role-switch [data-role-map] .qabas-role-map-label { display:none; }
+}
 body:has(#challengeBody[data-floating-activity]) .role-switch [data-role-map] { display: none; }
 .role-dialog {
   box-sizing: border-box; inline-size: min(50rem, calc(100% - 1rem)); max-block-size: min(92dvh, 60rem);
@@ -216,10 +254,12 @@ body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; 
   .qabas-role-picker h2:focus { outline:none }
   .qabas-role-picker [role=status]:empty { display:none }
   .qabas-role-picker .role-grid {
+    --q-role-gap:clamp(.35rem,2vw,1rem);
     inline-size:100%;
     min-inline-size:0;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:clamp(.35rem,2vw,1rem);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,max(5.25rem,calc((100% - 2 * var(--q-role-gap)) / 3))),1fr));
+    grid-auto-rows:1fr;
+    gap:var(--q-role-gap);
   }
   .qabas-role-picker .role-card {
     display:flex;
@@ -238,10 +278,11 @@ body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; 
     font:700 clamp(.72rem,2.45vw,1.05rem)/1.5 "Noto Kufi Arabic",Tahoma,sans-serif;
     cursor:pointer;
   }
-  .qabas-role-picker .role-card:is(:hover,:focus-visible) {
+  .qabas-role-picker .role-card:is(:hover,:focus-visible,:active,[aria-current="true"]) {
     border-color:var(--q-ui-accent,#17665d);
     background:var(--q-ui-hover,#edf6f0);
   }
+  .qabas-role-picker .role-card:active { box-shadow:none; }
   .qabas-role-picker .role-card:focus-visible { outline:2px solid var(--q-ui-accent,#17665d);outline-offset:2px }
   .qabas-role-picker .role-card img {
     inline-size:min(100%,clamp(3.1rem,13vw,7rem));
@@ -255,42 +296,6 @@ body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; 
     align-items:stretch;
     gap:clamp(.65rem,1.8vw,1.15rem);
     padding-block:.25rem 1.15rem;
-  }
-  .qabas-role-home-title { display:none }
-  body.entry-mode:not([data-qabas-welcome]) .role-switch[data-qabas-role-switch] {
-    inline-size:min(100%,980px);
-    margin:.3rem auto .1rem;
-    align-items:center;
-    justify-content:space-between;
-    flex-wrap:nowrap;
-    gap:.35rem;
-  }
-  body.entry-mode .role-switch .qabas-role-home-title {
-    display:inline-flex;
-    align-items:center;
-    gap:.3em;
-    margin:0;
-    color:var(--q-ui-ink,#153f45);
-    font:700 clamp(.85rem,2.7vw,1.18rem)/1.45 "Noto Kufi Arabic",Tahoma,sans-serif;
-    white-space:nowrap;
-  }
-  .qabas-role-inline-art {
-    inline-size:clamp(1.65rem,6.5vw,2.125rem);
-    block-size:clamp(1.65rem,6.5vw,2.125rem);
-    object-fit:contain;
-    flex:none;
-    vertical-align:middle;
-  }
-  body.entry-mode:not([data-qabas-welcome]) .role-switch[data-qabas-role-switch] > [data-role-choose] {
-    display:inline-flex;
-    align-items:center;
-    gap:.3em;
-    min-block-size:44px;
-    padding:.22rem .55rem;
-    border-radius:.6rem;
-    font-size:clamp(.75rem,2.45vw,.875rem);
-    line-height:1.3;
-    white-space:nowrap;
   }
   #homeView .entry-layout > .qv2-hero { margin-block:0 }
   @media (min-height:700px) {

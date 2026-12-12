@@ -1,23 +1,38 @@
 (() => {
   const preference='qabas-roles-v1';
+  const rolesScript=globalThis.document?.currentScript?.src;
   const dailyDescription='سؤال جديد كل يوم دراسي.';
   const roles=Object.freeze({
-    teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميّز', icon:'role-teacher.svg',
+    teacher:{label:'المعلم', card:'أنا معلم', motto:'أصنع التميّز', icon:'role-teacher.svg', mascot:'organise',
       mission:'أُمكّن طلابي، وأنمّي قدراتهم، وأصنع فرص النجاح.', welcome:'مرحبًا بك يا صانع التميز',
       intro:'بخبرتك وعطائك، تصنع فرص النجاح، وتنمّي قدرات طلابك، وتسهم في بناء جيل يرفع اسم البحرين.',
       tools:'في قَبَس، تجد أدوات تساعدك على التخطيط والتدريب والتشخيص والتقويم وتنمية المهارات والكفايات.',
       closing:'بعطائك اليوم... نصنع مستقبل الغد.', map:'أدواتك لصناعة التميز'},
-    parent:{label:'ولي الأمر',card:'أنا ولي أمر',motto:'أساند التميّز',icon:'role-parent.svg',
+    parent:{label:'ولي الأمر',card:'أنا ولي أمر',motto:'أساند التميّز',icon:'role-parent.svg',mascot:'family',
       mission:'أدعم ابني، وأشجعه، وأشاركه رحلة النجاح.',welcome:'مرحبًا بك يا شريك النجاح',
       intro:'بدعمك وتشجيعك ومتابعتك، تمنح ابنك الثقة ليكتشف قدراته ويحقق طموحاته.',
       tools:'في قَبَس، تجد أدوات تساعدك على متابعة رحلة تعلم ابنك، والتدريب معه، واكتشاف نقاط قوته وفرص تحسينه.',
       closing:'بدعمك... ينمو التميز.', map:'أدواتك لمساندة رحلة نجاح ابنك'},
-    student:{label:'الطالب',card:'أنا طالب',motto:'أحقق التميّز',icon:'role-student.svg',
+    student:{label:'الطالب',card:'أنا طالب',motto:'أحقق التميّز',icon:'role-student.svg',mascot:'welcome',
       mission:'أتعلّم، وأتحدى نفسي، وأرفع اسم وطني.',welcome:'مرحبًا بك يا بطل المستقبل',
       intro:'كل سؤال تحلّه، وكل فكرة تكتشفها، وكل تحدٍّ تتغلب عليه، هو خطوة نحو نجاحك وتميز وطنك البحرين.',
       tools:'في قَبَس، ستتعلّم وتلعب وتكتشف وتتحدى نفسك وتنمّي مهاراتك في الرياضيات والعلوم.',
       closing:'تعلّم بثقة... وتألق بطموح.', map:'عالمك للتعلم والاكتشاف والتميز'}
   });
+  function roleImage(role, className='', loading='eager') {
+    const image=document.createElement('img');
+    const asset='./assets/visual-v2/mascot/'+(roles[role]||roles.student).mascot+'.webp';
+    image.src=rolesScript?new URL(asset,rolesScript).href:asset;
+    image.className=className;
+    image.alt='';
+    image.width=384;
+    image.height=384;
+    image.decoding='async';
+    image.loading=loading;
+    image.setAttribute('aria-hidden','true');
+    image.addEventListener('error',()=>image.remove(),{once:true});
+    return image;
+  }
   function preferences() {
     try { return JSON.parse(localStorage.getItem(preference)) || {}; }
     catch { return {}; }
@@ -199,7 +214,7 @@
     if (!nextRole || nextRole===initial && (nextRole==='parent'&&current.familyAccess===true)===familyAccess) return false;
     return applyActiveRole(nextRole,current);
   }
-  globalThis.QabasRoles=Object.freeze({roles,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,journey,
+  globalThis.QabasRoles=Object.freeze({roles,roleImage,storage,familyStores,familySource,labels,catalog,learningCompanion,entry,level,title,description,visible,allowed,journey,
     destinations:()=>homeTiers[role],save,select,activate,sync,
     get initial(){return initial;},get role(){return role;},get realm(){return realm();},
     get advanced(){return role==='teacher';},get familyAccess(){return familyAccess;},get version(){return version;},

@@ -7,37 +7,14 @@
 
   .qabas-welcome { padding-block-start: .25rem; }
   .qabas-role-picker h2 { margin-block: .3rem .4rem; }
-  .qabas-role-picker .role-grid {
-    grid-template-columns: minmax(0,1fr);
-    grid-auto-rows: 1fr;
-    gap: .4rem;
-  }
   .qabas-role-picker .role-card {
-    display: grid;
-    grid-template-columns: auto minmax(0,1fr) auto;
-    justify-content: stretch;
-    justify-items: start;
-    gap: .7rem;
-    padding: .18rem .7rem;
-    text-align: start;
-    border-color: var(--q-ui-line);
-    background: var(--q-ui-ivory);
-    box-shadow: var(--q-phone-card-shadow);
-    font-size: clamp(.9rem,3.55vw,1.05rem);
+    font-size: clamp(.76rem,3.1vw,.98rem);
   }
   .qabas-role-picker .role-card img {
-    inline-size: clamp(3.45rem,17vw,4.55rem);
-    max-block-size: clamp(3.45rem,17vw,4.55rem);
-    aspect-ratio: auto;
+    inline-size: min(100%,clamp(3.35rem,17vw,4.55rem));
   }
-  .qabas-role-picker .qabas-role-picker-arrow[hidden] {
-    display: grid;
-    place-items: center;
-    color: var(--q-ui-gold-ink);
-  }
-  .qabas-role-picker-arrow svg { inline-size: 1rem; block-size: 1rem; }
   @media (orientation:landscape) and (max-height:480px) {
-    .qabas-role-picker .role-card img { inline-size: 3.45rem; max-block-size: 3.45rem; }
+    .qabas-role-picker .role-card img { inline-size: min(100%,3.45rem); }
   }
 
   #homeView #qabasGuideCards {
@@ -65,7 +42,7 @@
     overflow-wrap: anywhere;
   }
   :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card .icon {
-    --q-icon-size: 2.85rem;
+    --q-icon-size: 3rem;
     inline-size: var(--q-icon-size);
     block-size: var(--q-icon-size);
     min-inline-size: 0;

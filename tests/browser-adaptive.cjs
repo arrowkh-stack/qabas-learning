@@ -284,7 +284,7 @@ async function main(){
      await detail.getByRole('link',{name:'تعديل الاختيار',exact:true}).click();
      assert.match(await page.evaluate(()=>location.hash),/^#grade4-science-bank-s1/);
      await page.goto(base+'index.html#qb-teacher');
-     if(role!=='teacher') await page.locator('#detailView [data-role-choose]').waitFor();
+     if(role!=='teacher') await page.locator('[data-qabas-role-switch] [data-role-choose]').waitFor();
      else await page.locator('#detailView').getByRole('heading',{name:'صفوفي',exact:true}).waitFor();
      await page.goto(base+'index.html#worksheet-timss4math');
      await page.locator('.worksheet-page').waitFor();

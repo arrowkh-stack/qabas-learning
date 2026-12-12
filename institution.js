@@ -1,7 +1,7 @@
 // Bahrain mathematics textbook notation. Machine numbers and identifiers remain unchanged.
 
 if (QabasRoles.role !== 'teacher') {
-  document.querySelector('main').innerHTML='<section><h2>أدوات الإنجاز المؤسسي</h2><p>تتوفر هذه الأداة ضمن مسار المعلم.</p><button type="button" class="btn secondary" data-role-choose aria-haspopup="dialog">اختيار مسار آخر</button></section>';
+  document.querySelector('main').innerHTML='<section><h2>أدوات الإنجاز المؤسسي</h2><p>تتوفر هذه الأداة ضمن مسار المعلم.</p></section>';
 } else {
 const aggregateKey='qabas-next-v1-institution';
 const readable=qabasNumberText;

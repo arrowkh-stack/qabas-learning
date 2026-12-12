@@ -54,6 +54,12 @@
     if(location.hash!=='#qabas-guide')location.hash='qabas-guide';
     else document.getElementById('qabasGuideTitle')?.focus();
   }
+  function renderIdentity(title) {
+    if (!title) return;
+    const label=document.createElement('span');
+    label.textContent='مسار '+R.roles[R.role].label;
+    title.replaceChildren(R.roleImage(R.role,'qabas-role-inline-art'),label);
+  }
   function init(options={}) {
     ({activity=()=>null,showHome,showChooser}=options);
     if(!showHome&&!R.initial){
@@ -64,11 +70,14 @@
     }
     const control=document.querySelector('[data-qabas-role-switch]')||document.createElement('div');
     control.className='role-switch qb-no-print';
-    const heading=control.querySelector('#qabasRoleHomeTitle');
-    control.replaceChildren(...(heading?[heading]:[]));
-    control.insertAdjacentHTML('beforeend','<button class="btn secondary" data-role-choose type="button">'+
-      (showHome?QabasIcons.action('switch')+' تغيير المسار':'مسار '+R.roles[R.role].label)+'</button>'+
-      '<button class="btn secondary" data-role-map type="button">'+QabasIcons.html('map')+' دليلك في قَبَس</button>');
+    control.setAttribute('data-qabas-role-switch','');
+    const heading=control.querySelector('#qabasRoleHomeTitle')||document.createElement('span');
+    heading.className='qabas-role-home-title';
+    renderIdentity(heading);
+    control.replaceChildren(heading);
+    control.insertAdjacentHTML('beforeend','<button class="btn secondary" data-role-map type="button" aria-label="دليلك في قَبَس">'+
+      QabasIcons.html('map')+'<span class="qabas-role-map-label">دليلك في قَبَس</span></button>'+
+      '<button class="btn secondary" type="button" data-role-choose>'+QabasIcons.action('switch')+' تغيير المسار</button>');
     const main=document.querySelector('body > .container, body > main');
     if(!control.isConnected)main?.prepend(control);
     control.removeAttribute('aria-hidden');
@@ -76,10 +85,16 @@
     if(picker) picker.innerHTML=['student','teacher','parent'].map(id=>{
       const role=R.roles[id];
       return '<button type="button" class="role-card" data-role-pick="'+id+'">'+
-        QabasVisualV2.roleImage(id).outerHTML+
-        '<span class="role-card-title">'+role.label+'</span>'+
-        '<span class="qabas-role-picker-arrow" aria-hidden="true" hidden>'+QabasIcons.action('next')+'</span></button>';
+        R.roleImage(id).outerHTML+'<span class="role-card-title">'+role.label+'</span></button>';
     }).join('');
+    function markSelection() {
+      for(const card of picker?.children||[]) {
+        if(card.dataset.rolePick===R.initial) card.setAttribute('aria-current','true');
+        else card.removeAttribute('aria-current');
+      }
+    }
+    markSelection();
+    document.addEventListener('qabas-role-changed',markSelection);
     document.addEventListener('click',event=>{
       if(event.target.closest('[data-role-choose]')) choose();
       if(event.target.closest('[data-role-map]')) map();
@@ -115,9 +130,7 @@
     nav.dataset.role=R.role;
     nav.innerHTML=R.destinations().map((tier,index)=>'<div class="home-card-grid" data-home-tier="'+
       ['primary','learning','services'][index]+'">'+tier.map(entry=>cardLink(entry)).join('')+'</div>').join('');
-    const title=document.getElementById('qabasRoleHomeTitle');
-    title.innerHTML='<span>مسار '+R.roles[R.role].label+'</span>';
-    title.prepend(QabasVisualV2.roleImage(R.role,'qabas-role-inline-art'));
+    renderIdentity(document.getElementById('qabasRoleHomeTitle'));
     globalThis.QabasVisualV2?.home(nav,R.role);
     const welcome=document.getElementById('qv2-role-hero');
     if(welcome) nav.closest('.qabas-guide').before(welcome);

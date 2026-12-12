@@ -11,6 +11,7 @@ function createDOM(){
  append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v},before(el){nodes.set(el.id,el)},remove(){}});
  const document={createElement:make,getElementById:id=>nodes.get(id)||null};
  const context=vm.createContext({document});
+ vm.runInContext(read('qabas-roles.js'),context);
  vm.runInContext(read('qabas-visual-v2.js'),context);
  return {V:context.QabasVisualV2,nodes,make};
 }

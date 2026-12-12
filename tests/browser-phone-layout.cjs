@@ -32,6 +32,50 @@ const shots=process.env.QABAS_PHONE_SHOTS;
 const engine=process.env.QABAS_BROWSER||'chromium';
 const cssColumns=locator=>locator.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
 const noHorizontal=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+const roleLabels={student:'مسار الطالب',teacher:'مسار المعلم',parent:'مسار ولي الأمر'};
+
+async function checkPicker(page) {
+  const picker=page.locator('.qabas-role-picker .role-grid');
+  await picker.waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await cssColumns(picker),3);
+  const cards=await picker.locator('[data-role-pick]').evaluateAll(nodes=>nodes.map(node=>{
+    const img=node.querySelector('img');
+    const label=node.querySelector('.role-card-title');
+    const box=node.getBoundingClientRect(),art=img.getBoundingClientRect(),title=label.getBoundingClientRect();
+    return {role:node.dataset.rolePick,width:box.width,height:box.height,top:box.top,left:box.left,art:art.width,
+      placement:art.bottom<=title.top&&Math.abs((art.left+art.right)-(title.left+title.right))<2,
+      visible:img.complete&&img.naturalWidth>0,fit:getComputedStyle(img).objectFit,
+      hasArrow:Boolean(node.querySelector('svg,.qabas-role-picker-arrow'))};
+  }));
+  assert.deepEqual(cards.map(card=>card.role),roles);
+  assert.ok(cards.every((card,i)=>card.placement&&card.visible&&card.fit==='contain'&&!card.hasArrow&&card.art>=49&&card.height>=44&&
+    Math.abs(cards[0].width-card.width)<1&&Math.abs(cards[0].height-card.height)<1&&
+    Math.abs(cards[0].top-card.top)<1&&(!i||card.left<cards[i-1].left)),JSON.stringify(cards));
+}
+
+async function checkRoleRow(page,role,isHome) {
+  const row=page.locator('[data-qabas-role-switch]');
+  await row.waitFor();
+  const data=await row.evaluate(el=>{
+    const label=el.querySelector('.qabas-role-home-title');
+    const button=el.querySelector('[data-role-choose]');
+    const a=label.getBoundingClientRect(),b=button.getBoundingClientRect(),bar=el.getBoundingClientRect();
+    const style=getComputedStyle(button);
+    return {label:label.textContent,heading:label.getAttribute('role'),
+      asset:label.querySelector('img')?.getAttribute('src')?.split('/').pop(),
+      aligned:a.left>=b.right-1&&Math.abs(a.top+a.bottom-b.top-b.bottom)<3&&Math.abs(bar.left-b.left)<2,
+      fits:bar.left>=0&&bar.right<=innerWidth&&b.height>=44,
+      hasIcon:!!button.querySelector('[data-icon-action="switch"]'),
+      style:[style.width,style.height,style.fontSize,style.borderRadius,style.color,style.backgroundColor,style.padding]};
+  });
+  assert.equal(data.label,roleLabels[role]);
+  assert.equal(data.heading,isHome?'heading':null);
+  assert.equal(data.asset,{student:'welcome.webp',teacher:'organise.webp',parent:'family.webp'}[role]);
+  assert.ok(data.aligned&&data.fits&&data.hasIcon,JSON.stringify(data));
+  assert.equal(await page.locator('[data-role-choose]:visible').count(),1);
+  return data.style;
+}
 
 async function capture(page,state,name) {
   if(shots) await page.screenshot({path:path.join(shots,state,[engine,name].join('-')+'.png'),animations:'disabled'});
@@ -68,19 +112,7 @@ async function checkPhone(browser,base,width,height,theme) {
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(base+'#qabas-roles');
-    const picker=page.locator('.qabas-role-picker .role-grid');
-    await picker.waitFor();
-    await page.evaluate(()=>document.fonts.ready);
-    assert.equal(await cssColumns(picker),1);
-    const cards=await picker.locator('[data-role-pick]').evaluateAll(nodes=>nodes.map(node=>{
-      const img=node.querySelector('img'),arrow=node.querySelector('svg');
-      const box=node.getBoundingClientRect(),art=img.getBoundingClientRect();
-      return {role:node.dataset.rolePick,width:box.width,height:box.height,top:box.top,art:art.width,
-        placement:art.left>arrow.getBoundingClientRect().left,fit:getComputedStyle(img).objectFit};
-    }));
-    assert.deepEqual(cards.map(card=>card.role),roles);
-    assert.ok(cards.every((card,i)=>card.placement&&card.fit==='contain'&&card.art>=54&&card.height>=44&&
-      Math.abs(cards[0].width-card.width)<1&&Math.abs(cards[0].height-card.height)<1&&(!i||card.top>cards[i-1].top)));
+    await checkPicker(page);
     assert.ok(await noHorizontal(page));
     await capture(page,'after',width+'x'+height+'-'+theme+'-welcome');
     for (const role of roles) {
@@ -88,8 +120,13 @@ async function checkPhone(browser,base,width,height,theme) {
       await page.goto(base+'#qabas-guide');
       await page.reload();
       await checkPairs(page,'#qabasGuideCards [data-home-tier="primary"]');
+      const reference=await checkRoleRow(page,role,true);
       assert.ok(await noHorizontal(page));
       if(width===390) await capture(page,'after',width+'x'+height+'-'+theme+'-'+role);
+      await page.evaluate(()=>goPage('privacy'));
+      await page.waitForFunction(()=>history.state?.qabasNavigation?.route==='#privacy');
+      assert.deepEqual(await checkRoleRow(page,role,false),reference);
+      if(width===390) await capture(page,'after',width+'x'+height+'-'+theme+'-'+role+'-privacy');
     }
     await state(page,'student',theme);
     await page.goto(base+'#privacy');
@@ -97,8 +134,10 @@ async function checkPhone(browser,base,width,height,theme) {
     await page.locator('.qabas-site-footer').waitFor();
     await page.evaluate(async()=>{
       await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
     });
+    await page.waitForFunction(()=>scrollY+innerHeight>=document.documentElement.scrollHeight-2);
     const footer=await page.evaluate(()=>{
       const footer=document.querySelector('.qabas-site-footer');
       const credit=footer.querySelector('.qabas-credit');
@@ -106,7 +145,8 @@ async function checkPhone(browser,base,width,height,theme) {
       const nav=document.querySelector('.qabas-mobile-tabs').getBoundingClientRect();
       const report=document.querySelector('.qr-page-trigger button').getBoundingClientRect();
       return {visible:bounds.bottom<=nav.top+1&&report.bottom<=nav.top+1,within:bounds.left>=0&&bounds.right<=innerWidth,
-        lines:Math.round(bounds.height/parseFloat(getComputedStyle(footer).lineHeight)),nav:nav.height};
+        lines:Math.round(bounds.height/parseFloat(getComputedStyle(footer).lineHeight)),nav:nav.height,
+        footerClearance:nav.top-bounds.bottom,reportClearance:nav.top-report.bottom};
     });
     assert.ok(footer.visible&&footer.within&&footer.lines===1&&footer.nav>=44,JSON.stringify(footer));
     const targets=[
@@ -159,6 +199,35 @@ async function compareProtected(browser,base,width,height,hasTouch,theme) {
   }
 }
 
+async function checkWide(browser,base,width,height,touch,theme) {
+  const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,serviceWorkers:'block'});
+  try {
+    await context.addInitScript(theme=>localStorage.setItem('qabas-appearance',theme),theme);
+    const page=await context.newPage();
+    await page.goto(base+'#qabas-roles');
+    await checkPicker(page);
+    await capture(page,'after',width+'x'+height+'-'+theme+'-welcome');
+    for(const role of roles){
+      await state(page,role,theme);
+      await page.goto(base+'#qabas-guide');
+      await page.reload();
+      await page.locator('.qabas-guide:visible').waitFor();
+      const reference=await checkRoleRow(page,role,true);
+      await page.evaluate(()=>goPage('privacy'));
+      await page.waitForFunction(()=>history.state?.qabasNavigation?.route==='#privacy');
+      assert.deepEqual(await checkRoleRow(page,role,false),reference);
+      assert.ok(await noHorizontal(page));
+      await capture(page,'after',width+'x'+height+'-'+theme+'-'+role+'-privacy');
+    }
+    await page.locator('[data-role-choose]').click();
+    await page.waitForURL('**/#qabas-roles');
+    await checkPicker(page);
+    assert.equal(await page.locator('[data-role-pick][aria-current="true"]').getAttribute('data-role-pick'),'parent');
+  } finally {
+    await context.close();
+  }
+}
+
 async function checkOffline(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   try {
@@ -171,7 +240,7 @@ async function checkOffline(browser,base) {
     await page.reload();
     const picker=page.locator('.qabas-role-picker .role-grid');
     await picker.waitFor();
-    assert.equal(await cssColumns(picker),1);
+    assert.equal(await cssColumns(picker),3);
     await picker.getByRole('button',{name:'الطالب',exact:true}).click();
     await checkPairs(page,'#qabasGuideCards [data-home-tier="primary"]');
   } finally {
@@ -189,9 +258,10 @@ async function checkOffline(browser,base) {
       await checkPhone(browser,base,width,height,theme);
       console.log(engine,width,height,theme,'welcome, three role homes, eight directories and footer');
     }
-    if(baseline) for(const [width,height,touch] of protectedScreens) for(const theme of ['light','dark']){
-      await compareProtected(browser,base,width,height,touch,theme);
-      console.log(engine,width,height,theme,'matches baseline');
+    for(const [width,height,touch] of protectedScreens) for(const theme of ['light','dark']){
+      if(baseline) await compareProtected(browser,base,width,height,touch,theme);
+      await checkWide(browser,base,width,height,touch,theme);
+      console.log(engine,width,height,theme,'shared role controls and picker');
     }
     if(engine==='chromium') {
       await checkOffline(browser,base);
