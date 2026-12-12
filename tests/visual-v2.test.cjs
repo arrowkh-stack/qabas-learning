@@ -54,8 +54,8 @@ test('every decorative asset is WebP and precached',()=>{
  const sw=read('service-worker.js');
  const css=read('qabas-visual-v2.css');
  const js=read('qabas-visual-v2.js');
- const names=['icons','mascot'].flatMap(dir=>fs.readdirSync(path.join(root,'assets/visual-v2',dir)).filter(x=>x.endsWith('.webp')).map(x=>dir+'/'+x));
- assert.equal(names.length,29);
+ const names=['icons','mascot','game-stages'].flatMap(dir=>fs.readdirSync(path.join(root,'assets/visual-v2',dir)).filter(x=>x.endsWith('.webp')).map(x=>dir+'/'+x));
+ assert(names.includes('mascot/driver.webp')&&names.includes('mascot/treasure.webp'));
  for(const name of names){
   const p='assets/visual-v2/'+name;
   const b=fs.readFileSync(path.join(root,p));

@@ -145,8 +145,9 @@ async function main(){
         assert.equal(await coast.evaluate(()=>typeof globalThis.QabasGameScenery),'undefined',
           'The original illustrated game scene must not load photographic scenery');
         assert.equal(await coast.locator('script[src="./scenery.js"]').count(),0);
-        assert.equal(await coast.locator('.hero .shell').count(),1);
-        assert.equal(await coast.locator('.hero .qv2-game-art').count(),0);
+        const welcome=coast.locator('.game-welcome .game-welcome-art');
+        assert.match(await welcome.getAttribute('src'),engine==='drive'?/\/driver\.webp$/:/\/treasure\.webp$/);
+        assert.equal(await welcome.evaluate(img=>img.decode().then(()=>img.naturalWidth>0)),true);
         await coast.waitForFunction(()=>active && !$('dive').classList.contains('hidden'));
         if(process.env.QABAS_GAME_SCREEN_DIR)
           await coast.locator('#seaCanvas').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-coast.png')});
@@ -264,6 +265,12 @@ async function main(){
     for(const bank of paths){
       await page.goto(base+'index.html#qb-games-'+bank);
       await detail.getByRole('link',{name:'جولة النجوم'}).click();
+      const intro=detail.locator('[data-game-intro="stars"]');
+      const help=intro.locator('.game-help[open]');
+      await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+      await intro.getByRole('button',{name:'كيف ألعب؟'}).click();
+      await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+      await intro.getByRole('button',{name:'ابدأ اللعب الآن'}).click();
       await page.locator('#challengeBody .qb-choice-card').first().click();
       assert.equal(await page.locator('#challengeFeedback').textContent(),'');
       await page.locator('#nextChallenge').click();
@@ -271,6 +278,20 @@ async function main(){
       await page.locator('#nextChallenge').click();
       assert.equal(await page.evaluate(()=>challengeState.i),1);
     }
+    const skillRoute=await page.evaluate(()=>{
+      const path='timss4math';
+      const question=assessmentScopedPool({path,semester:0},'simulation')[0];
+      return QabasDiagnostics.route(path,[QabasDiagnostics.skill(question).primary],'games',{per:2,mode:'games'});
+    });
+    await page.goto(base+'index.html#'+skillRoute);
+    await detail.locator('.game-help[open]').getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+    await detail.getByRole('button',{name:'ابدأ اللعب الآن'}).click();
+    await page.locator('#challengeBody .challenge-counter').waitFor();
+    const questions=await page.evaluate(()=>challengeState.questions.map(q=>q.id));
+    await page.reload();
+    await detail.locator('[data-game-intro="stars"]').getByRole('button',{name:'استئناف اللعب'}).click();
+    await page.locator('#challengeBody .challenge-counter').waitFor();
+    assert.deepEqual(await page.evaluate(()=>challengeState.questions.map(q=>q.id)),questions);
     await context.close();
     console.log('Standalone movement, touch release, centered game directories, adventure and lab links, and all four star-round routes passed.');
   } finally {

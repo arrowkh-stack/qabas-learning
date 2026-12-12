@@ -36,6 +36,37 @@
   const append=(tag,text,where)=>{
     const node=document.createElement(tag);node.textContent=text;where?.append(node);return node;
   };
+  function stageCard(button,stage,index,done,kind) {
+    const image=append('img','',button);
+    image.className='game-stage-scene';
+    image.alt='';
+    image.width=416;
+    image.height=234;
+    image.decoding='async';
+    image.loading='lazy';
+    const scene={0:'places/bahrain-fort.webp',2:'places/pearling-coast.webp'}[index];
+    image.src='../assets/visual-v2/'+(scene||'game-stages/'+kind+'-'+(index+1)+'.webp');
+    const number=append('span','',button);
+    number.className='stage-no';
+    append('span','المرحلة '+localNumber(index+1),number);
+    if(done) {
+      const badge=append('span','مكتملة',number);
+      badge.className='game-stage-done';
+      badge.insertAdjacentHTML('afterbegin',QabasIcons.action('check'));
+    }
+    append('strong',stage.title,button);
+    append('span',stage.topic,button).className='stage-place';
+    const details=append('small','',button);
+    details.append(localNumber(stage.qs.length)+' أسئلة · ');
+    details.insertAdjacentHTML('beforeend',QabasIcons.html('gem'));
+    details.append(' '+localNumber([5,4,3,2,2,1][index])+' للسؤال');
+  }
+  function stageProgress(label,meter,stages,progress) {
+    const complete=stages.filter((_,index)=>progress[index]?.done).length;
+    label.textContent='المراحل المكتملة: '+localNumber(complete)+' من '+localNumber(stages.length);
+    meter.max=stages.length;
+    meter.value=complete;
+  }
   function decorate(config,kind) {
     if(!config) {
       mountGuide(document.getElementById('menu'),false,kind);
@@ -60,9 +91,9 @@
       return;
     }
     document.title=config.name+' | '+config.context;
-    menu.querySelector('.hero h1').textContent=config.name;
-    menu.querySelector('.hero .tag').textContent=config.context;
-    const intro=menu.querySelector('.hero p');
+    menu.querySelector('.game-welcome h1').textContent=config.name;
+    menu.querySelector('.game-welcome .tag').textContent=config.context;
+    const intro=menu.querySelector('.game-welcome p');
     intro.textContent=config.description;
     const header=document.querySelector('header');
     header.querySelector('b').textContent=config.name;
@@ -71,8 +102,6 @@
     const back=header.querySelector('.qabas-back')||append('a','العودة إلى الألعاب',header.lastElementChild);
     back.classList.add('secondary','qabas-back');
     back.href='../index.html#'+route(config.path,config.term);
-    const art=menu.querySelector('.hero .shell');
-    if(art) art.innerHTML=QabasIcons.html(config.icon);
     document.querySelector('.qabas-footer-note').textContent=config.context+' · أسئلة تدريبية من بنك العلوم في قَبَس.';
     document.getElementById('seaCanvas').setAttribute('aria-label','مسار لعبة العلوم وجمع الجواهر');
     if(config.kind==='treasures') document.getElementById('diveHint').textContent='اجمع الجواهر وافتح سؤال العلوم، واقفز فوق العوائق.';
@@ -88,30 +117,37 @@
     mountGuide(menu,true,config.kind);
   }
   function mountGuide(menu,science,kind) {
-    const dialog=document.createElement('dialog');
-    dialog.className=science?'game-help qabas-science-guide':'game-help';
-    dialog.setAttribute('aria-labelledby','game-how-title');
-    append('h2','كيف ألعب؟',dialog).id='game-how-title';
-    const instructions=menu.querySelector('.guide').firstElementChild;
+    const rules=menu.querySelector('[data-game-rules]');
+    const instructions=rules.querySelector('.guide').firstElementChild;
     const controls=[...instructions.childNodes].filter(node=>node.nodeName!=='B')
       .map(node=>node.textContent.trim()).filter(Boolean).join(' ');
     const touch=kind==='drive'
       ?'استخدم زرَّي يمين ويسار لتغيير المسار، وزرَّي تسارع وفرملة للتحكّم في السرعة.'
       :'استخدم زرَّي يمين ويسار للحركة، وزر القفز لتجاوز العوائق.';
-    const addControls=container=>{
-      append('span',controls,container).dataset.gameControls='keyboard';
-      append('span',touch,container).dataset.gameControls='touch';
-    };
     instructions.replaceChildren(instructions.querySelector('b'),document.createElement('br'));
-    addControls(instructions);
-    addControls(append('p','',dialog));
-    append('p','اجمع الجواهر لتفتح سؤالًا. لديك ثلاث أرواح. ابدأ بالإجابة بنفسك أو استخدم أحد التلميحات الثلاثة بالترتيب.',dialog);
+    append('span',controls,instructions).dataset.gameControls='keyboard';
+    append('span',touch,instructions).dataset.gameControls='touch';
+    append('p','ابدأ بالإجابة بنفسك أو استخدم أحد التلميحات الثلاثة بالترتيب.',rules);
+    connectGuide(menu,rules,'qabas-game-guide:'+location.pathname+location.search,
+      science?'game-help qabas-science-guide':'game-help');
+  }
+  function mountStarGuide(menu) {
+    connectGuide(menu,menu.querySelector('[data-game-rules]'),'qabas-game-guide:'+location.hash,'game-help');
+  }
+  function connectGuide(menu,rules,key,className) {
+    const dialog=document.createElement('dialog');
+    dialog.className=className;
+    dialog.setAttribute('aria-labelledby','game-how-title');
+    append('h2','كيف ألعب؟',dialog).id='game-how-title';
+    dialog.append(...rules.childNodes);
+    rules.remove();
     const close=append('button','فهمت طريقة اللعب',dialog);
     close.type='button';close.onclick=()=>dialog.close();
     menu.append(dialog);
-    const trigger=append('button','كيف ألعب؟',menu.querySelector('.stage-heading'));
-    trigger.type='button';trigger.className='secondary';trigger.onclick=()=>QabasActionDialog.present(dialog);
-    const key='qabas-game-guide:'+location.pathname+location.search;
+    const trigger=append('button','كيف ألعب؟',menu.querySelector('.game-intro-actions'));
+    trigger.type='button';trigger.className='secondary btn';trigger.dataset.actionIcon='info';
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.onclick=()=>QabasActionDialog.present(dialog);
     if(!QabasRoles.initial) return;
     try {
       if(sessionStorage.getItem(key)) return;
@@ -173,5 +209,6 @@
       }),
       items:log.map(row=>({id:row.q.itemId,stage:row.q.j,ok:row.ok,hints:row.hints||0}))});
   }
-  globalThis.QabasScienceGames=Object.freeze({paths,flavors,route,context,routes,keys,identify,url,open,decorate,hintText,question,fresh,independent,completed});
+  globalThis.QabasScienceGames=Object.freeze({paths,flavors,route,context,routes,keys,identify,url,open,decorate,
+    stageCard,stageProgress,mountStarGuide,hintText,question,fresh,independent,completed});
 })();

@@ -274,7 +274,8 @@
       document.body.classList.add('print-worksheet');
       const paper=questions(scope,mode);
       renderWorksheet(path,0,scope.role==='teacher'?paper:null,{...scope,paperQuestions:paper});
-    } else renderActivity(mode,path,0,mode==='simulation'?'skills':'skills-'+mode,false,scope);
+    } else if(mode==='games'&&!hasDraft) renderStarRoundIntro(path,0,'skills-games',scope);
+    else renderActivity(mode,path,0,mode==='simulation'?'skills':'skills-'+mode,false,scope);
   }
 
   function measure(items,hints=[]) {

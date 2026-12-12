@@ -1369,7 +1369,7 @@ body:not(.entry-mode) .interior-brand {
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
 <link rel="stylesheet" href="./qabas-theme.css?v=quality-v5">
-<link rel="stylesheet" href="./games/game-header.css"><link rel="stylesheet" href="./qabas-cards.css?v=readiness-v6"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
+<link rel="stylesheet" href="./games/game-header.css"><link rel="stylesheet" href="./games/game-intro.css"><link rel="stylesheet" href="./qabas-cards.css?v=readiness-v6"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -14085,6 +14085,39 @@ function dailyQuestions(id) {
   return [questions[day % questions.length]];
 }
 
+function starRoundIntro(id,actions) {
+  return `<section class="qabas-game-intro" data-game-intro="stars" aria-labelledby="starRoundIntroTitle">
+    <div class="game-welcome">
+      <div><span class="tag">${subjectTitle(id)}</span>
+        <h3 id="starRoundIntroTitle">جولة النجوم</h3>
+        <p>اختبر مهاراتك واجمع النجوم مع كل إجابة صحيحة!</p></div>
+      <img class="game-welcome-art" src="./assets/visual-v2/mascot/celebrate.webp" width="384" height="384" alt="" decoding="async">
+    </div>
+    <div class="game-intro-actions">${actions}</div>
+    <div data-game-rules hidden><div class="guide">
+      <div><b>كيف أجيب؟</b><p>اختر إجابتك واضغط «تأكيد الإجابة»، ثم تابع إلى السؤال التالي.</p></div>
+      <div><b>كيف أجمع النجوم؟</b><p>تحصل على نجمة لكل إجابة صحيحة، ونجمة إضافية عندما تتوالى إجاباتك الصحيحة.</p></div>
+    </div><p>في نهاية الجولة، راجع إجاباتك وطرق الحل.</p></div>
+  </section>`;
+}
+
+function renderStarRoundIntro(id,semester,kind='short',scope=null) {
+  showLearningPage('games',starRoundIntro(id,`<button type="button" class="btn primary" data-star-round-start
+    data-action-kind="resume" data-action-priority="primary">ابدأ اللعب الآن</button>`),'الألعاب التعليمية');
+  const intro=document.querySelector('[data-game-intro="stars"]');
+  intro.querySelector('[data-star-round-start]').onclick=()=>{
+    renderActivity('games',id,semester,kind,false,scope);
+    document.querySelector('#challengeBody h3')?.focus({preventScroll:true});
+  };
+  QabasScienceGames.mountStarGuide(intro);
+  if(matchMedia('(max-height:500px) and (orientation:landscape)').matches&&!QabasNavigation.restoring) {
+    const guide=intro.querySelector('dialog');
+    const reveal=()=>{if(intro.isConnected) intro.scrollIntoView({block:'start',behavior:'instant'});};
+    if(guide.open) guide.addEventListener('close',reveal,{once:true});
+    else requestAnimationFrame(reveal);
+  }
+}
+
 function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, scope = null) {
   const auditedMath = id === 'timss4math' && mode === 'simulation';
   showLearningPage(mode, `${mode==='daily'?'<p>'+qbDailyScheduleText()+'</p>':''}<div class="challenge"><div id="challengeBody"></div></div>
@@ -14105,9 +14138,11 @@ function renderActivity(mode, id, semester = 1, kind = 'short', resume = false, 
   } else if (saved) {
     const scopeArg=scope?',assessmentScopeForRoute()':'';
     const body=document.getElementById('challengeBody');
-    body.innerHTML = `<p role="status"></p>
-      <button class="btn primary" type="button" onclick="renderActivity('${mode}','${id}',${semester},'${kind}',true${scopeArg})">${QabasIcons.action('resume')} استئناف</button>
+    const actions = `<p role="status"></p>
+      <button class="btn primary" type="button" onclick="renderActivity('${mode}','${id}',${semester},'${kind}',true${scopeArg})">${QabasIcons.action('resume')} ${mode==='games'?'استئناف اللعب':'استئناف'}</button>
       <button class="btn secondary" type="button" data-replace-attempt>${QabasIcons.action('restart')} بدء محاولة جديدة</button>`;
+    body.innerHTML = mode==='games'?starRoundIntro(id,actions):actions;
+    if(mode==='games') QabasScienceGames.mountStarGuide(body.querySelector('[data-game-intro="stars"]'));
     QabasActionDialog.notify(body.querySelector('[role="status"]'),'لديك محاولة محفوظة في هذا المسار.');
     body.querySelector('[data-replace-attempt]').onclick=async event=>{
       if(await QabasActionDialog.ask({title:'بدء محاولة جديدة',message:'ستحل المحاولة الجديدة محل المحاولة المحفوظة في هذا المسار.',
@@ -18057,6 +18092,7 @@ function renderRoute() {
       <a class="btn secondary" data-qabas-back href="#${assessmentScopeBankRoute(scope)}">تعديل الاختيار</a>`,`بنك أسئلة ${subjectTitle(subject)}`);
     else if (mode === 'worksheet') renderWorksheet(subject,semester,null,scope);
     else if (scope) renderActivity(mode,subject,semester,'filtered',false,scope);
+    else if (mode === 'games') renderStarRoundIntro(subject,semester);
     else renderActivity(mode,subject,semester);
   } else if (Object.hasOwn(banks,id)) renderPath(id);
   else if (id === 'timss4' || id === 'timss8') renderGrade(id);

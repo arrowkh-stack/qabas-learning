@@ -1,0 +1,218 @@
+@media screen {
+  #detailView:has(> [data-game-intro="stars"]) > .detail-head > .qv2-context-art { display:none }
+  .qabas-game-intro {
+    --game-intro-paper:var(--q-ui-paper,#fffdf5);
+    --game-intro-tint:var(--q-ui-soft,#eef6f1);
+    --game-intro-ink:var(--q-ui-ink,#153f45);
+    --game-intro-muted:var(--q-ui-muted,#50766c);
+    --game-intro-line:var(--q-ui-line,#dfbe79);
+    --game-intro-accent:var(--q-ui-accent,#17665d);
+    --game-intro-gold:var(--q-card-gold,#c99c48);
+  }
+  :root[data-theme="dark"] .qabas-game-intro {
+    --game-intro-paper:var(--q-night-panel,#1c303c);
+    --game-intro-tint:var(--q-night-raised,#243e4b);
+    --game-intro-ink:var(--q-night-ink,#e8eff3);
+    --game-intro-muted:var(--q-night-muted,#b8cbd3);
+    --game-intro-line:var(--q-night-input-border,#7492a0);
+    --game-intro-accent:var(--q-night-green,#82c5b5);
+    --game-intro-gold:var(--q-night-gold,#e1bd77);
+  }
+  .qabas-game-intro .game-welcome {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(5.5rem,28%);
+    align-items:center;
+    gap:clamp(.55rem,2vw,1.35rem);
+    padding:clamp(.65rem,2vw,1.25rem);
+    border:1px solid var(--game-intro-line);
+    border-inline-start:3px solid var(--game-intro-gold);
+    border-radius:1rem;
+    background:linear-gradient(120deg,var(--game-intro-tint),var(--game-intro-paper));
+    color:var(--game-intro-ink);
+  }
+  .qabas-game-intro .game-welcome :is(h1,h3) {
+    margin:.25rem 0;
+    color:var(--game-intro-ink);
+    font:700 clamp(1.05rem,3vw,1.75rem)/1.55 var(--q-ui-heading,"Noto Kufi Arabic",Tahoma,sans-serif);
+    overflow-wrap:break-word;
+  }
+  .qabas-game-intro .game-welcome p {
+    margin:.3rem 0 0;
+    color:var(--game-intro-muted);
+    font-size:1rem;
+    line-height:1.5;
+  }
+  .qabas-game-intro .game-welcome .tag {
+    display:inline-block;
+    margin:0;
+    padding:.12rem .45rem;
+    border:1px solid var(--game-intro-line);
+    border-radius:.5rem;
+    background:var(--game-intro-paper);
+    color:var(--game-intro-ink);
+    font:600 .8rem/1.45 var(--q-ui-body,"IBM Plex Sans Arabic",Tahoma,sans-serif);
+  }
+  .qabas-game-intro .game-welcome-art {
+    display:block;
+    justify-self:center;
+    inline-size:min(100%,10rem);
+    block-size:auto;
+    aspect-ratio:1;
+    object-fit:contain;
+  }
+  #menu.qabas-game-intro { padding:clamp(.55rem,2vw,1.35rem) }
+  .qabas-game-intro .game-intro-actions {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.5rem;
+    margin-block:.65rem .75rem;
+  }
+  .qabas-game-intro .game-intro-actions > button {
+    min-block-size:44px;
+    margin:0;
+  }
+  .qabas-game-intro .game-intro-actions > [hidden],
+  .qabas-game-intro > [data-game-rules],
+  .qabas-game-intro > :is(#driveMenuStatus,.intro-credit):empty { display:none }
+  .qabas-game-intro .game-intro-progress {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:.6rem;
+    margin-block:.55rem .7rem;
+    color:var(--game-intro-muted);
+    font-size:.875rem;
+  }
+  .qabas-game-intro .game-intro-progress p { margin:0 }
+  .qabas-game-intro .game-intro-progress progress {
+    inline-size:100%;
+    block-size:.7rem;
+    accent-color:var(--game-intro-accent);
+  }
+  .qabas-game-intro .stage-heading {
+    margin:.7rem 0 .4rem;
+    color:var(--game-intro-ink);
+  }
+  .qabas-game-intro .stage-heading h2 { font-size:1.1rem; color:inherit }
+  .qabas-game-intro #map {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.65rem !important;
+    margin:0;
+    padding:0;
+  }
+  .qabas-game-intro #map .island {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto 1fr auto;
+    justify-items:stretch;
+    justify-content:stretch;
+    align-items:start;
+    gap:.3rem;
+    min-inline-size:0;
+    min-block-size:0;
+    margin:0;
+    padding:.5rem;
+    border:1px solid var(--game-intro-line) !important;
+    border-radius:.75rem;
+    background:var(--game-intro-paper) !important;
+    color:var(--game-intro-ink);
+    box-shadow:0 3px 0 color-mix(in srgb,var(--game-intro-line) 42%,transparent) !important;
+    line-height:1.4;
+  }
+  .qabas-game-intro #map .island.done {
+    border-block-start:3px solid var(--game-intro-gold) !important;
+    background:var(--game-intro-tint) !important;
+  }
+  .qabas-game-intro #map .island:is(:hover,:focus-visible) {
+    border-color:var(--game-intro-accent) !important;
+    background:var(--game-intro-tint) !important;
+  }
+  .qabas-game-intro #map .island .game-stage-scene {
+    display:block;
+    inline-size:100%;
+    block-size:clamp(3.5rem,10vw,6.5rem);
+    border-radius:.5rem;
+    object-fit:cover;
+    background:var(--game-intro-tint);
+  }
+  .qabas-game-intro #map .island strong { color:inherit; font-size:1rem; overflow-wrap:anywhere }
+  .qabas-game-intro #map .island :is(.stage-no,.stage-place,small) { color:var(--game-intro-muted) !important }
+  .qabas-game-intro #map .stage-no {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:.2rem;
+    background:none;
+  }
+  .qabas-game-intro .game-stage-done {
+    display:inline-flex;
+    align-items:center;
+    gap:.15em;
+    color:var(--game-intro-accent);
+    font-weight:700;
+  }
+  .qabas-game-intro .game-stage-done svg { inline-size:1em; block-size:1em }
+  .qabas-game-intro > .game-intro-profile { margin-block:.8rem .35rem }
+  .qabas-game-intro > .intro-credit { margin:.35rem 0 0; color:var(--game-intro-muted); font-size:.85rem }
+  .qabas-game-intro > .game-help {
+    box-sizing:border-box;
+    max-inline-size:min(36rem,calc(100% - 1.25rem));
+    max-block-size:calc(100dvh - 1.25rem);
+    padding:clamp(.75rem,2.5vw,1.2rem);
+    border:1px solid var(--game-intro-line);
+    border-radius:1rem;
+    background:var(--game-intro-paper);
+    color:var(--game-intro-ink);
+    overflow:auto;
+  }
+  .qabas-game-intro > .game-help::backdrop { background:#112830b5 }
+  .qabas-game-intro .game-help h2 { margin:0 0 .65rem; color:inherit; font-size:1.15rem }
+  .qabas-game-intro .game-help .guide {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.5rem;
+    padding:0;
+    background:none;
+    border:0;
+  }
+  .qabas-game-intro .game-help .guide > div {
+    padding:.55rem;
+    border:1px solid var(--game-intro-line);
+    border-radius:.6rem;
+    background:var(--game-intro-tint);
+    color:var(--game-intro-ink);
+    font-size:.875rem;
+    line-height:1.6;
+  }
+  .qabas-game-intro .game-help .guide > div b { color:inherit }
+  .qabas-game-intro .game-help .guide b > span { display:inline-block; vertical-align:middle }
+  .qabas-game-intro .game-help p { margin:.45rem 0 }
+  .qabas-game-intro .game-help > button { margin-block-start:.65rem; min-block-size:44px }
+  @media (max-width:760px) {
+    .qabas-game-intro #map { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width:500px) {
+    .qabas-game-intro .game-welcome {
+      grid-template-columns:minmax(0,1fr) minmax(3.4rem,25%);
+      gap:.4rem;
+      padding:.5rem;
+    }
+    .qabas-game-intro .game-welcome p { font-size:.875rem; line-height:1.45 }
+    .qabas-game-intro .game-welcome .tag { padding:.07rem .3rem; font-size:.7rem }
+    .qabas-game-intro .game-intro-actions { gap:.35rem }
+    .qabas-game-intro .game-intro-actions > button { padding:.35rem .55rem; font-size:.875rem }
+  }
+  @media (max-width:359px) {
+    .qabas-game-intro #map,
+    .qabas-game-intro .game-help .guide { grid-template-columns:minmax(0,1fr) }
+    .qabas-game-intro .game-intro-progress { grid-template-columns:minmax(0,1fr) }
+  }
+  @media (max-height:500px) and (orientation:landscape) {
+    .qabas-game-intro .game-welcome-art { inline-size:min(100%,6.25rem) }
+    .qabas-game-intro .game-welcome { padding:.55rem .75rem }
+    .qabas-game-intro .game-intro-actions { margin-block:.4rem .55rem }
+  }
+}
