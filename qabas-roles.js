@@ -189,7 +189,7 @@
     return true;
   }
   function select(nextRole) {
-    return Boolean(selectedRole(nextRole)) && save({role:nextRole,welcomePending:true,familyAccess:nextRole==='parent'&&familyAccess});
+    return Boolean(selectedRole(nextRole)) && save({role:nextRole,welcomePending:false,familyAccess:nextRole==='parent'&&familyAccess});
   }
   function activate(nextRole) {
     return select(nextRole) && applyActiveRole(nextRole,settings);

@@ -25,11 +25,9 @@ async function run(){
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(site);
       await page.locator('[data-role-pick="'+role+'"]').click();
-      const welcome=page.locator('.role-dialog[open]');
-      assert.equal(await welcome.locator('details').evaluate(node=>node.open),false);
-      await welcome.getByText('كيف أبدأ؟',{exact:true}).click();
-      await welcome.getByText('يُحفظ التقدّم في متصفحك.',{exact:false}).waitFor();
-      await welcome.getByRole('button',{name:'ابدأ رحلتك في قَبَس'}).click();
+      await page.waitForURL('**/#qabas-guide');
+      await page.locator('#homeView .qv2-hero').waitFor();
+      assert.equal(await page.locator('#welcomeView').isVisible(),false);
       await page.goto(site+'#privacy');
       await page.getByText('معرفة المزيد عن الخصوصية',{exact:true}).click();
       await page.getByText('اختيار الدور يغيّر واجهة قَبَس فقط.',{exact:false}).waitFor();

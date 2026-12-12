@@ -19,7 +19,9 @@
 
   function root() {
     const detail=document.getElementById('detailView');
-    return detail?.classList.contains('active')?detail:document.getElementById('homeView');
+    if(detail?.classList.contains('active')) return detail;
+    const welcome=document.getElementById('welcomeView');
+    return welcome&&!welcome.hidden?welcome:document.getElementById('homeView');
   }
 
   function nodeKey(node,container) {

@@ -61,39 +61,85 @@
       visibility:visible; opacity:1;
     }
   }
+  /* The official crest uses equal columns on either side. The badges sit outside this grid. */
+  .official > .container {
+    --qabas-official-rail:clamp(3.65rem,8vw,8rem);
+    position:relative;
+  }
   .official .official-inner:has(> .qabas-header-left) {
-    --qabas-crest-width:clamp(46px,7.6vw,110px);
-    --qabas-header-title-size:clamp(16px,1.65vw,24px);
-    --qabas-header-text-size:clamp(11px,1.22vw,16px);
+    --qabas-crest-width:clamp(3.6rem,7.6vw,6.875rem);
+    display:grid;
     grid-template-columns:minmax(0,1fr) var(--qabas-crest-width) minmax(0,1fr) !important;
     grid-template-areas:"arabic crest english";
+    align-items:center;
+    gap:clamp(.35rem,1.5vw,1.5rem) !important;
+    margin-inline:var(--qabas-official-rail);
   }
   .official .official-inner:has(> .qabas-header-left) > .official-crest {
     align-self:center;
     width:100% !important;
+    height:auto;
   }
-  .qabas-header-left {
-    grid-area:english;
-    display:flex; align-items:center; gap:clamp(4px,1.2vw,18px);
-    direction:ltr; width:100%; min-width:0;
+  .official .qabas-header-left, .official .qabas-header-actions { display:contents }
+  .official .official-inner .official-block { min-width:0; margin:0; text-align:center }
+  .official .official-inner .official-block > :is(small,strong,span) {
+    white-space:normal;
+    overflow-wrap:normal;
+    line-height:1.3;
   }
-  .qabas-header-left .official-block { flex:1; min-width:0 }
-  /* Latin capitals have more visual weight than Arabic at the same CSS size. */
-  .official .official-inner .qabas-header-left .official-block[lang=en] > strong {
-    font-size:max(7px, calc(var(--qabas-header-title-size) * .9));
+  .official .official-inner .qabas-header-actions .global-timss {
+    position:absolute;
+    inset-inline-end:clamp(.5rem,2vw,1.75rem);
+    inset-block-start:50%;
+    width:calc(var(--qabas-official-rail) - 1rem);
+    margin:0;
+    transform:translateY(-50%);
   }
-  .official .official-inner .qabas-header-left .official-block[lang=en] > :is(small,span) {
-    font-size:max(6.5px, calc(var(--qabas-header-text-size) * .9));
+  .official .official-inner .qabas-header-actions .global-timss:hover { transform:translateY(-50%) scale(1.05) }
+  .official > .container > .qabas-theme-card {
+    position:absolute;
+    inset-inline-start:clamp(.5rem,2vw,1.75rem);
+    inset-inline-end:auto;
+    inset-block-start:50%;
+    transform:translateY(-50%);
+    z-index:4;
   }
-  .official .official-inner:has(> .qabas-header-left) .official-block > :is(small,strong,span) {
-    white-space:normal; overflow-wrap:break-word;
+  .official > .container > .qabas-theme-card .qabas-theme-options { left:auto; right:0 }
+  @media (max-width:767px) {
+    .official > .container { --qabas-official-rail:3rem }
+    .official .official-inner:has(> .qabas-header-left) {
+      --qabas-crest-width:clamp(2.3rem,10vw,4rem);
+      margin-inline:0;
+      padding-block: .5rem .2rem !important;
+    }
+    .official .official-inner .official-block strong { font-size:clamp(.58rem,2.35vw,1rem) }
+    .official .official-inner .official-block :is(small,span),
+    .official .official-inner .official-block[lang=en] > span:last-child {
+      font-size:clamp(.49rem,2.05vw,.8rem);
+      letter-spacing:0;
+    }
+    .official > .container > .vision {
+      margin-inline:var(--qabas-official-rail);
+      min-block-size:44px;
+      display:grid;
+      place-items:center;
+      padding-block:.2rem;
+    }
+    .official .official-inner .qabas-header-actions .global-timss {
+      inset-block-start:auto;
+      inset-block-end:.15rem;
+      width:44px;
+      transform:none;
+    }
+    .official .official-inner .qabas-header-actions .global-timss:hover { transform:none }
+    .official > .container > .qabas-theme-card {
+      --qabas-float-size:44px;
+      inset-block-start:auto;
+      inset-block-end:.15rem;
+      transform:none;
+    }
   }
-  .qabas-header-actions {
-    position:relative; z-index:3;
-    display:flex; flex:none; align-items:center; gap:8px;
-  }
-  .qabas-header-left > .qabas-header-actions { order:-1 }
-  .qabas-header-actions .global-timss { flex:0 1 auto; min-width:0 }
+
   .qabas-theme-control.qabas-theme-card {
     position:static; flex:none;
     direction:rtl; width:var(--qabas-float-size); height:var(--qabas-float-size);
@@ -128,53 +174,7 @@
   .qabas-theme-card .qabas-theme-slot:last-child .qabas-theme-tip {
     left:0; transform:none;
   }
-  @media (max-width:767px) {
-    .official .official-inner:has(> .qabas-header-left) {
-      --qabas-crest-width:clamp(30px,8vw,64px);
-      --qabas-header-title-size:clamp(7px,2.05vw,15px);
-      --qabas-header-text-size:clamp(6.5px,1.75vw,12px);
-      gap:clamp(4px,1vw,8px) !important;
-    }
-    .official .official-inner:has(> .qabas-header-left) .official-block {
-      margin-block-start:0;
-    }
-    .official .official-inner:has(> .qabas-header-left) .official-block > :is(small,strong,span) {
-      line-height:1.2;
-    }
-    .official .official-inner:has(> .qabas-header-left) .official-block strong {
-      font-size:var(--qabas-header-title-size);
-    }
-    .official .official-inner:has(> .qabas-header-left) .official-block :is(small,span) {
-      font-size:var(--qabas-header-text-size);
-    }
-    .qabas-header-actions {
-      --qabas-float-size:44px;
-      gap:4px;
-    }
-    .official .official-inner .qabas-header-actions .global-timss {
-      width:clamp(44px,10vw,68px);
-      margin-block-start:0;
-    }
-  }
   @media (max-width:420px) {
-    .official .official-inner:has(> .qabas-header-left) {
-      grid-template-columns:minmax(0,1fr) var(--qabas-crest-width) auto !important;
-      grid-template-areas:"arabic crest controls" "english english english";
-      --qabas-header-title-size:.7rem;
-      --qabas-header-text-size:.6rem;
-    }
-    .qabas-header-left { display:contents }
-    .qabas-header-actions { grid-area:controls; direction:ltr }
-    .official .official-inner .qabas-header-left .official-block[lang=en] {
-      display:flex;
-      justify-content:center;
-      flex-wrap:wrap;
-      gap:.2rem .6rem;
-    }
-    .official .official-inner .qabas-header-left .official-block[lang=en] > :is(small,strong,span) {
-      font-size:.58rem;
-      margin:0;
-    }
     body:has(> qabas-floating-navigation) :is(input:not([type=button],[type=checkbox],[type=radio]),textarea,select):focus {
       scroll-margin-block-end:4.5rem;
     }

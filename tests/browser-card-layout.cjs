@@ -80,7 +80,7 @@ function cases(role){
 
 async function verifyHomeLinks(page,base,role){
   const home=page.locator('#qabasGuideCards');
-  await page.goto(base+'index.html');
+  await page.goto(base+'index.html#qabas-guide');
   const shortcutPanels={
     'qb-teacher~import':'import','qb-teacher~class':'class','qb-teacher~interventions':'interventions'
   };
@@ -344,8 +344,7 @@ async function inspectRole(browser,base,role,theme){
       const guide=page.locator('.qabas-guide:visible');
       await guide.waitFor();
       const cards=guide.locator('nav [data-qabas-destination]');
-      assert.equal(await guide.locator('#qabasGuideMotto').textContent(),
-        {student:'أحقق التميّز',teacher:'أصنع التميّز',parent:'أساند التميّز'}[role]);
+      assert.equal(await page.locator('#homeView .entry-brand').count(),0);
       assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.qabasDestination)),guideRoutes[role]);
       assert.deepEqual(await guide.locator('[data-home-tier]').evaluateAll(nodes=>nodes.map(node=>node.children.length)),
         {student:[2,8,5],teacher:[7,5,6],parent:[3,4,4]}[role]);

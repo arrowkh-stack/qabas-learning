@@ -112,7 +112,6 @@ async function main(){
         await page.locator('.result-report').waitFor();
         if(settings.id==='family'){
           await page.evaluate(()=>QabasRoleUI.switchTo('parent'));
-          await page.locator('[data-role-start]').click();
         }
         await page.goto(base+settings.route);
       }

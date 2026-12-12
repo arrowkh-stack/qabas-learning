@@ -51,10 +51,9 @@ async function main(){
   const role=async(page,selection)=>{
     const pending=await page.evaluate(()=>Boolean(unfinishedRoleActivity()));
     await page.locator('[data-role-choose]').first().click();
-    await page.locator('[data-role-pick='+selection+']').click();
     if(pending) await page.locator('.qabas-action-dialog[open] [data-accept]').click();
-    await page.locator('[data-role-start]').click();
-    assert.equal(await page.evaluate(()=>location.hash),'');
+    await page.locator('[data-role-pick='+selection+']').click();
+    await page.waitForURL('**/#qabas-guide');
   };
   const completeLab=async page=>{
     const lab=page.locator('#qabasLabReview');
@@ -243,7 +242,7 @@ async function main(){
     await select(mobile.page,'timss8math');
     assert.equal(await mobile.page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await mobile.page.locator('.family-empty [data-family-student]').click();
-    await mobile.page.locator('[data-role-start]').click();
+    await mobile.page.waitForURL('**/#qabas-guide');
     assert.equal(await mobile.page.evaluate(()=>QabasRoles.role),'student');
     const classic=await setup('student',{width:360,height:800},'light');
     for(const path of ['timss4math','timss4science']){

@@ -49,28 +49,18 @@ async function appearance(control,kind,icon){
   return actual.bg;
 }
 
-async function roleClose(page,width,theme){
+async function roleChooser(page,width,theme){
   const trigger=page.locator('.role-switch [data-role-choose]:visible');
-  const dialog=page.locator('dialog.role-dialog[open]');
-  for(let i=0;i<2;i++){
-    await trigger.click();
-    await dialog.getByRole('heading',{name:'ما دورك في تحقيق طموح البحرين؟'}).waitFor();
-    const button=dialog.getByRole('button',{name:'إغلاق',exact:true});
-    await appearance(button,'neutral','close');
-    assert.equal(await button.getAttribute('aria-label'),'إغلاق');
-    assert.equal(await button.textContent(),'');
-    assert.equal(await button.locator('svg').count(),1);
-    const geometry=await button.evaluate(node=>{
-      const rect=node.getBoundingClientRect(), header=node.parentElement.getBoundingClientRect();
-      return {width:rect.width,height:rect.height,left:rect.left-header.left,top:rect.top-header.top};
-    });
-    assert.deepEqual(geometry,{width:44,height:44,left:0,top:0});
-    if(capture&&i===0)await dialog.screenshot({path:path.join(capture,'role-close-'+width+'-'+theme+'.png')});
-    if(i===0)await button.click();
-    else await page.keyboard.press('Escape');
-    await dialog.waitFor({state:'detached'});
-    assert(await trigger.evaluate(node=>node===document.activeElement));
-  }
+  const welcome=page.locator('#welcomeView');
+  const role=await page.evaluate(()=>QabasRoles.role);
+  await trigger.click();
+  await welcome.getByRole('heading',{name:'ما دورك في تحقيق طموح البحرين؟'}).waitFor();
+  assert.equal(await page.locator('dialog[open]').count(),0);
+  assert.equal(await welcome.locator('[data-role-pick]').count(),3);
+  if(capture)await welcome.screenshot({path:path.join(capture,'role-picker-'+width+'-'+theme+'.png')});
+  await welcome.locator('[data-role-pick="'+role+'"]').press('Enter');
+  await page.waitForURL('**/#qabas-guide');
+  assert.equal(await welcome.isVisible(),false);
 }
 
 async function duplicateIcons(page){
@@ -124,10 +114,10 @@ async function run(){
         const page=await context.newPage();
         const subject=theme==='dark'?'timss8math':'timss4math';
         await page.goto(base+(subject==='timss8math'?'#grade8-math-bank':'#grade4-math-bank'));
-        await roleClose(page,width,theme);
+        await roleChooser(page,width,theme);
         if(width===390)await duplicateIcons(page);
         await page.reload();
-        await roleClose(page,width,theme);
+        await roleChooser(page,width,theme);
         const timed=width!==820;
         await page.evaluate(({timed,subject})=>{
           const scope=assessmentReadScope(1,'',subject),kind=timed?'full':'filtered';

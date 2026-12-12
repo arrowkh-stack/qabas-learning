@@ -14,7 +14,7 @@
         const control=document.createElement(home?'a':'button');
         control.className='qabas-float-action';
         control.setAttribute('aria-label',label);
-        if (home) control.href=index?home+'#search':home;
+        if (home) control.href=home+(index?'#search':'#qabas-guide');
         else {
           control.id=id;
           control.type='button';
