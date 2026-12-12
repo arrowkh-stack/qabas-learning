@@ -1,4 +1,4 @@
-const version='2026-12-12-qabas-institution-v10';
+const version='2026-12-12-qabas-v10-quality';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -142,6 +142,9 @@ for(const file of ['qabas-class-progress.js','qabas-class-progress-view.js','qab
 }
 assets.add(new URL('docs/qabas-v7-field-kit.html',self.registration.scope).href);
 assets.add(new URL('institution.js?v=institution-v10',self.registration.scope).href);
+assets.add(new URL('qabas-science-games.js?v=touch-guide',self.registration.scope).href);
+assets.add(new URL('games/play-runtime.css?v=touch-guide',self.registration.scope).href);
+assets.add(new URL('qabas-learn-master.css?v=rounding-contrast',self.registration.scope).href);
 for(const entry of ['qabas-report.js?v=field-v9','qabas-school-guide.js?v=field-v9',
   'docs/qabas-v9-field-kit.html','docs/QABAS-FIELD-PILOT-V9-AR.md']){
   assets.add(new URL(entry,self.registration.scope).href);
@@ -166,6 +169,7 @@ for(const file of ['qabas-navigation.js','qabas-cards.css','qabas-family.js','qa
   assets.add(new URL(file+'?v=quality-v5',self.registration.scope).href);
 }
 const staticFiles=new Map();
+const cacheKeys=new Map();
 const indexPage=new URL('index.html',self.registration.scope).href;
 const lessonVersion=/^lesson-summaries\/timss[48](?:math|science)\/\d+-\d+(?:\.json\?v=2026-12-10-lesson-concepts|\.(?:json|pdf)\?v=2026-12-08-arabic-labels)$/;
 const isLessonAsset=href=>href.startsWith(self.registration.scope)&&lessonVersion.test(href.slice(self.registration.scope.length));
@@ -174,19 +178,19 @@ for(const href of assets){
   // The static host serves the same file for these release markers.
   const name=href===indexPage?self.registration.scope:
     url.searchParams.size===1&&url.searchParams.has('v')?url.origin+url.pathname:href;
-  if(!staticFiles.has(name))staticFiles.set(name,[]);
-  staticFiles.get(name).push(href);
+  cacheKeys.set(href,name);
+  staticFiles.set(name,href);
 }
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(cacheName);
-    const bundles=[...staticFiles.values()];
+    const bundles=[...staticFiles.entries()];
     for(let index=0;index<bundles.length;index+=16){
-      await Promise.all(bundles.slice(index,index+16).map(async keys=>{
-        const request=new Request(keys.at(-1),{cache:'reload'});
+      await Promise.all(bundles.slice(index,index+16).map(async ([key,href])=>{
+        const request=new Request(href,{cache:'reload'});
         const response=await fetch(request);
         if(!response.ok)throw new Error('Cannot precache '+request.url+': '+response.status);
-        for(const href of keys)await cache.put(new Request(href),response.clone());
+        await cache.put(new Request(key),response);
       }));
     }
   })());
@@ -217,7 +221,10 @@ self.addEventListener('fetch',event=>{
   const lessonAsset=isLessonAsset(url.href);
   if (request.method!=='GET' || (!known && !lessonAsset && (request.mode!=='navigate' || !url.href.startsWith(self.registration.scope)))) return;
   event.respondWith((async()=>{
-    const stored = entry => caches.match(entry,{cacheName});
+    const stored=entry=>{
+      const href=entry.url??entry.href??entry;
+      return caches.match(cacheKeys.get(href)??href,{cacheName});
+    };
     if (lessonAsset && request.mode!=='navigate') {
       const cached=await stored(request);
       if(cached) return cached;

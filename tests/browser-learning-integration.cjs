@@ -71,6 +71,20 @@ async function run(){
   await teaching.locator('[data-qlm="play-steps"]').click();
   await teaching.locator('.qlm-rounding').waitFor();
   assert.equal(await teaching.locator('.qlm-rounding svg').count(),2);
+  if(theme==='dark'){
+    const contrasts=await teaching.locator('.qlm-rounding svg').evaluateAll(charts=>{
+      const luminance=color=>color.match(/[\d.]+/g).slice(0,3).map(Number).map(value=>{
+        const channel=value/255;
+        return channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4;
+      }).reduce((sum,channel,i)=>sum+channel*[0.2126,0.7152,0.0722][i],0);
+      return charts.map(chart=>{
+        const foreground=luminance(getComputedStyle(chart.querySelector('path')).stroke);
+        const background=luminance(getComputedStyle(chart).backgroundColor);
+        return (Math.max(foreground,background)+0.05)/(Math.min(foreground,background)+0.05);
+      });
+    });
+    assert(contrasts.every(value=>value>=3),JSON.stringify(contrasts));
+  }
   assert.equal(await teaching.locator('.qlm-round-result').count(),0);
   await teaching.locator('[data-qlm="pause-steps"]').click();
   await teaching.locator('[data-qlm="step"]').click();

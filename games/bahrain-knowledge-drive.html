@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="../qabas-document.css?v=student-identity"><script src="../qabas-document.js?v=functional-actions"></script>
 <script src="../qabas-print.js?v=journey-report"></script>
 <script src="../qabas-privacy-data.js?v=mastery"></script>
-<script src="../qabas-science-games.js?v=drive-resume"></script>
+<script src="../qabas-science-games.js?v=touch-guide"></script>
 <link rel="stylesheet" href="./science.css?v=play-repair">
-<link rel="stylesheet" href="./play-runtime.css">
+<link rel="stylesheet" href="./play-runtime.css?v=touch-guide">
 <script src="./science-bank.js?v=science-games"></script>
 <script src="../qabas-mastery.js?v=cognitive-performance"></script>
 <script src="../qabas-progress-data.js?v=drive-resume"></script>
@@ -634,7 +634,7 @@ window.addEventListener("beforeprint",()=>qabasLocalizeNumbers(document.body));
 }
 </style><qabas-floating-navigation home-href="../index.html"></qabas-floating-navigation><script>
 document.addEventListener('DOMContentLoaded',()=>{
-  QabasScienceGames.decorate(scienceGame);
+  QabasScienceGames.decorate(scienceGame,'drive');
   QabasRoleUI.init({activity:()=>active || !$('play').classList.contains('hidden') ? persistRun : null});
   document.addEventListener('qabas-role-changed',()=>{active=false;keys.clear();loop.stop();gameSurfaces.cancel();});
   for (const panel of document.querySelectorAll('#dive .divehud, #play .qhead')) {

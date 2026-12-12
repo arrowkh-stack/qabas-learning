@@ -26,9 +26,14 @@ function gameState(page,engine) {
     records:log.length, up:keys.has('up'), left:keys.has('left'), right:keys.has('right'), down:keys.has('down')
   }),engine);
 }
-async function startGame(page,url,stage=0) {
+async function startGame(page,url,stage=0,touch=true) {
   await page.goto(url);
-  await page.locator('.game-help[open]').getByRole('button',{name:'فهمت طريقة اللعب'}).click();
+  const help=page.locator('.game-help[open]');
+  const guide=help.locator('[data-game-controls="'+(touch?'touch':'keyboard')+'"]');
+  await guide.waitFor();
+  assert.equal(await help.locator('[data-game-controls="'+(touch?'keyboard':'touch')+'"]').isVisible(),false);
+  if(touch)assert.match(await guide.innerText(),url.includes('knowledge-drive')?/تسارع وفرملة/u:/زر القفز/u);
+  await help.getByRole('button',{name:'فهمت طريقة اللعب'}).click();
   await page.locator('#map button').nth(stage).click();
   await page.waitForFunction(()=>active);
 }
@@ -136,7 +141,7 @@ async function main(){
       try {
         const coast=await sceneryContext.newPage();
         await coast.addInitScript(()=>localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'})));
-        await startGame(coast,base+'games/'+file,2);
+        await startGame(coast,base+'games/'+file,2,false);
         await coast.waitForFunction(()=>{
           const buffer=document.createElement('canvas');
           buffer.width=96;

@@ -74,3 +74,8 @@ html[data-qabas-standalone="game"] .game-help::backdrop {
     max-height: 58dvh;
   }
 }
+[data-game-controls="touch"] {display:none}
+@media (pointer:coarse) {
+  [data-game-controls="keyboard"] {display:none}
+  [data-game-controls="touch"] {display:inline}
+}

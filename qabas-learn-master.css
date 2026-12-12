@@ -210,6 +210,7 @@
   :root[data-theme="dark"] .qlm-summary [data-lesson-verify] { background:var(--q-ui-hover); }
   :root[data-theme="dark"] .qlm-summary .qview-response-lines > span { border-color:var(--q-ui-muted); }
   :root[data-theme="dark"] :is(.qlm,.qb-concept-example) svg[role="img"] { background:#f4f8fa; border-radius:.4rem; }
+  :root[data-theme="dark"] .qlm .qlm-rounding svg { background:var(--q-ui-paper); }
 }
 @media screen and (max-width: 550px) {
   .qlm-summary-row, .qlm-compare { display:grid; grid-template-columns:minmax(0,1fr); }

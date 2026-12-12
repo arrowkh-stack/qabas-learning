@@ -36,9 +36,9 @@
   const append=(tag,text,where)=>{
     const node=document.createElement(tag);node.textContent=text;where?.append(node);return node;
   };
-  function decorate(config) {
+  function decorate(config,kind) {
     if(!config) {
-      mountGuide(document.getElementById('menu'),false);
+      mountGuide(document.getElementById('menu'),false,kind);
       return;
     }
     const menu=document.getElementById('menu');
@@ -85,9 +85,9 @@
     guide.lastElementChild.replaceChildren();
     append('b','متابعة التقدّم',guide.lastElementChild);
     append('p','تسجّل قَبَس الجولة المكتملة وتُميّز الإجابة المستقلة من الإجابة بعد تلميح.',guide.lastElementChild);
-    mountGuide(menu,true);
+    mountGuide(menu,true,config.kind);
   }
-  function mountGuide(menu,science) {
+  function mountGuide(menu,science,kind) {
     const dialog=document.createElement('dialog');
     dialog.className=science?'game-help qabas-science-guide':'game-help';
     dialog.setAttribute('aria-labelledby','game-how-title');
@@ -95,7 +95,16 @@
     const instructions=menu.querySelector('.guide').firstElementChild;
     const controls=[...instructions.childNodes].filter(node=>node.nodeName!=='B')
       .map(node=>node.textContent.trim()).filter(Boolean).join(' ');
-    append('p',controls,dialog);
+    const touch=kind==='drive'
+      ?'استخدم زرَّي يمين ويسار لتغيير المسار، وزرَّي تسارع وفرملة للتحكّم في السرعة.'
+      :'استخدم زرَّي يمين ويسار للحركة، وزر القفز لتجاوز العوائق.';
+    const addControls=container=>{
+      append('span',controls,container).dataset.gameControls='keyboard';
+      append('span',touch,container).dataset.gameControls='touch';
+    };
+    instructions.replaceChildren(instructions.querySelector('b'),document.createElement('br'));
+    addControls(instructions);
+    addControls(append('p','',dialog));
     append('p','اجمع الجواهر لتفتح سؤالًا. لديك ثلاث أرواح. ابدأ بالإجابة بنفسك أو استخدم أحد التلميحات الثلاثة بالترتيب.',dialog);
     const close=append('button','فهمت طريقة اللعب',dialog);
     close.type='button';close.onclick=()=>dialog.close();

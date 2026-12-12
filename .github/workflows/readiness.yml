@@ -52,3 +52,5 @@ jobs:
       - run: node tests/browser-subject-navigation.cjs
       - run: node tests/browser-answer-slots.cjs
       - run: node tests/browser-question-sources.cjs
+      - run: node tests/browser-game-controls.cjs
+      - run: node tests/browser-learning-integration.cjs

@@ -182,11 +182,13 @@ async function main(){
     const page=await context.newPage();
     await page.goto(base+'#qb-labs-timss4math~review=s2');
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000});
-    const cache=await page.evaluate(async()=>Promise.all(['qabas-curriculum-icons.js?v=semantic-icons','qabas-curriculum-art.js?v=semantic-icons','icons/qabas-topic-icons.webp','docs/curriculum-icon-audit.json'].map(url=>caches.match(url).then(Boolean))));
-    assert(cache.every(Boolean));
     const decimal=page.locator('[data-lab-unit="12"] [data-qabas-art]');
     await decimal.waitFor();
     await context.setOffline(true);
+    const cached=await page.evaluate(async()=>Promise.all(['qabas-curriculum-icons.js?v=semantic-icons',
+      'qabas-curriculum-art.js?v=semantic-icons','icons/qabas-topic-icons.webp','docs/curriculum-icon-audit.json']
+      .map(async url=>(await fetch(url)).ok)));
+    assert(cached.every(Boolean));
     await page.reload();
     assert.equal(await decimal.getAttribute('data-qabas-art'),'hundred-grid-decimal');
     assert.deepEqual(errors,[]);

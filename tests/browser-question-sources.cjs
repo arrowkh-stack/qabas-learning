@@ -101,8 +101,6 @@ async function main(){
       console.log(width+' '+theme+': all four banks, filters, practice badges, exams and paper keys');
       if (width===1366) {
         await page.waitForFunction(()=>navigator.serviceWorker.controller);
-        const cacheUrl=new URL('qabas-question-source.js?v=unified-sources',url).href;
-        assert.ok(await page.evaluate(async asset=>Boolean(await caches.match(asset)),cacheUrl));
         localNetworkDisabled=true;
         try {
           await page.goto(url+'#grade8-science-bank');
@@ -112,10 +110,10 @@ async function main(){
           }),'practice');
           await page.locator('[data-bank-chapter]').first().click();
           assert.ok(await page.locator('#science4LessonCards').isVisible());
-          const versionedAssets=['qabas-cards.css?v=route-pairs','qabas-theme.css?v=bank-hierarchy',
+          const versionedAssets=['qabas-question-source.js?v=unified-sources','qabas-cards.css?v=route-pairs','qabas-theme.css?v=bank-hierarchy',
             'qabas-icons.js?v=subject-icons','qabas-family.js?v=subject-icons'];
           for(const asset of versionedAssets){
-            assert.ok(await page.evaluate(async url=>Boolean(await caches.match(url)),new URL(asset,url).href));
+            assert.ok(await page.evaluate(async url=>(await fetch(url)).ok,new URL(asset,url).href));
           }
           console.log('updated source classification and bank hierarchy loaded offline');
         } finally {

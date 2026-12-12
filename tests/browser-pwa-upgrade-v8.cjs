@@ -6,14 +6,14 @@ const {execFileSync}=require('node:child_process');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 
 const root=path.resolve(__dirname,'..'),scope='/qabas-learning/';
-const priorRevision='ec70c7b784ee66da3ee60eb12373a98b08649d5e';
+const priorRevision='1da7422511fd787612c3e45bd6abcb7edbfd2a6a';
 const worker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
 const priorWorker=process.env.QABAS_PRIOR_WORKER
   ?fs.readFileSync(process.env.QABAS_PRIOR_WORKER,'utf8')
   :execFileSync('git',['show',priorRevision+':service-worker.js'],{cwd:root,encoding:'utf8'});
 const priorFiles=new Map(['index.html','qabas-report.js','qabas-school-guide.js'].map(file=>
   [file,execFileSync('git',['show',priorRevision+':'+file],{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024})]));
-const markers=['V8','V9','NEXT'];
+const markers=['V9','V10','NEXT'];
 let revision=0;
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.json':'application/json','.pdf':'application/pdf',
@@ -56,11 +56,11 @@ async function run(){
     await page.evaluate(async({progressKey,saved,lesson,pdf,legacy})=>{
       localStorage.setItem(progressKey,saved);
       for(const url of [lesson,pdf])if(!(await fetch(url)).ok)throw Error(url);
-      const old=(await caches.keys()).find(key=>key.includes('qabas-quality-v8'));
+      const old=(await caches.keys()).find(key=>key.includes('qabas-field-v9'));
       await (await caches.open(old)).put(legacy,new Response('stale'));
       await (await caches.open('unrelated-fixture')).put('./offline.html',new Response('unrelated'));
     },{progressKey,saved,lesson,pdf,legacy});
-    assert.equal(await release(),'V8');
+    assert.equal(await release(),'V9');
     const update=async()=>{
       await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
       await page.locator('#qbUpdate button').waitFor({timeout:90000});
@@ -71,7 +71,7 @@ async function run(){
     };
     revision=1;
     await update();
-    await activate('V9');
+    await activate('V10');
     const snapshot=()=>page.evaluate(async({progressKey,lesson,pdf,legacy})=>{
       const get=async(key)=>{const response=await caches.match(key);return response?response.status:null;};
       return {saved:localStorage.getItem(progressKey),caches:await caches.keys(),lesson:await get(lesson),pdf:await get(pdf),legacy:await get(legacy)};
@@ -82,30 +82,30 @@ async function run(){
     assert.equal(result.pdf,200);
     assert.equal(result.legacy,null);
     assert(result.caches.includes('unrelated-fixture'));
-    assert(!result.caches.some(key=>key.includes('qabas-quality-v8')));
+    assert(!result.caches.some(key=>key.includes('qabas-field-v9')));
     await context.setOffline(true);
     await page.goto(base+'?source=app#progress');
-    assert.equal(await release(),'V9');
+    assert.equal(await release(),'V10');
     const offline=await page.evaluate(async([lesson,pdf])=>{
       const first=await fetch(lesson),second=await fetch(pdf);
       return [first.ok,await second.blob().then(blob=>blob.slice(0,5).text())];
     },[lesson,pdf]);
     assert.deepEqual(offline,[true,'%PDF-']);
     await page.goto(base+'games/bahrain-knowledge-drive.html?science=timss8science&term=2');
-    assert.equal(await release(),'V9');
+    assert.equal(await release(),'V10');
     await context.setOffline(false);
     await page.goto(base);
     revision=2;
     await update();
     const tab=await context.newPage();
     await tab.goto(base+'index.html?source=app#progress');
-    assert.equal(await tab.locator('meta[name="qabas-release-fixture"]').getAttribute('content'),'V9');
+    assert.equal(await tab.locator('meta[name="qabas-release-fixture"]').getAttribute('content'),'V10');
     const script=await tab.evaluate(async()=>fetch('qabas-family.js?v=quality-v8').then(r=>r.text()));
-    assert(script.endsWith('/* fixture V9 */'));
+    assert(script.endsWith('/* fixture V10 */'));
     await tab.close();
     await activate('NEXT');
     assert.equal((await snapshot()).saved,saved);
-    console.log('V8 → V9 keeps progress and saved lesson JSON/PDF. Waiting update keeps documents and scripts together.');
+    console.log('V9 → V10 keeps progress and saved lesson JSON/PDF. Waiting update keeps documents and scripts together.');
     await context.close();
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 }

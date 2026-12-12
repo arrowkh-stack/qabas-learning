@@ -185,7 +185,7 @@ python -m http.server 8000
 
 ## جودة الإصدار
 
-[وثيقة المرشّح المؤسسي V10](docs/QABAS-INSTITUTIONAL-RELEASE-V10-AR.md)
+[وثيقة المرشّح المؤسسي V10](docs/QABAS-INSTITUTIONAL-RELEASE-V10-AR.md) · [نتائج التطوير النوعي اللاحق](docs/QABAS-QUALITY-FOLLOWUP-AR.md)
 
 [خطة قَبَس V9 للتطبيق الميداني](docs/QABAS-FIELD-PILOT-V9-AR.md) · [حقيبة المتابعة القابلة للطباعة](https://qabas-bh.github.io/qabas-learning/docs/qabas-v9-field-kit.html)
 
