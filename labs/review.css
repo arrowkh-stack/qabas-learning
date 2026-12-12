@@ -580,7 +580,7 @@
 @media(prefers-reduced-motion:reduce){ .q-fungal-probe svg circle { transition:none; } }
 
 @media (max-width:640px), (pointer:coarse) {
-  body:has(#qabasLabReview [data-panel="1"]:not([hidden])) > qabas-floating-navigation { display:none; }
+  body:where(:has(#qabasLabReview [data-panel="1"]:not([hidden]))) > qabas-floating-navigation { display:none; }
 }
 
 .q-motion-scale { font-size:.85rem; margin:0; }

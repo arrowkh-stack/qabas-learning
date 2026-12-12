@@ -3,6 +3,14 @@ const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
+
+async function openPlatformSearch(page) {
+  const more=page.locator('.qabas-mobile-tabs button[aria-haspopup="dialog"]');
+  if (await more.isVisible()) {
+    await more.click();
+    await page.locator('.qabas-mobile-more').getByRole('button',{name:'البحث في المنصة',exact:true}).click();
+  } else await page.locator('#qabasSearchTrigger').click();
+}
 const root=path.resolve(__dirname,'..'), scope='/qabas-learning/';
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.css':'text/css','.woff2':'font/woff2',
   '.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.webmanifest':'application/manifest+json'};
@@ -122,7 +130,7 @@ async function main(){
      await page.locator('[data-role-choose]').waitFor();
      assert.equal(await page.evaluate(()=>QabasRoles.initial),role);
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-     await page.locator('#qabasSearchTrigger').click();
+     await openPlatformSearch(page);
      await page.locator('#qabasSearchInput').fill('مركز أدوات المعلم');
      assert.equal(await page.locator('#qabasSearchResults a[href="#qb-teacher"]').count(),role==='teacher'?1:0);
      await page.locator('#qabasSearchInput').fill('زاد المعرفة');
@@ -203,7 +211,7 @@ async function main(){
      page.off('request',watchPrivacy);
      assert.deepEqual(remotePrivacyRequests,[]);
      await page.goto(base+'index.html#timss4science');
-     await page.locator('[data-role-map]').click();
+     await page.locator('[data-role-map]:visible,.qabas-mobile-tabs button:first-child:visible').click();
      await page.locator('#qabasGuideTitle').waitFor();
      assert.equal(await page.locator('#interiorCompactNav').count(),0);
      await page.goto(base+'index.html#timss4science');
@@ -323,7 +331,7 @@ async function main(){
      for(const to of ['teacher','parent','student','parent','teacher','student']){
        await page.evaluate(route=>location.hash=route,roleRoutes[from]);
        await page.locator('#detailView.active h2').waitFor();
-       await page.locator('#qabasSearchTrigger').click();
+       await openPlatformSearch(page);
        await page.locator('#qabasSearchInput').fill('مركز أدوات المعلم');
        // Changing role closes the search overlay before showing the welcome page.
        await page.evaluate(()=>QabasRoleUI.choose());

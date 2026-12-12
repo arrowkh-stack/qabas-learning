@@ -38,7 +38,7 @@ const guideRoutes={
 };
 
 function cases(role){
-  const shared=[start('','#homeView:not(.hide)'),start('timss','#detailView.active'),
+  const shared=[start('','#welcomeView:not([hidden])'),start('timss','#detailView.active'),
     start('timss-about','#detailView.active'),start('timss4','.subject-picker'),
     start('timss8','.subject-picker'),start('learning-hub','#detailView .qabas-route-cards'),
     start('games','.training-choices'),start('simulation','.training-choices'),start('paper-assessment','.training-choices'),
@@ -63,7 +63,7 @@ function cases(role){
       start('worksheet-'+id,'.worksheet-page'));
     if(role==='parent')shared.push(start('progress~family-'+id,'.family-progress'));
     else shared.push(start('qb-map-'+id,'#qbMapRows'),
-      start('games-'+id,'#challengeBody .qb-choice-card'),
+      start('games-'+id,'[data-game-intro="stars"]'),
       start('simulation-'+id+'~term=0&count=5','#challengeBody'));
   });
   for(const id of paths.filter(id=>id.endsWith('science')))for(const term of [1,2])
@@ -340,7 +340,7 @@ async function inspectRole(browser,base,role,theme){
       }
       if(process.env.QABAS_LAYOUT_ROUTE)continue;
       await page.goto(base+'index.html#privacy',{waitUntil:'domcontentloaded'});
-      await page.locator('[data-role-map]').click();
+      await page.locator('[data-role-map]:visible,.qabas-mobile-tabs button:first-child:visible').click();
       const guide=page.locator('.qabas-guide:visible');
       await guide.waitFor();
       const cards=guide.locator('nav [data-qabas-destination]');
@@ -365,12 +365,14 @@ async function inspectRole(browser,base,role,theme){
       await record(width,height,'role-guide',width===390||width===1280);
       if(width===390&&theme==='light'){
         await page.goto(base+'index.html#privacy',{waitUntil:'domcontentloaded'});
-        await page.locator('#qabasSearchTrigger').click();
+        await page.locator('.qabas-mobile-tabs button[aria-haspopup="dialog"]').click();
+        await page.locator('.qabas-mobile-more').getByRole('button',{name:'البحث في المنصة',exact:true}).click();
         const search=page.locator('#qabasSearchInput');
         await search.fill('الإنجازات المؤسسية');
         assert.equal(await page.locator('#qabasSearchResults a[href*="institution"]').count(),0);
         assert.equal(await page.locator('#qabasSearchStatus').textContent(),'لا توجد نتائج مطابقة.');
-        await page.keyboard.press('Escape');
+        await page.locator('#qabasSearchDialog button[type="submit"]').click();
+        await page.locator('#qabasSearchDialog').waitFor({state:'hidden'});
         await verifyHomeLinks(page,base,role);
       }
       console.log(role,theme,width+'x'+height,'completed');

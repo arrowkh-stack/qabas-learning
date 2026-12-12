@@ -2,7 +2,7 @@
 <html lang='ar' dir='rtl'>
 <head>
 <meta charset='utf-8'><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; img-src 'self' data: blob:">
-<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 <title>قَبَس للتعلّم</title>
 <link rel="preload" href="./fonts/ibm-plex-sans-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/noto-kufi-arabic-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -17462,6 +17462,7 @@ function drawChallenge(moveFocus = false) {
   if (!el || !st) return;
   if (!st.finished && ['simulation','games'].includes(st.mode)) el.dataset.floatingActivity=st.mode;
   else delete el.dataset.floatingActivity;
+  el.toggleAttribute('data-qabas-mobile-focus',!st.finished && st.mode==='practice');
   if (el.dataset.floatingActivity==='simulation') {
     activeSimulationRoute={url:location.href,index:window.navigation?.currentEntry?.index};
     window.addEventListener('beforeunload',warnUnfinishedSimulation);
@@ -17956,6 +17957,7 @@ const retiredLibraryRoutes = new Set(['library','innovation','motivation']);
 const assessmentActivityRoute=/^(simulation|worksheet)-(timss[48](?:math|science))(?:-s([12]))?~([^#]{1,2500})$/;
 function route() {
   QabasNavigation.render(activeRoleHistory,renderRoute,{capture:captureNavigationContext,captureLive:captureCompanionExercise});
+  document.querySelector('qabas-floating-navigation')?.syncMobile();
 }
 const jumpToMain=document.querySelector('.qabas-skip-content');
 jumpToMain.addEventListener('click',event=>{

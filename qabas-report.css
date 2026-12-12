@@ -13,7 +13,7 @@
   body.entry-mode:has(> qabas-floating-navigation) > .qr-page-trigger {
     padding-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
-  body:not(.entry-mode):has(> qabas-floating-navigation:not([home-href])) > .qr-page-trigger + .qabas-site-footer {
+  body:not(.entry-mode):has(> qabas-floating-navigation:not([home-href],[data-mobile-ready])) > .qr-page-trigger + .qabas-site-footer {
     margin-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
 }

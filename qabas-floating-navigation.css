@@ -98,9 +98,139 @@ html[data-qabas-standalone="game"] body:has(:is(#dive,#play):not(.hidden)) > qab
   body > qabas-floating-navigation:not([home-href]) > .qabas-float-action {
     max-width:calc((100vw - 2 * var(--qabas-float-edge) - 9px) / 2);
   }
-  body:has(> qabas-floating-navigation:not([home-href])):not(:has(#challengeBody[data-floating-activity])) > .container {
+  body:has(> qabas-floating-navigation:not([home-href],[data-mobile-ready])):not(:has(#challengeBody[data-floating-activity])) > .container {
     padding-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
+}
+.qabas-mobile-tabs { display:none }
+.qabas-mobile-more:not([open]) { display:none }
+
+@media screen and (max-width:780px), screen and (pointer:coarse) and (max-height:500px) and (max-width:950px) {
+  body:has(> qabas-floating-navigation:not([home-href])) {
+    padding-inline:env(safe-area-inset-right,0px) env(safe-area-inset-left,0px);
+    padding-block-start:env(safe-area-inset-top,0px);
+  }
+  body:has(> qabas-floating-navigation[data-mobile-ready]) {
+    --qabas-mobile-nav-clearance:calc(59px + env(safe-area-inset-bottom,0px));
+  }
+  body:has(> qabas-floating-navigation[data-mobile-ready]):not(:has(
+    #challengeBody:is([data-floating-activity],[data-qabas-mobile-focus]),
+    :is(#dive,#play):not(.hidden)
+  )):not(.qprint-active,[data-qabas-mobile-fullscreen]) {
+    padding-block-end:var(--qabas-mobile-nav-clearance);
+  }
+  html[data-qabas-standalone="game"] body:has(> qabas-floating-navigation[data-mobile-ready]) {
+    --qabas-float-gutter:0px;
+  }
+  body > qabas-floating-navigation[data-mobile-ready] {
+    inset:auto 0 0;
+    display:block;
+    font-family:var(--q-ui-body);
+  }
+  body:has(> qabas-floating-navigation[data-mobile-ready]:not([home-href])) > .container {
+    width:100%;
+  }
+  body[data-qabas-welcome] > qabas-floating-navigation[data-mobile-ready],
+  body[data-qabas-mobile-fullscreen] > qabas-floating-navigation[data-mobile-ready],
+  body.qprint-active > qabas-floating-navigation[data-mobile-ready],
+  body:has(
+    #challengeBody:is([data-floating-activity],[data-qabas-mobile-focus]),
+    dialog[open]:not(.qabas-mobile-more),
+    :is(input:not([readonly]):is(:not([type]),[type="text"],[type="search"],[type="number"],[type="email"],[type="tel"],[type="password"],[type="url"]),textarea:not([readonly]),[contenteditable="true"]):focus
+  ) > qabas-floating-navigation[data-mobile-ready],
+  html[data-qabas-standalone="game"] body:has(:is(#dive,#play):not(.hidden)) > qabas-floating-navigation[data-mobile-ready] {
+    display:none;
+  }
+  qabas-floating-navigation[data-mobile-ready] > .qabas-float-action { display:none }
+  body:has(> qabas-floating-navigation[data-mobile-ready]:not([home-href])):not(:has([data-qabas-mobile-focus],#challengeBody[data-floating-activity])) .role-switch [data-role-map] {
+    display:none;
+  }
+  .qabas-mobile-tabs {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(44px,1fr));
+    min-block-size:59px;
+    padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
+    box-sizing:border-box;
+    border-block-start:1px solid var(--q-ui-line);
+    background:var(--q-ui-paper);
+    box-shadow:0 -4px 16px #153f4512;
+    pointer-events:auto;
+  }
+  .qabas-mobile-tabs button,.qabas-mobile-more button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    min-inline-size:44px;
+    min-block-size:44px;
+    margin:0;
+    padding:3px 2px;
+    border:1px solid transparent;
+    border-radius:var(--q-ui-control-radius,.85rem);
+    background:transparent;
+    color:var(--q-ui-ink);
+    font:600 clamp(11px,3vw,13px)/1.2 var(--q-ui-body);
+    cursor:pointer;
+  }
+  .qabas-mobile-tabs button { flex-direction:column;white-space:nowrap }
+  .qabas-mobile-tabs button[aria-current],.qabas-mobile-more button[aria-pressed=true] {
+    border-color:color-mix(in srgb,var(--q-ui-accent) 25%,transparent);
+    background:color-mix(in srgb,var(--q-ui-accent) 13%,var(--q-ui-paper));
+    font-weight:700;
+  }
+  .qabas-mobile-tabs button:focus-visible,.qabas-mobile-more button:focus-visible {
+    outline:2px solid var(--q-ui-accent);
+    outline-offset:-2px;
+  }
+  .qabas-mobile-icon {
+    display:grid;
+    place-items:center;
+    inline-size:26px;
+    block-size:26px;
+    flex:none;
+    color:var(--q-ui-accent);
+  }
+  .qabas-mobile-icon :is(svg,img,.qabas-icon-svg) { inline-size:100%;block-size:100%;object-fit:contain }
+  .qabas-mobile-more {
+    position:fixed;
+    inset:auto 0 0;
+    inline-size:min(100%,36rem);
+    max-inline-size:none;
+    max-block-size:85vh;
+    max-block-size:85dvh;
+    box-sizing:border-box;
+    margin:0 auto;
+    padding:0;
+    overflow:auto;
+    overscroll-behavior:contain;
+    border:1px solid var(--q-ui-line);
+    border-radius:var(--q-ui-panel-radius,22px) var(--q-ui-panel-radius,22px) 0 0;
+    background:var(--q-ui-paper);
+    color:var(--q-ui-ink);
+    pointer-events:auto;
+  }
+  .qabas-mobile-more::backdrop { background:var(--q-ui-backdrop);pointer-events:auto }
+  .qabas-mobile-more-panel {
+    padding:12px max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  }
+  .qabas-mobile-more-panel > header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .qabas-mobile-more-panel h2 { margin:0;color:inherit;font:700 1.1rem/1.4 var(--q-ui-heading) }
+  .qabas-mobile-more .qabas-mobile-more-close > span:last-child { display:none }
+  .qabas-mobile-more-grid,.qabas-mobile-more-themes { display:grid;gap:6px }
+  .qabas-mobile-more-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .qabas-mobile-more-themes { grid-template-columns:repeat(3,minmax(0,1fr));margin-block:6px 10px }
+  .qabas-mobile-more-grid button,.qabas-mobile-more-themes button {
+    border-color:var(--q-ui-line);
+    padding-inline:6px;
+    font-size:.84rem;
+  }
+  .qabas-mobile-more-grid button { justify-content:flex-start;text-align:start }
+  .qabas-mobile-more-themes .qabas-mobile-icon { inline-size:20px;block-size:20px }
 }
 @media screen and (max-width:520px) {
   body:has(> qabas-floating-navigation):not(:has(#challengeBody[data-floating-activity])) .worksheet-page {
