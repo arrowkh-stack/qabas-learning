@@ -21,8 +21,13 @@ function draw() {
   list.replaceChildren();
   for(const row of items) {
     const li=document.createElement('li');
-    li.textContent=[row.stage,readable(row.date),readable(row.valid)+' قياسًا من '+readable(row.eligible),
-      'ناقص '+readable(row.eligible-row.valid),row.valid?'نجاح '+readable(Math.round(100*row.passed/row.valid))+'٪':'اليحتاج إلى مزيد من التقييم'].join(' | ');
+    const available=readable(row.valid)+' نتيجة متاحة من '+readable(row.eligible)+' مستهدفًا';
+    const missing=readable(row.eligible-row.valid)+' دون نتيجة';
+    const outcome=row.valid
+      ?'بلغوا معيار النجاح المحدد للقياس: '+readable(row.passed)+' من '+readable(row.valid)+' ('+
+        readable(Math.round(100*row.passed/row.valid))+'٪)'
+      :'لا تتوفر نتائج لهذا القياس';
+    li.textContent=[row.stage,readable(row.date),available,missing,outcome].join(' | ');
     list.append(li);
   }
   if (!items.length) { const li=document.createElement('li');li.textContent='تظهر المؤشرات المحفوظة هنا.';list.append(li); }
@@ -35,7 +40,7 @@ form.addEventListener('submit',event=>{
   const fields=new FormData(form);
   const row={stage:fields.get('stage'),date:fields.get('date'),eligible:Number(fields.get('eligible')),
     valid:Number(fields.get('valid')),passed:Number(fields.get('passed'))};
-  if (!valid(row)) {notice.textContent='راجع الأعداد. النتائج المتاحة لا تتجاوز المستهدفين، والناجحون ضمن النتائج المتاحة.';return;}
+  if (!valid(row)) {notice.textContent='راجع الأعداد. عدد من بلغوا المعيار لا يتجاوز النتائج المتاحة، وعدد النتائج المتاحة لا يتجاوز المستهدفين.';return;}
   try {localStorage.setItem(aggregateKey,JSON.stringify([row,...readRows()].slice(0,100)));form.removeAttribute('data-role-dirty');notice.textContent='حُفظ المؤشر.';draw();}
   catch {notice.textContent='تعذّر حفظ المؤشر على هذا المتصفح.';}
 });

@@ -121,6 +121,20 @@ async function main(){
   try{
     for(const settings of scenarios.filter(entry=>!process.env.QABAS_KIND||entry.id.includes(process.env.QABAS_KIND))){
       const {context,page,errors,requests,dialog}=await open(settings);
+      if(settings.id==='institution'){
+        const form=page.locator('#aggregate');
+        for(const [date,valid,passed] of [['2026-12-10','8','6'],['2026-12-11','0','0']]){
+          for(const [key,value] of Object.entries({date,eligible:'12',valid,passed}))
+            await form.locator('[name='+key+']').fill(value);
+          await form.getByRole('button',{name:'احفظ المؤشر محليًا'}).click();
+        }
+        await page.reload();
+        const rows=page.locator('#records li');
+        assert.equal(await rows.count(),2);
+        assert.match(await rows.nth(0).innerText(),/لا تتوفر نتائج لهذا القياس/u);
+        assert.doesNotMatch(await rows.nth(0).innerText(),/٪/u);
+        assert.match(await rows.nth(1).innerText(),/٦ من ٨ \(٧٥٪\)/u);
+      }
       if(settings.id==='key'){
         await page.locator('#qbWorksheetSetup button[type=submit]').click();
         await page.locator('.worksheet-key summary').click();
