@@ -1,13 +1,19 @@
 /* Qabas visual v2: no storage, grading or navigation changes. */
 (() => {
  const path='./assets/visual-v2/mascot/';
+ const rolePoses=Object.freeze({student:'welcome',teacher:'organise',parent:'family'});
  const heroes={
-  student:['مرحبًا بك في قَبَس','نواصل رحلة التعلّم والتميّز','تعلّم • اكتشف • تدرّب • تطوّر','welcome'],
-  teacher:['مرحبًا بك في مسار المعلم','معًا نصنع التميّز','أدوات للتعليم والتقويم ومتابعة التقدّم','organise'],
-  parent:['مرحبًا بك في مسار ولي الأمر','بشراكتك يزدهر مستقبل ابنك','تابع رحلة التعلّم وقدّم الدعم المناسب','family']
+  student:['مرحبًا بك في قَبَس','نواصل رحلة التعلّم والتميّز','تعلّم • اكتشف • تدرّب • تطوّر'],
+  teacher:['مرحبًا بك في مسار المعلم','معًا نصنع التميّز','أدوات للتعليم والتقويم ومتابعة التقدّم'],
+  parent:['مرحبًا بك في مسار ولي الأمر','بشراكتك يزدهر مستقبل ابنك','تابع رحلة التعلّم وقدّم الدعم المناسب']
  };
  function image(name,cls){const i=document.createElement('img');i.className=cls;i.src=path+name+'.webp';i.alt='';i.width=384;i.height=384;i.decoding='async';i.loading='lazy';i.setAttribute('aria-hidden','true');i.addEventListener('error',()=>i.remove(),{once:true});return i}
- function home(nav,role){if(!nav)return;const a=heroes[role]||heroes.student;let hero=document.getElementById('qv2-role-hero');if(!hero){hero=document.createElement('section');hero.id='qv2-role-hero';hero.className='qv2-hero qb-no-print';nav.before(hero)}const copy=document.createElement('div');const k=document.createElement('strong');k.textContent=a[0];const h=document.createElement('h3');h.textContent=a[1];const p=document.createElement('p');p.textContent=a[2];copy.append(k,h,p);hero.replaceChildren(copy,image(a[3],'qv2-hero-art'))}
+ function roleImage(role,cls='',loading='eager'){
+   const artwork=image(rolePoses[role]||rolePoses.student,cls);
+   artwork.loading=loading;
+   return artwork;
+ }
+ function home(nav,role){if(!nav)return;const a=heroes[role]||heroes.student;let hero=document.getElementById('qv2-role-hero');if(!hero){hero=document.createElement('section');hero.id='qv2-role-hero';hero.className='qv2-hero qb-no-print';nav.before(hero)}const copy=document.createElement('div');const k=document.createElement('strong');k.textContent=a[0];const h=document.createElement('h3');h.textContent=a[1];const p=document.createElement('p');p.textContent=a[2];copy.append(k,h,p);hero.replaceChildren(copy,roleImage(role,'qv2-hero-art','lazy'))}
  function context(title,id,role,route){
    const family=role==='parent';
    const progress=family?'family':'analyse';
@@ -50,5 +56,5 @@
    return name?'<img class="qv3-pose qb-no-print" src="'+path+name+
      '.webp" width="384" height="384" alt="" loading="lazy" decoding="async">':'';
  }
- globalThis.QabasVisualV2=Object.freeze({home,heading,gameCover,pose});
+ globalThis.QabasVisualV2=Object.freeze({home,heading,gameCover,pose,roleImage});
 })();

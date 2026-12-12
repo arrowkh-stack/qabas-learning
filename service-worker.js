@@ -1,4 +1,4 @@
-const version='2026-12-12-qabas-role-home-row';
+const version='2026-12-12-qabas-role-mascots';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',

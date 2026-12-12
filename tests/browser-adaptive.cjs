@@ -74,6 +74,7 @@ async function main(){
      const chooser=page.locator('#welcomeView');
      await chooser.getByRole('heading',{name:'ما دورك في تحقيق طموح البحرين؟'}).waitFor();
      assert.equal(await chooser.locator('[data-role-pick]').count(),3);
+     const pickerImage=await chooser.locator('[data-role-pick="'+role+'"] img').getAttribute('src');
      assert.equal(await page.locator('dialog[open]').count(),0);
      const center=()=>page.locator('.official').evaluate(header=>{
        const frame=header.getBoundingClientRect();
@@ -88,6 +89,14 @@ async function main(){
      await pick(page,role);
      const roleGuide=page.locator('#homeView .qabas-guide');
      await roleGuide.waitFor();
+     const artwork=page.locator('#qabasRoleHomeTitle .qabas-role-inline-art');
+     assert.equal(await artwork.getAttribute('src'),pickerImage);
+     assert.ok(await artwork.evaluate(async image=>{
+       await image.decode();
+       const style=getComputedStyle(image);
+       return image.naturalWidth===image.naturalHeight&&image.naturalWidth>0&&
+         style.objectFit==='contain'&&style.borderTopWidth==='0px'&&style.backgroundColor==='rgba(0, 0, 0, 0)';
+     }));
      const controls=await page.locator('[data-qabas-role-switch]').evaluate(row=>{
        const title=row.querySelector('#qabasRoleHomeTitle');
        const button=row.querySelector('[data-role-choose]');

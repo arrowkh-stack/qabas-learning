@@ -146,7 +146,8 @@
       '<p>ابدآ نشاطًا في هذا المتصفح، أو استوردا نسخة التقدّم من جهاز ابنك.</p><div class="family-actions">'+
       link('progress-transfer','استيراد تقدّم ابني',true)+
       (path?link('qb-lessons-'+path,'تدرّب مع ابنك'):'')+
-      '<button class="btn secondary" type="button" data-family-student>'+QabasIcons.html('student')+' الانتقال إلى دور الطالب</button></div></section>';
+      '<button class="btn secondary" type="button" data-family-student>'+
+      QabasVisualV2.roleImage('student','qabas-role-inline-art').outerHTML+' الانتقال إلى دور الطالب</button></div></section>';
   }
   function skillReport(model) {
     const rows=model.all.flatMap(skill=>{

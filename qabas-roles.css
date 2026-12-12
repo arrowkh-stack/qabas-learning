@@ -274,7 +274,13 @@ body.entry-mode:has(.qabas-guide) .role-switch [data-role-map] { display: none; 
     font:700 clamp(.85rem,2.7vw,1.18rem)/1.45 "Noto Kufi Arabic",Tahoma,sans-serif;
     white-space:nowrap;
   }
-  body.entry-mode .qabas-role-home-title .qabas-art { font-size:1.5em; flex:none }
+  .qabas-role-inline-art {
+    inline-size:clamp(1.65rem,6.5vw,2.125rem);
+    block-size:clamp(1.65rem,6.5vw,2.125rem);
+    object-fit:contain;
+    flex:none;
+    vertical-align:middle;
+  }
   body.entry-mode:not([data-qabas-welcome]) .role-switch[data-qabas-role-switch] > [data-role-choose] {
     display:inline-flex;
     align-items:center;

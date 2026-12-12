@@ -19,6 +19,9 @@ test('role heroes use correct mascot and never duplicate',()=>{
  for(const [role,art] of [['student','welcome'],['teacher','organise'],['parent','family']]){
    V.home(nav,role);assert.equal(nodes.size,1);
    const hero=nodes.get('qv2-role-hero');assert(hero.children[1].src.endsWith('/'+art+'.webp'));
+   assert.equal(V.roleImage(role).src,hero.children[1].src);
+   assert.equal(V.roleImage(role).loading,'eager');
+   assert.equal(hero.children[1].loading,'lazy');
    assert.equal(hero.children[1].alt,'');assert.equal(hero.children[0].children.length,3);
  }
 });

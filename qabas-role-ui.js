@@ -5,7 +5,6 @@
   let activity=()=>null;
   let showHome,showChooser;
   const cardArrow='<span class="arrow" aria-hidden="true">←</span>';
-  const rolePoses={student:'welcome',teacher:'organise',parent:'family'};
   const standalonePaths=['games/number-treasures.html','games/bahrain-knowledge-drive.html','institution.html']
     .map(file=>new URL(file,platformHome).pathname);
   function returnPage(url) {
@@ -77,7 +76,7 @@
     if(picker) picker.innerHTML=['student','teacher','parent'].map(id=>{
       const role=R.roles[id];
       return '<button type="button" class="role-card" data-role-pick="'+id+'">'+
-        '<img src="./assets/visual-v2/mascot/'+rolePoses[id]+'.webp" width="384" height="384" alt="" decoding="async">'+
+        QabasVisualV2.roleImage(id).outerHTML+
         '<span class="role-card-title">'+role.label+'</span></button>';
     }).join('');
     document.addEventListener('click',event=>{
@@ -115,7 +114,9 @@
     nav.dataset.role=R.role;
     nav.innerHTML=R.destinations().map((tier,index)=>'<div class="home-card-grid" data-home-tier="'+
       ['primary','learning','services'][index]+'">'+tier.map(entry=>cardLink(entry)).join('')+'</div>').join('');
-    document.getElementById('qabasRoleHomeTitle').innerHTML=QabasIcons.html(R.role)+'<span>مسار '+R.roles[R.role].label+'</span>';
+    const title=document.getElementById('qabasRoleHomeTitle');
+    title.innerHTML='<span>مسار '+R.roles[R.role].label+'</span>';
+    title.prepend(QabasVisualV2.roleImage(R.role,'qabas-role-inline-art'));
     globalThis.QabasVisualV2?.home(nav,R.role);
     const welcome=document.getElementById('qv2-role-hero');
     if(welcome) nav.closest('.qabas-guide').before(welcome);
