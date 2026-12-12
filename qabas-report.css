@@ -14,7 +14,7 @@
     padding-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
   body:not(.entry-mode):has(> qabas-floating-navigation:not([home-href])) > .qr-page-trigger + .qabas-site-footer {
-    padding-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
+    margin-block-end:calc(var(--qabas-float-size) + var(--qabas-float-bottom) + 8px);
   }
 }
 .qr-trigger {display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .8rem;border:1px solid var(--q-gold,#c99c48);border-radius:.75rem;background:var(--panel,#fffdf7);color:var(--q-green,#23776e);font:600 1rem/1.4 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}

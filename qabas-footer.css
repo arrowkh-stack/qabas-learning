@@ -19,20 +19,22 @@
   box-sizing: border-box;
   flex: none;
   margin-block-start: auto;
-  padding: .4rem .75rem;
+  padding: .28rem .5rem;
   border-block-start: 1px solid var(--qabas-footer-gold);
   background: #fffdf5;
   color: #153d50;
   text-align: center;
-  font: 400 .875rem/1.45 "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font: 400 clamp(.6875rem, 3.5vw, .875rem)/1.4 "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+.qabas-site-footer .qabas-credit { display: inline-block; white-space: nowrap; }
+.qabas-site-footer .qabas-credit-divider {
+  inline-size: auto;
+  block-size: auto;
+  border: 0;
+  color: var(--qabas-footer-gold);
 }
 body.entry-mode:has(#homeView:not(.hide, [hidden]) .entry-credits) > .qabas-site-footer {
   display: none;
-}
-.qabas-footer-note {
-  max-inline-size: min(64rem, 85%);
-  margin: .25rem auto 0;
-  font-size: .82em;
 }
 @media screen {
   :root[data-theme="dark"] .qabas-site-footer {
@@ -56,10 +58,11 @@ body.entry-mode:has(#homeView:not(.hide, [hidden]) .entry-credits) > .qabas-site
     margin-block: 0;
   }
   html[data-qabas-standalone="utility"] .qabas-footer-layout > :is(main,header) { max-inline-size: 66.7rem; }
-  @media (max-width: 480px) {
-    .qabas-site-footer .qabas-credit { flex-direction: column; gap: .12em; }
-    .qabas-site-footer .qabas-credit-divider { display: none; }
-    .qabas-footer-note { max-inline-size: calc(100% - 2 * (var(--qabas-float-gutter, .75rem) - .75rem)); }
+  @media (max-width: 400px) {
+    body:has(> qabas-floating-navigation[home-href]):not(:has(:is(#dive,#play):not(.hidden))) > .qabas-site-footer {
+      /* Standalone navigation stacks two fixed controls on narrow screens. */
+      margin-block-end: calc(2 * var(--qabas-float-size) + var(--qabas-float-bottom) + 17px);
+    }
   }
 }
 @media screen and (max-width: 1200px), screen and (pointer: coarse) {

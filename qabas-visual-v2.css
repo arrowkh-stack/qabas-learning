@@ -104,24 +104,13 @@
   }
   .qv2-lab-title { display:flex; align-items:center; gap:.6rem; }
   .qv2-lab-title > .q-lab-tile { flex:none; inline-size:3rem; block-size:3rem; }
-  .qv2-heritage {
-    inline-size:min(100%,30rem);
-    margin:.75rem auto;
-    padding:.65rem;
-    background:var(--q-ui-paper);
-    border:1px solid var(--q-ui-line);
-    border-radius:var(--q-ui-control-radius);
-  }
-  .qv2-heritage img { display:block; inline-size:100%; block-size:auto; border-radius:.6rem; }
-  .qv2-heritage figcaption { padding-block-start:.45rem; color:var(--q-ui-muted); font-size:.86rem; text-align:center; }
-  .qv2-heritage code { font:inherit; }
   html[data-qabas-standalone="game"] #menu .hero > .qv2-game-art {
     inline-size:clamp(4rem,15vw,10rem);
     block-size:auto;
     justify-self:center;
   }
 }
-@media print { .qv2-heritage,.qv2-game-art { display:none; } }
+@media print { .qv2-game-art { display:none; } }
 
 @media screen {
   .qv3-evidence-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin-block:.65rem; }

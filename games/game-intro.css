@@ -157,6 +157,7 @@
   .qabas-game-intro .game-stage-done svg { inline-size:1em; block-size:1em }
   .qabas-game-intro > .game-intro-profile { margin-block:.8rem .35rem }
   .qabas-game-intro > .intro-credit { margin:.35rem 0 0; color:var(--game-intro-muted); font-size:.85rem }
+  .qabas-game-intro > .game-source-note { margin:.25rem 0 0; color:var(--game-intro-muted); font-size:.82rem }
   .qabas-game-intro > .game-help {
     box-sizing:border-box;
     max-inline-size:min(36rem,calc(100% - 1.25rem));

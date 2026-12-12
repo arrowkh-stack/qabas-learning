@@ -102,7 +102,7 @@
     const back=header.querySelector('.qabas-back')||append('a','العودة إلى الألعاب',header.lastElementChild);
     back.classList.add('secondary','qabas-back');
     back.href='../index.html#'+route(config.path,config.term);
-    document.querySelector('.qabas-footer-note').textContent=config.context+' · أسئلة تدريبية من بنك العلوم في قَبَس.';
+    menu.querySelector('.game-source-note').textContent=config.context+' · أسئلة تدريبية من بنك العلوم في قَبَس.';
     document.getElementById('seaCanvas').setAttribute('aria-label','مسار لعبة العلوم وجمع الجواهر');
     if(config.kind==='treasures') document.getElementById('diveHint').textContent='اجمع الجواهر وافتح سؤال العلوم، واقفز فوق العوائق.';
     const share=document.querySelector('.sharebox');

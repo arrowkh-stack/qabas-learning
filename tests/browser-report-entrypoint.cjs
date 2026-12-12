@@ -30,14 +30,19 @@ async function checkFooter(page,width){
     const button=document.querySelector(selector),region=button.parentElement,rect=button.getBoundingClientRect();
     const footer=document.querySelector('body > .qabas-site-footer');
     const preparation=document.querySelector('#homeView .entry-credits');
+    const credit=footer.querySelector('.qabas-credit');
+    const creditBox=credit.getBoundingClientRect();
+    const footerBox=footer.getBoundingClientRect();
     return {count:document.querySelectorAll('[data-qreport]').length,dialog:button.getAttribute('aria-haspopup'),
       next:region.nextElementSibling===footer,atBottom:region.parentElement===document.body&&
         Array.from(document.querySelectorAll('main, #detailView, #homeView')).every(el=>
           (el.compareDocumentPosition(region)&Node.DOCUMENT_POSITION_FOLLOWING)!==0),
       left:rect.left,right:rect.right,height:rect.height,
-      icon:!!button.querySelector('[aria-hidden="true"]'),credit:footer?.querySelector('.qabas-credit')?.textContent,
+      icon:!!button.querySelector('[aria-hidden="true"]'),credit:footer.textContent.trim(),
       preparationVisible:Boolean(preparation?.getClientRects().length),
       footerVisible:Boolean(footer?.getClientRects().length),
+      singleLine:getComputedStyle(credit).whiteSpace==='nowrap'&&
+        creditBox.left>=footerBox.left-1&&creditBox.right<=footerBox.right+1,
       duplicate:!!document.querySelector('[data-role-tool="issue"],a[href="#issue"]'),
       oldTitle:Array.from(document.querySelectorAll('main :is(a,button,h2,h3,summary)')).some(node=>
         /^(?:أبلغ عن سؤال أو رابط|الإبلاغ عن مشكلة|واجهت مشكلة؟ أبلغنا)$/u.test(node.textContent.trim()))};
@@ -46,6 +51,7 @@ async function checkFooter(page,width){
   assert.equal(result.dialog,'dialog');
   assert.equal(result.credit,'المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل',page.url());
   assert.equal(result.footerVisible,!result.preparationVisible,page.url());
+  assert.ok(result.singleLine,page.url());
   assert.ok(result.next&&result.atBottom&&result.icon&&!result.duplicate&&!result.oldTitle,page.url());
   assert.ok(result.left>=0&&result.right<=width+1&&result.height>=44,page.url());
   return button;
