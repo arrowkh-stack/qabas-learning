@@ -1,0 +1,161 @@
+@media screen {
+  .qabas-game-header {
+    --game-header-gold:var(--q-card-gold,#c99c48);
+    --game-header-paper:var(--q-ui-paper,#fffdf5);
+    --game-header-ink:var(--q-ui-ink,#153f45);
+    --game-header-muted:var(--q-ui-muted,#50766c);
+    --game-header-line:var(--q-ui-line,#dfbe79);
+    --game-header-eyebrow:var(--q-ui-gold-ink,#795d2a);
+    --game-header-tile:var(--q-ui-icon-surface,linear-gradient(145deg,#fff,#fff0be));
+    --game-header-action:#edf5f0;
+    --game-header-hover:#e1efe8;
+  }
+  :root[data-theme="dark"] .qabas-game-header {
+    --game-header-paper:var(--q-night-panel,#1c303c);
+    --game-header-ink:var(--q-night-ink,#e8eff3);
+    --game-header-muted:var(--q-night-muted,#b8cbd3);
+    --game-header-line:var(--q-night-input-border,#7492a0);
+    --game-header-eyebrow:var(--q-night-gold,#e1bd77);
+    --game-header-tile:var(--q-night-raised,#243e4b);
+    --game-header-action:var(--q-night-field,#152833);
+    --game-header-hover:var(--q-night-raised,#243e4b);
+  }
+  :root body > header.qabas-game-header,
+  .challenge-top.qabas-game-header {
+    box-sizing:border-box;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:.375rem .75rem;
+    padding:.375rem .75rem;
+    border:1px solid var(--game-header-line);
+    border-inline-start:3px solid var(--game-header-gold);
+    border-radius:.875rem;
+    background:var(--game-header-paper);
+    color:var(--game-header-ink);
+    box-shadow:var(--q-ui-shadow,0 5px 16px #153f4512);
+  }
+  body > header.qabas-game-header {
+    inline-size:min(calc(100% - 12px),1200px);
+    margin:4px auto;
+  }
+  body > header.qabas-game-header[data-qabas-theme-header]:has(> .qabas-theme-control) {
+    padding-inline:max(.75rem,env(safe-area-inset-right)) max(3.25rem,env(safe-area-inset-left));
+  }
+  body:not(:has(#dive:not(.hidden,.overlayBG),#play:not(.hidden))) > header.qabas-game-header[data-qabas-theme-header]:has(> .qabas-theme-control) {
+    padding-block-start:.375rem;
+  }
+  html[data-qabas-standalone="game"] body:has(#dive:not(.hidden,.overlayBG),#play:not(.hidden)) > header.qabas-game-header[data-qabas-theme-header] {
+    padding-inline-end:max(.75rem,env(safe-area-inset-left));
+  }
+  .qabas-game-header > .qabas-theme-control {
+    inset-block-start:50%;
+    transform:translateY(-50%);
+  }
+  .qabas-game-header > .brand {
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    flex:1 1 12rem;
+    min-inline-size:0;
+  }
+  .qabas-game-header > .brand > .brandmark {
+    display:block;
+    flex:none;
+    inline-size:2.75rem;
+    block-size:2.75rem;
+    border:1px solid var(--game-header-line);
+    border-block-end:2px solid var(--game-header-gold);
+    border-radius:.65rem;
+    background:var(--game-header-tile);
+    overflow:hidden;
+  }
+  .qabas-game-header > .brand > .brandmark img {
+    display:block;
+    inline-size:100%;
+    block-size:100%;
+    object-fit:contain;
+  }
+  .qabas-game-header .brandcopy { min-inline-size:0 }
+  .qabas-game-header .brandcopy > :is(b,h3) {
+    display:block;
+    margin:0;
+    color:var(--game-header-ink);
+    font:700 clamp(.875rem,2vw,1.125rem)/1.45 var(--q-ui-heading,"Noto Kufi Arabic",Tahoma,sans-serif);
+    overflow-wrap:break-word;
+  }
+  .qabas-game-header .brandcopy > :is(small,.eyebrow) {
+    display:block;
+    margin:0;
+    color:var(--game-header-muted);
+    font:600 .6875rem/1.35 var(--q-ui-body,"IBM Plex Sans Arabic",Tahoma,sans-serif);
+  }
+  .qabas-game-header .brandcopy > .eyebrow { color:var(--game-header-eyebrow) }
+  .qabas-game-header .eyebrow bdi { white-space:nowrap }
+  .qabas-game-header > .game-header-actions {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.25rem;
+    min-inline-size:0;
+  }
+  .qabas-game-header > .game-header-actions > [hidden] { display:none }
+  .qabas-game-header > .game-header-actions > :is(button,a):not([hidden]) {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.25em;
+    min-block-size:2.25rem;
+    margin:0;
+    padding:.2rem .5rem;
+    border:1px solid var(--game-header-line);
+    border-radius:.625rem;
+    background:var(--game-header-action);
+    color:var(--game-header-ink);
+    font:700 .75rem/1.2 var(--q-ui-body,"IBM Plex Sans Arabic",Tahoma,sans-serif);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .qabas-game-header > .game-header-actions > :is(button,a):not([hidden]):is(:hover,:focus-visible) {
+    background:var(--game-header-hover);
+  }
+  .qabas-game-header > .game-header-actions > :is(button,a)[data-qabas-action] {
+    --qa-base:var(--game-header-action);
+    --qa-foreground:var(--game-header-ink);
+    --qa-line:var(--game-header-line);
+  }
+  .qabas-game-header > .game-header-actions > :is(button,a):focus-visible {
+    outline:2px solid var(--game-header-ink);
+    outline-offset:2px;
+  }
+  @media (pointer:coarse) {
+    .qabas-game-header > .game-header-actions > :is(button,a):not([hidden]) { min-block-size:2.75rem }
+  }
+  @media (max-width:600px) {
+    body > header.qabas-game-header[data-qabas-theme-header]:has(> .qabas-theme-control) {
+      padding-inline:.375rem;
+    }
+    body:not(:has(#dive:not(.hidden,.overlayBG),#play:not(.hidden))) > header.qabas-game-header > .brand {
+      padding-inline-end:44px;
+    }
+    .qabas-game-header > .qabas-theme-control {
+      inset-block-start:4px;
+      transform:none;
+    }
+    .qabas-game-header > .brand > .brandmark {
+      inline-size:2.25rem;
+      block-size:2.25rem;
+    }
+    .qabas-game-header .brandcopy > :is(b,h3) { font-size:.8125rem }
+    .qabas-game-header .brandcopy > :is(small,.eyebrow) { font-size:.625rem }
+    .qabas-game-header > .game-header-actions > :is(button,a):not([hidden]) {
+      padding-inline:.25rem;
+      font-size:.6875rem;
+    }
+    .qabas-game-header > .game-header-actions .qabas-action-icon {
+      inline-size:.875rem;
+      block-size:.875rem;
+    }
+  }
+}

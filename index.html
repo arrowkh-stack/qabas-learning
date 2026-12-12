@@ -1368,7 +1368,8 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-learning-feedback.js"></script>
 <link rel="stylesheet" href="./qabas-floating-navigation.css">
 <script src="./qabas-floating-navigation.js"></script>
-<link rel="stylesheet" href="./qabas-theme.css?v=quality-v5"><link rel="stylesheet" href="./qabas-cards.css?v=readiness-v6"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
+<link rel="stylesheet" href="./qabas-theme.css?v=quality-v5">
+<link rel="stylesheet" href="./games/game-header.css"><link rel="stylesheet" href="./qabas-cards.css?v=readiness-v6"><link rel="stylesheet" href="./qabas-icons.css?v=semantic-icons"><link rel="stylesheet" href="./qabas-curriculum-directory.css?v=visual-system">
 <link rel="stylesheet" href="./qabas-install.css">
 <link rel="stylesheet" href="./qabas-progress.css">
 <link rel="stylesheet" href="./qabas-privacy.css?v=simple-privacy">
@@ -17452,9 +17453,18 @@ function drawChallenge(moveFocus = false) {
     const q = st.recovering ? primary.equivalent : primary;
     const submit = st.mode === 'simulation';
     const confirmsAnswer=submit || st.mode==='games' || Boolean(assessmentCompound(q) || q.answerRule || !q.options);
-    el.innerHTML = `<div class="challenge-top"><h3 tabindex="-1">${activityTitle(st.mode,st.kind)}</h3>${QabasActivityFocus.markup()}
+    const title = `<h3 tabindex="-1">${activityTitle(st.mode,st.kind)}</h3>`;
+    const starRoundHeader = st.mode === 'games';
+    el.innerHTML = `<div class="challenge-top${starRoundHeader ? ' qabas-game-header' : ''}">
+      ${starRoundHeader ? `<div class="brand">
+        <div class="brandmark"><img src="./assets/visual-v2/mascot/celebrate.webp" width="384" height="384" alt="شخصية قَبَس" decoding="async"></div>
+        <div class="brandcopy">
+          <span class="eyebrow">آفاق المعرفة والتميز • ${QabasStudyName.markup()}</span>
+          ${title}<small>${subjectTitle(st.id)}</small>
+        </div>
+      </div><div class="game-header-actions">` : title}${QabasActivityFocus.markup()}
       ${submit ? '' : `<button type="button" class="btn secondary" aria-pressed="${soundOn}"
-        onclick="soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent=soundOn?'الصوت: تشغيل':'الصوت: إيقاف'">${soundOn?'الصوت: تشغيل':'الصوت: إيقاف'}</button>`}</div>
+        onclick="soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent=soundOn?'الصوت: تشغيل':'الصوت: إيقاف'">${soundOn?'الصوت: تشغيل':'الصوت: إيقاف'}</button>`}${starRoundHeader ? '</div>' : ''}</div>
       <p class="challenge-counter">${QabasQuestionView.number(st.i+1,st.questions.length)}${st.recovering ? ' | سؤال مكافئ' : ''}
         ${st.mode === 'games' ? ` | نجوم الجولة: ${arNum(st.stars)}` : ''}</p>
       ${st.limit ? '<p id="qbTime" role="timer"></p>' : ''}
