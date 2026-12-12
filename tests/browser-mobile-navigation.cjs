@@ -175,7 +175,8 @@ async function checkOffline(browser,base) {
     await page.goto(base+'#qabas-guide');
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:120000});
     const caches=await page.evaluate(()=>window.caches.keys());
-    assert.ok(caches.some(name=>name.endsWith('qabas-mobile-navigation')),caches.join(', '));
+    const version=fs.readFileSync(path.join(root,'service-worker.js'),'utf8').match(/^const version='([^']+)'/)[1];
+    assert.ok(caches.some(name=>name.endsWith(':'+version)),caches.join(', '));
     await context.setOffline(true);
     await page.reload();
     const tabs=page.locator('.qabas-mobile-tabs');

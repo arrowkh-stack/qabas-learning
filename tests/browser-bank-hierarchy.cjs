@@ -174,9 +174,9 @@ async function main(){
   const browser=await chromium.launch({executablePath:process.env.QABAS_CHROME||undefined});
   const audits=[];
   try{
-    for(const [width,height,theme,role,columns] of [[390,844,'dark','student',1],[390,844,'light','student',1],
+    for(const [width,height,theme,role,columns] of [[390,844,'dark','student',2],[390,844,'light','student',2],
       [768,1024,'light','parent',2],[768,1024,'dark','parent',2],[1280,900,'dark','teacher',3],[1280,900,'light','teacher',3],
-      [320,700,'light','teacher',1],[844,390,'dark','parent',2],[1920,1080,'light','student',3]]){
+      [320,700,'light','teacher',2],[844,390,'dark','parent',2],[1920,1080,'light','student',3]]){
       if(process.env.QABAS_BANK_WIDTH&&width!==Number(process.env.QABAS_BANK_WIDTH))continue;
       const context=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block'});
       await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());

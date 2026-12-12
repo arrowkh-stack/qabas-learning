@@ -18,7 +18,7 @@ const server=http.createServer((request,response)=>{
   fs.createReadStream(filename).pipe(response);
 });
 
-const screens=[[320,700],[375,812],[390,844],[768,1024],[1024,1366],[1280,900],[1920,1080],
+const screens=[[320,700],[360,800],[375,812],[390,844],[414,896],[430,932],[768,1024],[1024,1366],[1280,900],[1920,1080],
   [700,320],[812,375],[844,390],[1024,768],[1366,1024]];
 const paths=['timss4math','timss4science','timss8math','timss8science'];
 const subjectArt=['math','lab','progress','science'];
@@ -125,6 +125,7 @@ function geometry(){
   const bounds=node=>node.getBoundingClientRect();
   const failures=[];
   const width=document.documentElement.clientWidth;
+  const phone=matchMedia('(max-width:600px), (max-width:940px) and (max-height:480px) and (orientation:landscape) and (pointer:coarse)').matches;
   const overflow=document.scrollingElement.scrollWidth-width;
   if(overflow>2) failures.push('page overflow '+overflow+'px');
   const selector='.qabas-route-cards,.role-grid,.home-card-grid,.game-card-grid,.training-choices,'+
@@ -177,14 +178,14 @@ function geometry(){
     }
     if(grid.matches('[data-home-tier="learning"]')&&grid.parentElement.dataset.role==='teacher'&&cards.length===5){
       if(width>=700&&rows.map(row=>row.length).join()!=='3,2')failures.push('unbalanced teacher learning rows');
-      for(const row of rows){
+      for(const row of rows.filter(row=>!phone||row.length===2)){
         const start=Math.min(...row.map(rect=>rect.left)),end=Math.max(...row.map(rect=>rect.right));
         if(Math.abs(start+end-region.left-region.right)>3)failures.push('off-center teacher learning row');
       }
     }
     if(grid.classList.contains('qabas-route-pairs')&&cards.length===4){
       const [first,second,third,fourth]=measured;
-      const expected=width<440?1:width>=700?2:rows[0].length;
+      const expected=phone?2:width>=700?2:rows[0].length;
       if(![1,2].includes(expected)||rows.some(row=>row.length!==expected))failures.push('unbalanced four-card directory');
       if(measured.some(box=>Math.abs(box.width-first.width)>2||Math.abs(box.height-first.height)>2))
         failures.push('unequal directory cards');

@@ -1,0 +1,123 @@
+@media screen and (max-width:600px), screen and (max-width:940px) and (max-height:480px) and (orientation:landscape) and (pointer:coarse) {
+  :root {
+    --q-phone-card-gap: .5rem;
+    --q-phone-pair: repeat(2,minmax(0,1fr));
+    --q-phone-card-shadow: 0 2px 0 color-mix(in srgb,var(--q-ui-line) 48%,transparent);
+  }
+
+  .qabas-welcome { padding-block-start: .25rem; }
+  .qabas-role-picker h2 { margin-block: .3rem .4rem; }
+  .qabas-role-picker .role-grid {
+    grid-template-columns: minmax(0,1fr);
+    grid-auto-rows: 1fr;
+    gap: .4rem;
+  }
+  .qabas-role-picker .role-card {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    justify-content: stretch;
+    justify-items: start;
+    gap: .7rem;
+    padding: .18rem .7rem;
+    text-align: start;
+    border-color: var(--q-ui-line);
+    background: var(--q-ui-ivory);
+    box-shadow: var(--q-phone-card-shadow);
+    font-size: clamp(.9rem,3.55vw,1.05rem);
+  }
+  .qabas-role-picker .role-card img {
+    inline-size: clamp(3.45rem,17vw,4.55rem);
+    max-block-size: clamp(3.45rem,17vw,4.55rem);
+    aspect-ratio: auto;
+  }
+  .qabas-role-picker .qabas-role-picker-arrow[hidden] {
+    display: grid;
+    place-items: center;
+    color: var(--q-ui-gold-ink);
+  }
+  .qabas-role-picker-arrow svg { inline-size: 1rem; block-size: 1rem; }
+  @media (orientation:landscape) and (max-height:480px) {
+    .qabas-role-picker .role-card img { inline-size: 3.45rem; max-block-size: 3.45rem; }
+  }
+
+  #homeView #qabasGuideCards {
+    gap: .75rem;
+  }
+  #homeView #qabasGuideCards > .home-card-grid,
+  #detailView :is(.qabas-route-cards,.qabas-route-cards.qabas-route-pairs,.training-choices,.game-card-grid) {
+    display: grid;
+    grid-template-columns: var(--q-phone-pair);
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+    gap: var(--q-phone-card-gap);
+  }
+  #detailView :is(.qabas-route-cards,.game-card-grid) > :only-child { grid-column: 1 / -1; }
+
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card {
+    box-sizing: border-box;
+    gap: .3rem;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: .6rem .45rem 1.25rem;
+    border-color: var(--q-ui-line);
+    background: var(--q-ui-ivory);
+    box-shadow: var(--q-phone-card-shadow);
+    overflow-wrap: anywhere;
+  }
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card .icon {
+    --q-icon-size: 2.85rem;
+    inline-size: var(--q-icon-size);
+    block-size: var(--q-icon-size);
+    min-inline-size: 0;
+    min-block-size: 0;
+    margin-block: 0 .25rem;
+  }
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card :is(h2,h3,p) {
+    min-inline-size: 0;
+    margin-block: 0;
+    text-indent: 0;
+    line-height: 1.5;
+  }
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card :is(h2,h3) { font-size: .88rem; }
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card p { font-size: .79rem; }
+  :is(#homeView #qabasGuideCards,#detailView .qabas-route-cards) .home-card .arrow { inset-block-end: .22rem; }
+  #detailView .training-choices > .training-choice {
+    border-color: var(--q-ui-line);
+    background: var(--q-ui-ivory);
+    box-shadow: var(--q-phone-card-shadow);
+  }
+
+  #detailView :is(.assessment-curriculum-grid,.q-lab-unit-grid,.qb-companion-tools) {
+    --q-ordered-cols: 2;
+    --q-ordered-gap: var(--q-phone-card-gap);
+  }
+  #detailView .q-lab-cards {
+    --q-balanced-cols: 2;
+    --q-balanced-gap: var(--q-phone-card-gap);
+  }
+  #detailView .q-lab-terms { grid-template-columns: var(--q-phone-pair); gap: var(--q-phone-card-gap); }
+  #detailView :is(.q-lab-directory,.game-card-grid) {
+    --lab-card-padding: .55rem .4rem;
+    --lab-card-gap: .35rem;
+  }
+  #detailView :is(.q-lab-unit-grid,.q-lab-cards,.assessment-curriculum-grid,.qb-companion-tools,.game-card-grid) {
+    --lab-card-height: 5.7rem;
+  }
+  #detailView :is(.q-lab-unit-grid,.q-lab-cards,.assessment-curriculum-grid,.qb-companion-tools,.game-card-grid) > .q-lab-card {
+    --lab-card-background: var(--q-ui-ivory);
+    box-sizing: border-box;
+    box-shadow: var(--q-phone-card-shadow);
+    font-size: .86rem;
+  }
+  #detailView :is(.q-lab-unit-grid,.q-lab-cards,.assessment-curriculum-grid,.qb-companion-tools,.game-card-grid) > .q-lab-card:is([aria-current],[aria-pressed="true"],[aria-expanded="true"]) {
+    --lab-card-background: var(--q-ui-hover);
+    box-shadow: inset 0 -3px var(--q-ui-accent);
+  }
+  #detailView .game-card-grid:has(> .qabas-game-card) { grid-auto-rows: auto; }
+  #detailView .qabas-game-card-copy { font-size: .79rem; line-height: 1.45; }
+  #detailView .q-lab-directory .q-lab-card .qabas-icon-tile { --q-icon-size: 2.5rem; }
+  #detailView .q-lab-terms .q-lab-card .qabas-icon-tile { --q-icon-size: var(--q-directory-tile-term); }
+
+  .qr-page-trigger { padding-block: .55rem; }
+  .qabas-site-footer { font-size: clamp(.6875rem,3.2vw,.81rem); }
+}

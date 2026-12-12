@@ -77,7 +77,8 @@
       const role=R.roles[id];
       return '<button type="button" class="role-card" data-role-pick="'+id+'">'+
         QabasVisualV2.roleImage(id).outerHTML+
-        '<span class="role-card-title">'+role.label+'</span></button>';
+        '<span class="role-card-title">'+role.label+'</span>'+
+        '<span class="qabas-role-picker-arrow" aria-hidden="true" hidden>'+QabasIcons.action('next')+'</span></button>';
     }).join('');
     document.addEventListener('click',event=>{
       if(event.target.closest('[data-role-choose]')) choose();

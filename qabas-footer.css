@@ -59,7 +59,7 @@ body.entry-mode:has(#homeView:not(.hide, [hidden]) .entry-credits) > .qabas-site
   }
   html[data-qabas-standalone="utility"] .qabas-footer-layout > :is(main,header) { max-inline-size: 66.7rem; }
   @media (max-width: 400px) {
-    body:has(> qabas-floating-navigation[home-href]):not(:has(:is(#dive,#play):not(.hidden))) > .qabas-site-footer {
+    body:has(> qabas-floating-navigation[home-href]:not([data-mobile-ready])):not(:has(:is(#dive,#play):not(.hidden))) > .qabas-site-footer {
       /* Standalone navigation stacks two fixed controls on narrow screens. */
       margin-block-end: calc(2 * var(--qabas-float-size) + var(--qabas-float-bottom) + 17px);
     }
