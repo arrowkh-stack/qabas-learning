@@ -1,4 +1,4 @@
-const version='2026-12-12-qabas-v10-quality';
+const version='2026-12-12-qabas-v10-game-restoration';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',

@@ -142,12 +142,12 @@ async function main(){
         const coast=await sceneryContext.newPage();
         await coast.addInitScript(()=>localStorage.setItem('qabas-roles-v1',JSON.stringify({role:'student'})));
         await startGame(coast,base+'games/'+file,2,false);
-        await coast.waitForFunction(()=>{
-          const buffer=document.createElement('canvas');
-          buffer.width=96;
-          buffer.height=64;
-          return QabasGameScenery.paint(buffer.getContext('2d'),2,96,64);
-        });
+        assert.equal(await coast.evaluate(()=>typeof globalThis.QabasGameScenery),'undefined',
+          'The original illustrated game scene must not load photographic scenery');
+        assert.equal(await coast.locator('script[src="./scenery.js"]').count(),0);
+        assert.equal(await coast.locator('.hero .shell').count(),1);
+        assert.equal(await coast.locator('.hero .qv2-game-art').count(),0);
+        await coast.waitForFunction(()=>active && !$('dive').classList.contains('hidden'));
         if(process.env.QABAS_GAME_SCREEN_DIR)
           await coast.locator('#seaCanvas').screenshot({path:path.join(process.env.QABAS_GAME_SCREEN_DIR,engine+'-coast.png')});
       } finally {await sceneryContext.close();}
