@@ -1351,7 +1351,7 @@ body:not(.entry-mode) .interior-brand {
 <script src="./qabas-text.js?v=numeric-grading"></script>
 <link rel="stylesheet" href="./qabas-visual-v2.css?v=learning-v4"><script src="./qabas-visual-v2.js?v=visual-v3"></script>
 <script src="./qabas-roles.js?v=quality-v8"></script><script src="./qabas-role-ui.js?v=readiness-v6"></script>
-<script src="./qabas-school-guide.js?v=quality-v8"></script>
+<script src="./qabas-school-guide.js?v=field-v9"></script>
 <link rel="stylesheet" href="./qabas-roles.css?v=single-action-icon">
 <script src="./qabas-pdf-name.js?v=student-identity"></script>
 <link rel="stylesheet" href="./qabas-document.css?v=student-identity"><script src="./qabas-document.js?v=functional-actions"></script>
@@ -1383,7 +1383,7 @@ body:not(.entry-mode) .interior-brand {
 <link rel="stylesheet" href="./qabas-family.css?v=quality-v8">
 <script src="./qabas-privacy.js?v=readiness-v6"></script>
 <link rel="stylesheet" href="./qabas-report.css?v=choice-circles">
-<script src="./qabas-report.js?v=choice-circles"></script>
+<script src="./qabas-report.js?v=field-v9"></script>
 <script src="./qabas-report-transfer.js?v=readiness-v6"></script>
 <script src="./qabas-report-export.js?v=qualified-progress"></script>
 <script src="./qabas-class-reports.js?v=impact-v7-report"></script>
@@ -18145,7 +18145,7 @@ function qabasReportContext({detail,route,path,activity,paper,activeLab},{q,kind
     const reading=activeLab.querySelector('[data-reading]')?.textContent;
     markup='<h3>'+qbEscape(title)+'</h3>'+(reading?'<p>'+qbEscape(reading)+'</p>':'');
     priority=['lab','visual','function'];
-  } else if (paper || activity || /report|worksheet|progress|diagnostic/.test(route)) priority=['assessment','function','visual'];
+  } else if (paper || activity || /report|worksheet|progress|diagnostic/.test(route)) priority=['reports','assessment','function','visual'];
   else if (/video|media/.test(route)) priority=['links','visual','content'];
   if(!q)fields.lesson=detail?.querySelector('.qb-companion-heading h3')?.textContent.trim();
   const link=q && area && /^[\w.-]{1,110}$/.test(q.id) && qbQuestion(path,q.id)?

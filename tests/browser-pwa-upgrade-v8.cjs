@@ -6,12 +6,14 @@ const {execFileSync}=require('node:child_process');
 const {chromium}=require(process.env.QABAS_PLAYWRIGHT||'playwright');
 
 const root=path.resolve(__dirname,'..'),scope='/qabas-learning/';
-const versionV7='e0acf2079cb25c4eea80a90cae02dbabdc5ec20f';
+const priorRevision='ec70c7b784ee66da3ee60eb12373a98b08649d5e';
 const worker=fs.readFileSync(path.join(root,'service-worker.js'),'utf8');
-const v7Worker=process.env.QABAS_V7_WORKER
-  ?fs.readFileSync(process.env.QABAS_V7_WORKER,'utf8')
-  :execFileSync('git',['show',versionV7+':service-worker.js'],{cwd:root,encoding:'utf8'});
-const markers=['V7','V8','NEXT'];
+const priorWorker=process.env.QABAS_PRIOR_WORKER
+  ?fs.readFileSync(process.env.QABAS_PRIOR_WORKER,'utf8')
+  :execFileSync('git',['show',priorRevision+':service-worker.js'],{cwd:root,encoding:'utf8'});
+const priorFiles=new Map(['index.html','qabas-report.js','qabas-school-guide.js'].map(file=>
+  [file,execFileSync('git',['show',priorRevision+':'+file],{cwd:root,encoding:'utf8',maxBuffer:8*1024*1024})]));
+const markers=['V8','V9','NEXT'];
 let revision=0;
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.json':'application/json','.pdf':'application/pdf',
@@ -24,9 +26,12 @@ const server=http.createServer((req,res)=>{
   if(!file.startsWith(root+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())
     return res.writeHead(404).end();
   res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
-  if(name==='service-worker.js')return res.end([v7Worker,worker,worker.replace('qabas-quality-v8','qabas-quality-next')][revision]);
-  if(name==='index.html'||name==='games/bahrain-knowledge-drive.html')
-    return res.end(fs.readFileSync(file,'utf8').replace('<title>','<meta name="qabas-release-fixture" content="'+markers[revision]+'"><title>'));
+  if(name==='service-worker.js')return res.end([priorWorker,worker,worker.replace(/^const version='[^']+'/m,"const version='qabas-next-fixture'")][revision]);
+  if(name==='index.html'||name==='games/bahrain-knowledge-drive.html'){
+    const html=(revision===0&&priorFiles.get(name))||fs.readFileSync(file,'utf8');
+    return res.end(html.replace('<title>','<meta name="qabas-release-fixture" content="'+markers[revision]+'"><title>'));
+  }
+  if(revision===0&&priorFiles.has(name))return res.end(priorFiles.get(name));
   if(name==='qabas-family.js')
     return res.end(fs.readFileSync(file,'utf8')+'\n/* fixture '+markers[revision]+' */');
   fs.createReadStream(file).pipe(res);
@@ -51,11 +56,11 @@ async function run(){
     await page.evaluate(async({progressKey,saved,lesson,pdf,legacy})=>{
       localStorage.setItem(progressKey,saved);
       for(const url of [lesson,pdf])if(!(await fetch(url)).ok)throw Error(url);
-      const old=(await caches.keys()).find(key=>key.includes('qabas-impact-v7'));
+      const old=(await caches.keys()).find(key=>key.includes('qabas-quality-v8'));
       await (await caches.open(old)).put(legacy,new Response('stale'));
       await (await caches.open('unrelated-fixture')).put('./offline.html',new Response('unrelated'));
     },{progressKey,saved,lesson,pdf,legacy});
-    assert.equal(await release(),'V7');
+    assert.equal(await release(),'V8');
     const update=async()=>{
       await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
       await page.locator('#qbUpdate button').waitFor({timeout:90000});
@@ -66,7 +71,7 @@ async function run(){
     };
     revision=1;
     await update();
-    await activate('V8');
+    await activate('V9');
     const snapshot=()=>page.evaluate(async({progressKey,lesson,pdf,legacy})=>{
       const get=async(key)=>{const response=await caches.match(key);return response?response.status:null;};
       return {saved:localStorage.getItem(progressKey),caches:await caches.keys(),lesson:await get(lesson),pdf:await get(pdf),legacy:await get(legacy)};
@@ -77,30 +82,30 @@ async function run(){
     assert.equal(result.pdf,200);
     assert.equal(result.legacy,null);
     assert(result.caches.includes('unrelated-fixture'));
-    assert(!result.caches.some(key=>key.includes('qabas-impact-v7')));
+    assert(!result.caches.some(key=>key.includes('qabas-quality-v8')));
     await context.setOffline(true);
     await page.goto(base+'?source=app#progress');
-    assert.equal(await release(),'V8');
+    assert.equal(await release(),'V9');
     const offline=await page.evaluate(async([lesson,pdf])=>{
       const first=await fetch(lesson),second=await fetch(pdf);
       return [first.ok,await second.blob().then(blob=>blob.slice(0,5).text())];
     },[lesson,pdf]);
     assert.deepEqual(offline,[true,'%PDF-']);
     await page.goto(base+'games/bahrain-knowledge-drive.html?science=timss8science&term=2');
-    assert.equal(await release(),'V8');
+    assert.equal(await release(),'V9');
     await context.setOffline(false);
     await page.goto(base);
     revision=2;
     await update();
     const tab=await context.newPage();
     await tab.goto(base+'index.html?source=app#progress');
-    assert.equal(await tab.locator('meta[name="qabas-release-fixture"]').getAttribute('content'),'V8');
+    assert.equal(await tab.locator('meta[name="qabas-release-fixture"]').getAttribute('content'),'V9');
     const script=await tab.evaluate(async()=>fetch('qabas-family.js?v=quality-v8').then(r=>r.text()));
-    assert(script.endsWith('/* fixture V8 */'));
+    assert(script.endsWith('/* fixture V9 */'));
     await tab.close();
     await activate('NEXT');
     assert.equal((await snapshot()).saved,saved);
-    console.log('V7 → V8 keeps progress and saved lesson JSON/PDF. Waiting update keeps documents and scripts together.');
+    console.log('V8 → V9 keeps progress and saved lesson JSON/PDF. Waiting update keeps documents and scripts together.');
     await context.close();
   }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 }

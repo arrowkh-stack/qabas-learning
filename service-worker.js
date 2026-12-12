@@ -1,4 +1,4 @@
-const version='2026-12-12-qabas-quality-v8';
+const version='2026-12-12-qabas-field-v9';
 const cleanQuestionCrops=[
   './assets/assessment-questions/timss4math-source-ch1-19-graph.webp',
   './assets/assessment-questions/timss4math-source-memo2-measure-8-graph.webp',
@@ -141,6 +141,10 @@ for(const file of ['qabas-class-progress.js','qabas-class-progress-view.js','qab
   assets.add(new URL(file+'?v=impact-v7-report',self.registration.scope).href);
 }
 assets.add(new URL('docs/qabas-v7-field-kit.html',self.registration.scope).href);
+for(const entry of ['qabas-report.js?v=field-v9','qabas-school-guide.js?v=field-v9',
+  'docs/qabas-v9-field-kit.html','docs/QABAS-FIELD-PILOT-V9-AR.md']){
+  assets.add(new URL(entry,self.registration.scope).href);
+}
 for(const file of ['qabas-navigation.js','qabas-roles.js','qabas-family.js','qabas-family.css','qabas-class-progress.js',
   'qabas-class-report-ui.js','qabas-school-guide.js','qabas-curriculum-directory.js','labs/review.mjs']){
   assets.add(new URL(file+'?v=quality-v8',self.registration.scope).href);

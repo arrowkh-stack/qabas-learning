@@ -50,4 +50,4 @@
 - [ ] عُرّف فريق الدعم بطريقة إعادة إنتاج المشكلة ببيانات اصطناعية، ومسار الإبلاغ والتصعيد.
 - [ ] عُيّن مسؤول قرار البدء والانتقال والرجوع إلى إصدار مستقر عند الحاجة.
 
-[أدلة الاستخدام داخل قَبَس](https://qabas-bh.github.io/qabas-learning/#school-help) · [الخصوصية والنسخ الاحتياطي](QABAS-PRIVACY-BACKUP-AR.md) · [تقرير جودة V8](QABAS-FINAL-QUALITY-AUDIT-V8-AR.md)
+[أدلة الاستخدام داخل قَبَس](https://qabas-bh.github.io/qabas-learning/#school-help) · [الخصوصية والنسخ الاحتياطي](QABAS-PRIVACY-BACKUP-AR.md) · [تقرير جودة V8](QABAS-FINAL-QUALITY-AUDIT-V8-AR.md) · [خطة V9 وسيناريوهات الحصة](QABAS-FIELD-PILOT-V9-AR.md)

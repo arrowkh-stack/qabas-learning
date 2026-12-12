@@ -56,7 +56,8 @@ async function textReport(page){
   await dialog.getByRole('button',{name:'معاينة البلاغ',exact:true}).click();
   const href=new URL(await dialog.locator('[data-qr-teams]').getAttribute('href'));
   assert.equal(href.hostname,'teams.microsoft.com');
-  assert.match(href.searchParams.get('message'),/بلاغ تجريبي للتحقق من زر التذييل/u);
+  assert.equal(href.searchParams.has('message'),false);
+  assert.match(await dialog.locator('[data-qr-message]').inputValue(),/بلاغ تجريبي للتحقق من زر التذييل/u);
   await dialog.getByRole('button',{name:'إغلاق',exact:true}).click();
   await page.waitForFunction(selector=>document.activeElement===document.querySelector(selector),footer);
 }

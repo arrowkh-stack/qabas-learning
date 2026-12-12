@@ -1,16 +1,18 @@
 (() => {
   const root=new URL('.',document.currentScript.src);
-  const config=Object.freeze({recipient:'900307846@moe.bh',chat:'https://teams.microsoft.com/l/chat/0/0',release:'2026-12-02-learner-privacy'});
+  const config=Object.freeze({recipient:'900307846@moe.bh',chat:'https://teams.microsoft.com/l/chat/0/0',release:'V9'});
   const types=new Map([
     ['answer','خطأ في السؤال أو الإجابة الصحيحة'],['content','خطأ في المحتوى العلمي أو الرياضي'],
     ['grading','مشكلة في التصحيح الإلكتروني'],['feedback','مشكلة في الشرح أو التغذية الراجعة'],
     ['language','خطأ إملائي أو لغوي'],['function','خلل في إحدى وظائف المنصة'],
     ['visual','مشكلة في عرض الصور أو الأشكال أو الرسوم البيانية'],['links','مشكلة في الروابط أو الفيديوهات'],
     ['game','مشكلة في الألعاب التعليمية'],['lab','مشكلة في المختبرات التفاعلية'],
-    ['assessment','مشكلة في الاختبارات أو التقارير'],['idea','اقتراح لتطوير المنصة'],['other','مشكلة أخرى']
+    ['assessment','مشكلة في الاختبارات'],['reports','مشكلة في التقارير أو الطباعة أو الاستيراد'],
+    ['identity','مشكلة في الهوية البصرية'],['access','صعوبة في الاستخدام أو الوصول'],
+    ['idea','اقتراح لتطوير المنصة'],['other','مشكلة أخرى']
   ]);
   const detailed=new Set(['answer','grading','visual','lab','game','assessment']);
-  const technical=new Set(['function','links','visual','game','lab','assessment','grading']);
+  const technical=new Set(['function','links','visual','game','lab','assessment','grading','reports','identity','access']);
   const icon=QabasIcons.html('issue');
   const escape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
   const dates=new Intl.DateTimeFormat('ar-BH-u-nu-arab',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bahrain'});
@@ -28,10 +30,9 @@
     url.hash=/^[a-z][a-z0-9-]{0,72}$/.test(route)?route:'';
     return url.href;
   }
-  function chat(text='') {
+  function chat() {
     const url=new URL(config.chat);
     url.searchParams.set('users',config.recipient);
-    if (text) url.searchParams.set('message',text);
     return url.href;
   }
   function device() {
@@ -94,11 +95,9 @@
   function showLinks(report,withPdf) {
     const text=message(report,withPdf);
     const link=query('[data-qr-teams]');
-    const direct=chat(text);
-    link.href=direct.length<=3800?direct:chat();
+    link.href=chat();
     link.textContent=withPdf?'فتح المحادثة الخاصة في Teams':'متابعة الإبلاغ عبر Teams';
-    query('[data-qr-direct]').href=chat();
-    query('[data-qr-paste]').textContent=direct.length<=3800?'إذا لم يظهر النص أو تعذّر فتح Teams، انسخه وافتح محادثة المعلم من تطبيق Teams بحسابك المدرسي.':'نص البلاغ طويل. انسخه والصقه في محادثة المعلم عبر Teams.';
+    query('[data-qr-paste]').textContent='راجع نص البلاغ، ثم انسخه والصقه في المحادثة إذا اخترت مشاركته.';
     query('[data-qr-links]').hidden=false;
     query('[data-qr-privacy]').hidden=false;
     query('[data-qr-attach]').hidden=!withPdf;
@@ -165,6 +164,15 @@
       state('حُدّد نص البلاغ. استخدم أمر النسخ في جهازك.');
     }
   }
+  function downloadText(report) {
+    const url=URL.createObjectURL(new Blob([query('[data-qr-message]').value],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='بلاغ قَبَس - '+report.reference+'.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    state('تم تجهيز الملف النصي للتنزيل.');
+  }
   function submit(event) {
     event.preventDefault();
     if(busy) return;
@@ -218,8 +226,8 @@
     const order=[...new Set([...(context.priority||[]),...types.keys()])];
     const groups=[
       ['content','الأسئلة والشرح',['answer','content','grading','feedback','language']],
-      ['tools','العرض والأدوات',['function','visual','links','game','lab','assessment']],
-      ['other','المقترحات وغيرها',['idea','other']]
+      ['tools','العرض والأدوات',['function','visual','links','game','lab','assessment','reports','identity']],
+      ['other','سهولة الاستخدام والمقترحات',['access','idea','other']]
     ];
     const picker=form.elements.topic;
     const topic=picker.value;
@@ -245,8 +253,8 @@
         <label hidden>السؤال المرتبط بالمشكلة <select name="target" data-qr-target></select></label>
         <label>فئة المشكلة<select name="topic" required></select></label>
         <label hidden>نوع المشكلة<select name="type" required disabled></select></label>
-        <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ماذا حدث؟ وما الذي توقعت حدوثه؟" aria-describedby="qr-private-note"></textarea></label>
-        <small id="qr-private-note">صف المشكلة دون أسماء أو نتائج شخصية.</small>
+        <label>وصف المشكلة<textarea name="description" required rows="3" maxlength="2500" placeholder="ما الخطوات؟ ماذا حدث؟ وما الذي توقّعته؟" aria-describedby="qr-private-note"></textarea></label>
+        <small id="qr-private-note">اكتب خطوات إعادة المشكلة دون أسماء أو إجابات أو نتائج شخصية. راجع النص قبل التنزيل أو المشاركة.</small>
         <details><summary>التصحيح أو الحل المقترح <small>(اختياري)</small></summary>
           <textarea name="proposal" aria-label="التصحيح أو الحل المقترح" rows="2" maxlength="1200"></textarea></details>
         <fieldset class="qr-method"><legend>طريقة الإبلاغ</legend>
@@ -265,6 +273,7 @@
       <div data-qr-copy hidden>
         <label>معاينة نص البلاغ<textarea data-qr-message readonly rows="5"></textarea></label>
         ${formButton('copy','نسخ البلاغ')}
+        ${formButton('save-text','تنزيل البلاغ النصي')}
       </div>
       <div data-qr-download hidden><div class="qdoc-grid">${QabasDocument.card('download','تنزيل PDF','data-qr-action="download"')}
         ${QabasDocument.card('print','طباعة البلاغ','data-qr-action="print" data-qr-document')}</div></div>
@@ -276,7 +285,6 @@
       <p data-qr-privacy hidden>ستنتقل إلى محادثة خاصة مع مسؤول المنصة عبر Teams لمراجعة البلاغ وإرساله. قد تظهر معلومات حسابك للمعلم داخل Teams.</p>
       <p data-qr-attach hidden>في المحادثة، اختر رمز الإرفاق أو علامة الإضافة، وحدّد الملف الذي نزّلته، ثم أرسل البلاغ.</p>
       <div data-qr-links hidden><a data-qr-teams class="qr-primary" target="_blank" rel="noopener noreferrer"></a>
-        <a data-qr-direct target="_blank" rel="noopener noreferrer">فتح المحادثة دون نص</a>
         <p data-qr-paste></p><small>قد تقيّد مؤسستك بدء المحادثات الخاصة في Teams.</small>
       </div>
       <p data-qr-status role="status" aria-live="polite"></p></div>`;
@@ -303,6 +311,7 @@
       const action=event.target.closest('[data-qr-action]')?.dataset.qrAction;
       if(action==='close') dialog.close();
       if(action==='copy') copy();
+      if(action==='save-text'&&previewReport) downloadText(previewReport);
       if(action==='download' || action==='print'){
         const report=previewReport;
         if (report) QabasDocument.open(action,{documentName:'البلاغ',identity:false,pdf:()=>QabasReportPdf.create(report),
@@ -316,7 +325,7 @@
         try { await navigator.share({files:[new File([pdf.file],pdf.filename,{type:'application/pdf'})]}); }
         catch(error) { if(error.name!=='AbortError') state('تعذّرت المشاركة. يمكنك تنزيل الملف أو فتح معاينته.'); }
       }
-      if(event.target.closest('[data-qr-teams],[data-qr-direct]')) {
+      if(event.target.closest('[data-qr-teams]')) {
         try { context.save?.(); } catch { /* Keep the activity open in its own tab. */ }
       }
     });

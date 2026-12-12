@@ -8,7 +8,7 @@
         ['simulation','اختبر نفسك','اختر المادة والدرس من بنك الأسئلة. استخدم الاختبار الإلكتروني عندما تريد التحقق من فهمك، وراجع نتيجتك بعد التسليم.','simulation','الاختبارات الإلكترونية'],
         ['progress','حدّد خطوتك التالية','تجد محاولاتك المحفوظة في رحلة تقدّمي. عد إلى سجل الأخطاء في لوحة المادة عندما يحين موعد المراجعة.','progress','رحلة تقدّمي']
       ],
-      image:'student',alt:'لوحة تعلّم رياضيات الصف الرابع وفيها أدوات الدرس والاختبار والمختبر'
+      image:'student',alt:'لوحة تعلّم رياضيات الصف الرابع وفيها اقتراح النشاط التالي وأدوات الدرس والاختبار'
     },
     teacher:{
       title:'دليل المعلم',intro:'ابدأ بهدف للحصة. اختر النشاط المناسب، واستخدم الأدلة الناتجة لتحديد خطوة المعالجة أو الإثراء.',
@@ -18,7 +18,7 @@
         ['review','خطّط للتدخّل وتابعه','اختر المهارات والطلبة، وسجّل نشاط المعالجة أو الإثراء. حدّد تاريخ القياس القبلي واكتمال التدخّل وموعد المتابعة. يُعرض التغيّر المرصود عند تكافؤ القياسات.','qb-teacher~interventions','التدخّلات التعليمية'],
         ['report','اطبع واحفظ نسخة احتياطية','افتح التقرير المختصر أو المفصّل من «صفوفي». لتحويل بيانات الصف إلى جهاز آخر استخدم النسخ الاحتياطي وإعدادات التقارير.','qb-teacher','فتح صفوفي']
       ],
-      image:'teacher',alt:'مركز صفوفي مع أداة اختيار الصف وإدارة التقارير'
+      image:'teacher',alt:'متابعة التدخلات التعليمية في صفوفي مع بيانات عرض اصطناعية'
     },
     parent:{
       title:'دليل ولي الأمر',intro:'ابدآ بملخّص تقدّم الابن، ثم اختارا نشاطًا واحدًا يناسب حاجته.',
@@ -28,7 +28,7 @@
         ['report','اقرأ التقرير','ابدأ بالملخص. افتح التفاصيل عند الحاجة. تعني عبارة «أدلة غير كافية» أن السجل لا يكفي لاقتراح خطوة محددة بعد.','progress~reports','تقارير التقدّم'],
         ['transfer','احفظ التقدّم أو انقله','نزّل نسخة من سجلّ الابن عبر أداة نقل التقدّم. اختر ملف المتصفح الصحيح، ثم راجع محتوى النسخة قبل اعتماد الاستعادة.','progress-transfer~guide','نقل تقدم ابني']
       ],
-      image:'parent',alt:'صفحة رحلة تقدّم الابن عند فتحها دون نتائج محفوظة'
+      image:'parent',alt:'رحلة تقدّم الابن مع ملخص المتابعة وأولويات التحسين ببيانات اصطناعية'
     }
   };
   const faqs=[
@@ -56,14 +56,16 @@
         '<li class="learning-box"><h3>'+QabasIcons.tile(icon)+' '+title+'</h3><p>'+text+
         '</p><div class="qb-no-print">'+link(route,label)+'</div></li>').join('')+'</ol>'+
       '<figure class="qabas-guide-figure"><img src="./assets/school-guides/'+guide.image+
-      '.jpg" width="720" height="540" loading="lazy" decoding="async" alt="'+guide.alt+'"><figcaption>واجهة قَبَس · '+guide.title+'</figcaption></figure></article>'+
+      '.jpg" width="720" height="540" loading="lazy" decoding="async" alt="'+guide.alt+'"><figcaption>واجهة قَبَس · '+guide.title+' · لقطة توضيحية ببيانات اصطناعية</figcaption></figure></article>'+
       '<section class="learning-box qb-no-print" aria-labelledby="schoolHelpTitle"><h3 id="schoolHelpTitle">أسئلة شائعة</h3>'+
       faqs.map(([title,text,route,label])=>'<details><summary>'+title+'</summary><p>'+text+'</p>'+link(route,label)+'</details>').join('')+'</section>'+
       '<details class="learning-box qb-no-print"><summary>توظيف قَبَس في المدرسة</summary><ul>'+
       '<li>قبل الحصة: يختار المعلم درسًا ويرسل رابط نشاط واضح للتعلّم الذاتي.</li>'+
       '<li>أثناء الحصة: يجمع تشخيصًا قصيرًا أو يوجّه الطلبة لتجربة مختبرية، ثم يناقش استدلالاتهم.</li>'+
       '<li>بعد الحصة: يحدد مهارة للمراجعة أو الإثراء، ويستخدم قياسًا لاحقًا متكافئًا عند تتبّع التقدّم.</li></ul>'+
-      '<a class="btn secondary" href="./docs/QABAS-SCHOOL-PLAYBOOK-AR.md">وثيقة التوظيف وقائمة التحقّق</a></details></div>';
+      '<div class="qb-toolbar"><a class="btn secondary" href="./docs/QABAS-SCHOOL-PLAYBOOK-AR.md">وثيقة التوظيف وقائمة التحقّق</a>'+
+      (role==='teacher'?'<a class="btn secondary" href="./docs/qabas-v9-field-kit.html">نماذج التطبيق الميداني</a>':'')+
+      '</div></details></div>';
   }
   globalThis.QabasSchoolGuide=Object.freeze({markup,onboarding,title:role=>(guides[role]||guides.student).title});
 })();

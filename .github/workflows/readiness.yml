@@ -48,3 +48,7 @@ jobs:
       - run: node tests/browser-intervention-v7.cjs
       - run: node tests/browser-pwa-upgrade-v8.cjs
       - run: node tests/browser-family-units.cjs
+      - run: node tests/browser-field-pilot-v9.cjs
+      - run: node tests/browser-subject-navigation.cjs
+      - run: node tests/browser-answer-slots.cjs
+      - run: node tests/browser-question-sources.cjs

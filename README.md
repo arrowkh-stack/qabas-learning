@@ -185,6 +185,8 @@ python -m http.server 8000
 
 ## جودة الإصدار
 
+[خطة قَبَس V9 للتطبيق الميداني](docs/QABAS-FIELD-PILOT-V9-AR.md) · [حقيبة المتابعة القابلة للطباعة](https://qabas-bh.github.io/qabas-learning/docs/qabas-v9-field-kit.html)
+
 [تقرير V8 ومصفوفة التدقيق](docs/QABAS-FINAL-QUALITY-AUDIT-V8-AR.md) · [سجل الإصدارات ونقطة الاستعادة](docs/QABAS-RELEASES-AR.md) · [دليل التوظيف المدرسي](docs/QABAS-SCHOOL-PLAYBOOK-AR.md)
 
 ## إخراج المخرجات التعليمية

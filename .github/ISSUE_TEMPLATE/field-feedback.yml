@@ -1,0 +1,34 @@
+name: ملاحظة من التطبيق الميداني
+description: سجّل مشكلة أو اقتراحًا يمكن مراجعته ببيانات اصطناعية.
+body:
+  - type: markdown
+    attributes:
+      value: هذا البلاغ عام. استخدم مثالًا اصطناعيًا واحذف الأسماء والإجابات والنتائج والملفات الشخصية قبل الإرسال.
+  - type: dropdown
+    id: type
+    attributes:
+      label: نوع الملاحظة
+      options:
+        - خلل تقني
+        - عرض المحتوى
+        - خطأ تعليمي أو سؤال وإجابة
+        - التقارير أو الاستيراد
+        - الهوية البصرية
+        - صعوبة في الاستخدام أو الوصول
+        - اقتراح تحسين
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: الإصدار والجهاز والمتصفح
+  - type: textarea
+    id: scenario
+    attributes:
+      label: الصفحة وخطوات إعادة المشكلة والنتيجتان المتوقعة والفعلية
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: أثر المشكلة على الحصة أو التعلم والحل المؤقت
