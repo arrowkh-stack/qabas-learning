@@ -26,6 +26,9 @@
   text-align: center;
   font: 400 .875rem/1.45 "IBM Plex Sans Arabic", Tahoma, sans-serif;
 }
+body.entry-mode:has(#homeView:not(.hide, [hidden]) .entry-credits) > .qabas-site-footer {
+  display: none;
+}
 .qabas-footer-note {
   max-inline-size: min(64rem, 85%);
   margin: .25rem auto 0;

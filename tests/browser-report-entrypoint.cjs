@@ -29,12 +29,15 @@ async function checkFooter(page,width){
   const result=await page.evaluate(selector=>{
     const button=document.querySelector(selector),region=button.parentElement,rect=button.getBoundingClientRect();
     const footer=document.querySelector('body > .qabas-site-footer');
+    const preparation=document.querySelector('#homeView .entry-credits');
     return {count:document.querySelectorAll('[data-qreport]').length,dialog:button.getAttribute('aria-haspopup'),
       next:region.nextElementSibling===footer,atBottom:region.parentElement===document.body&&
         Array.from(document.querySelectorAll('main, #detailView, #homeView')).every(el=>
           (el.compareDocumentPosition(region)&Node.DOCUMENT_POSITION_FOLLOWING)!==0),
       left:rect.left,right:rect.right,height:rect.height,
       icon:!!button.querySelector('[aria-hidden="true"]'),credit:footer?.querySelector('.qabas-credit')?.textContent,
+      preparationVisible:Boolean(preparation?.getClientRects().length),
+      footerVisible:Boolean(footer?.getClientRects().length),
       duplicate:!!document.querySelector('[data-role-tool="issue"],a[href="#issue"]'),
       oldTitle:Array.from(document.querySelectorAll('main :is(a,button,h2,h3,summary)')).some(node=>
         /^(?:أبلغ عن سؤال أو رابط|الإبلاغ عن مشكلة|واجهت مشكلة؟ أبلغنا)$/u.test(node.textContent.trim()))};
@@ -42,6 +45,7 @@ async function checkFooter(page,width){
   assert.equal(result.count,1,page.url());
   assert.equal(result.dialog,'dialog');
   assert.equal(result.credit,'المعهد الديني الجعفري | إعداد: أ. خليل إبراهيم إسماعيل',page.url());
+  assert.equal(result.footerVisible,!result.preparationVisible,page.url());
   assert.ok(result.next&&result.atBottom&&result.icon&&!result.duplicate&&!result.oldTitle,page.url());
   assert.ok(result.left>=0&&result.right<=width+1&&result.height>=44,page.url());
   return button;
@@ -110,6 +114,19 @@ async function main(){
         }
         await page.goto(base+'#qabas-guide');
         await page.locator(roleGuide).waitFor();
+        assert.equal(await page.locator('#homeView .entry-credits > div > section:visible').count(),4);
+        await checkFooter(page,width);
+        const reportButton=page.locator(footer);
+        await reportButton.scrollIntoViewIfNeeded();
+        assert.ok(await reportButton.evaluate(button=>{
+          window.scrollTo(0,document.documentElement.scrollHeight);
+          const rect=button.getBoundingClientRect();
+          return [...document.querySelectorAll('qabas-floating-navigation .qabas-float-action')].every(control=>{
+            const box=control.getBoundingClientRect();
+            return !box.width || rect.bottom<=box.top || rect.top>=box.bottom || rect.right<=box.left || rect.left>=box.right;
+          });
+        }),'Home report button must clear floating navigation at '+width);
+        await textReport(page);
         assert.equal(await page.locator(roleGuide).locator('a[href="#issue"]').count(),0);
         assert.equal(await page.locator(roleGuide).getByRole('button',{name:/الإبلاغ عن مشكلة|أبلغ عن/}).count(),0);
         assert(await page.locator(roleGuide).evaluate(el=>el.scrollWidth<=el.clientWidth+2));
