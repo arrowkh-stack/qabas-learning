@@ -88,6 +88,17 @@ async function main(){
      await pick(page,role);
      const roleGuide=page.locator('#homeView .qabas-guide');
      await roleGuide.waitFor();
+     const controls=await page.locator('[data-qabas-role-switch]').evaluate(row=>{
+       const title=row.querySelector('#qabasRoleHomeTitle');
+       const button=row.querySelector('[data-role-choose]');
+       const a=title.getBoundingClientRect(),b=button.getBoundingClientRect();
+       const bar=row.getBoundingClientRect(),hero=document.getElementById('qv2-role-hero').getBoundingClientRect();
+       return {title:title.textContent,rtl:a.left>=b.right,aligned:Math.abs(a.top+a.bottom-b.top-b.bottom)<=2,
+         touch:b.height>=44,switchIcon:Boolean(button.querySelector('[data-icon-action="switch"]')),
+         gap:hero.top-bar.bottom,fit:bar.left>=0&&bar.right<=innerWidth};
+     });
+     assert.equal(controls.title,{student:'مسار الطالب',teacher:'مسار المعلم',parent:'مسار ولي الأمر'}[role]);
+     assert.ok(controls.rtl&&controls.aligned&&controls.touch&&controls.switchIcon&&controls.fit&&controls.gap<=16,JSON.stringify(controls));
      assert.ok(await roleGuide.evaluate(element=>element.clientWidth>=element.parentElement.clientWidth-2));
      assert.equal(await roleGuide.locator('nav [data-qabas-destination]').count(),{student:15,parent:11,teacher:18}[role]);
      assert.equal(await roleGuide.locator('nav a[href="#qb-teacher"]').count(),role==='teacher'?1:0);

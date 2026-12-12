@@ -65,9 +65,11 @@
     }
     const control=document.querySelector('[data-qabas-role-switch]')||document.createElement('div');
     control.className='role-switch qb-no-print';
-    control.innerHTML='<button class="btn secondary" data-role-choose type="button">'+
-      (showHome?'تغيير المسار':'مسار '+R.roles[R.role].label)+'</button>'+
-      '<button class="btn secondary" data-role-map type="button">'+QabasIcons.html('map')+' دليلك في قَبَس</button>';
+    const heading=control.querySelector('#qabasRoleHomeTitle');
+    control.replaceChildren(...(heading?[heading]:[]));
+    control.insertAdjacentHTML('beforeend','<button class="btn secondary" data-role-choose type="button">'+
+      (showHome?QabasIcons.action('switch')+' تغيير المسار':'مسار '+R.roles[R.role].label)+'</button>'+
+      '<button class="btn secondary" data-role-map type="button">'+QabasIcons.html('map')+' دليلك في قَبَس</button>');
     const main=document.querySelector('body > .container, body > main');
     if(!control.isConnected)main?.prepend(control);
     control.removeAttribute('aria-hidden');
@@ -113,10 +115,10 @@
     nav.dataset.role=R.role;
     nav.innerHTML=R.destinations().map((tier,index)=>'<div class="home-card-grid" data-home-tier="'+
       ['primary','learning','services'][index]+'">'+tier.map(entry=>cardLink(entry)).join('')+'</div>').join('');
-    document.getElementById('qabasRoleHomeTitle').textContent='مسار '+R.roles[R.role].label;
+    document.getElementById('qabasRoleHomeTitle').innerHTML=QabasIcons.html(R.role)+'<span>مسار '+R.roles[R.role].label+'</span>';
     globalThis.QabasVisualV2?.home(nav,R.role);
     const welcome=document.getElementById('qv2-role-hero');
-    if(welcome) document.getElementById('qabasRoleHomeTitle').after(welcome);
+    if(welcome) nav.closest('.qabas-guide').before(welcome);
   }
   globalThis.QabasRoleUI=Object.freeze({init,switchTo,adapt,cardLink,home,choose});
 })();
